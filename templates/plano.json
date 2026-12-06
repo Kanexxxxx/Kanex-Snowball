@@ -1,0 +1,18 @@
+{
+  "resolucao": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "voz": "narracao.wav",
+  "cenas": [
+    {
+      "imagem": "abertura.png",
+      "segundos": 3
+    },
+    {
+      "imagem": "revelacao.png",
+      "segundos": 5
+    }
+  ]
+}

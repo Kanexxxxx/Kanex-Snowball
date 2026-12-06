@@ -1,0 +1,16 @@
+.env*
+*.key
+*.pem
+*.mp4
+*.wav
+*.blend*
+*.glb
+*.sqlite*
+*.db
+.venv/
+node_modules/
+IA_local/
+__pycache__/
+.claude/settings.local.json
+.mcp.json
+.obsidian/workspace*.json

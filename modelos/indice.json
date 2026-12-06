@@ -1,0 +1,219 @@
+{
+  "briefing": {
+    "uso": "Entrevistar o criador em qualquer projeto",
+    "adaptar": "Público, plataforma, recursos, orçamento e primeiro resultado.",
+    "teste": "Uma pessoa consegue explicar como validar a entrega.",
+    "arquivos": [
+      "modelos/projetos/briefing.md",
+      "modelos/projetos/experimento.md",
+      "modelos/projetos/pipeline.json",
+      "ferramentas/ambiente.py"
+    ]
+  },
+  "pesquisa": {
+    "uso": "Pesquisar referências, classificar evidências e fontes",
+    "adaptar": "Substitua o assunto e a unidade de observação. Para jogos, anote a ação do jogador e a resposta do sistema.",
+    "teste": "Conferir fonte e tempo de três observações.",
+    "arquivos": [
+      "templates/ficha-de-referencia.md",
+      ".claude/agents/pesquisador-de-nicho.md",
+      ".claude/agents/analista-de-canal.md"
+    ]
+  },
+  "roteiro": {
+    "uso": "Roteirizar cenas, tutoriais, diálogos e sequências",
+    "adaptar": "Altere o tom, tempo e formato do diálogo segundo a audiência.",
+    "teste": "Cada linha cabe no tempo e tem ação observável.",
+    "arquivos": [
+      "templates/roteiro.md",
+      ".claude/agents/roteirista.md",
+      ".claude/agents/diretor-de-humor.md"
+    ]
+  },
+  "montagem": {
+    "uso": "Montar imagens com narração própria ou de qualquer provedor",
+    "adaptar": "Forneça imagens, duração por cena, voz, resolução e FPS no plano.",
+    "teste": "Renderizar, extrair quadros e medir o MP4.",
+    "arquivos": [
+      "ferramentas/midia.py",
+      "ferramentas/piloto_local.py",
+      "templates/plano.json"
+    ]
+  },
+  "clipes": {
+    "uso": "Montar sequência de vídeos, gameplay gravado ou animação",
+    "adaptar": "Forneça ordem, cortes, duração, fps e enquadramento de destino. Confira se o padrão vertical serve ao projeto.",
+    "teste": "Conferir primeiro e último corte, orientação e áudio.",
+    "arquivos": [
+      "ferramentas/fruta_master.py",
+      "ferramentas/fruta_qa.py"
+    ]
+  },
+  "continuidade": {
+    "uso": "Revisar prompts e continuidade entre planos",
+    "adaptar": "Troque elenco, figurino, idioma e restrições específicas do validador.",
+    "teste": "Rejeitar cena com troca de personagem e aprovar a corrigida.",
+    "arquivos": [
+      "ferramentas/fruta_prompt_lint.py",
+      "skills/continuidade-de-elenco/SKILL.md",
+      "skills/continuidade-de-elenco/LICENSE"
+    ]
+  },
+  "audio": {
+    "uso": "Voz, transcrição, alinhamento, efeitos e medição",
+    "adaptar": "Escolha gravação própria, modelo local ou API conforme orçamento e idioma.",
+    "teste": "Ouvir um trecho e comparar os tempos de palavras.",
+    "arquivos": [
+      "ferramentas/eleven.py",
+      "ferramentas/sfx.py",
+      "ferramentas/xinka/stt_de_alinhamento.py",
+      "ferramentas/xinka/medir_expressividade.py",
+      "ferramentas/xinka/analisar_tomada.py",
+      "ferramentas/xinka/sinais_emocao.py",
+      "ferramentas/xinka/acelerar_tomada.py"
+    ]
+  },
+  "composicao": {
+    "uso": "Compor painéis, detectar regiões, limpar letreiros e renderizar camadas",
+    "adaptar": "Troque o acervo, tipografia, dimensões e layout. Use esta família somente se o projeto precisar de composição por regiões.",
+    "teste": "Montar uma página e conferir uma prévia a 390 px antes das vozes.",
+    "arquivos": [
+      "ferramentas/xinka/acelerar_tomada.py",
+      "ferramentas/xinka/analisar_tomada.py",
+      "ferramentas/xinka/compor_paineis.py",
+      "ferramentas/xinka/detectar_baloes.py",
+      "ferramentas/xinka/empilhar_paginas.py",
+      "ferramentas/xinka/limpar_letreiros.py",
+      "ferramentas/xinka/medir_expressividade.py",
+      "ferramentas/xinka/montar.py",
+      "ferramentas/xinka/montar_meme_v2.py",
+      "ferramentas/xinka/montar_meme_v2b.py",
+      "ferramentas/xinka/montar_meme_v3.py",
+      "ferramentas/xinka/montar_memes.py",
+      "ferramentas/xinka/montar_tira_autentica.py",
+      "ferramentas/xinka/montar_tirinha.py",
+      "ferramentas/xinka/planos.py",
+      "ferramentas/xinka/previa.py",
+      "ferramentas/xinka/previa_sem_audio.py",
+      "ferramentas/xinka/previa_sem_audio_v3.py",
+      "ferramentas/xinka/previa_tirinha.py",
+      "ferramentas/xinka/sinais_emocao.py",
+      "ferramentas/xinka/stt_de_alinhamento.py",
+      "ferramentas/xinka/ver_quadros.py",
+      "ferramentas/xinka/README.md"
+    ]
+  },
+  "qa": {
+    "uso": "Conferir duração, fps, decodificação, legibilidade e volume",
+    "adaptar": "Defina especificações para vídeo horizontal, vertical ou captura de jogo.",
+    "teste": "Decodificação limpa e parecer sobre áudio e imagem.",
+    "arquivos": [
+      "ferramentas/midia.py",
+      "ferramentas/fruta_qa.py",
+      "templates/checklist-qa.md"
+    ]
+  },
+  "orcamento": {
+    "uso": "Estimar, registrar e comparar consumo de recursos",
+    "adaptar": "Use moeda, custo e número de tentativas do projeto.",
+    "teste": "Um teste rejeitado entra no custo total.",
+    "arquivos": [
+      "ferramentas/fruta_creditos.py",
+      "ferramentas/projecao.py"
+    ]
+  },
+  "metricas": {
+    "uso": "Comparar métricas de canal, jogo ou outro projeto",
+    "adaptar": "Escolha coluna de grupo e de valor no CSV. Compare períodos equivalentes.",
+    "teste": "Conferir a mediana de uma amostra de três linhas.",
+    "arquivos": [
+      "modelos/projetos/comparar_csv.py",
+      ".claude/agents/analista-de-metricas.md",
+      ".claude/agents/analista-de-comentarios.md"
+    ]
+  },
+  "entrega": {
+    "uso": "Empacotar uma entrega, validar integridade e preparar texto de publicação",
+    "adaptar": "Escolha uma pasta de entregáveis e o crédito de cada insumo.",
+    "teste": "Manifesto confere a cópia e detecta uma alteração posterior.",
+    "arquivos": [
+      "modelos/projetos/entregar.py",
+      "modelos/projetos/validar_manifesto.py",
+      "modelos/projetos/REGRAS.md",
+      "templates/descricao-youtube.md"
+    ]
+  },
+  "jogo-web": {
+    "uso": "Prototipar partida, interface, eventos, objetivos e reinício no navegador",
+    "adaptar": "Substitua a regra de pares por checkpoints, itens ou desafios. Mantenha a progressão isolada.",
+    "teste": "Jogar, concluir, repetir um evento e reiniciar.",
+    "arquivos": [
+      "modelos/jogos/estado.js",
+      "modelos/jogos/memoria.js",
+      "modelos/jogos/index.html",
+      "modelos/jogos/README.md"
+    ]
+  },
+  "godot": {
+    "uso": "Gerenciar objetivo por evento e emitir progresso em Godot",
+    "adaptar": "Associe o sinal à ação do seu jogo e escolha a meta no Inspector.",
+    "teste": "Evento duplicado conta uma vez e a última coleta conclui a fase.",
+    "arquivos": [
+      "modelos/jogos/objetivo.gd",
+      "modelos/jogos/README.md"
+    ]
+  },
+  "roblox": {
+    "uso": "Gerenciar progresso de rodada em Roblox Studio",
+    "adaptar": "Escolha a unidade de progresso e crie uma instância por jogador ou rodada.",
+    "teste": "Concluir duas rodadas independentes e verificar reinício.",
+    "arquivos": [
+      "modelos/jogos/Objetivo.luau",
+      "modelos/jogos/README.md"
+    ]
+  },
+  "retomada": {
+    "uso": "Retomar uma tarefa sem reabrir o histórico inteiro",
+    "adaptar": "Registre caminho, decisão e próxima ação; habilite o hook no projeto se desejar.",
+    "teste": "Abrir a passagem em nova sessão e encontrar o último arquivo.",
+    "arquivos": [
+      "PASSAGEM.md",
+      ".claude/hooks/retomada.js",
+      ".claude/statusline.js",
+      ".claude/settings.exemplo.json"
+    ]
+  },
+  "blender": {
+    "uso": "Criar 3D, materiais, rig, animação e iluminação para filme ou jogo",
+    "adaptar": "Escolha apenas uma especialidade e trabalhe numa cópia da cena. Instale o pacote 3D para usar mais módulos.",
+    "teste": "Renderizar três poses e inspecionar enquadramento e continuidade.",
+    "arquivos": [
+      "skills/scenario-blender-animation/references/critique.md",
+      "skills/scenario-blender-animation/references/expert-notes.md",
+      "skills/scenario-blender-animation/references/procedures.md",
+      "skills/scenario-blender-animation/references/sources.md",
+      "skills/scenario-blender-animation/scripts/bx_anim.py",
+      "skills/scenario-blender-animation/SKILL.md",
+      "skills/scenario-blender-animation/LICENSE"
+    ]
+  },
+  "curadoria": {
+    "uso": "Triar acervos locais, artes, vídeos, assets de jogo ou referências por assunto e direitos",
+    "adaptar": "Escolha tema, origem e estado de direitos de cada item do CSV.",
+    "teste": "Um item pendente fica fora da seleção.",
+    "arquivos": [
+      "modelos/projetos/curar_acervo.py",
+      "templates/ficha-de-referencia.md"
+    ]
+  },
+  "lote": {
+    "uso": "Executar renders em lote com retomada e registro de falhas por item",
+    "adaptar": "Use uma subpasta por episódio e monte planos com imagens e voz local.",
+    "teste": "Interromper após um item e retomar sem substituir o master existente.",
+    "arquivos": [
+      "modelos/projetos/fila_render.py",
+      "ferramentas/midia.py",
+      "templates/plano.json"
+    ]
+  }
+}

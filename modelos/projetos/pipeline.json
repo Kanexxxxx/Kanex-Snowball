@@ -1,0 +1,24 @@
+{
+  "projeto": "Nome do projeto",
+  "entrega": "Protótipo verificável",
+  "etapas": [
+    {
+      "nome": "Preparar",
+      "entrada": "Briefing e insumos",
+      "saida": "Plano curto",
+      "criterio": "Criador entende o primeiro teste"
+    },
+    {
+      "nome": "Produzir",
+      "entrada": "Plano escolhido",
+      "saida": "Artefato local",
+      "criterio": "Entrada normal do projeto funciona"
+    },
+    {
+      "nome": "Verificar",
+      "entrada": "Artefato",
+      "saida": "Resultado registrado",
+      "criterio": "Cenário principal e uma falha testados"
+    }
+  ]
+}
