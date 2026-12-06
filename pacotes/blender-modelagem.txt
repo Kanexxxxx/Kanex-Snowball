@@ -1,0 +1,9 @@
+scenario-blender-blockout
+scenario-blender-hard-surface
+scenario-blender-sculpting
+scenario-blender-hair
+scenario-blender-retopology
+scenario-blender-uv-baking
+scenario-blender-texturing-shading
+scenario-blender-geometry-nodes
+scenario-blender-grease-pencil

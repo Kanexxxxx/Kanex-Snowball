@@ -1,0 +1,5 @@
+obsidian-markdown
+obsidian-bases
+obsidian-cli
+writing-plans
+verification-before-completion
