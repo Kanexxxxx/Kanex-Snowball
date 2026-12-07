@@ -35,7 +35,7 @@ Uma experiência individual pode se transformar em conhecimento coletivo. O Snow
 <tr><td width="33%" valign="top"><h3>01 · Entender</h3>Identificar intenção, público, gosto, tempo, orçamento e hardware. A ideia vem antes da ferramenta.</td><td width="33%" valign="top"><h3>02 · Construir</h3>Selecionar especialistas, skills e ferramentas. Pesquisar quando faltar conhecimento e executar um teste pequeno.</td><td width="33%" valign="top"><h3>03 · Evoluir</h3>Revisar o resultado real, corrigir, registrar decisões e compartilhar descobertas somente com autorização.</td></tr>
 </table>
 
-<a id="comece-agora"></a>
+<a name="comece-agora"></a>
 
 ## 🚀 Comece agora
 
