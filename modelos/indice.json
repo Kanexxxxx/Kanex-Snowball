@@ -16,8 +16,8 @@
     "teste": "Conferir fonte e tempo de três observações.",
     "arquivos": [
       "templates/ficha-de-referencia.md",
-      ".claude/agents/pesquisador-de-nicho.md",
-      ".claude/agents/analista-de-canal.md"
+      "recursos/agentes/pesquisador-de-nicho.md",
+      "recursos/agentes/analista-de-canal.md"
     ]
   },
   "roteiro": {
@@ -26,8 +26,8 @@
     "teste": "Cada linha cabe no tempo e tem ação observável.",
     "arquivos": [
       "templates/roteiro.md",
-      ".claude/agents/roteirista.md",
-      ".claude/agents/diretor-de-humor.md"
+      "recursos/agentes/roteirista.md",
+      "recursos/agentes/diretor-de-humor.md"
     ]
   },
   "montagem": {
@@ -128,8 +128,8 @@
     "teste": "Conferir a mediana de uma amostra de três linhas.",
     "arquivos": [
       "modelos/projetos/comparar_csv.py",
-      ".claude/agents/analista-de-metricas.md",
-      ".claude/agents/analista-de-comentarios.md"
+      "recursos/agentes/analista-de-metricas.md",
+      "recursos/agentes/analista-de-comentarios.md"
     ]
   },
   "entrega": {
@@ -214,6 +214,56 @@
       "modelos/projetos/fila_render.py",
       "ferramentas/midia.py",
       "templates/plano.json"
+    ]
+  },
+  "legendas": {
+    "uso": "Verificar SRT, duração, velocidade de leitura e divergências em relação à fala esperada",
+    "adaptar": "Aponte o SRT e o TXT das falas. Ajuste limites para o formato.",
+    "teste": "Detectar sobreposição e palavra divergente.",
+    "arquivos": [
+      "ferramentas/qa_legendas.py",
+      "templates/checklist-qa.md"
+    ]
+  },
+  "edicao-manual": {
+    "uso": "Preparar cortes e faixas para um editor",
+    "adaptar": "Preencha resolução, timestamp, trilhas e versão.",
+    "teste": "Importar o primeiro trecho no editor.",
+    "arquivos": [
+      "modelos/projetos/receitas-editor.md"
+    ]
+  },
+  "site-api": {
+    "uso": "Transformar uma tarefa em página e documentar sua API",
+    "adaptar": "Modele jornada, entradas e erros com dados fictícios.",
+    "teste": "Uma pessoa consegue completar a tarefa e repetir o exemplo de resposta.",
+    "arquivos": [
+      "modelos/projetos/briefing-site.md",
+      "modelos/projetos/contrato-api.yaml"
+    ]
+  },
+  "checkout": {
+    "uso": "Simular confirmação, duplicação e reembolso localmente",
+    "adaptar": "Use valores fictícios e IDs de eventos do sandbox quando incorporar um gateway.",
+    "teste": "O mesmo evento só muda o pedido uma vez.",
+    "arquivos": [
+      "modelos/projetos/pedidos_demo.py"
+    ]
+  },
+  "automacao-email": {
+    "uso": "Produzir rascunhos e conferir duplicações sem envio",
+    "adaptar": "Informe CSV fictício e modelo com variáveis.",
+    "teste": "Uma linha duplicada gera um rascunho e opt-out fica de fora.",
+    "arquivos": [
+      "modelos/projetos/rascunhos_demo.py"
+    ]
+  },
+  "execucao-local": {
+    "uso": "Gravar logs de tarefa leve ou dedicada",
+    "adaptar": "Use um ID novo e script da tarefa dentro do projeto.",
+    "teste": "Verificar código de saída e log sem reabrir toda a sessão.",
+    "arquivos": [
+      "ferramentas/rodar_local.py"
     ]
   }
 }

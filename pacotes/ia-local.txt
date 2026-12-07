@@ -1,0 +1,4 @@
+ensaio-modelo-local
+gpu-em-compartilhamento
+licenca-por-insumo
+pesquisa-de-ferramenta

@@ -1,0 +1,938 @@
+[
+  {
+    "nome": "Kokoro-82M",
+    "categoria": "modelo voz local",
+    "uso": "Narração leve. Verifique variante, voz PT-BR e pronúncia em uma frase própria.",
+    "fonte": "https://huggingface.co/hexgrad/Kokoro-82M"
+  },
+  {
+    "nome": "Qwen3-TTS",
+    "categoria": "modelo voz local",
+    "uso": "Compare idiomas disponíveis, variante e capacidade da GPU antes de instalar.",
+    "fonte": "https://github.com/QwenLM/Qwen3-TTS"
+  },
+  {
+    "nome": "Chatterbox",
+    "categoria": "modelo voz local",
+    "uso": "Narração e clonagem autorizada. Confira checkpoints, língua e consentimento.",
+    "fonte": "https://github.com/resemble-ai/chatterbox"
+  },
+  {
+    "nome": "Whisper",
+    "categoria": "modelo transcrição local",
+    "uso": "Transcreva trechos e compare legenda com a fala aprovada. Escolha tamanho conforme RAM e GPU.",
+    "fonte": "https://github.com/openai/whisper"
+  },
+  {
+    "nome": "whisper.cpp",
+    "categoria": "programa transcrição local",
+    "uso": "Transcrição com executável local e pesos compatíveis. Faça teste em CPU.",
+    "fonte": "https://github.com/ggml-org/whisper.cpp"
+  },
+  {
+    "nome": "Ollama",
+    "categoria": "programa texto local",
+    "uso": "Execute modelos de texto etiquetados. Compare licença, tamanho e saída do modelo específico.",
+    "fonte": "https://ollama.com/library"
+  },
+  {
+    "nome": "ComfyUI",
+    "categoria": "programa imagem vídeo local",
+    "uso": "Pipeline visual por nós. Revise licença de cada checkpoint e código dos nós adicionais.",
+    "fonte": "https://github.com/Comfy-Org/ComfyUI"
+  },
+  {
+    "nome": "WanGP",
+    "categoria": "programa vídeo GPU",
+    "uso": "Gerenciador de modelos de vídeo. Compare VRAM, espaço e termos de Wan ou LTX conforme a variante.",
+    "fonte": "https://github.com/deepbeepmeep/WanGP"
+  },
+  {
+    "nome": "Wan 2.1",
+    "categoria": "modelo vídeo local",
+    "uso": "Geração de vídeo por variante. Comece com um teste curto e inspecione licença dos pesos.",
+    "fonte": "https://github.com/Wan-Video/Wan2.1"
+  },
+  {
+    "nome": "LTX-Video",
+    "categoria": "modelo vídeo local",
+    "uso": "Geração de clipes por variante. Compare resolução, movimento e licença antes de produção.",
+    "fonte": "https://github.com/Lightricks/LTX-Video"
+  },
+  {
+    "nome": "ACE-Step",
+    "categoria": "modelo música local",
+    "uso": "Música a partir de instruções. Confirme variante, licença e uso dos resultados na rede.",
+    "fonte": "https://github.com/ACE-Music/ACE-Step"
+  },
+  {
+    "nome": "Demucs",
+    "categoria": "modelo áudio local",
+    "uso": "Separação de fontes. Trabalhe com áudio autorizado e compare ruído residual.",
+    "fonte": "https://github.com/facebookresearch/demucs"
+  },
+  {
+    "nome": "Rhubarb Lip Sync",
+    "categoria": "programa animação local",
+    "uso": "Gere marcas de boca para animação 2D. Compare consonantes e pausas no trecho de teste.",
+    "fonte": "https://github.com/DanielSWolf/rhubarb-lip-sync"
+  },
+  {
+    "nome": "ElevenLabs",
+    "categoria": "serviço voz transcrição áudio",
+    "uso": "API opcional. Confirme créditos, consentimento e direitos comerciais do plano.",
+    "fonte": "https://elevenlabs.io/pricing"
+  },
+  {
+    "nome": "Midjourney",
+    "categoria": "serviço imagem",
+    "uso": "Direção visual e quadros de referência. Confira termos, privacidade e uso da saída.",
+    "fonte": "https://docs.midjourney.com/"
+  },
+  {
+    "nome": "GitHub Codespaces",
+    "categoria": "ambiente remoto",
+    "uso": "Terminal para protótipos e scripts leves. Verifique limites e elegibilidade antes de criar ambiente.",
+    "fonte": "https://docs.github.com/en/codespaces"
+  },
+  {
+    "nome": "RunPod",
+    "categoria": "ambiente remoto GPU",
+    "uso": "VM com GPU. Estime computação, armazenamento e cópia de resultados separadamente.",
+    "fonte": "https://docs.runpod.io/"
+  },
+  {
+    "nome": "Blender",
+    "categoria": "programa 3D local",
+    "uso": "Modele, anime e renderize. Meça custo por quadro primeiro.",
+    "fonte": "https://www.blender.org/"
+  },
+  {
+    "nome": "Audacity",
+    "categoria": "programa edição áudio",
+    "uso": "Grave narração e inspecione ruído, pausas e volume.",
+    "fonte": "https://www.audacityteam.org/"
+  },
+  {
+    "nome": "FFmpeg",
+    "categoria": "programa edição vídeo",
+    "uso": "Renderize, transcodifique e faça QA local sem enviar o arquivo.",
+    "fonte": "https://ffmpeg.org/"
+  },
+  {
+    "nome": "OBS Studio",
+    "categoria": "programa captura",
+    "uso": "Grave demonstração e gameplay com resolução compatível com a máquina.",
+    "fonte": "https://obsproject.com/"
+  },
+  {
+    "nome": "CapCut",
+    "categoria": "programa edição manual",
+    "uso": "Monte pela lista de cortes. Valide disponibilidade dos recursos no aparelho e no plano.",
+    "fonte": "https://www.capcut.com/"
+  },
+  {
+    "nome": "Premiere",
+    "categoria": "programa edição manual",
+    "uso": "Importe áudio, mídia e SRT. Confirme licença e recursos no plano.",
+    "fonte": "https://www.adobe.com/products/premiere.html"
+  },
+  {
+    "nome": "DaVinci Resolve",
+    "categoria": "programa edição manual",
+    "uso": "Monte e confira exportação, áudio e cor. Compare recursos da versão escolhida.",
+    "fonte": "https://www.blackmagicdesign.com/products/davinciresolve"
+  },
+  {
+    "nome": "Krita",
+    "categoria": "programa imagem",
+    "uso": "Faça storyboard, ilustração e retoque de material próprio.",
+    "fonte": "https://krita.org/"
+  },
+  {
+    "nome": "HyperFrames",
+    "categoria": "programa motion",
+    "uso": "Renderize composições em HTML. Revise as dependências e os serviços opcionais.",
+    "fonte": "https://github.com/heygen-com/hyperframes"
+  },
+  {
+    "nome": "Obsidian",
+    "categoria": "programa documentação",
+    "uso": "Busque notas sem abrir o projeto inteiro. Sua CLI é opcional.",
+    "fonte": "https://obsidian.md/help/cli"
+  },
+  {
+    "nome": "Drive API",
+    "categoria": "conector arquivos",
+    "uso": "Leia a pasta de insumos autorizada. Use somente o escopo necessário.",
+    "fonte": "https://developers.google.com/workspace/drive/api/guides/about-sdk"
+  },
+  {
+    "nome": "Blender MCP",
+    "categoria": "conector 3D",
+    "uso": "Explore operação de cenas pelo agente. Teste numa cena nova e confira a porta, os efeitos e a licença.",
+    "fonte": "https://github.com/ahujasid/blender-mcp"
+  },
+  {
+    "nome": "Roblox Studio",
+    "categoria": "programa jogos",
+    "uso": "Teste a mecânica em lugar privado com scripts próprios e modelo de objetivo.",
+    "fonte": "https://create.roblox.com/docs/studio"
+  },
+  {
+    "nome": "Godot",
+    "categoria": "programa jogos",
+    "uso": "Prototipe objetivos, sinais e rotas num projeto local.",
+    "fonte": "https://godotengine.org/"
+  },
+  {
+    "nome": "Stripe",
+    "categoria": "serviço gateway pagamento",
+    "uso": "Implemente e teste eventos de pagamento sem transação real.",
+    "fonte": "https://docs.stripe.com/webhooks"
+  },
+  {
+    "nome": "Mercado Pago",
+    "categoria": "serviço gateway pagamento",
+    "uso": "Compare Checkout Pro e integração própria. Use credenciais de teste isoladas.",
+    "fonte": "https://www.mercadopago.com.br/developers/pt"
+  },
+  {
+    "nome": "OpenAPI",
+    "categoria": "especificação API",
+    "uso": "Documente recursos, entradas, respostas e erros por operação.",
+    "fonte": "https://spec.openapis.org/oas/latest.html"
+  },
+  {
+    "nome": "n8n",
+    "categoria": "programa automação",
+    "uso": "Simule lotes e roteamento de tarefas com dados fictícios. Verifique licença e termos de hospedagem.",
+    "fonte": "https://docs.n8n.io/"
+  },
+  {
+    "nome": "Google AI Studio",
+    "categoria": "serviço IA multimodal",
+    "uso": "Compare modalidades suportadas no endpoint e no plano. Use amostras autorizadas.",
+    "fonte": "https://aistudio.google.com/docs"
+  },
+  {
+    "nome": "OpenAI Platform",
+    "categoria": "serviço IA multimodal",
+    "uso": "Compare API de texto, voz, transcrição e imagem conforme o caso e o orçamento.",
+    "fonte": "https://platform.openai.com/docs/"
+  },
+  {
+    "nome": "Claude Code",
+    "categoria": "agente terminal",
+    "uso": "Carregue skills e agentes isolados por projeto. Confira assinatura ou API e permissões.",
+    "fonte": "https://code.claude.com/docs/en/quickstart"
+  },
+  {
+    "nome": "Codex",
+    "categoria": "agente terminal",
+    "uso": "Use instruções AGENTS.md e consulte skills por tarefa. Confira ferramentas e escopo do projeto.",
+    "fonte": "https://developers.openai.com/codex"
+  },
+  {
+    "nome": "Playwright",
+    "categoria": "programa revisão web",
+    "uso": "Teste tarefas reais num site seu com dados fictícios e tela estreita.",
+    "fonte": "https://playwright.dev/"
+  },
+  {
+    "nome": "GitHub Actions",
+    "categoria": "serviço validação",
+    "uso": "Rode verificações reproduzíveis no projeto. Confira consumo, permissões e arquivos do fluxo.",
+    "fonte": "https://docs.github.com/en/actions"
+  },
+  {
+    "nome": "Defuddle",
+    "categoria": "programa pesquisa",
+    "uso": "Extraia texto de página autorizada para analisar trechos com menos contexto.",
+    "fonte": "https://github.com/obsidianmd/defuddle"
+  },
+  {
+    "nome": "TokenTab",
+    "categoria": "referência medição",
+    "uso": "Meça uso reportado pelas ferramentas que você utiliza. Compare com dados do provedor.",
+    "fonte": "docs/21-contexto-e-rotina.md"
+  },
+  {
+    "nome": "animacao-infantil",
+    "categoria": "skill instalável",
+    "uso": "Transformar uma história infantil em poses legíveis.",
+    "fonte": "skills/animacao-infantil/SKILL.md"
+  },
+  {
+    "nome": "auditoria-de-fontes",
+    "categoria": "skill instalável",
+    "uso": "Verificar uma afirmação com fontes reproduzíveis.",
+    "fonte": "skills/auditoria-de-fontes/SKILL.md"
+  },
+  {
+    "nome": "automacao-de-e-mail",
+    "categoria": "skill instalável",
+    "uso": "Preparar fluxo de e-mail com simulação local.",
+    "fonte": "skills/automacao-de-e-mail/SKILL.md"
+  },
+  {
+    "nome": "blender-previs-local",
+    "categoria": "skill instalável",
+    "uso": "Testar câmera e leitura da ação em Blender.",
+    "fonte": "skills/blender-previs-local/SKILL.md"
+  },
+  {
+    "nome": "briefing-de-projeto",
+    "categoria": "skill instalável",
+    "uso": "Converter uma ideia de qualquer domínio em uma entrega verificável.",
+    "fonte": "skills/briefing-de-projeto/SKILL.md"
+  },
+  {
+    "nome": "briefing-de-site",
+    "categoria": "skill instalável",
+    "uso": "Definir a tarefa principal de um site.",
+    "fonte": "skills/briefing-de-site/SKILL.md"
+  },
+  {
+    "nome": "briefing-do-canal",
+    "categoria": "skill instalável",
+    "uso": "Conduzir a entrevista do primeiro canal.",
+    "fonte": "skills/briefing-do-canal/SKILL.md"
+  },
+  {
+    "nome": "captions-overlay",
+    "categoria": "skill instalável",
+    "uso": "Overlay doctrine for captions in HyperFrames videos — the caption MODEL (drop / rail / embed) and the rule that captions are an OVERLAY composited on top of the film, never a reserved bottom band you shift content up to avoid. Load when adding captions/subtitles to a talking-head or launch video, when deciding whether a phrase should be dropped, ride the verbatim rail, or be promoted to a scarce embedded climax, when laying out a composition that will carry captions (do NOT reserve a keep-out band), or when centering a composition on the true frame center under captions. Applies ON TOP of the `/hyperframes` skill's references/captions.md.",
+    "fonte": "skills/captions-overlay/SKILL.md"
+  },
+  {
+    "nome": "carrossel-visual",
+    "categoria": "skill instalável",
+    "uso": "Estruturar um carrossel legível em celular.",
+    "fonte": "skills/carrossel-visual/SKILL.md"
+  },
+  {
+    "nome": "chatbot-de-atendimento",
+    "categoria": "skill instalável",
+    "uso": "Montar bot com base e encaminhamento humano.",
+    "fonte": "skills/chatbot-de-atendimento/SKILL.md"
+  },
+  {
+    "nome": "checagem-editorial-multiplataforma",
+    "categoria": "skill instalável",
+    "uso": "Verificar origem, contexto e risco de publicação.",
+    "fonte": "skills/checagem-editorial-multiplataforma/SKILL.md"
+  },
+  {
+    "nome": "comentarios-para-pauta",
+    "categoria": "skill instalável",
+    "uso": "Extrair pautas de comentários com evidência.",
+    "fonte": "skills/comentarios-para-pauta/SKILL.md"
+  },
+  {
+    "nome": "contexto-por-entrega",
+    "categoria": "skill instalável",
+    "uso": "Reduzir contexto mantendo critérios de qualidade.",
+    "fonte": "skills/contexto-por-entrega/SKILL.md"
+  },
+  {
+    "nome": "continuidade-de-elenco",
+    "categoria": "skill instalável",
+    "uso": "Fixar detalhes visuais entre clipes gerados.",
+    "fonte": "skills/continuidade-de-elenco/SKILL.md"
+  },
+  {
+    "nome": "contrato-de-api",
+    "categoria": "skill instalável",
+    "uso": "Especificar API com exemplos e estados de erro.",
+    "fonte": "skills/contrato-de-api/SKILL.md"
+  },
+  {
+    "nome": "critica-de-interface",
+    "categoria": "skill instalável",
+    "uso": "Detectar sinais de interface genérica.",
+    "fonte": "skills/critica-de-interface/SKILL.md"
+  },
+  {
+    "nome": "crm-com-casos-reais",
+    "categoria": "skill instalável",
+    "uso": "Modelar um CRM ou fluxo de atendimento.",
+    "fonte": "skills/crm-com-casos-reais/SKILL.md"
+  },
+  {
+    "nome": "curadoria-de-quadrinhos",
+    "categoria": "skill instalável",
+    "uso": "Escolher e preparar quadros para dublagem.",
+    "fonte": "skills/curadoria-de-quadrinhos/SKILL.md"
+  },
+  {
+    "nome": "custo-por-episodio",
+    "categoria": "skill instalável",
+    "uso": "Planejar e acompanhar tentativas pagas.",
+    "fonte": "skills/custo-por-episodio/SKILL.md"
+  },
+  {
+    "nome": "defuddle",
+    "categoria": "skill instalável",
+    "uso": "Extract clean Markdown from HTML pages with Defuddle CLI.",
+    "fonte": "skills/defuddle/SKILL.md"
+  },
+  {
+    "nome": "direcao-com-consequencia",
+    "categoria": "skill instalável",
+    "uso": "Substituir enfeites por escolhas de direção.",
+    "fonte": "skills/direcao-com-consequencia/SKILL.md"
+  },
+  {
+    "nome": "ensaio-modelo-local",
+    "categoria": "skill instalável",
+    "uso": "Testar um modelo de IA antes de baixar vários.",
+    "fonte": "skills/ensaio-modelo-local/SKILL.md"
+  },
+  {
+    "nome": "entrevista-de-gosto",
+    "categoria": "skill instalável",
+    "uso": "Descobrir preferências por exemplos e feedback.",
+    "fonte": "skills/entrevista-de-gosto/SKILL.md"
+  },
+  {
+    "nome": "ficha-de-referencia",
+    "categoria": "skill instalável",
+    "uso": "Analisar o ritmo de um vídeo autorizado.",
+    "fonte": "skills/ficha-de-referencia/SKILL.md"
+  },
+  {
+    "nome": "fila-com-retomada",
+    "categoria": "skill instalável",
+    "uso": "Criar fila local retomável e versionada.",
+    "fonte": "skills/fila-com-retomada/SKILL.md"
+  },
+  {
+    "nome": "gpu-em-compartilhamento",
+    "categoria": "skill instalável",
+    "uso": "Planejar execução local sem bloquear o computador.",
+    "fonte": "skills/gpu-em-compartilhamento/SKILL.md"
+  },
+  {
+    "nome": "hyperframes-cli",
+    "categoria": "skill instalável",
+    "uso": "HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project history; read JSON and recover from failures.",
+    "fonte": "skills/hyperframes-cli/SKILL.md"
+  },
+  {
+    "nome": "hyperframes-registry",
+    "categoria": "skill instalável",
+    "uso": "About 450 ready-made HyperFrames blocks and components installed as editable source - transitions, overlays, titles, kinetic type, captions, charts, map overlays, 3D, camera moves. Use it before hand-building any named visual (CRT scanlines, glitch, film grain, a chart); also for hyperframes add and catalog.",
+    "fonte": "skills/hyperframes-registry/SKILL.md"
+  },
+  {
+    "nome": "ideia-em-uma-frase",
+    "categoria": "skill instalável",
+    "uso": "Transformar uma ideia vaga em um primeiro teste.",
+    "fonte": "skills/ideia-em-uma-frase/SKILL.md"
+  },
+  {
+    "nome": "ideia-faceless",
+    "categoria": "skill instalável",
+    "uso": "Escolher um formato sem mostrar o rosto.",
+    "fonte": "skills/ideia-faceless/SKILL.md"
+  },
+  {
+    "nome": "licenca-por-insumo",
+    "categoria": "skill instalável",
+    "uso": "Registrar direitos de mídia, voz, fonte e pesos de IA.",
+    "fonte": "skills/licenca-por-insumo/SKILL.md"
+  },
+  {
+    "nome": "mapa-de-referencias",
+    "categoria": "skill instalável",
+    "uso": "Analisar referências sem copiar a identidade.",
+    "fonte": "skills/mapa-de-referencias/SKILL.md"
+  },
+  {
+    "nome": "marketing-de-experimento",
+    "categoria": "skill instalável",
+    "uso": "Testar mensagem e oferta com orçamento explícito.",
+    "fonte": "skills/marketing-de-experimento/SKILL.md"
+  },
+  {
+    "nome": "metricas-por-coorte",
+    "categoria": "skill instalável",
+    "uso": "Comparar vídeos a partir dos dados do Studio.",
+    "fonte": "skills/metricas-por-coorte/SKILL.md"
+  },
+  {
+    "nome": "nuvem-com-teto",
+    "categoria": "skill instalável",
+    "uso": "Estimar uma sessão de trabalho em nuvem.",
+    "fonte": "skills/nuvem-com-teto/SKILL.md"
+  },
+  {
+    "nome": "obsidian-bases",
+    "categoria": "skill instalável",
+    "uso": "Create and edit Obsidian Bases (.base files) with views, filters, formulas, and summaries. Use when working with .base files, creating database-like views of notes, or when the user mentions Bases, table views, card views, kanban boards, filters, or formulas in Obsidian.",
+    "fonte": "skills/obsidian-bases/SKILL.md"
+  },
+  {
+    "nome": "obsidian-cli",
+    "categoria": "skill instalável",
+    "uso": "Interact with Obsidian vaults using the Obsidian CLI to read, create, search, and manage notes, tasks, properties, and more. Also supports plugin and theme development with commands to reload plugins, run JavaScript, capture errors, take screenshots, and inspect the DOM. Use when the user asks to interact with their Obsidian vault, manage notes, search vault content, perform vault operations from the command line, or develop and debug Obsidian plugins and themes.",
+    "fonte": "skills/obsidian-cli/SKILL.md"
+  },
+  {
+    "nome": "obsidian-markdown",
+    "categoria": "skill instalável",
+    "uso": "Create and edit Obsidian Flavored Markdown with wikilinks, embeds, callouts, properties, and other Obsidian-specific syntax. Use when working with .md files in Obsidian, or when the user mentions wikilinks, callouts, frontmatter, tags, embeds, or Obsidian notes.",
+    "fonte": "skills/obsidian-markdown/SKILL.md"
+  },
+  {
+    "nome": "pagamento-em-sandbox",
+    "categoria": "skill instalável",
+    "uso": "Desenhar checkout com conciliação e idempotência.",
+    "fonte": "skills/pagamento-em-sandbox/SKILL.md"
+  },
+  {
+    "nome": "passagem-editor-manual",
+    "categoria": "skill instalável",
+    "uso": "Entregar materiais para edição manual.",
+    "fonte": "skills/passagem-editor-manual/SKILL.md"
+  },
+  {
+    "nome": "pesquisa-de-ferramenta",
+    "categoria": "skill instalável",
+    "uso": "Preencher uma lacuna pelo catálogo ou por fonte oficial.",
+    "fonte": "skills/pesquisa-de-ferramenta/SKILL.md"
+  },
+  {
+    "nome": "pesquisa-de-nicho-economica",
+    "categoria": "skill instalável",
+    "uso": "Encontrar uma brecha de conteúdo com pesquisa pequena.",
+    "fonte": "skills/pesquisa-de-nicho-economica/SKILL.md"
+  },
+  {
+    "nome": "pipeline-de-assets-3d",
+    "categoria": "skill instalável",
+    "uso": "Passar um modelo 3D entre criação e motor.",
+    "fonte": "skills/pipeline-de-assets-3d/SKILL.md"
+  },
+  {
+    "nome": "prompt-de-clipe",
+    "categoria": "skill instalável",
+    "uso": "Transformar uma cena em instruções para um gerador.",
+    "fonte": "skills/prompt-de-clipe/SKILL.md"
+  },
+  {
+    "nome": "prototipo-de-jogo",
+    "categoria": "skill instalável",
+    "uso": "Criar uma mecânica jogável e testá-la no motor escolhido pelo criador.",
+    "fonte": "skills/prototipo-de-jogo/SKILL.md"
+  },
+  {
+    "nome": "qa-cena-e-continuidade",
+    "categoria": "skill instalável",
+    "uso": "Inspecionar identidade, composição e continuidade.",
+    "fonte": "skills/qa-cena-e-continuidade/SKILL.md"
+  },
+  {
+    "nome": "qa-documento-e-idioma",
+    "categoria": "skill instalável",
+    "uso": "Revisar documento, alinhamento e linguística.",
+    "fonte": "skills/qa-documento-e-idioma/SKILL.md"
+  },
+  {
+    "nome": "qa-narracao-sync",
+    "categoria": "skill instalável",
+    "uso": "Conferir frase, legenda e durações de narração.",
+    "fonte": "skills/qa-narracao-sync/SKILL.md"
+  },
+  {
+    "nome": "registro-de-aprendizado",
+    "categoria": "skill instalável",
+    "uso": "Transformar correção em regra reutilizável.",
+    "fonte": "skills/registro-de-aprendizado/SKILL.md"
+  },
+  {
+    "nome": "repurpose-com-proposito",
+    "categoria": "skill instalável",
+    "uso": "Adaptar uma peça para posts e vídeos curtos.",
+    "fonte": "skills/repurpose-com-proposito/SKILL.md"
+  },
+  {
+    "nome": "revisao-mobile",
+    "categoria": "skill instalável",
+    "uso": "Revisar um vídeo na tela do celular.",
+    "fonte": "skills/revisao-mobile/SKILL.md"
+  },
+  {
+    "nome": "rossark-motion-skill",
+    "categoria": "skill instalável",
+    "uso": "Bring anything drawn to life with calm, believable motion. It covers characters and creatures (gliding pupils, blinks, breathing, head tilts), full-body acting (landing, waving, leaning, levitating, kicking a ball), plants, fabric, fire, smoke, water, weather, lights, machines, vehicles, icons, logos, charts and whole scenes. Use it whenever someone asks to animate an illustration, an icon, a mascot or a scene, to make something \"feel alive\", to add idle motion, to turn a static drawing into a living one, or to recreate the motion of a reference video. Comes with a small motion engine and templates for React Native (react-native-svg + Reanimated) and SwiftUI (TimelineView + Canvas), tools that measure a reference video frame by frame, and offline rendering to video, in a phone frame too. The method also works on the web.",
+    "fonte": "skills/rossark-motion-skill/SKILL.md"
+  },
+  {
+    "nome": "roteiro-com-voz-humana",
+    "categoria": "skill instalável",
+    "uso": "Revisar falas para o dialeto e público.",
+    "fonte": "skills/roteiro-com-voz-humana/SKILL.md"
+  },
+  {
+    "nome": "roteiro-por-cena",
+    "categoria": "skill instalável",
+    "uso": "Escrever um roteiro filmável.",
+    "fonte": "skills/roteiro-por-cena/SKILL.md"
+  },
+  {
+    "nome": "scenario-blender-animation",
+    "categoria": "skill instalável",
+    "uso": "\"Use when animating characters or objects in Blender through Python, a bouncing ball, walk or run cycle, jump, acting shot, lip sync, eye darts or facial animation, blocking in stepped keys, splining, polish, timing and spacing, arcs, overlap, squash and stretch, graph editor handles, slotted actions or NLA layers, staging a playblast, or when animation looks floaty, stiff, slides, pops, chatters, the subject is too small in frame, or a knee pops and needs an expert review.\"",
+    "fonte": "skills/scenario-blender-animation/SKILL.md"
+  },
+  {
+    "nome": "scenario-blender-blockout",
+    "categoria": "skill instalável",
+    "uso": "\"Use when a text brief or a reference image must become a Blender blockout whose playblast guides a render-to-real video pass (a video model that takes a reference clip, such as Seedance, or the Render Video lane of the Scenario Blender Plugin): graybox or previs built for a video model, color-coded proxies at metric scale from rough to detailed, density levels from a simple shot to an expert scene with crowds, traffic and many cuts, character stand-ins chosen per video model (colored capsules, capsules with signature features, rigged gray mannequins), a camera locked to the timeline, rail or tracking camera rigs, lens per shot, framing and occlusion checks, a playblast, a hand-off sheet for the video prompt. Also when a render-to-real pass renders the proxies as boxes, reads one figure as two people, gives runners a stiff, lockstep or sliding gait, swaps a car's front and rear, drifts at the end, or the guide camera pops on a cut.\"",
+    "fonte": "skills/scenario-blender-blockout/SKILL.md"
+  },
+  {
+    "nome": "scenario-blender-expert",
+    "categoria": "skill instalável",
+    "uso": "\"Use when doing any 3D work in Blender through Python or an MCP bridge, headless or in a live session: modeling, sculpting a character or head, retopology, UV unwrapping, baking, texturing, rigging, animating, previs, geometry nodes, lighting and rendering, grease pencil, or finishing an AI-generated mesh into a production asset. Also before exporting or handing off an asset, to check it is ready for a game engine, a render or a 3D print (floating parts, z-fighting, inside-out normals, unapplied scale, missing UVs). Also when a bpy script fails on Blender 5.x API changes, a brush or sculpt operator fails or crashes headless, or a result has to be judged like a professional 3D artist would.\"",
+    "fonte": "skills/scenario-blender-expert/SKILL.md"
+  },
+  {
+    "nome": "scenario-blender-export",
+    "categoria": "skill instalável",
+    "uso": "\"Use when exporting a model, character or animation from Blender to a game engine, the web or a 3D printer: FBX, glTF/GLB, USD/USDZ or STL for Unity, Unreal Engine, Godot, Roblox, three.js or Apple AR Quick Look. Also when an export arrives at the wrong scale (100x, 0.01), rotated 90 degrees, facing backwards, with extra leaf bones, without its animation, blend shapes or textures; when an FBX loses its metallic or roughness map; when a generated model needs its real size and its pivot on the floor; when making LODs or collision meshes (UCX_, -colonly) for an engine; when converting a folder of models in batch; or when checking an exported file by re-importing it.\"",
+    "fonte": "skills/scenario-blender-export/SKILL.md"
+  },
+  {
+    "nome": "scenario-blender-geometry-nodes",
+    "categoria": "skill instalável",
+    "uso": "\"Use when building or debugging Geometry Nodes, headless or live: procedural modeling, scattering objects on a surface, arrays along a curve, repeat or for-each loops, simulation zones, 5.2 physics (cloth, colliders, forces, effectors), closures, bundles, matrices, node-group assets with gizmos. Also when a GN script links nothing, shows red links, ignores modifier inputs, loses instances in a bounding box, or a simulation resets or jumps.\"",
+    "fonte": "skills/scenario-blender-geometry-nodes/SKILL.md"
+  },
+  {
+    "nome": "scenario-blender-grease-pencil",
+    "categoria": "skill instalável",
+    "uso": "\"Use when drawing or animating with Grease Pencil in Blender 5.x from Python: 2D or 2.5D illustration, frame-by-frame animation, a cutout or part-based 2D character, strokes with pressure, filled shapes with holes, in-betweens and interpolation, onion skin, Line Art outlines, strokes on 3D meshes, NPR or hybrid motion graphics. Also when GP code fails (GPENCIL, frame.strokes, grease_pencil_modifiers), fills do not show, colors render dark, or draw brushes will not run from a script.\"",
+    "fonte": "skills/scenario-blender-grease-pencil/SKILL.md"
+  },
+  {
+    "nome": "scenario-blender-hair",
+    "categoria": "skill instalável",
+    "uso": "\"Use when grooming hair or fur in Blender with hair curves, such as a character hairstyle, animal fur, procedural fur in geometry nodes, or hair cards and mesh hair for games. Also covers the Essentials hair node assets (Interpolate, Clump, Curl, Frizz, Noise, Trim), density masks, bald spots, parting lines, strand shading in Cycles or EEVEE, and slow grooms. Use it too when a hair script misbehaves headless, for example stale modifier inputs or curve sculpt brushes that do nothing.\"",
+    "fonte": "skills/scenario-blender-hair/SKILL.md"
+  },
+  {
+    "nome": "scenario-blender-hard-surface",
+    "categoria": "skill instalável",
+    "uso": "\"Use when modeling hard-surface objects in Blender (sci-fi panels, props, weapons, vehicles, robots, machined or product parts) with booleans and cutters, bevel modifiers, weighted normals, or subdivision with support loops or creases. Also when shading is broken (smears on flat faces, stretching near a cut, pinching), a bevel shrinks or vanishes after a boolean, a boolean empties the mesh or leaves holes, choosing n-gons vs quads, or making a game-ready mid-poly.\"",
+    "fonte": "skills/scenario-blender-hard-surface/SKILL.md"
+  },
+  {
+    "nome": "scenario-blender-lighting-rendering",
+    "categoria": "skill instalável",
+    "uso": "\"Use when lighting, rendering or compositing in Blender: light a character, product or hero shot, interior at dusk or night, three-point or motivated lighting, sun and sky, HDRI, EEVEE vs Cycles settings, light leaks or noise, flat or muddy renders, subject not standing out, AgX/ACES color management, render passes, EXR, light groups, bloom and vignette in the 5.x compositor, rule of thirds and value checks, toon/NPR looks, or judging a render like a lighter.\"",
+    "fonte": "skills/scenario-blender-lighting-rendering/SKILL.md"
+  },
+  {
+    "nome": "scenario-blender-previs-storyboard",
+    "categoria": "skill instalável",
+    "uso": "\"Use when turning a script or story into previs, layout, storyboards or an animatic in Blender: beats to shot list, camera and lens per shot, staging, camera height, 180-degree rule, screen direction, shot sizes, when to cut, camera moves, timing stills in the Video Sequencer, markers bound to cameras, Story Tools, Grease Pencil or 2D/3D hybrid boards. Also when an animatic shows the wrong frame, blocking keys are not stepped, Rigify operators are missing, or viewport render fails headless.\"",
+    "fonte": "skills/scenario-blender-previs-storyboard/SKILL.md"
+  },
+  {
+    "nome": "scenario-blender-retopology",
+    "categoria": "skill instalável",
+    "uso": "\"Use when turning a dense sculpt, scan or AI-generated mesh into clean topology in Blender, for animation, subdivision or a game low poly with a triangle budget. Also when choosing between QuadriFlow or voxel remesh and manual retopo, placing loops around eyes, mouth and joints, deciding pole placement, setting up a Shrinkwrap cage, fixing volume loss after subdivision, preparing a low poly for baking, or auditing topology for spirals, 6-poles and triangles. Keywords: retopo, retopology, quad remesh, clean up an AI mesh, edge flow, low poly, bake prep.\"",
+    "fonte": "skills/scenario-blender-retopology/SKILL.md"
+  },
+  {
+    "nome": "scenario-blender-rigging",
+    "categoria": "skill instalável",
+    "uso": "'Use when rigging a character, creature or prop in Blender through Python: \"rig this character\", Rigify metarig fitting or generation errors, automatic weights or \"Bone Heat Weighting failed\", weight painting fixes, clothes that do not follow, IK/FK switch, foot roll, twist bones, drivers and custom properties, corrective shape keys, a stylized face rig, ARKit 52 blend shapes or viseme shape keys for face capture, lip sync or a game engine, a mechanical or hard-surface rig, or testing how a rig deforms.'",
+    "fonte": "skills/scenario-blender-rigging/SKILL.md"
+  },
+  {
+    "nome": "scenario-blender-sculpting",
+    "categoria": "skill instalável",
+    "uso": "\"Use when sculpting in Blender through Python: sculpt a head, face or bust, a stylized or cartoon character, a creature or a realistic portrait; block out from primitives; cut planes, a jaw or gonial angle, cheekbones; fix a jaw or face that looks like a ball or balloon; stylized hair clumps; eyelids; an expression or smirk; plan remesh or multires resolution; reproduce Clay Strips, Crease, Draw Sharp, Scrape, Grab or mask moves without a tablet; final clay renders; or when a sculpt operator crashes headless.\"",
+    "fonte": "skills/scenario-blender-sculpting/SKILL.md"
+  },
+  {
+    "nome": "scenario-blender-texturing-shading",
+    "categoria": "skill instalável",
+    "uso": "\"Use when texturing, shading or look-developing in Blender: building a PBR material from a texture set, displacement, procedural materials, edge wear, dirt, grime, color variation, decals, box or triplanar mapping on meshes without UVs, stylized character skin (subsurface, pores), eyes and cornea, hand-painted stylized textures, texture painting or painting masks headless. Also when a material looks plastic, CG, waxy or blown out, color spaces are wrong, or EEVEE and Cycles disagree.\"",
+    "fonte": "skills/scenario-blender-texturing-shading/SKILL.md"
+  },
+  {
+    "nome": "scenario-blender-uv-baking",
+    "categoria": "skill instalável",
+    "uso": "\"Use when UV unwrapping, placing seams, straightening or packing UVs, setting texel density, laying out UDIMs or mirrored UVs, or baking normal, AO, curvature, ID or displacement maps from a sculpt or high poly onto a low poly or retopo in Blender, including Multires bakes. Also when a bake has black or inverted patches, flat areas, cracks, seams, wavy lines or AO ghosts, bpy.ops.object.bake returns CANCELED, or uv.unwrap silently fails.\"",
+    "fonte": "skills/scenario-blender-uv-baking/SKILL.md"
+  },
+  {
+    "nome": "seam-craft",
+    "categoria": "skill instalável",
+    "uso": "Render-correctness doctrine for scene-to-scene seams in HyperFrames launch videos — the prerequisites that make transitions composite correctly on the master timeline. Load when assembling the master timeline / index.html, when a white flash appears at a cut or crossfade seam (especially on dark films), when reasoning about why a transition opacity dip shows through, or when verifying the render-side mechanics of how overlapping scene wrappers blend. Covers the opaque stage-ground (#root background) white-flash guard and how the injector overlaps wrappers, holds final frames, ping-pongs tracks, and stamps lint-clean template code onto the master timeline. Does NOT contain the per-transition catalog — see the transition registry for individual transition entries.",
+    "fonte": "skills/seam-craft/SKILL.md"
+  },
+  {
+    "nome": "simulacao-de-estrategia",
+    "categoria": "skill instalável",
+    "uso": "Construir experimento financeiro somente simulado.",
+    "fonte": "skills/simulacao-de-estrategia/SKILL.md"
+  },
+  {
+    "nome": "som-e-mixagem",
+    "categoria": "skill instalável",
+    "uso": "Misturar narração e efeito local.",
+    "fonte": "skills/som-e-mixagem/SKILL.md"
+  },
+  {
+    "nome": "teste-de-mecanica",
+    "categoria": "skill instalável",
+    "uso": "Avaliar uma mecânica com partida curta.",
+    "fonte": "skills/teste-de-mecanica/SKILL.md"
+  },
+  {
+    "nome": "thumbnail-e-primeiro-quadro",
+    "categoria": "skill instalável",
+    "uso": "Alinhar imagem de capa e abertura à promessa.",
+    "fonte": "skills/thumbnail-e-primeiro-quadro/SKILL.md"
+  },
+  {
+    "nome": "timing-de-humor",
+    "categoria": "skill instalável",
+    "uso": "Revisar expectativa, pausa e desfecho.",
+    "fonte": "skills/timing-de-humor/SKILL.md"
+  },
+  {
+    "nome": "titulos-e-creditos",
+    "categoria": "skill instalável",
+    "uso": "Preparar título e descrição para revisão manual.",
+    "fonte": "skills/titulos-e-creditos/SKILL.md"
+  },
+  {
+    "nome": "transcricao-local",
+    "categoria": "skill instalável",
+    "uso": "Conferir fala com transcrição local.",
+    "fonte": "skills/transcricao-local/SKILL.md"
+  },
+  {
+    "nome": "verification-before-completion",
+    "categoria": "skill instalável",
+    "uso": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always",
+    "fonte": "skills/verification-before-completion/SKILL.md"
+  },
+  {
+    "nome": "voz-do-criador",
+    "categoria": "skill instalável",
+    "uso": "Preparar narração com voz própria ou sintetizada.",
+    "fonte": "skills/voz-do-criador/SKILL.md"
+  },
+  {
+    "nome": "writing-plans",
+    "categoria": "skill instalável",
+    "uso": "Use when you have a spec or requirements for a multi-step task, before touching code",
+    "fonte": "skills/writing-plans/SKILL.md"
+  },
+  {
+    "nome": "analista-de-canal",
+    "categoria": "agente por pacote",
+    "uso": "Decompor a referência por tempo e evidência.",
+    "fonte": "recursos/agentes/analista-de-canal.md"
+  },
+  {
+    "nome": "analista-de-comentarios",
+    "categoria": "agente por pacote",
+    "uso": "Extrair pedidos e críticas de comentários.",
+    "fonte": "recursos/agentes/analista-de-comentarios.md"
+  },
+  {
+    "nome": "analista-de-metricas",
+    "categoria": "agente por pacote",
+    "uso": "Comparar exportações do Studio.",
+    "fonte": "recursos/agentes/analista-de-metricas.md"
+  },
+  {
+    "nome": "analista-de-plataformas",
+    "categoria": "agente por pacote",
+    "uso": "Verificar origem, contexto e risco de publicação.",
+    "fonte": "recursos/agentes/analista-de-plataformas.md"
+  },
+  {
+    "nome": "analista-de-publico",
+    "categoria": "agente por pacote",
+    "uso": "Encontrar uma brecha de conteúdo com pesquisa pequena.",
+    "fonte": "recursos/agentes/analista-de-publico.md"
+  },
+  {
+    "nome": "arquiteto-de-api",
+    "categoria": "agente por pacote",
+    "uso": "Especificar API com exemplos e estados de erro.",
+    "fonte": "recursos/agentes/arquiteto-de-api.md"
+  },
+  {
+    "nome": "arquiteto-de-site",
+    "categoria": "agente por pacote",
+    "uso": "Definir a tarefa principal de um site.",
+    "fonte": "recursos/agentes/arquiteto-de-site.md"
+  },
+  {
+    "nome": "curador-de-modelos",
+    "categoria": "agente por pacote",
+    "uso": "Testar um modelo de IA antes de baixar vários.",
+    "fonte": "recursos/agentes/curador-de-modelos.md"
+  },
+  {
+    "nome": "curador-visual",
+    "categoria": "agente por pacote",
+    "uso": "Escolher imagens legíveis com origem rastreável.",
+    "fonte": "recursos/agentes/curador-visual.md"
+  },
+  {
+    "nome": "designer-de-automacao",
+    "categoria": "agente por pacote",
+    "uso": "Montar bot com base e encaminhamento humano.",
+    "fonte": "recursos/agentes/designer-de-automacao.md"
+  },
+  {
+    "nome": "designer-de-jogos",
+    "categoria": "agente por pacote",
+    "uso": "Avaliar uma mecânica com partida curta.",
+    "fonte": "recursos/agentes/designer-de-jogos.md"
+  },
+  {
+    "nome": "diretor-de-humor",
+    "categoria": "agente por pacote",
+    "uso": "Revisar a piada conforme o perfil do canal.",
+    "fonte": "recursos/agentes/diretor-de-humor.md"
+  },
+  {
+    "nome": "documentador-de-processos",
+    "categoria": "agente por pacote",
+    "uso": "Transformar correção em regra reutilizável.",
+    "fonte": "recursos/agentes/documentador-de-processos.md"
+  },
+  {
+    "nome": "editor-de-originalidade",
+    "categoria": "agente por pacote",
+    "uso": "Substituir enfeites por escolhas de direção.",
+    "fonte": "recursos/agentes/editor-de-originalidade.md"
+  },
+  {
+    "nome": "entrevistador-de-gosto",
+    "categoria": "agente por pacote",
+    "uso": "Descobrir preferências por exemplos e feedback.",
+    "fonte": "recursos/agentes/entrevistador-de-gosto.md"
+  },
+  {
+    "nome": "especialista-de-checkout",
+    "categoria": "agente por pacote",
+    "uso": "Desenhar checkout com conciliação e idempotência.",
+    "fonte": "recursos/agentes/especialista-de-checkout.md"
+  },
+  {
+    "nome": "especialista-de-posts",
+    "categoria": "agente por pacote",
+    "uso": "Adaptar uma peça para posts e vídeos curtos.",
+    "fonte": "recursos/agentes/especialista-de-posts.md"
+  },
+  {
+    "nome": "especialista-em-edicao",
+    "categoria": "agente por pacote",
+    "uso": "Entregar materiais para edição manual.",
+    "fonte": "recursos/agentes/especialista-em-edicao.md"
+  },
+  {
+    "nome": "estrategista-de-marketing",
+    "categoria": "agente por pacote",
+    "uso": "Testar mensagem e oferta com orçamento explícito.",
+    "fonte": "recursos/agentes/estrategista-de-marketing.md"
+  },
+  {
+    "nome": "estrategista-faceless",
+    "categoria": "agente por pacote",
+    "uso": "Escolher um formato sem mostrar o rosto.",
+    "fonte": "recursos/agentes/estrategista-faceless.md"
+  },
+  {
+    "nome": "orientador-de-ideias",
+    "categoria": "agente por pacote",
+    "uso": "Transformar uma ideia vaga em um primeiro teste.",
+    "fonte": "recursos/agentes/orientador-de-ideias.md"
+  },
+  {
+    "nome": "otimizador-de-contexto",
+    "categoria": "agente por pacote",
+    "uso": "Reduzir contexto mantendo critérios de qualidade.",
+    "fonte": "recursos/agentes/otimizador-de-contexto.md"
+  },
+  {
+    "nome": "pesquisador-de-ferramentas",
+    "categoria": "agente por pacote",
+    "uso": "Avaliar ferramentas para uma etapa específica.",
+    "fonte": "recursos/agentes/pesquisador-de-ferramentas.md"
+  },
+  {
+    "nome": "pesquisador-de-nicho",
+    "categoria": "agente por pacote",
+    "uso": "Pesquisar audiência, referências e direitos.",
+    "fonte": "recursos/agentes/pesquisador-de-nicho.md"
+  },
+  {
+    "nome": "planejador-de-recursos",
+    "categoria": "agente por pacote",
+    "uso": "Planejar execução local sem bloquear o computador.",
+    "fonte": "recursos/agentes/planejador-de-recursos.md"
+  },
+  {
+    "nome": "produtor",
+    "categoria": "agente por pacote",
+    "uso": "Montar o piloto aprovado e gerar prévia.",
+    "fonte": "recursos/agentes/produtor.md"
+  },
+  {
+    "nome": "revisor-de-continuidade",
+    "categoria": "agente por pacote",
+    "uso": "Inspecionar identidade, composição e continuidade.",
+    "fonte": "recursos/agentes/revisor-de-continuidade.md"
+  },
+  {
+    "nome": "revisor-de-documentos",
+    "categoria": "agente por pacote",
+    "uso": "Revisar documento, alinhamento e linguística.",
+    "fonte": "recursos/agentes/revisor-de-documentos.md"
+  },
+  {
+    "nome": "revisor-de-linguagem",
+    "categoria": "agente por pacote",
+    "uso": "Revisar falas para o dialeto e público.",
+    "fonte": "recursos/agentes/revisor-de-linguagem.md"
+  },
+  {
+    "nome": "revisor-de-sincronia",
+    "categoria": "agente por pacote",
+    "uso": "Conferir frase, legenda e durações de narração.",
+    "fonte": "recursos/agentes/revisor-de-sincronia.md"
+  },
+  {
+    "nome": "revisor-de-video",
+    "categoria": "agente por pacote",
+    "uso": "Executar QA independente do master.",
+    "fonte": "recursos/agentes/revisor-de-video.md"
+  },
+  {
+    "nome": "roteirista",
+    "categoria": "agente por pacote",
+    "uso": "Escrever falas e ações por cena.",
+    "fonte": "recursos/agentes/roteirista.md"
+  },
+  {
+    "nome": "seo-titulos",
+    "categoria": "agente por pacote",
+    "uso": "Preparar título, descrição, créditos e hashtags.",
+    "fonte": "recursos/agentes/seo-titulos.md"
+  }
+]

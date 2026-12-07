@@ -5,3 +5,5 @@ Consulte os modelos selecionados da pasta modelos/ como ponto de partida. Expliq
 Não publique, compre, crie conta ou instale globalmente sem autorização específica. Ao fechar, atualize PASSAGEM.md em até 40 linhas. Carregue apenas as skills presentes neste projeto.
 
 As regras deste projeto prevalecem sobre exemplos de terceiros. Feedback público, upload, telemetria opcional, publicação e envio de material a serviços externos exigem autorização específica. Para adaptar um script, documente entrada, saída, dependências e o teste realizado.
+
+Valide preferências com uma amostra e um exemplo que a pessoa rejeitou. Consulte docs/18-qualidade-e-gosto.md e docs/19-ia-editor-e-dispositivo.md. Se surgir lacuna de ferramenta, use docs/22-pesquisar-ferramentas.md. Termine a versão com evidência de teste e lembre o que pode continuar localmente se o chat atingir o limite.

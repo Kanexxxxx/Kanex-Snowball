@@ -27,6 +27,11 @@ No terminal da biblioteca, use `python ferramentas/selecionar_modelo.py --buscar
 | [curadoria](../modelos/projetos/curar_acervo.py) | Triar acervos locais, artes, vídeos, assets de jogo ou referências por assunto e direitos | Escolha tema, origem e estado de direitos de cada item do CSV. | Um item pendente fica fora da seleção. |
 
 | [lote](../modelos/projetos/fila_render.py) | Executar renders em lote com retomada e registro de falhas por item | Use uma subpasta por episódio e monte planos com imagens e voz local. | Interromper após um item e retomar sem substituir o master existente. |
-
+| [legendas](../ferramentas/qa_legendas.py) | Verificar SRT, duração, velocidade de leitura e divergências em relação à fala esperada | Aponte o SRT e o TXT das falas. Ajuste limites para o formato. | Detectar sobreposição e palavra divergente. |
+| [edicao-manual](../modelos/projetos/receitas-editor.md) | Preparar cortes e faixas para um editor | Preencha resolução, timestamp, trilhas e versão. | Importar o primeiro trecho no editor. |
+| [site-api](../modelos/projetos/briefing-site.md) | Transformar uma tarefa em página e documentar sua API | Modele jornada, entradas e erros com dados fictícios. | Uma pessoa consegue completar a tarefa e repetir o exemplo de resposta. |
+| [checkout](../modelos/projetos/pedidos_demo.py) | Simular confirmação, duplicação e reembolso localmente | Use valores fictícios e IDs de eventos do sandbox quando incorporar um gateway. | O mesmo evento só muda o pedido uma vez. |
+| [automacao-email](../modelos/projetos/rascunhos_demo.py) | Produzir rascunhos e conferir duplicações sem envio | Informe CSV fictício e modelo com variáveis. | Uma linha duplicada gera um rascunho e opt-out fica de fora. |
+| [execucao-local](../ferramentas/rodar_local.py) | Gravar logs de tarefa leve ou dedicada | Use um ID novo e script da tarefa dentro do projeto. | Verificar código de saída e log sem reabrir toda a sessão. |
 
 A pasta ferramentas/xinka preserva implementações especializadas do projeto de origem. Para ver como cada script histórico está representado, consulte [a correspondência com os scripts de origem](../exemplos/xinka/MAPA-DOS-SCRIPTS.md).

@@ -1,0 +1,3 @@
+contrato-de-api
+pagamento-em-sandbox
+qa-documento-e-idioma

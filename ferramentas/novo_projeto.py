@@ -4,7 +4,10 @@ import json
 import re
 import shutil
 import tempfile
+
 from pathlib import Path
+
+from recursos import componentes
 
 KIT = Path(__file__).resolve().parents[1]
 PADROES = {"canal":"essencial", "jogo":"jogos", "geral":"projeto-geral"}
@@ -25,16 +28,13 @@ def criar(destino, pacote=None, tipo="canal", motor="indefinido"):
     pacote = pacote or PADROES[tipo]
     if not re.fullmatch("[a-z0-9-]+", pacote):
         raise ValueError("Nome de pacote inválido.")
-    lista = KIT / "pacotes" / (pacote + ".txt")
-    if not lista.is_file():
-        raise ValueError("Pacote desconhecido.")
-    nomes = lista.read_text(encoding="utf-8").splitlines()
+    selecionados = componentes(pacote)
     destino.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=destino.parent) as temp:
         projeto = Path(temp) / "projeto"
         projeto.mkdir()
         for nome in ("AGENTS.md", ".gitignore", ".claude/hooks", ".claude/statusline.js", ".claude/settings.exemplo.json",
-                     "setup/verificar-ambiente.ps1", "ferramentas/ambiente.py"):
+                     "setup/verificar-ambiente.ps1", "setup/preparar-dependencias.py", "ferramentas/ambiente.py", "ferramentas/rodar_local.py"):
             copiar(nome, projeto)
         for nome in ("briefing.md", "experimento.md", "pipeline.json", "REGRAS.md", "validar_manifesto.py", "entregar.py", "comparar_csv.py", "curar_acervo.py"):
             copiar("modelos/projetos/"+nome, projeto)
@@ -45,15 +45,24 @@ def criar(destino, pacote=None, tipo="canal", motor="indefinido"):
             for p in (KIT / "templates").glob("*"):
                 if p.is_file():
                     copiar("templates/"+p.name, projeto)
-            for nome in ("midia","sfx","eleven","piloto_local","projecao","fruta_master","fruta_qa","fruta_creditos","fruta_prompt_lint","obsidian_cofre","conectores"):
+            for nome in ("midia","sfx","eleven","piloto_local","projecao","fruta_master","fruta_qa","fruta_creditos","fruta_prompt_lint","obsidian_cofre","conectores","qa_legendas"):
                 copiar("ferramentas/"+nome+".py", projeto)
             if pacote == "quadrinhos-dublados":
                 copiar("ferramentas/xinka", projeto)
-            copiar(".claude/agents", projeto)
             copiar("setup/instalar-windows.ps1", projeto)
             copiar("templates/canal/CLAUDE.md", projeto, "CLAUDE.md")
         else:
             copiar("templates/projeto", projeto, ".")
+            modelos_por_pacote = {
+                "sites": ("briefing-site.md", "contrato-api.yaml"),
+                "apis": ("contrato-api.yaml", "pedidos_demo.py"),
+                "automacoes": ("rascunhos_demo.py",),
+                "negocio-crm": ("pedidos_demo.py",),
+            }
+            for nome in modelos_por_pacote.get(pacote, ()):
+                copiar("modelos/projetos/"+nome, projeto)
+            for guia in ("18-qualidade-e-gosto", "19-ia-editor-e-dispositivo", "21-contexto-e-rotina", "22-pesquisar-ferramentas"):
+                copiar("docs/"+guia+".md", projeto)
             if tipo == "jogo":
                 arquivos = {"web":["index.html","estado.js","memoria.js"],
                             "godot":["objetivo.gd"],"roblox":["Objetivo.luau"],"indefinido":[]}[motor]
@@ -61,10 +70,8 @@ def criar(destino, pacote=None, tipo="canal", motor="indefinido"):
                     copiar("modelos/jogos/"+nome, projeto)
         for nome in ("fila", "prontos", "metricas", ".obsidian", ".claude/skills"):
             (projeto / nome).mkdir(parents=True, exist_ok=True)
-        for nome in filter(None, nomes):
-            if not re.fullmatch("[a-z0-9-]+", nome):
-                raise ValueError("Entrada de pacote inválida.")
-            copiar("skills/"+nome, projeto, ".claude/skills/"+nome)
+        for origem, relativo in selecionados:
+            copiar(origem.relative_to(KIT), projeto, relativo)
         (projeto/".projeto-diretor").touch()
         if tipo == "canal":
             (projeto/".canal-diretor").touch()

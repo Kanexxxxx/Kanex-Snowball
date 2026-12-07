@@ -1,0 +1,3 @@
+simulacao-de-estrategia
+auditoria-de-fontes
+metricas-por-coorte

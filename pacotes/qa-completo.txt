@@ -1,0 +1,3 @@
+qa-narracao-sync
+qa-cena-e-continuidade
+qa-documento-e-idioma

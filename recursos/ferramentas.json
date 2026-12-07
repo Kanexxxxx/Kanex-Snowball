@@ -1,0 +1,260 @@
+[
+  {
+    "nome": "Kokoro-82M",
+    "categoria": "modelo voz local",
+    "uso": "Narração leve. Verifique variante, voz PT-BR e pronúncia em uma frase própria.",
+    "fonte": "https://huggingface.co/hexgrad/Kokoro-82M"
+  },
+  {
+    "nome": "Qwen3-TTS",
+    "categoria": "modelo voz local",
+    "uso": "Compare idiomas disponíveis, variante e capacidade da GPU antes de instalar.",
+    "fonte": "https://github.com/QwenLM/Qwen3-TTS"
+  },
+  {
+    "nome": "Chatterbox",
+    "categoria": "modelo voz local",
+    "uso": "Narração e clonagem autorizada. Confira checkpoints, língua e consentimento.",
+    "fonte": "https://github.com/resemble-ai/chatterbox"
+  },
+  {
+    "nome": "Whisper",
+    "categoria": "modelo transcrição local",
+    "uso": "Transcreva trechos e compare legenda com a fala aprovada. Escolha tamanho conforme RAM e GPU.",
+    "fonte": "https://github.com/openai/whisper"
+  },
+  {
+    "nome": "whisper.cpp",
+    "categoria": "programa transcrição local",
+    "uso": "Transcrição com executável local e pesos compatíveis. Faça teste em CPU.",
+    "fonte": "https://github.com/ggml-org/whisper.cpp"
+  },
+  {
+    "nome": "Ollama",
+    "categoria": "programa texto local",
+    "uso": "Execute modelos de texto etiquetados. Compare licença, tamanho e saída do modelo específico.",
+    "fonte": "https://ollama.com/library"
+  },
+  {
+    "nome": "ComfyUI",
+    "categoria": "programa imagem vídeo local",
+    "uso": "Pipeline visual por nós. Revise licença de cada checkpoint e código dos nós adicionais.",
+    "fonte": "https://github.com/Comfy-Org/ComfyUI"
+  },
+  {
+    "nome": "WanGP",
+    "categoria": "programa vídeo GPU",
+    "uso": "Gerenciador de modelos de vídeo. Compare VRAM, espaço e termos de Wan ou LTX conforme a variante.",
+    "fonte": "https://github.com/deepbeepmeep/WanGP"
+  },
+  {
+    "nome": "Wan 2.1",
+    "categoria": "modelo vídeo local",
+    "uso": "Geração de vídeo por variante. Comece com um teste curto e inspecione licença dos pesos.",
+    "fonte": "https://github.com/Wan-Video/Wan2.1"
+  },
+  {
+    "nome": "LTX-Video",
+    "categoria": "modelo vídeo local",
+    "uso": "Geração de clipes por variante. Compare resolução, movimento e licença antes de produção.",
+    "fonte": "https://github.com/Lightricks/LTX-Video"
+  },
+  {
+    "nome": "ACE-Step",
+    "categoria": "modelo música local",
+    "uso": "Música a partir de instruções. Confirme variante, licença e uso dos resultados na rede.",
+    "fonte": "https://github.com/ACE-Music/ACE-Step"
+  },
+  {
+    "nome": "Demucs",
+    "categoria": "modelo áudio local",
+    "uso": "Separação de fontes. Trabalhe com áudio autorizado e compare ruído residual.",
+    "fonte": "https://github.com/facebookresearch/demucs"
+  },
+  {
+    "nome": "Rhubarb Lip Sync",
+    "categoria": "programa animação local",
+    "uso": "Gere marcas de boca para animação 2D. Compare consonantes e pausas no trecho de teste.",
+    "fonte": "https://github.com/DanielSWolf/rhubarb-lip-sync"
+  },
+  {
+    "nome": "ElevenLabs",
+    "categoria": "serviço voz transcrição áudio",
+    "uso": "API opcional. Confirme créditos, consentimento e direitos comerciais do plano.",
+    "fonte": "https://elevenlabs.io/pricing"
+  },
+  {
+    "nome": "Midjourney",
+    "categoria": "serviço imagem",
+    "uso": "Direção visual e quadros de referência. Confira termos, privacidade e uso da saída.",
+    "fonte": "https://docs.midjourney.com/"
+  },
+  {
+    "nome": "GitHub Codespaces",
+    "categoria": "ambiente remoto",
+    "uso": "Terminal para protótipos e scripts leves. Verifique limites e elegibilidade antes de criar ambiente.",
+    "fonte": "https://docs.github.com/en/codespaces"
+  },
+  {
+    "nome": "RunPod",
+    "categoria": "ambiente remoto GPU",
+    "uso": "VM com GPU. Estime computação, armazenamento e cópia de resultados separadamente.",
+    "fonte": "https://docs.runpod.io/"
+  },
+  {
+    "nome": "Blender",
+    "categoria": "programa 3D local",
+    "uso": "Modele, anime e renderize. Meça custo por quadro primeiro.",
+    "fonte": "https://www.blender.org/"
+  },
+  {
+    "nome": "Audacity",
+    "categoria": "programa edição áudio",
+    "uso": "Grave narração e inspecione ruído, pausas e volume.",
+    "fonte": "https://www.audacityteam.org/"
+  },
+  {
+    "nome": "FFmpeg",
+    "categoria": "programa edição vídeo",
+    "uso": "Renderize, transcodifique e faça QA local sem enviar o arquivo.",
+    "fonte": "https://ffmpeg.org/"
+  },
+  {
+    "nome": "OBS Studio",
+    "categoria": "programa captura",
+    "uso": "Grave demonstração e gameplay com resolução compatível com a máquina.",
+    "fonte": "https://obsproject.com/"
+  },
+  {
+    "nome": "CapCut",
+    "categoria": "programa edição manual",
+    "uso": "Monte pela lista de cortes. Valide disponibilidade dos recursos no aparelho e no plano.",
+    "fonte": "https://www.capcut.com/"
+  },
+  {
+    "nome": "Premiere",
+    "categoria": "programa edição manual",
+    "uso": "Importe áudio, mídia e SRT. Confirme licença e recursos no plano.",
+    "fonte": "https://www.adobe.com/products/premiere.html"
+  },
+  {
+    "nome": "DaVinci Resolve",
+    "categoria": "programa edição manual",
+    "uso": "Monte e confira exportação, áudio e cor. Compare recursos da versão escolhida.",
+    "fonte": "https://www.blackmagicdesign.com/products/davinciresolve"
+  },
+  {
+    "nome": "Krita",
+    "categoria": "programa imagem",
+    "uso": "Faça storyboard, ilustração e retoque de material próprio.",
+    "fonte": "https://krita.org/"
+  },
+  {
+    "nome": "HyperFrames",
+    "categoria": "programa motion",
+    "uso": "Renderize composições em HTML. Revise as dependências e os serviços opcionais.",
+    "fonte": "https://github.com/heygen-com/hyperframes"
+  },
+  {
+    "nome": "Obsidian",
+    "categoria": "programa documentação",
+    "uso": "Busque notas sem abrir o projeto inteiro. Sua CLI é opcional.",
+    "fonte": "https://obsidian.md/help/cli"
+  },
+  {
+    "nome": "Drive API",
+    "categoria": "conector arquivos",
+    "uso": "Leia a pasta de insumos autorizada. Use somente o escopo necessário.",
+    "fonte": "https://developers.google.com/workspace/drive/api/guides/about-sdk"
+  },
+  {
+    "nome": "Blender MCP",
+    "categoria": "conector 3D",
+    "uso": "Explore operação de cenas pelo agente. Teste numa cena nova e confira a porta, os efeitos e a licença.",
+    "fonte": "https://github.com/ahujasid/blender-mcp"
+  },
+  {
+    "nome": "Roblox Studio",
+    "categoria": "programa jogos",
+    "uso": "Teste a mecânica em lugar privado com scripts próprios e modelo de objetivo.",
+    "fonte": "https://create.roblox.com/docs/studio"
+  },
+  {
+    "nome": "Godot",
+    "categoria": "programa jogos",
+    "uso": "Prototipe objetivos, sinais e rotas num projeto local.",
+    "fonte": "https://godotengine.org/"
+  },
+  {
+    "nome": "Stripe",
+    "categoria": "serviço gateway pagamento",
+    "uso": "Implemente e teste eventos de pagamento sem transação real.",
+    "fonte": "https://docs.stripe.com/webhooks"
+  },
+  {
+    "nome": "Mercado Pago",
+    "categoria": "serviço gateway pagamento",
+    "uso": "Compare Checkout Pro e integração própria. Use credenciais de teste isoladas.",
+    "fonte": "https://www.mercadopago.com.br/developers/pt"
+  },
+  {
+    "nome": "OpenAPI",
+    "categoria": "especificação API",
+    "uso": "Documente recursos, entradas, respostas e erros por operação.",
+    "fonte": "https://spec.openapis.org/oas/latest.html"
+  },
+  {
+    "nome": "n8n",
+    "categoria": "programa automação",
+    "uso": "Simule lotes e roteamento de tarefas com dados fictícios. Verifique licença e termos de hospedagem.",
+    "fonte": "https://docs.n8n.io/"
+  },
+  {
+    "nome": "Google AI Studio",
+    "categoria": "serviço IA multimodal",
+    "uso": "Compare modalidades suportadas no endpoint e no plano. Use amostras autorizadas.",
+    "fonte": "https://aistudio.google.com/docs"
+  },
+  {
+    "nome": "OpenAI Platform",
+    "categoria": "serviço IA multimodal",
+    "uso": "Compare API de texto, voz, transcrição e imagem conforme o caso e o orçamento.",
+    "fonte": "https://platform.openai.com/docs/"
+  },
+  {
+    "nome": "Claude Code",
+    "categoria": "agente terminal",
+    "uso": "Carregue skills e agentes isolados por projeto. Confira assinatura ou API e permissões.",
+    "fonte": "https://code.claude.com/docs/en/quickstart"
+  },
+  {
+    "nome": "Codex",
+    "categoria": "agente terminal",
+    "uso": "Use instruções AGENTS.md e consulte skills por tarefa. Confira ferramentas e escopo do projeto.",
+    "fonte": "https://developers.openai.com/codex"
+  },
+  {
+    "nome": "Playwright",
+    "categoria": "programa revisão web",
+    "uso": "Teste tarefas reais num site seu com dados fictícios e tela estreita.",
+    "fonte": "https://playwright.dev/"
+  },
+  {
+    "nome": "GitHub Actions",
+    "categoria": "serviço validação",
+    "uso": "Rode verificações reproduzíveis no projeto. Confira consumo, permissões e arquivos do fluxo.",
+    "fonte": "https://docs.github.com/en/actions"
+  },
+  {
+    "nome": "Defuddle",
+    "categoria": "programa pesquisa",
+    "uso": "Extraia texto de página autorizada para analisar trechos com menos contexto.",
+    "fonte": "https://github.com/obsidianmd/defuddle"
+  },
+  {
+    "nome": "TokenTab",
+    "categoria": "referência medição",
+    "uso": "Meça uso reportado pelas ferramentas que você utiliza. Compare com dados do provedor.",
+    "fonte": "docs/21-contexto-e-rotina.md"
+  }
+]

@@ -19,3 +19,10 @@
 - [Postagem manual e comparação](13-postagem-e-metricas.md)
 - [Direitos e monetização](14-direitos-autorais-e-monetizacao.md)
 - [Escolher voz e controlar gastos](15-custos-e-creditos.md)
+
+- [Plataformas e riscos](17-plataformas-e-riscos.md)
+- [Qualidade e gosto](18-qualidade-e-gosto.md)
+- [Ia editor e dispositivo](19-ia-editor-e-dispositivo.md)
+- [Do outro lado da ideia](20-do-outro-lado-da-ideia.md)
+- [Contexto e rotina](21-contexto-e-rotina.md)
+- [Pesquisar ferramentas](22-pesquisar-ferramentas.md)

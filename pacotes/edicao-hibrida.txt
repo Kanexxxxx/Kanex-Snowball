@@ -1,0 +1,4 @@
+passagem-editor-manual
+qa-narracao-sync
+voz-do-criador
+som-e-mixagem

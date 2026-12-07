@@ -1,0 +1,108 @@
+{
+  "canal-dark": [
+    "entrevistador-de-gosto",
+    "editor-de-originalidade",
+    "analista-de-publico",
+    "analista-de-plataformas",
+    "estrategista-faceless",
+    "revisor-de-linguagem",
+    "revisor-de-sincronia",
+    "analista-de-canal",
+    "pesquisador-de-nicho",
+    "roteirista",
+    "produtor",
+    "revisor-de-video",
+    "seo-titulos"
+  ],
+  "youtube": [
+    "analista-de-plataformas",
+    "estrategista-faceless"
+  ],
+  "tiktok-reels": [
+    "analista-de-plataformas",
+    "especialista-de-posts",
+    "revisor-de-continuidade"
+  ],
+  "social-carrossel": [
+    "especialista-de-posts"
+  ],
+  "pesquisa-editorial": [
+    "analista-de-publico"
+  ],
+  "originalidade": [
+    "entrevistador-de-gosto",
+    "editor-de-originalidade",
+    "revisor-de-linguagem",
+    "documentador-de-processos"
+  ],
+  "ia-local": [
+    "curador-de-modelos",
+    "planejador-de-recursos",
+    "pesquisador-de-ferramentas"
+  ],
+  "ia-na-nuvem": [
+    "curador-de-modelos",
+    "pesquisador-de-ferramentas"
+  ],
+  "qa-completo": [
+    "revisor-de-sincronia",
+    "revisor-de-continuidade",
+    "revisor-de-documentos"
+  ],
+  "edicao-hibrida": [
+    "revisor-de-sincronia",
+    "especialista-em-edicao"
+  ],
+  "lotes-e-contexto": [
+    "otimizador-de-contexto",
+    "documentador-de-processos"
+  ],
+  "sites": [
+    "orientador-de-ideias",
+    "arquiteto-de-site"
+  ],
+  "apis": [
+    "revisor-de-documentos",
+    "arquiteto-de-api",
+    "especialista-de-checkout"
+  ],
+  "negocio-crm": [
+    "orientador-de-ideias",
+    "estrategista-de-marketing"
+  ],
+  "marketing": [
+    "analista-de-publico",
+    "especialista-de-posts",
+    "estrategista-de-marketing"
+  ],
+  "automacoes": [
+    "designer-de-automacao"
+  ],
+  "dados-simulacao": [],
+  "jogos-producao": [
+    "designer-de-jogos"
+  ],
+  "descoberta": [
+    "orientador-de-ideias",
+    "entrevistador-de-gosto",
+    "documentador-de-processos",
+    "pesquisador-de-ferramentas"
+  ],
+  "essencial": [
+    "roteirista",
+    "produtor",
+    "revisor-de-video"
+  ],
+  "quadrinhos-dublados": [
+    "diretor-de-humor",
+    "curador-visual",
+    "roteirista",
+    "produtor",
+    "revisor-de-video"
+  ],
+  "pesquisa-metricas": [
+    "analista-de-metricas",
+    "analista-de-comentarios",
+    "seo-titulos"
+  ]
+}

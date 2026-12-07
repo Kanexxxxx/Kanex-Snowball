@@ -1,0 +1,36 @@
+openapi: 3.1.0
+info:
+  title: Consulta de catálogo fictício
+  version: 0.1.0
+paths:
+  /itens/{id}:
+    get:
+      summary: Busca um item público por identificador
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Item encontrado
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, nome]
+                properties:
+                  id: {type: string}
+                  nome: {type: string}
+              example: {id: "ex-01", nome: "Caneca de teste"}
+        '404':
+          description: Item ausente
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [erro]
+                properties:
+                  erro: {type: string}
+              example: {erro: "item_ausente"}
