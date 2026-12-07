@@ -1,1 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" role="img" aria-labelledby="t d"><title id="t">Primeiros passos</title><desc id="d">Uma ideia. Um caminho. Um projeto.</desc><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#081321"/><stop offset="1" stop-color="#193a54"/></linearGradient><radialGradient id="orb"><stop stop-color="#7dd3fc" stop-opacity=".4"/><stop offset="1" stop-color="#38bdf8" stop-opacity=".03"/></radialGradient></defs><rect x="1" y="1" width="958" height="218" rx="22" fill="url(#bg)" stroke="#38566d"/><g transform="translate(831 110)"><circle r="82" fill="url(#orb)"/><g fill="none" stroke="#7dd3fc" opacity=".4"><circle r="82"/><circle r="60"/><circle r="38"/><path d="M-82 0h164M0 -82v164M-58 -58L58 58M58 -58L-58 58"/></g><g fill="#a5f3fc"><circle r="13"/><circle cy="-60" r="5"/><circle cx="60" r="5"/><circle cy="60" r="5"/><circle cx="-60" r="5"/></g></g><path d="M40 45h90" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"/><g font-family="system-ui,sans-serif"><text x="40" y="80" fill="#7dd3fc" font-size="15" letter-spacing="2">KANEX SNOWBALL / GUIA</text><text x="38" y="134" fill="#f1f5f9" font-size="44" font-weight="700">Primeiros passos</text><text x="40" y="171" fill="#cbd5e1" font-size="19">Uma ideia. Um caminho. Um projeto.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="202" viewBox="0 0 800 202">
+<title>Primeira sessão</title>
+<style>
+  .bg { fill:#101d28 } .ring { stroke:#304d5c } .chain { stroke:#79dcec }
+  .primary { fill:#f3fafb } .quiet { fill:#adc8d1 } .node { fill:#8de9f3 }
+  .seed { fill:#f5c980 }
+  @media (prefers-color-scheme:light) {
+    .bg { fill:#e9f5f5 } .ring { stroke:#a5c8d0 } .chain { stroke:#107c91 }
+    .primary { fill:#163140 } .quiet { fill:#365b6a } .node { fill:#138395 }
+    .seed { fill:#995018 }
+  }
+</style>
+<rect class="bg" width="800" height="202" rx="22"/>
+<g transform="translate(531 14) scale(.72)" aria-hidden="true">
+  <circle class="ring" cx="165" cy="120" r="106" fill="none"/>
+  <circle class="ring" cx="165" cy="120" r="76" fill="none" stroke-dasharray="3 8"/>
+  <path class="chain" d="M12 157C56 189 117 173 147 138s17-78-16-90c-27-10-58 4-51 37 8 39 82 59 138 50 32-5 54-21 83-53" fill="none" stroke-width="2" stroke-linecap="round"/>
+  <circle class="seed" cx="12" cy="157" r="5"/>
+  <circle class="node" cx="87" cy="174" r="7"/>
+  <circle class="node" cx="147" cy="138" r="9"/>
+  <circle class="node" cx="218" cy="135" r="13"/>
+  <circle class="node" cx="301" cy="82" r="18"/>
+  <path class="ring" d="M165 4v15m0 202v15M50 120h15m200 0h15" fill="none"/>
+</g>
+<g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+  <text class="quiet" x="42" y="47" font-size="12" font-weight="700" letter-spacing="3">KANEX SNOWBALL</text>
+  <text class="primary" x="42" y="109" font-size="54" font-weight="720" letter-spacing="-1">Primeira sessão</text>
+  <text class="quiet" x="43" y="149" font-size="17">Prepare seu projeto e escolha o primeiro teste.</text>
+</g>
+</svg>
