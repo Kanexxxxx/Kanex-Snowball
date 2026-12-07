@@ -1,4 +1,4 @@
-"""Consulta o Agente no GitHub e materializa apenas os recursos escolhidos."""
+"""Consulta o Kanex Snowball no GitHub e materializa apenas os recursos escolhidos."""
 import argparse
 import json
 import os
@@ -11,8 +11,8 @@ import unicodedata
 import urllib.request
 from pathlib import Path
 
-REPO = "https://github.com/Kanexxxxx/Agente.git"
-RAW = "https://raw.githubusercontent.com/Kanexxxxx/Agente"
+REPO = "https://github.com/Kanexxxxx/Kanex-Snowball.git"
+RAW = "https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball"
 INDICES = ("recursos/indice.json", "recursos/curadoria.json")
 NOME = re.compile(r"[a-z0-9][a-z0-9-]{0,79}")
 REV = re.compile(r"[0-9a-f]{40}")
@@ -47,7 +47,12 @@ def json_remoto(rev, nome):
     return json.loads(dados)
 
 
-def indice(cache, atualizar=False, offline=False):
+def indice(cache, atualizar=False, offline=False, revisao=None):
+    if revisao is not None:
+        if offline or not REV.fullmatch(revisao):
+            raise ValueError("A revisão fixa exige acesso ao GitHub e um SHA válido.")
+        oficial, curadoria = (json_remoto(revisao, n) for n in INDICES)
+        return {"versao": revisao, "consultado": time.time(), "oficial": oficial, "curadoria": curadoria}
     local = cache / "indices.json"
     salvo = json.loads(local.read_text(encoding="utf-8")) if local.is_file() else None
     if salvo and (offline or (not atualizar and time.time() - salvo["consultado"] < VALIDADE)):
@@ -155,6 +160,7 @@ def main():
     p.add_argument("--cache",type=Path,default=Path(os.environ.get("AGENTE_CACHE",".agente-cache")))
     p.add_argument("--atualizar",action="store_true",help="confere a main agora")
     p.add_argument("--offline",action="store_true",help="usa índice salvo, só para consulta")
+    p.add_argument("--revisao", help="fixa a revisão Git para consulta e instalação")
     sub=p.add_subparsers(dest="acao",required=True)
     b=sub.add_parser("buscar")
     b.add_argument("termo")
@@ -183,7 +189,7 @@ def main():
     cache=args.cache.resolve()
     try:
         cache.mkdir(parents=True,exist_ok=True)
-        dados=indice(cache,args.atualizar,args.offline)
+        dados=indice(cache,args.atualizar,args.offline,args.revisao)
         if args.acao == "buscar":
             buscar(dados,args.termo,args.limite,args.referencias)
             return
