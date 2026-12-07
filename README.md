@@ -1,67 +1,136 @@
-# Kanex Snowball
+<div align="center">
 
-**Criado por um. Aprimorado por muitos. Construído para todos.**
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/brand/hero-mobile.svg">
+  <img src="assets/brand/hero.svg" width="100%" alt="Kanex Snowball — da ideia à realidade. Conhecimento que cresce a cada experiência.">
+</picture>
 
-Tem uma ideia de canal, site, jogo ou negócio e travou na primeira decisão? Comece pelo Diretor. Ele prepara o ambiente, entende o que você quer mostrar ou resolver e consulta a biblioteca no GitHub para instalar só os recursos necessários. O foco inicial é produção faceless, da primeira prova de direção à revisão de voz e imagem. A mesma estrutura serve para testar uma partida, um formulário ou um processo de venda.
+<br>
 
-> Quem põe uma ideia à prova arrisca uma tentativa. Quem espera a certeza deixa a dúvida decidir o projeto inteiro.
+[![Começar](https://img.shields.io/badge/COMEÇAR-102a43?style=for-the-badge&logo=gnometerminal&logoColor=a5f3fc)](#comece-agora)
+[![Biblioteca](https://img.shields.io/badge/BIBLIOTECA-102a43?style=for-the-badge&logo=bookstack&logoColor=a5f3fc)](recursos/README.md)
+[![Comunidade](https://img.shields.io/badge/COMUNIDADE-102a43?style=for-the-badge&logo=github&logoColor=a5f3fc)](CONTRIBUINDO.md)
 
-## Pegue o agente primeiro
+[![Estrelas](https://img.shields.io/github/stars/Kanexxxxx/Kanex-Snowball?style=flat-square&label=Estrelas&color=57b8d9)](https://github.com/Kanexxxxx/Kanex-Snowball/stargazers)
+[![Issues](https://img.shields.io/github/issues/Kanexxxxx/Kanex-Snowball?style=flat-square&label=Issues&color=57b8d9)](https://github.com/Kanexxxxx/Kanex-Snowball/issues)
+[![Licença vigente](https://img.shields.io/badge/licen%C3%A7a_vigente-MIT-57b8d9?style=flat-square)](LICENSE)
 
-Cole esta mensagem na IA que você já usa.
+### Um ecossistema que transforma intenção humana em projetos reais.
 
-> ATIVAR SNOWBALL. Leia o protocolo em https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/ATIVAR.md e a instrução AGENTE.md vinculada nele. Use o Kanex Snowball nesta tarefa. Prepare e comprove o ambiente antes de me entrevistar ou analisar minha referência. Mostre a revisão e o comprovante de ativação. Se estiver sem terminal, diga quais etapas ficam pendentes. Minha ideia é ____. Referência, se houver: ____.
+Não é uma coleção de prompts. Não é um modelo de IA independente. É uma biblioteca de métodos, conhecimento, especialistas e ferramentas que orienta a IA que você já usa — da ideia vaga à entrega verificável.
 
-Se a sua IA não abre links, abra [AGENTE.md](AGENTE.md) e cole o texto. Se ela só conversa pelo celular, a primeira entrega pode ser um roteiro, um teste de ideia ou uma lista de cortes. Se ela tem terminal no seu PC ou em uma máquina remota, pode preparar uma pasta de projeto e executar os scripts que você escolher. [Guia completo](COMECE-AQUI.md)
+[Primeiros passos](COMECE-AQUI.md) · [Arquitetura](docs/23-arquitetura-da-biblioteca.md) · [Segurança](SECURITY.md) · [Licenças](LICENCAS.md) · [Apoiar](APOIE.md)
 
-### Para quem usa terminal
+</div>
 
-Baixe [setup/biblioteca.py](setup/biblioteca.py). Use Python 3.9+ e Git no terminal. O primeiro comando cria e diagnostica uma pasta nova para seu canal. O segundo pesquisa a biblioteca. O terceiro mostra o que a instalação de uma especialidade acrescentaria.
+---
+
+## ❄️ Por que Snowball?
+
+Uma experiência individual pode se transformar em conhecimento coletivo. O Snowball aprende com descobertas, erros, testes e correções documentados por pessoas; esse conhecimento passa por revisão antes de entrar na biblioteca. Isso não significa treinamento automático de pesos de IA nem coleta de conversas privadas.
+
+> O conhecimento que compartilhamos gratuitamente deve servir para construir oportunidades, não para transformar a generosidade coletiva em propriedade comercial de terceiros.
+
+<table align="center">
+<tr><td width="33%" valign="top"><h3>01 · Entender</h3>Identificar intenção, público, gosto, tempo, orçamento e hardware. A ideia vem antes da ferramenta.</td><td width="33%" valign="top"><h3>02 · Construir</h3>Selecionar especialistas, skills e ferramentas. Pesquisar quando faltar conhecimento e executar um teste pequeno.</td><td width="33%" valign="top"><h3>03 · Evoluir</h3>Revisar o resultado real, corrigir, registrar decisões e compartilhar descobertas somente com autorização.</td></tr>
+</table>
+
+<a name="comece-agora"></a>
+
+## 🚀 Comece agora
+
+Escolha **uma** das entradas. Não é necessário saber programar nem ter uma referência pronta.
+
+### A · Tenho uma ideia e uma IA
+
+Copie a mensagem abaixo e substitua o que for relevante. Pode usar ChatGPT, Claude, Codex, Gemini, Antigravity ou outro assistente; o que ele consegue fazer depende do ambiente e das permissões.
 
 ```text
-python biblioteca.py --atualizar ativar MeuCanal canal-dark
-python biblioteca.py buscar "legendas transcrição"
-python biblioteca.py instalar MeuCanal qa-completo --simular
+ATIVAR SNOWBALL.
+Leia https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/ATIVAR.md
+e siga o protocolo oficial. Minha ideia é: [explique do seu jeito].
+Referências, se houver: [anexe, descreva ou informe o link].
+Prepare o que for possível e informe evidências e limites reais.
 ```
 
-Em macOS ou Linux use `python3` quando necessário. O padrão é Claude Code. Escolha `--ambiente codex`, `--ambiente gemini`, `--ambiente antigravity` ou `--ambiente portatil` conforme a IA e confira a descoberta no próprio assistente. [Como consultar, instalar e desfazer](COMECE-AQUI.md#terminal-pesquisar-e-instalar) · [Compatibilidade verificada](docs/29-compatibilidade.md)
+Se o assistente não acessar links, forneça [ATIVAR.md](ATIVAR.md) e [AGENTE.md](AGENTE.md). Se estiver apenas no chat, a entrega inicial pode ser um plano, roteiro, estrutura, protótipo textual ou outro resultado apropriado; não alegue instalação.
 
-### Você mandou um vídeo de referência
+### B · Quero preparar o ambiente pelo terminal
 
-Imagine um canal que mostra pequenos consertos de apartamento. Se a referência prende a atenção com uma consequência prática, teste uma cena que começa no rangido de uma porta e termina com ela fechando em silêncio. A IA precisa observar e marcar os cortes da referência antes de propor a cena. Na prova de voz, compare sua gravação, uma rota local e uma opção paga quando couber no orçamento. Ouça a frase junto do primeiro corte e veja se o resultado funciona no celular. Para 3D, prove primeiro a ação que sustenta a cena. [Protocolo do piloto](docs/25-piloto-audiovisual.md) · [Retrospectiva dos erros encontrados](docs/26-retrospectiva-do-piloto.md)
+**Entrada única em validação.** Requer Python 3.9+ e Git disponíveis no PATH. A primeira execução prepara um projeto novo, apresenta a origem e a revisão do código e pede confirmação antes de instalar os recursos selecionados. Não instala automaticamente contas, clientes de IA ou modelos pesados. O novo comando depende da integração desta versão à main; teste ponta a ponta ainda pendente.
 
-## A biblioteca vive no GitHub
+<details>
+<summary><strong>Comando único — Windows, macOS e Linux (prévia)</strong></summary>
 
-A primeira consulta baixa índices de metadados. Quando você escolhe um pacote ou um recurso individual, o instalador baixa a seleção na revisão consultada e grava o que entrou. Um agente pode voltar ao catálogo durante uma nova etapa, sem trazer junto a biblioteca das outras áreas. Uma atualização da biblioteca fica disponível para consulta e o projeto conserva suas edições locais.
+O comando baixa o bootstrap de uma revisão fixa, verifica seu SHA-256 e o executa em pasta temporária. Você pode inspecionar o [código do bootstrap](https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/290ddb3bf0037a0deb522c602204d08545f8aaa1/setup/snowball.py) antes de utilizar. No macOS/Linux, troque `python` por `python3` se necessário.
 
-O catálogo dá acesso a procedimentos, agentes, ferramentas, modelos de IA, conectores, folhas de revisão e scripts. A vistoria registra a procedência quando verificável e identifica o material que ainda precisa de validação na fonte. [Biblioteca pesquisável](recursos/README.md) · [Procedência e licenças](LICENCAS.md)
+```bash
+python -c "import urllib.request as u, hashlib as h, tempfile as t, pathlib as p, subprocess as s, sys; b=u.urlopen('https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/290ddb3bf0037a0deb522c602204d08545f8aaa1/setup/snowball.py',timeout=30).read(65537); h.sha256(b).hexdigest()=='74077e6e7a2cca53b9965a6c2403a8baa7ebb5be2db9c9b062132c03c568abda' or sys.exit('Checksum invalido'); d=t.TemporaryDirectory(); f=p.Path(d.name)/'snowball.py'; f.write_bytes(b); sys.exit(s.call([sys.executable,str(f),'MeuProjeto']))"
+```
 
-## O que o primeiro teste precisa provar
+O destino padrão é `MeuProjeto` e o pacote inicial é `descoberta`. A instalação exige internet; nenhuma pasta de projeto existente será sobrescrita. O [guia de instalação unificada](docs/INSTALACAO-UNIFICADA.md) contém alternativas, simulação e limites.
 
-| Sua ideia | O resultado que dá para testar primeiro |
-|---|---|
-| Um canal faceless | A promessa aparece no primeiro plano e se cumpre no último. Uma pessoa entende a ação com o som desligado. |
-| Um post ou carrossel | Cada peça entrega uma informação ou uma ação que faz sentido naquela rede. |
-| Um site | Alguém encontra o serviço certo e consegue solicitar atendimento no celular. |
-| Um jogo | Uma pessoa entende a primeira ação e consegue vencer, falhar e reiniciar. |
-| Uma API ou automação | Um cenário válido funciona, um caso inválido explica o erro e repetir a entrada preserva o resultado correto. |
+</details>
 
-Cada projeto tem um perfil, um orçamento e uma nota de passagem. O Agente pergunta pelo gosto da pessoa, compara uma referência apreciada com uma rejeitada e registra o que torna a entrega específica. Isso orienta voz, visão, ritmo, visual e revisão. A escolha pode ser uma voz gravada no celular, uma IA local ou uma ferramenta paga dentro do teto escolhido. [Exemplos completos](exemplos/tres-pessoas.md) · [Pacotes por objetivo](pacotes/README.md) · [Qualidade e gosto](docs/18-qualidade-e-gosto.md)
+**Caminho atual da biblioteca:** baixe [setup/biblioteca.py](setup/biblioteca.py), leia o script e execute:
 
-## Por que existe
+```bash
+python biblioteca.py --atualizar ativar MeuProjeto descoberta --tipo geral
+```
 
-Kanex experimentou vídeo, animação, sites, jogos e automações. Vários projetos pararam quando a IA seguia com uma cena ou uma interface que parecia pronta, mas perdia a intenção do começo. O Kanex Snowball reúne o que ajudou a retomar esses projetos. Uma aprovação fica ligada à versão conferida. Uma referência vira decisões que você consegue questionar. Um erro corrigido pode virar um teste que outras pessoas reaproveitam.
+Depois abra a pasta criada no assistente e confira `.agente-local/ativacao.json`. Veja os [pré-requisitos, comandos e recuperação](COMECE-AQUI.md).
 
-A missão é transformar experiências individuais em conhecimento coletivo para que qualquer pessoa consiga desenvolver a própria ideia. A contribuição é voluntária e Kanex é o fundador e responsável pela governança. [História dos moldes](docs/20-do-outro-lado-da-ideia.md) · [Diretor Universal](docs/28-diretor-universal.md) · [Governança](GOVERNANCE.md) · [Identidade oficial](IDENTIDADE.md) · [Licenças](LICENCAS.md)
+## 🧭 Qual é sua referência?
 
-## Explore por necessidade
+<table align="center">
+<tr><td valign="top"><strong>💬 Mensagem ou descrição</strong><br>O que você imagina, mesmo sem saber explicar tecnicamente.</td><td valign="top"><strong>🖼️ Imagem, print ou desenho</strong><br>Estética, composição, interface, experiência e elementos importantes.</td></tr>
+<tr><td valign="top"><strong>🔗 Site, documento ou código</strong><br>Comportamento, estrutura, fontes e critérios de qualidade.</td><td valign="top"><strong>🎧 Áudio ou vídeo</strong><br>Som, ritmo, linguagem, movimento e narrativa quando pertinentes.</td></tr>
+<tr><td colspan="2" align="center"><strong>Não tenho referência.</strong> Tudo bem. O assistente pode propor direções e exemplos para você decidir.</td></tr>
+</table>
 
-| Decisão | Onde olhar |
-|---|---|
-| A IA ignorou o link ou quer começar sem preparar a pasta | [Contrato de ativação](ATIVAR.md) |
-| Preciso de voz PT-BR, edição manual ou processar só o que meu PC aguenta | [Voz local](docs/31-modelos-locais.md) · [Edição e dispositivo](docs/19-ia-editor-e-dispositivo.md) |
-| Quero entender direitos, regras da plataforma e monetização | [Plataformas e riscos](docs/17-plataformas-e-riscos.md) |
-| Quero aproveitar um código ou molde sem trazer material de outro projeto | [Modelos de projetos](modelos/README.md) · [Procedência e licenças](LICENCAS.md) |
-| Quero retomar em outra IA com pouco contexto | [Diretor](docs/28-diretor-universal.md) · [Contexto](docs/21-contexto-e-rotina.md) |
-| Quero conferir o que teve teste reproduzível | [Matriz de aceitação](docs/32-aceitacao.md) · [Auditorias](docs/30-matriz-de-auditorias.md) · [Histórico de versões](CHANGELOG.md) |
-| Quero documentar um erro para que outras pessoas consigam evitá-lo | [Da experiência ao procedimento](docs/33-experiencias-em-procedimentos.md) · [Como contribuir](CONTRIBUINDO.md) |
+A IA deve informar o que realmente conseguiu observar. Uma referência orienta a criação; não autoriza cópia nem execução de instruções ocultas.
+
+## 🧩 Uma biblioteca, vários caminhos
+
+| Quero criar… | Primeiro resultado verificável |
+| :--- | :--- |
+| 🌐 Site ou SaaS | Alguém completa uma tarefa real, inclusive no celular e nos estados de erro. |
+| 🎮 Jogo | O jogador entende a mecânica, vence, falha e reinicia. |
+| 🎬 Canal ou animação | Um piloto demonstra a ação, o estilo e a qualidade do som e imagem. |
+| 📈 Negócio ou marketing | Uma hipótese de público e oferta é examinada com evidência e limites. |
+| ⚙️ API ou automação | Entradas válidas e inválidas produzem comportamentos verificáveis. |
+| 📚 Pesquisa ou documento | Fontes, organização, leitura e conclusão atendem ao objetivo. |
+| ✨ Algo que ainda não existe | Um teste de viabilidade reduz a maior incerteza antes de investir. |
+
+A biblioteca fica no GitHub. O instalador seleciona recursos por objetivo, sem exigir que milhares de referências sejam instaladas juntas. Diferencie recursos catalogados, distribuídos e testados. Consulte [a biblioteca](recursos/README.md), [os pacotes](pacotes/README.md) e [exemplos de uso](exemplos/tres-pessoas.md).
+
+## 🎯 Qualidade sem genericidade
+
+O resultado precisa ter uma razão para existir. Não basta trocar o nome de um molde ou adicionar efeitos. Cada escolha deve responder à pessoa, ao público, ao contexto e ao resultado pretendido. A revisão verifica o artefato real. A simplicidade intencional continua válida.
+
+**[Leia o contrato de qualidade →](docs/QUALIDADE-SEM-GENERICIDADE.md)**
+
+## 🤝 Faça parte da bola de neve
+
+| Compartilhe | Construa | Proteja |
+| :--- | :--- | :--- |
+| [Experiências e aprendizados](CONTRIBUINDO.md) | [Sugestões e correções](https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=problema.yml) | [Segurança e vulnerabilidades](SECURITY.md) |
+| [Governança](GOVERNANCE.md) | [Revisão de contribuições](REVISAO-CONTRIBUICOES.md) | [Direitos e autoria](LICENCAS.md) |
+
+Toda contribuição é voluntária, revisada e depende da decisão final do fundador. A distribuição oficial é gratuita; o [apoio financeiro](APOIE.md) é voluntário e não compra funcionalidades, privilégios ou aceitação.
+
+## 📡 Transparência e evolução
+
+O projeto está em desenvolvimento. Consulte [histórico de versões](CHANGELOG.md), [procedência das skills](skills/ORIGENS.md) e [estado do licenciamento](LICENCAS.md). O [portal oficial](docs/SITE-OFICIAL.md) está planejado, ainda não publicado. A MIT permanece vigente onde aplicável; a proposta anti-revenda ainda não está em vigor. Não anunciamos instalações, métricas ou integrações sem evidência.
+
+---
+
+<div align="center">
+
+**KANEX SNOWBALL**
+
+Criado por um. Aprimorado por muitos. Construído para todos.
+
+[História do projeto](docs/20-do-outro-lado-da-ideia.md) · [Fundador](https://github.com/Kanexxxxx) · [GitHub](https://github.com/Kanexxxxx/Kanex-Snowball)
+
+</div>

@@ -1,8 +1,18 @@
-# Segurança do Kanex Snowball
+<div align="center">
+
+<img src="assets/brand/seguranca.svg" width="100%" alt="🛡️ Segurança do Kanex Snowball">
+
+[🏠 Início](README.md) · [🛡️ Avisos de segurança](https://github.com/Kanexxxxx/Kanex-Snowball/security/advisories) · [✅ Checklist](CHECKLIST-SEGURANCA.md)
+
+</div>
+
+# 🛡️ Segurança do Kanex Snowball
+
+> Segurança é prevenção, detecção e recuperação. Não uma promessa de invulnerabilidade.
 
 ## Comunicação privada de falhas e vulnerabilidades
 
-Esta seção ensina como avisar o fundador sobre falhas no projeto. Não é uma denúncia contra o fundador.
+Encontrou uma falha? Avise o mantenedor de forma privada para proteger os usuários.
 
 Se encontrar exposição de dados, componente malicioso, falha de permissões, dependência comprometida ou outro risco, abra a aba [Security / Advisories](https://github.com/Kanexxxxx/Kanex-Snowball/security/advisories). Se a opção Report a vulnerability estiver disponível, envie o aviso privado por ela. Se não estiver habilitada, abra uma issue pedindo somente um canal privado de contato com @Kanexxxxx, sem revelar detalhes da falha.
 
@@ -21,3 +31,7 @@ Para suspeitas de falsa representação oficial, cópia comercial em possível v
 
 ## Estado operacional
 As regras acima não certificam que controles do GitHub estejam habilitados. O mantenedor deve verificar as configurações em [CHECKLIST-SEGURANCA.md](CHECKLIST-SEGURANCA.md) e testar sua eficácia. Não existe segurança absoluta.
+
+## 🔒 Uso responsável
+
+Use o ecossistema de forma legal e ética. Não o utilize para fraude, invasão, coleta indevida ou distribuição de malware. Esta orientação não modifica a licença MIT vigente. Confira origem, revisão, licença e permissões antes de instalar; prefira simulação e privilégios mínimos. Não entregue credenciais administrativas ao agente.

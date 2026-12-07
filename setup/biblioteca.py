@@ -50,7 +50,12 @@ def json_remoto(rev, nome):
     return json.loads(dados)
 
 
-def indice(cache, atualizar=False, offline=False):
+def indice(cache, atualizar=False, offline=False, revisao=None):
+    if revisao is not None:
+        if offline or not REV.fullmatch(revisao):
+            raise ValueError("A revisão fixa exige acesso ao GitHub e um SHA válido.")
+        oficial, curadoria = (json_remoto(revisao, n) for n in INDICES)
+        return {"versao": revisao, "consultado": time.time(), "oficial": oficial, "curadoria": curadoria}
     local = cache / "indices.json"
     salvo = json.loads(local.read_text(encoding="utf-8")) if local.is_file() else None
     if salvo and (offline or (not atualizar and time.time() - salvo["consultado"] < VALIDADE)):
@@ -195,6 +200,7 @@ def main():
     p.add_argument("--cache",type=Path,default=Path(os.environ.get("AGENTE_CACHE",".agente-cache")))
     p.add_argument("--atualizar",action="store_true",help="confere a main agora")
     p.add_argument("--offline",action="store_true",help="usa índice salvo, só para consulta")
+    p.add_argument("--revisao", help="fixa a revisão Git para consulta e instalação")
     sub=p.add_subparsers(dest="acao",required=True)
     b=sub.add_parser("buscar")
     b.add_argument("termo")
@@ -247,7 +253,7 @@ def main():
                             "--revisao",revisao,"--pacote",args.pacote],check=True)
             return
         cache.mkdir(parents=True,exist_ok=True)
-        dados=indice(cache,args.atualizar,args.offline)
+        dados=indice(cache,args.atualizar,args.offline,args.revisao)
         if args.acao == "buscar":
             buscar(dados,args.termo,args.limite,args.referencias)
             return

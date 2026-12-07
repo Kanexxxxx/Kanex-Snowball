@@ -1,4 +1,14 @@
-# Como contribuir para o Kanex Snowball
+<div align="center">
+
+<img src="assets/brand/comunidade.svg" width="100%" alt="🤝 Como contribuir para o Kanex Snowball">
+
+[🏠 Início](README.md) · [📝 Compartilhar](https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=conhecimento.yml) · [🐛 Feedback](https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=problema.yml) · [💙 Apoiar](APOIE.md)
+
+</div>
+
+# 🤝 Como contribuir para o Kanex Snowball
+
+> Uma experiência individual, quando compreendida, validada e compartilhada, pode se transformar em uma oportunidade coletiva.
 
 Criado por um. Aprimorado por muitos. Construído para todos.
 
@@ -52,3 +62,46 @@ Kanex (@Kanexxxxx) tem decisão exclusiva de aprovar, solicitar ajustes, adiar o
 
 ## 6. Reconhecimento
 A autoria e as atribuições são preservadas conforme licenças e preferências permitidas. Não há ranking de poder ou recompensa garantida. Não é necessário contribuir para utilizar a biblioteca. Uma pequena descoberta bem documentada vale mais que dezenas de arquivos sem utilidade.
+
+## 7. 🧠 Que conhecimento posso compartilhar?
+
+| Área | Exemplo | Evidência |
+|---|---|---|
+| Compreensão humana | A IA entendeu o pedido errado e você encontrou uma forma melhor de explicar | Pedido sintético, interpretação, correção e resultado |
+| Técnica | Otimização de script ou hardware | Ambiente, versão e teste reproduzível |
+| Criatividade | Método de direção visual ou narrativa | Referência autorizada e comparação |
+| Pesquisa | Ferramenta ou estratégia promissora | Fontes, data, método e limitações |
+| Experiência malsucedida | Falha, interrupção ou abordagem abandonada | Registro sanitizado; separar causa comprovada de hipótese |
+
+<details>
+<summary>📋 Modelo completo de contribuição — copie e preencha</summary>
+
+- Título / domínio / objetivo:
+- Contexto / hardware / orçamento / idioma, se pertinente:
+- Pedido humano e interpretação recebida:
+- Tentativas / erros / alternativas:
+- Correção e resultado observado:
+- Aprendizado generalizável e quando NÃO aplicar:
+- Evidências / fontes / versões / testes não executados:
+- Autoria / licença / autorização de redistribuição:
+- Confirmação de remoção de dados privados:
+
+</details>
+
+## 8. 🔍 Acompanhamento da contribuição
+
+| Estado | Significado |
+|---|---|
+| Recebida | Ainda não validada |
+| Triagem | Relevância e duplicação |
+| Investigação | Origem, direitos, segurança e privacidade |
+| Testes | Reprodução isolada e regressões pertinentes |
+| Aguardando decisão | Relatório com SHA e recomendação ao fundador |
+| Aprovada ou recusada | Decisão de Kanex |
+| Incorporada ou revogada | Registro e eventual reversão |
+
+O conhecimento não entra automaticamente na biblioteca nem modifica pesos de modelos. A IA pode preparar o relato, mas você precisa revisar antes do envio. Nenhuma doação influencia a decisão. Cada skill nova exige aviso de licença e origem, com verificação antes de distribuir. Consulte o [plano de licenciamento múltiplo](docs/LICENCIAMENTO-MULTIPLO.md).
+
+## 9. 💬 Feedback e resultados
+
+Conte qual objetivo alcançou, o que faltou, a versão, ambiente e evidências que deseja compartilhar. Avaliações positivas e negativas são bem-vindas. Não publique dados privados ou vulnerabilidades. [Enviar feedback](https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=problema.yml) · [Apoiar voluntariamente](APOIE.md).
