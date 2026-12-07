@@ -5,18 +5,30 @@
   const REPO_WEB = "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/";
 
   const NAV_ITEMS = [
-    ["index.html", "Início"],
-    ["instalar.html", "Instalar"],
-    ["skills.html", "Skills"],
-    ["agentes.html", "Especialistas"],
-    ["modelos.html", "Modelos IA"],
-    ["pacotes.html", "Pacotes"],
-    ["conhecimento.html", "Conhecimento"],
-    ["documentacao.html", "Docs"],
-    ["seguranca.html", "Segurança"],
-    ["atualizacoes.html", "Status"],
-    ["apoie.html", "Apoie"],
+    ["skills.html", "Biblioteca", ["skills.html", "agentes.html", "modelos.html", "pacotes.html", "ferramentas.html", "conhecimento.html"]],
+    ["instalar.html", "Instalação", ["instalar.html"]],
+    ["documentacao.html", "Documentação", ["documentacao.html"]],
+    ["comunidade.html", "Comunidade", ["comunidade.html"]],
+    ["atualizacoes.html", "Sobre", ["atualizacoes.html", "seguranca.html", "licencas.html", "direcoes.html", "apoie.html"]],
   ];
+
+  const SUBNAV_GROUPS = {
+    biblioteca: [
+      ["skills.html", "Skills"],
+      ["agentes.html", "Especialistas"],
+      ["modelos.html", "Modelos IA"],
+      ["pacotes.html", "Pacotes"],
+      ["ferramentas.html", "Ferramentas externas"],
+      ["conhecimento.html", "Conhecimento"],
+    ],
+    sobre: [
+      ["atualizacoes.html", "Status & Visão"],
+      ["seguranca.html", "Segurança"],
+      ["licencas.html", "Licenças"],
+      ["direcoes.html", "Direções Visuais"],
+      ["apoie.html", "Apoio Voluntário"],
+    ],
+  };
 
   const STOPWORDS = new Set(["de", "da", "do", "em", "no", "na", "um", "uma", "com", "para", "por", "que", "como", "quero", "meu", "minha", "seu", "sua"]);
   const SINONIMOS = {
@@ -105,11 +117,11 @@
       nav.className = "nav";
       nav.id = "main-nav";
       nav.setAttribute("aria-label", "Navegação principal");
-      NAV_ITEMS.forEach(([href, label]) => {
+      NAV_ITEMS.forEach(([href, label, group]) => {
         const a = document.createElement("a");
         a.href = href;
         a.textContent = label;
-        if (page === href || (page === "" && href === "index.html")) a.className = "active";
+        if (group.includes(page)) a.className = "active";
         nav.appendChild(a);
       });
 
@@ -135,6 +147,29 @@
       actions.append(themeBtn, menuBtn);
       wrap.append(brand, nav, actions);
       header.appendChild(wrap);
+
+      const subItems = SUBNAV_GROUPS.biblioteca.some(([h]) => h === page)
+        ? SUBNAV_GROUPS.biblioteca
+        : SUBNAV_GROUPS.sobre.some(([h]) => h === page)
+          ? SUBNAV_GROUPS.sobre
+          : null;
+      if (subItems) {
+        const subBar = document.createElement("nav");
+        subBar.className = "subnav";
+        subBar.setAttribute("aria-label", "Navegação da seção");
+        const subWrap = document.createElement("div");
+        subWrap.className = "container subnav-inner";
+        subItems.forEach(([href, label]) => {
+          const a = document.createElement("a");
+          a.href = href;
+          a.textContent = label;
+          if (page === href) a.className = "active";
+          subWrap.appendChild(a);
+        });
+        subBar.appendChild(subWrap);
+        header.appendChild(subBar);
+      }
+
       headerSlot.replaceWith(header);
     }
 
@@ -158,9 +193,9 @@
       right.className = "badge-row";
       [
         ["direcoes.html", "Direções visuais"],
-        ["ferramentas.html", "Ferramentas"],
+        ["seguranca.html", "Segurança"],
         ["licencas.html", "Licenças"],
-        ["comunidade.html", "Comunidade"],
+        ["apoie.html", "Apoie"],
         ["https://github.com/Kanexxxxx/Kanex-Snowball", "GitHub"],
       ].forEach(([href, label]) => {
         const a = document.createElement("a");
@@ -222,7 +257,38 @@
     });
   }
 
-  /* 3. Animação do Núcleo Snowball (princípios rossark-motion-skill: seeded(i), fora de fase, pausa fora da tela, reduced-motion = estático) */
+  /* 3. Controle respeitoso do vídeo 3D do hero (reduced-motion + economia fora de tela) */
+  function initHeroVideo() {
+    const video = document.getElementById("hero-sculpture-video");
+    if (!video) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      video.pause();
+      video.removeAttribute("autoplay");
+      return;
+    }
+    video.muted = true;
+    video.defaultMuted = true;
+    const safePlay = () => {
+      video.muted = true;
+      const p = video.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    };
+    safePlay();
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting && !document.hidden) safePlay();
+        else video.pause();
+      });
+      obs.observe(video);
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) video.pause();
+      else safePlay();
+    });
+  }
+
+  /* 3b. Animação do Núcleo Snowball (princípios rossark-motion-skill: seeded(i), fora de fase, pausa fora da tela, reduced-motion = estático) */
   function initNucleusCanvas() {
     const canvas = document.getElementById("snowball-nucleus");
     if (!canvas || !canvas.getContext) return;
@@ -828,7 +894,7 @@
         cls: "dir-preview dir-a",
         title: "Direção A — Aurora Glacial",
         sub: "Estúdio criativo escuro com vidro especular e movimento calmo",
-        desc: "Alinhada aos cards animados glassmorphic do README. Equilibra impacto autoral no hero com alternância imediata para modo claro.",
+        desc: "Estúdio escuro com contraste editorial e movimento calmo. Equilibra impacto autoral no hero com alternância imediata para modo claro.",
         bg: "#071424", ring: "rgba(56,189,248,0.22)", link: "rgba(165,243,252,0.18)", core: "#38bdf8", p1: "#a5f3fc", p2: "#34d399",
       },
       blueprint: {
@@ -951,6 +1017,7 @@
 
   mountShell();
   bindInteractiveChrome();
+  initHeroVideo();
   initNucleusCanvas();
   initDirectionsDemo();
   initSkillsPage();

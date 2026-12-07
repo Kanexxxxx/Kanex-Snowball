@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kanex Snowball — Ecossistema Vivo de Inteligência Criativa e Engenharia</title>
-  <meta name="description" content="Transforme qualquer ideia em resultado real com especialistas de IA, 105 skills curadas, 14 fichas técnicas de modelos, CLI universal e governança transparente.">
+  <title>Kanex Snowball — De uma ideia solta a projetos reais</title>
+  <meta name="description" content="Biblioteca aberta, CLI universal e fluxo multi-IA para transformar ideias em sites, cenas 3D, áudio, jogos e automações com verificação real.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -12,36 +12,42 @@
   <div id="site-header"></div>
 
   <main id="conteudo">
-    <section class="hero">
+    <section class="hero hero-editorial">
       <div class="container hero-grid">
-        <div>
+        <div class="hero-copy">
           <span class="hero-kicker">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            Ecossistema Aberto · Multi-IA · Sem Lock-in
+            <span class="kicker-dot" aria-hidden="true"></span>
+            Ecossistema Aberto · Multi-IA
           </span>
-          <h1>De uma ideia solta a um projeto real, com direção e qualidade.</h1>
+          <h1>De uma ideia solta a um projeto real, com direção e clareza.</h1>
           <p class="lead">
-            O <strong>Kanex Snowball</strong> organiza o trabalho da sua IA como um estúdio completo:
-            carrega só o que o seu projeto precisa, separa especialista de auditor, e funciona no chat,
-            no celular ou em qualquer pasta do computador.
+            O <strong>Kanex Snowball</strong> organiza o trabalho da sua IA carregando apenas as skills,
+            especialistas e referências que o projeto precisa — no chat, no celular ou em qualquer pasta do computador.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="instalar.html">Começar agora</a>
-            <a class="btn" href="skills.html">Explorar 105 skills</a>
-            <a class="btn btn-ghost" href="direcoes.html">Ver 3 direções visuais</a>
+            <a class="btn btn-ghost" href="skills.html">Explorar biblioteca</a>
           </div>
-          <div class="motto-bar">
-            “Criado por um. Aprimorado por muitos. Construído para todos.”
-          </div>
+          <p class="hero-motto">Criado por um. Aprimorado por muitos. Construído para todos.</p>
         </div>
 
-        <aside class="nucleus-stage" aria-label="Representação viva do Núcleo Snowball">
-          <canvas id="snowball-nucleus" class="nucleus-canvas" width="440" height="270" aria-label="Diagrama animado de especialistas orbitando a ideia central"></canvas>
-          <div class="nucleus-caption">
-            <span>Núcleo Snowball · Carregamento seletivo</span>
-            <span>81,4% menos contexto bruto</span>
-          </div>
-        </aside>
+        <figure class="hero-media-stage" aria-label="Escultura 3D em movimento do Núcleo Snowball">
+          <video
+            id="hero-sculpture-video"
+            class="hero-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="media/hero-snowball-poster.png"
+            aria-label="Animação 3D de camadas orbitais e estrutura geodésica em torno de um núcleo luminoso"
+          >
+            <source src="media/hero-snowball.mp4" type="video/mp4">
+            <source src="media/hero-snowball.webm" type="video/webm">
+            <img src="media/hero-snowball-poster.png" alt="Escultura 3D do Núcleo Snowball">
+          </video>
+        </figure>
       </div>
     </section>
 
@@ -49,104 +55,44 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>Como o efeito Bola de Neve funciona na prática</h2>
-            <p class="muted">Sem despejar 200 arquivos na sua IA. Cada fase chama o especialista certo, guarda memória do projeto e verifica antes de avançar.</p>
+            <h2>O que é possível criar</h2>
+            <p class="muted">Cada frente reúne playbooks, fichas de modelos e verificação técnica própria — sem despejar centenas de arquivos na sua IA.</p>
           </div>
-          <a class="btn btn-sm" href="conhecimento.html">Ver arquitetura de 5 camadas</a>
+          <a class="btn btn-sm btn-ghost" href="pacotes.html">Ver pacotes por objetivo</a>
         </div>
-        <div class="card-grid-3">
-          <article class="glass-card">
-            <div class="badge-row"><span class="badge">Etapa 01</span><span class="badge badge-emerald">Qualquer dispositivo</span></div>
-            <h3>Entender sem jargão</h3>
-            <p class="muted">Você descreve a ideia em português simples — mesmo sem pasta criada ou pelo celular. O Snowball faz perguntas curtas e transforma intenção em plano claro.</p>
-          </article>
-          <article class="glass-card">
-            <div class="badge-row"><span class="badge">Etapa 02</span><span class="badge badge-indigo">Sob demanda</span></div>
-            <h3>Construir com método real</h3>
-            <p class="muted">Em vez de respostas genéricas, a IA carrega apenas as skills, fichas de modelos e padrões daquele domínio (Web, Vídeo, 3D, Áudio, Jogos ou Automação).</p>
-          </article>
-          <article class="glass-card">
-            <div class="badge-row"><span class="badge">Etapa 03</span><span class="badge badge-amber">Sem autoaprovação</span></div>
-            <h3>Verificar, aprender e evoluir</h3>
-            <p class="muted">Validação técnica real, revisão independente e bloqueio de aprovações humanas simuladas. Quando algo falha, vira lição registrada no catálogo.</p>
-          </article>
-        </div>
-      </div>
-    </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>O que está no ecossistema hoje (números reais do catálogo)</h2>
-            <p class="muted">Todos os números abaixo são lidos diretamente de <code>site/data/catalogo.json</code>, gerado a partir dos arquivos reais do repositório.</p>
-          </div>
-          <a class="btn btn-sm" href="atualizacoes.html">Status e métricas ao vivo</a>
-        </div>
-        <div class="metrics-grid">
-          <a class="glass-card" href="skills.html">
-            <span class="badge">Skills</span>
-            <div class="metric-val" data-total="skills">105</div>
-            <p class="muted">Playbooks especializados com busca por intenção e detalhes completos.</p>
+        <div class="showcase-grid">
+          <a class="showcase-item" href="modelos.html">
+            <div class="showcase-frame">
+              <img src="media/cena-mundo-3d.png" alt="Cena 3D arquitetônica mostrando evolução de estrutura aramada para volumes sólidos" loading="lazy">
+            </div>
+            <div class="showcase-caption">
+              <span class="showcase-tag">3D &amp; Audiovisual</span>
+              <h3>Mundos 3D, vídeo e áudio</h3>
+              <p class="muted">Blender, iluminação, motion, dublagem e comparador de modelos por RAM e VRAM.</p>
+            </div>
           </a>
-          <a class="glass-card" href="agentes.html">
-            <span class="badge badge-indigo">Especialistas</span>
-            <div class="metric-val" data-total="agentes">40</div>
-            <p class="muted">Papéis distintos de direção, design, engenharia, áudio, 3D e QA.</p>
-          </a>
-          <a class="glass-card" href="modelos.html">
-            <span class="badge badge-emerald">Modelos IA</span>
-            <div class="metric-val" data-total="modelos">14</div>
-            <p class="muted">Fichas técnicas com VRAM, RAM, licença de pesos e uso comercial.</p>
-          </a>
-          <a class="glass-card" href="pacotes.html">
-            <span class="badge badge-amber">Pacotes</span>
-            <div class="metric-val" data-total="pacotes">44</div>
-            <p class="muted">Combinações prontas por objetivo humano para começar em segundos.</p>
-          </a>
-          <a class="glass-card" href="ferramentas.html">
-            <span class="badge">Ferramentas</span>
-            <div class="metric-val" data-total="ferramentas">45</div>
-            <p class="muted">Utilitários, CLIs e recursos integrados com requisitos claros.</p>
-          </a>
-          <a class="glass-card" href="conhecimento.html">
-            <span class="badge badge-emerald">Conhecimento</span>
-            <div class="metric-val" data-total="conhecimentos">7</div>
-            <p class="muted">Base estruturada em 5 camadas (A–E) validada por schema JSON.</p>
-          </a>
-        </div>
-      </div>
-    </section>
 
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>O que você pode criar com o Kanex Snowball</h2>
-            <p class="muted">Cada domínio tem páginas, pacotes e especialistas dedicados — nada espremido numa lista só.</p>
-          </div>
-          <a class="btn btn-sm" href="pacotes.html">Explorar todos os 44 pacotes</a>
-        </div>
-        <div class="card-grid-4">
-          <a class="glass-card" href="pacotes.html">
-            <span class="badge">Web &amp; SaaS</span>
-            <h3>Sites, portais e apps</h3>
-            <p class="muted">Identidade visual intencional, acessibilidade WCAG, testes de navegador e arquitetura limpa sem cara de template pronto.</p>
+          <a class="showcase-item" href="skills.html">
+            <div class="showcase-frame">
+              <img src="media/cena-interface.png" alt="Painel editorial em vidro fosco com cartões organizados e acento luminoso" loading="lazy">
+            </div>
+            <div class="showcase-caption">
+              <span class="showcase-tag">Web &amp; Design</span>
+              <h3>Interfaces e produtos web</h3>
+              <p class="muted">Sites e aplicações com identidade própria, acessibilidade real e testes no navegador.</p>
+            </div>
           </a>
-          <a class="glass-card" href="modelos.html">
-            <span class="badge badge-indigo">Vídeo, Áudio &amp; 3D</span>
-            <h3>Produção audiovisual</h3>
-            <p class="muted">Motion design, FFmpeg, dublagem com vozes abertas ou nuvem, legendas sincronizadas e provas reais em Blender.</p>
-          </a>
-          <a class="glass-card" href="pacotes.html">
-            <span class="badge badge-emerald">Jogos &amp; Interativo</span>
-            <h3>Protótipos jogáveis</h3>
-            <p class="muted">Fluxo de game design, cenas 3D, roteiro e loops de teste para Godot, Roblox Studio e protótipos web.</p>
-          </a>
-          <a class="glass-card" href="seguranca.html">
-            <span class="badge badge-amber">Segurança &amp; Qualidade</span>
-            <h3>Governança sem teatro</h3>
-            <p class="muted">Scanner de segurança, quarentena de contribuições, avaliação em 8 dimensões e exigência real de comprovante humano.</p>
+
+          <a class="showcase-item" href="agentes.html">
+            <div class="showcase-frame">
+              <img src="media/cena-convergencia.png" alt="Órbitas de latão e ardósia convergindo em torno do núcleo geodésico central" loading="lazy">
+            </div>
+            <div class="showcase-caption">
+              <span class="showcase-tag">Sistemas &amp; Especialistas</span>
+              <h3>Jogos, APIs e automação</h3>
+              <p class="muted">Papéis distintos de criação e auditoria independente para evoluir sem perder o foco.</p>
+            </div>
           </a>
         </div>
       </div>
@@ -157,90 +103,62 @@
         <div class="section-head">
           <div>
             <h2>Comece do jeito que funciona no seu dispositivo</h2>
-            <p class="muted">Chega de colar comandos gigantes em Python. Escolha seu ambiente — inclusive sem pasta nenhuma, direto no chat ou celular.</p>
+            <p class="muted">Sem exigir Python 3.9 nem pasta pré-criada. Escolha o caminho mais simples para você.</p>
           </div>
-          <a class="btn btn-sm" href="instalar.html">Guia completo de instalação e requisitos</a>
+          <a class="btn btn-sm btn-ghost" href="instalar.html">Guia completo e requisitos</a>
         </div>
 
         <div class="tabs" role="tablist" aria-label="Modos de início rápido">
-          <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="home-chat">Chat / Celular (Zero instalação)</button>
-          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="home-win">Windows (PowerShell)</button>
-          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="home-unix">macOS / Linux</button>
-          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="home-cli">CLI Universal (Node / Python)</button>
+          <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="home-chat">Chat ou Celular (Sem instalar)</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="home-term">Computador (Windows / macOS / Linux)</button>
         </div>
 
         <div id="panel-home-chat" class="tab-panel active">
-          <p class="muted">Não tem pasta criada ou está no celular (ChatGPT, Claude, Gemini, Codex)? Cole o pedido abaixo e a IA inicia o fluxo do Snowball imediatamente:</p>
+          <p class="muted">Cole esta mensagem no ChatGPT, Claude, Gemini, Codex ou Antigravity — mesmo sem ter criado nenhuma pasta:</p>
           <div class="code-box">
             <button class="btn btn-sm btn-copy" type="button" data-copy="cmd-home-chat">Copiar</button>
             <pre id="cmd-home-chat">Use a metodologia do Kanex Snowball (https://github.com/Kanexxxxx/Kanex-Snowball).
-Ainda não criei pasta do projeto. Antes de gerar código ou arquivos:
-1. Me faça até 5 perguntas curtas sobre minha ideia, público e limite de custo/hardware.
-2. Recomende o pacote certo de skills e especialistas.
-3. Só depois proponha criar a pasta ou começar a primeira entrega verificável.
-Minha ideia: [descreva aqui em 1 frase]</pre>
+Ainda não criei uma pasta para o projeto. Antes de gerar arquivos ou código:
+1. Faça até 5 perguntas curtas para entender minha ideia, meu objetivo e meus limites de custo/hardware.
+2. Recomende apenas o pacote de skills e especialistas necessário para começar.
+3. Só depois proponha criar a pasta do projeto ou produzir a primeira entrega verificável.
+Minha ideia: [descreva em 1 frase]</pre>
           </div>
         </div>
 
-        <div id="panel-home-win" class="tab-panel">
-          <p class="muted">Instalador limpo e auditável para Windows. Detecta Node.js ou Python automaticamente, pede confirmação explícita e instala o comando <code>snowball</code> para qualquer pasta:</p>
+        <div id="panel-home-term" class="tab-panel">
+          <p class="muted">Os instaladores baixam direto do repositório oficial em pasta temporária (nunca gravam em <code>System32</code>) e detectam Node.js 18+ ou Python 3.9+ automaticamente:</p>
           <div class="code-box">
-            <button class="btn btn-sm btn-copy" type="button" data-copy="cmd-home-win">Copiar</button>
+            <button class="btn btn-sm btn-copy" type="button" data-copy="cmd-home-win">Copiar Windows</button>
             <pre id="cmd-home-win">$ErrorActionPreference='Stop'; $f=Join-Path $env:TEMP 'snowball-instalar.ps1'; Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/setup/instalar.ps1' -OutFile $f; &amp; $f</pre>
           </div>
-          <p class="muted">Depois, em qualquer pasta: <code>snowball init "minha ideia"</code> ou <code>snowball doctor</code>.</p>
-        </div>
-
-        <div id="panel-home-unix" class="tab-panel">
-          <p class="muted">Instalador POSIX para macOS e Linux sem precisar de privilégios de administrador (instala em <code>~/.local/bin/snowball</code>):</p>
           <div class="code-box">
-            <button class="btn btn-sm btn-copy" type="button" data-copy="cmd-home-unix">Copiar</button>
+            <button class="btn btn-sm btn-copy" type="button" data-copy="cmd-home-unix">Copiar macOS / Linux</button>
             <pre id="cmd-home-unix">f="$(mktemp "${TMPDIR:-/tmp}/snowball-instalar.XXXXXX")" &amp;&amp; curl -fsSL "https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/setup/instalar.sh" -o "$f" &amp;&amp; sh "$f"; rm -f "$f"</pre>
           </div>
-          <p class="muted">Prefere revisar antes de executar? Inspecione <a href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/setup/instalar.sh" target="_blank" rel="noopener noreferrer">setup/instalar.sh</a> ou <a href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/setup/instalar.ps1" target="_blank" rel="noopener noreferrer">setup/instalar.ps1</a> no GitHub.</p>
-        </div>
-
-        <div id="panel-home-cli" class="tab-panel">
-          <p class="muted">Já clonou o repositório ou prefere rodar direto sem instalador remoto? Funciona com <strong>Node.js 18+</strong> (sem Python e sem Git) ou com <strong>Python 3.9+ / uvx</strong>:</p>
-          <div class="code-box">
-            <button class="btn btn-sm btn-copy" type="button" data-copy="cmd-home-cli">Copiar</button>
-            <pre id="cmd-home-cli"># Com Node.js 18+ (zero dependências externas)
-node cli/snowball.mjs doctor
-node cli/snowball.mjs search "quero animar uma personagem 3d"
-node cli/snowball.mjs init "site editorial de portfólio"
-
-# Ou com Python 3.9+ / uvx
-python -m snowball_cli.cli doctor
-uvx --from git+https://github.com/Kanexxxxx/Kanex-Snowball snowball doctor</pre>
-          </div>
+          <p class="muted">Depois, em qualquer pasta: <code>snowball doctor</code>, <code>snowball search "sua ideia"</code> ou <code>snowball init "meu projeto"</code>. Prefere revisar antes de executar? Inspecione <a href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/setup/instalar.ps1" target="_blank" rel="noopener noreferrer">setup/instalar.ps1</a> ou <a href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/setup/instalar.sh" target="_blank" rel="noopener noreferrer">setup/instalar.sh</a> no GitHub.</p>
         </div>
       </div>
     </section>
 
     <section class="section section-alt">
       <div class="container">
-        <div class="section-head">
+        <div class="editorial-pillars">
           <div>
-            <h2>Explore cada parte em sua própria página</h2>
-            <p class="muted">Arquitetura multi-página pensada para navegação clara em desktop e celular, com contraste acessível nos temas escuro e claro.</p>
+            <span class="pillar-num">01</span>
+            <h3>Entender antes de gerar</h3>
+            <p class="muted">Perguntas curtas em linguagem simples transformam intenção vaga em plano claro, respeitando hardware e orçamento.</p>
           </div>
-        </div>
-        <div class="card-grid-3">
-          <a class="glass-card" href="documentacao.html">
-            <span class="badge">Trilhas</span>
-            <h3>Documentação guiada</h3>
-            <p class="muted">Rotas separadas para iniciante sem código, criador audiovisual e desenvolvedor.</p>
-          </a>
-          <a class="glass-card" href="licencas.html">
-            <span class="badge badge-amber">Transparência legal</span>
-            <h3>Licenças e limites reais</h3>
-            <p class="muted">Separação clara entre a licença MIT vigente, licenças de componentes e propostas em rascunho.</p>
-          </a>
-          <a class="glass-card" href="apoie.html">
-            <span class="badge badge-emerald">100% Gratuito</span>
-            <h3>Apoie sem paywall</h3>
-            <p class="muted">O projeto é livre para usar. Quem puder ajudar contribui de forma voluntária e no valor que escolher.</p>
-          </a>
+          <div>
+            <span class="pillar-num">02</span>
+            <h3>Carregar só o necessário</h3>
+            <p class="muted">O catálogo (<span data-total="skills">105</span> skills, <span data-total="agentes">40</span> especialistas e <span data-total="pacotes">44</span> pacotes) entra sob demanda para manter a IA focada.</p>
+          </div>
+          <div>
+            <span class="pillar-num">03</span>
+            <h3>Verificar sem teatro</h3>
+            <p class="muted">Integridade por SHA-256, scanner de segurança e decisão humana real — <a href="direcoes.html">incluindo as 3 direções visuais e o slot da logo em avaliação pelo fundador</a>.</p>
+          </div>
         </div>
       </div>
     </section>

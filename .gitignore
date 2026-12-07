@@ -2,6 +2,7 @@
 *.key
 *.pem
 *.mp4
+!site/media/*.mp4
 *.wav
 *.blend*
 *.glb
