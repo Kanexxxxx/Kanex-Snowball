@@ -1,0 +1,52 @@
+name: "Compartilhar conhecimento"
+description: "Contribua voluntariamente com uma descoberta, experiência ou técnica reutilizável."
+title: "[Conhecimento] "
+body:
+  - type: markdown
+    attributes:
+      value: "Este formulário é público. Não envie credenciais, dados pessoais, conversas privadas ou vulnerabilidades. Para segurança, consulte SECURITY.md."
+  - type: input
+    id: objetivo
+    attributes:
+      label: "Qual problema você enfrentou?"
+    validations:
+      required: true
+  - type: textarea
+    id: contexto
+    attributes:
+      label: "Contexto, intenção e tentativas"
+      description: "Explique o que queria alcançar, o que tentou e o ambiente relevante."
+    validations:
+      required: true
+  - type: textarea
+    id: aprendizado
+    attributes:
+      label: "Resultado e aprendizado reutilizável"
+      description: "O que funcionou ou falhou? Como outras pessoas poderiam aplicar?"
+    validations:
+      required: true
+  - type: textarea
+    id: evidencias
+    attributes:
+      label: "Evidências, fontes e limitações"
+      description: "Diferencie observações, hipóteses e testes reais. Use material autorizado."
+    validations:
+      required: true
+  - type: textarea
+    id: origem
+    attributes:
+      label: "Autoria, origem e licença"
+      description: "Indique material próprio ou de terceiros e os direitos aplicáveis."
+    validations:
+      required: true
+  - type: checkboxes
+    id: consentimento
+    attributes:
+      label: "Confirmações"
+      options:
+        - label: "Revisei o conteúdo público e removi dados privados e credenciais."
+          required: true
+        - label: "Tenho direito de compartilhar o conteúdo e identifiquei as fontes e licenças."
+          required: true
+        - label: "Entendo que a contribuição é voluntária e a decisão oficial pertence ao fundador."
+          required: true
