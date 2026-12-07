@@ -1,0 +1,4 @@
+licenca-por-insumo
+auditoria-de-fontes
+registro-de-aprendizado
+verification-before-completion

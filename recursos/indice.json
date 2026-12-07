@@ -2073,5 +2073,37 @@
     "fonte": "recursos/agentes/curador-de-conhecimento-coletivo.md",
     "licenca": "MIT",
     "compatibilidade": "Arquivos adaptáveis por ambiente. Revisão manual também disponível."
+  },
+  {
+    "nome": "auditor-de-dependencias",
+    "categoria": "agente por pacote",
+    "uso": "Inspecionar procedência, licença, manutenção, segurança e custo de ferramentas, pacotes, plugins e modelos externos antes de recomendar instalação.",
+    "fonte": "recursos/agentes/auditor-de-dependencias.md",
+    "validacao": "Especialista distribuído na biblioteca oficial.",
+    "nivel_maturidade": 2
+  },
+  {
+    "nome": "gestor-de-orcamento",
+    "categoria": "agente por pacote",
+    "uso": "Estimar custos iniciais e recorrentes, proteger teto financeiro e propor alternativas acessíveis ou gratuitas com transparência de limitações.",
+    "fonte": "recursos/agentes/gestor-de-orcamento.md",
+    "validacao": "Especialista distribuído na biblioteca oficial.",
+    "nivel_maturidade": 2
+  },
+  {
+    "nome": "psicologia-do-publico",
+    "categoria": "agente por pacote",
+    "uso": "Analisar motivações, percepção, clareza de comunicação e expectativas do público de forma ética e fundamentada, sem manipulação nem diagnósticos clínicos.",
+    "fonte": "recursos/agentes/psicologia-do-publico.md",
+    "validacao": "Especialista distribuído na biblioteca oficial.",
+    "nivel_maturidade": 2
+  },
+  {
+    "nome": "recuperador-de-projetos",
+    "categoria": "agente por pacote",
+    "uso": "Diagnosticar projetos interrompidos, falhas de execução ou perda de contexto e montar um plano seguro de retomada sem reiniciar do zero.",
+    "fonte": "recursos/agentes/recuperador-de-projetos.md",
+    "validacao": "Especialista distribuído na biblioteca oficial.",
+    "nivel_maturidade": 2
   }
 ]

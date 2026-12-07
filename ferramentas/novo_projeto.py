@@ -40,7 +40,7 @@ def criar(destino, pacote=None, tipo="canal", motor="indefinido", ambiente="clau
         projeto = Path(temp) / "projeto"
         projeto.mkdir()
         for nome in ("AGENTE.md", "AGENTS.md", "ATIVAR.md", "LICENSE", "GOVERNANCE.md", ".gitignore", "core",
-                     "setup/biblioteca.py",
+                     "setup/biblioteca.py", "setup/__init__.py", "knowledge/indice.json",
                      "setup/verificar-ambiente.ps1", "setup/preparar-dependencias.py", "ferramentas/ambiente.py",
                      "ferramentas/ativacao.py", "ferramentas/rodar_local.py"):
             copiar(nome, projeto)

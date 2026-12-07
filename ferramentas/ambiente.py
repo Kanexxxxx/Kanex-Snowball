@@ -1,4 +1,6 @@
 """Inventário local do criador, sem rede ou identificadores pessoais."""
+from __future__ import annotations
+from typing import Any
 import json
 import os
 import platform
@@ -67,11 +69,70 @@ def detectar(pasta="."):
             "ram_GiB": round(ram / 2**30, 1) if ram else None, "gpu": gpu or "indeterminada",
             "ram_disponivel_GiB":round(disponivel/2**30,1) if disponivel is not None else None,
             "gpus_nvidia":amostras,
+            "vram_total_GiB": max((gpu["vram_mib"] or 0 for gpu in amostras), default=0) / 1024 or None,
             "disco_livre_GiB": round(shutil.disk_usage(pasta).free / 2**30, 1),
             "blender": {"detectado":bool(blender), "executavel":blender,
                         "versao":versao_blender[0] if versao_blender else None},
             "python": sys.version.split()[0], "comandos": {n: bool(shutil.which(n)) for n in
             ("claude", "codex", "agy", "gemini", "ffmpeg", "ffprobe", "git", "node", "blender", "obsidian", "uv")}}
+
+def recomendar_estrategia(
+    diagnostico: dict[str, Any],
+    orcamento_mensal_brl: float = 0.0,
+    meta_gpu_pct: int = 100,
+    uso_simultaneo: bool = False,
+) -> dict[str, Any]:
+    """Calcula perfil de execução honesto com base em RAM, VRAM, orçamento e coexistência."""
+    ram = float(diagnostico.get("ram_GiB") or 0.0)
+    vram = float(diagnostico.get("vram_total_GiB") or 0.0)
+    meta_pct = max(20, min(100, int(meta_gpu_pct)))
+    if uso_simultaneo and meta_pct > 60:
+        meta_pct = 60
+    vram_efetiva = round(vram * (meta_pct / 100.0), 2) if vram > 0 else 0.0
+
+    if vram >= 12.0 and ram >= 23.0:
+        perfil = "producao-local-potente"
+        lotes = "concorrência moderada (1-2 tarefas pesadas ou fila em lote)"
+        quantizacao = "FP16 / Q6_K-Q8_0 quando suportado"
+    elif vram >= 6.0 and ram >= 14.5:
+        perfil = "orcamento-zero-gpu-intermediaria" if orcamento_mensal_brl == 0 else "hibrido-gpu-intermediaria"
+        lotes = "fila sequencial (1 tarefa pesada por vez) com pausa/retomada"
+        quantizacao = "Q4_K_M / FP8 ou resolução reduzida em prévias"
+    else:
+        perfil = "orcamento-zero-pc-fraco" if orcamento_mensal_brl == 0 else "nuvem-ou-apis-controladas"
+        lotes = "somente tarefas leves em CPU, gravação própria ou processamento em nuvem com teto"
+        quantizacao = "modelos leves em CPU (<= 3B-4B Q4) ou ferramentas tradicionais sem IA"
+
+    medidas = [
+        f"Estratégia de fila: {lotes}.",
+        f"Quantização/precisão sugerida: {quantizacao}.",
+    ]
+    if uso_simultaneo:
+        medidas.append(
+            "Uso simultâneo ativo (jogos/trabalho): reduzir prioridade de processo (BelowNormal/nice), "
+            "executar apenas 1 job em fila e pausar renders pesados durante atividades interativas."
+        )
+    if orcamento_mensal_brl == 0:
+        medidas.append("Orçamento zero: priorizar ferramentas gratuitas locais, voz própria e serviços com cota gratuita documentada.")
+    else:
+        medidas.append(f"Orçamento informado (R$ {orcamento_mensal_brl:.2f}/mês): exigir confirmação antes de qualquer chamada paga.")
+
+    return {
+        "perfil": perfil,
+        "ram_GiB": ram,
+        "vram_total_GiB": vram,
+        "meta_gpu_pct": meta_pct,
+        "vram_referencia_GiB": vram_efetiva,
+        "orcamento_mensal_brl": float(orcamento_mensal_brl),
+        "uso_simultaneo": bool(uso_simultaneo),
+        "medidas": medidas,
+        "aviso_honesto": (
+            "Meta de utilização de GPU é orientação de planejamento (fila, lote, resolução e prioridade de processo), "
+            "não um limitador rígido garantido por hardware ou driver."
+        ),
+    }
+
+
 
 if __name__ == "__main__":
     print(json.dumps(detectar(), indent=2, ensure_ascii=False))

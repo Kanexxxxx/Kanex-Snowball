@@ -1,0 +1,30 @@
+name: Relato voluntário
+description: Conte como foi usar o Snowball em um projeto
+title: "[Experiência] "
+body:
+  - type: textarea
+    id: projeto
+    attributes:
+      label: Projeto e objetivo
+      description: Descreva a entrega que queria realizar sem identificar terceiros.
+    validations:
+      required: true
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Ambiente
+      description: Se relevante, informe IA, revisão do kit, sistema operacional e hardware.
+  - type: textarea
+    id: resultado
+    attributes:
+      label: Resultado
+      description: Inclua tempo aproximado, dificuldades, acertos e melhorias. Diga se recomendaria o fluxo.
+    validations:
+      required: true
+  - type: checkboxes
+    id: autorizacao
+    attributes:
+      label: Publicação do relato
+      options:
+        - label: Revisei o texto para remover dados privados e autorizo sua publicação nesta issue pública.
+          required: true

@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kanex Snowball — Conhecimento sem fronteiras</title>
+  <meta name="description" content="Ecossistema gratuito de conhecimento coletivo, especialistas, skills e ferramentas para transformar ideias em projetos reais.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#inicio" aria-label="Kanex Snowball início">
+        <span class="brand-mark" aria-hidden="true">❄</span>
+        <span><strong>KANEX</strong> SNOWBALL</span>
+      </a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#instalar">Instalar</a>
+        <a href="#biblioteca">Biblioteca</a>
+        <a href="#guias">Guias</a>
+        <a href="#seguranca">Segurança &amp; Licenças</a>
+        <a href="#status">Status</a>
+        <a href="#apoie">Apoie</a>
+      </nav>
+      <button id="theme-toggle" class="btn btn-ghost" type="button" aria-label="Alternar tema claro ou escuro">
+        Tema claro
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <section id="inicio" class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">ECOSSISTEMA GRATUITO · GOVERNANÇA TRANSPARENTE · MULTI-IA</p>
+        <h1>Da ideia à realidade.<br><span class="accent">Conhecimento que cresce a cada experiência.</span></h1>
+        <p class="lead">
+          O <strong>Kanex Snowball</strong> não é um modelo de IA fechado nem uma lista solta de prompts.
+          É uma infraestrutura aberta de métodos, especialistas, skills curadas, adaptadores multi-IA e validações reais
+          para ajudar qualquer pessoa — iniciante ou experiente — a tirar projetos do papel com segurança.
+        </p>
+        <blockquote class="motto">
+          “Criado por um. Aprimorado por muitos. Construído para todos.”
+        </blockquote>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#instalar">Começar em 2 minutos</a>
+          <a class="btn btn-secondary" href="#biblioteca">Explorar biblioteca</a>
+          <a class="btn btn-ghost" href="https://github.com/Kanexxxxx/Kanex-Snowball" target="_blank" rel="noopener noreferrer">Ver no GitHub</a>
+        </div>
+
+        <div class="steps-grid" aria-label="Fluxo de trabalho">
+          <article class="step-card">
+            <span class="step-num">01 · Entender</span>
+            <h2>Ideia antes da ferramenta</h2>
+            <p>Diagnóstico humano e de hardware real (inclusive orçamento R$ 0 e PC simples) sem interrogatórios nem moldes genéricos.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">02 · Construir</span>
+            <h2>Prova pequena primeiro</h2>
+            <p>Seleção seletiva de skills, especialistas e modelos para Claude Code, Antigravity, Codex, Gemini ou chat sem terminal.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">03 · Evoluir</span>
+            <h2>Revisão e bola de neve</h2>
+            <p>QA técnico, revisão especializada, aprovação humana explícita e compartilhamento voluntário de aprendizados sanitizados.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="instalar" class="section">
+      <div class="container">
+        <h2>Instalação e primeiro contato</h2>
+        <p class="section-sub">Escolha seu ambiente. Nenhuma pasta existente é sobrescrita e nenhum serviço pago é cobrado automaticamente.</p>
+
+        <div class="tabs" role="tablist" aria-label="Modos de instalação">
+          <button class="tab active" role="tab" aria-selected="true" data-tab="terminal" type="button">Terminal (Windows / macOS / Linux)</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="chat" type="button">Chat de IA sem terminal</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="simular" type="button">Simular &amp; Reverter</button>
+        </div>
+
+        <div class="tab-panel active" id="panel-terminal" role="tabpanel">
+          <p><strong>Pré-requisitos:</strong> Python 3.9+ e Git no PATH. Cria projeto multi-IA (<code>.claude/</code>, <code>.agents/</code>, <code>AGENTS.md</code>, <code>GEMINI.md</code>) com diagnóstico real:</p>
+          <div class="code-box">
+            <pre><code id="cmd-terminal">python snowball.py MeuProjeto --sem-git</code></pre>
+            <button class="btn btn-copy" type="button" data-copy="cmd-terminal">Copiar</button>
+          </div>
+          <p class="muted">Baixe e inspecione <a href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/setup/snowball.py">snowball.py</a> antes de executar. O terminal pede confirmação e baixa somente o pacote escolhido. Use Python 3.9 ou mais recente.</p>
+        </div>
+
+        <div class="tab-panel" id="panel-chat" role="tabpanel">
+          <p>Cole esta mensagem no ChatGPT, Claude, Gemini, Antigravity ou Codex:</p>
+          <div class="code-box">
+            <pre><code id="cmd-chat">ATIVAR SNOWBALL.
+Leia https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/ATIVAR.md
+e siga o protocolo oficial. Minha ideia é: [explique do seu jeito].
+Referências, se houver: [anexe, descreva ou informe o link].
+Prepare o que for possível e informe evidências e limites reais.</code></pre>
+            <button class="btn btn-copy" type="button" data-copy="cmd-chat">Copiar</button>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panel-simular" role="tabpanel">
+          <p>Sempre visualize o plano antes de instalar novos pacotes e use o recibo SHA-256 para desfazer arquivos intactos:</p>
+          <div class="code-box">
+            <pre><code id="cmd-simular"># Simular instalação sem modificar arquivos
+python biblioteca.py instalar MeuProjeto sites --simular
+
+# Aplicar pacote escolhido (gera recibo em .agente-local/instalacoes/)
+python biblioteca.py instalar MeuProjeto sites
+
+# Reverter instalação usando o recibo impresso
+python biblioteca.py reverter MeuProjeto &lt;id-do-recibo&gt;</code></pre>
+            <button class="btn btn-copy" type="button" data-copy="cmd-simular">Copiar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="biblioteca" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Biblioteca pesquisável</h2>
+            <p class="section-sub">Gerada diretamente dos manifestos reais do repositório (<code>recursos/indice.json</code>, <code>models/catalogo.json</code> e <code>knowledge/indice.json</code>).</p>
+          </div>
+          <div id="catalog-meta" class="meta-pill">Carregando catálogo…</div>
+        </div>
+
+        <div class="search-bar">
+          <label class="sr-only" for="search-input">Pesquisar skills, agentes, modelos ou ferramentas</label>
+          <input id="search-input" type="search" placeholder="Ex.: voz pt-br, legenda sincronizada, site, pagamento pix, jogo godot, segurança…" autocomplete="off">
+          <select id="maturity-filter" aria-label="Filtrar por nível de maturidade">
+            <option value="all">Qualquer maturidade (N0–N4)</option>
+            <option value="2">Integrados ou superior (N2+)</option>
+            <option value="3">Testados / Aprofundados (N3+)</option>
+            <option value="4">Validados (N4)</option>
+          </select>
+        </div>
+
+        <div class="filter-pills" role="group" aria-label="Filtrar por tipo">
+          <button class="pill active" data-type="todos" type="button">Todos</button>
+          <button class="pill" data-type="skill" type="button">Skills</button>
+          <button class="pill" data-type="agente" type="button">Especialistas</button>
+          <button class="pill" data-type="modelo" type="button">Modelos de IA</button>
+          <button class="pill" data-type="ferramenta" type="button">Ferramentas</button>
+          <button class="pill" data-type="conhecimento" type="button">Conhecimento Gen-1</button>
+        </div>
+
+        <p id="results-count" class="muted"></p>
+        <div id="catalog-grid" class="catalog-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="guias" class="section">
+      <div class="container">
+        <h2>Guias e documentação progressiva</h2>
+        <p class="section-sub">Caminhos objetivos para iniciantes, criadores e desenvolvedores.</p>
+        <div class="guides-grid">
+          <a class="guide-card" href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/COMECE-AQUI.md" target="_blank" rel="noopener noreferrer">
+            <h3>Primeiros Passos</h3><p>Instalação, pré-requisitos e como iniciar sem saber programar.</p>
+          </a>
+          <a class="guide-card" href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/docs/COMPATIBILIDADE-IAS.md" target="_blank" rel="noopener noreferrer">
+            <h3>Compatibilidade Multi-IA</h3><p>Claude Code, Antigravity, Codex, Gemini CLI e chats portáteis.</p>
+          </a>
+          <a class="guide-card" href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/docs/GUIA-SITES-E-SISTEMAS.md" target="_blank" rel="noopener noreferrer">
+            <h3>Sites, SaaS e APIs</h3><p>Etapas isoladas, acessibilidade, contratos de API e sandbox de pagamento.</p>
+          </a>
+          <a class="guide-card" href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/docs/25-piloto-audiovisual.md" target="_blank" rel="noopener noreferrer">
+            <h3>Produção Audiovisual &amp; QA</h3><p>Provas curtas, gate em 3 camadas, sincronia de legendas e direitos.</p>
+          </a>
+          <a class="guide-card" href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/docs/GUIA-JOGOS.md" target="_blank" rel="noopener noreferrer">
+            <h3>Jogos (Web, Godot e Roblox)</h3><p>Loop jogável mínimo, controle de escopo e pipeline 3D no Blender.</p>
+          </a>
+          <a class="guide-card" href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/docs/GUIA-NEGOCIOS-E-MARKETING.md" target="_blank" rel="noopener noreferrer">
+            <h3>Negócios &amp; Marketing</h3><p>Pesquisa honesta de público, diferenciação, custos e riscos.</p>
+          </a>
+          <a class="guide-card" href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/docs/GUIA-IA-NUVEM.md" target="_blank" rel="noopener noreferrer">
+            <h3>IA Local vs Nuvem</h3><p>Diagnóstico de VRAM/RAM, uso simultâneo com jogos e tetos de gasto.</p>
+          </a>
+          <a class="guide-card" href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/docs/AUDITORIA-CONCILIACAO.md" target="_blank" rel="noopener noreferrer">
+            <h3>Auditoria e Evidências</h3><p>Conciliação das auditorias, correções implementadas e pendências reais.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="seguranca" class="section section-alt">
+      <div class="container">
+        <h2>Segurança, direitos e licenciamento</h2>
+        <p class="section-sub">Transparência total sobre o que é permitido, o que é proibido e como protegemos o ecossistema.</p>
+
+        <div class="two-col">
+          <article class="panel">
+            <h3>✅ O que você PODE fazer</h3>
+            <ul>
+              <li>Baixar, usar e modificar o Kanex Snowball gratuitamente.</li>
+              <li>Lucrar com <strong>o que você constrói</strong> usando o Snowball: canais monetizados, sites, jogos, aplicativos, SaaS e projetos para clientes.</li>
+              <li>Criar forks gratuitos e compartilhar aprendizados voluntariamente.</li>
+              <li>Usar dentro de empresas ou estudos pessoais respeitando licenças individuais.</li>
+            </ul>
+          </article>
+          <article class="panel panel-warn">
+            <h3>🚫 O que NÃO apoiamos / proposta anti-revenda</h3>
+            <ul>
+              <li>Revender o próprio Kanex Snowball ou cobrar assinatura pelo seu acesso.</li>
+              <li>Trocar o nome do ecossistema e comercializar como produto ou IA própria.</li>
+              <li>Apresentar-se falsamente como fundador ou mantenedor oficial.</li>
+              <li>Usar ferramentas ou agentes para fins maliciosos, fraudes, invasões ou coleta oculta de dados.</li>
+            </ul>
+            <p class="muted"><strong>Nota jurídica honesta:</strong> A licença <a href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a> continua vigente nos componentes atuais. A minuta anti-revenda (<a href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/PROPOSTA-LICENCA.md" target="_blank" rel="noopener noreferrer">PROPOSTA-LICENCA.md</a>) está em revisão jurídica antes de entrar em vigor.</p>
+          </article>
+        </div>
+
+        <div class="security-strip">
+          <p><strong>Encontrou uma vulnerabilidade?</strong> Não exponha publicamente. Use a <a href="https://github.com/Kanexxxxx/Kanex-Snowball/security/advisories/new" target="_blank" rel="noopener noreferrer">comunicação privada de vulnerabilidades</a> (<a href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a>). Toda contribuição externa passa por quarentena, scanner anti-segredos/prompt-injection e decisão exclusiva de <code>@Kanexxxxx</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="status" class="section">
+      <div class="container">
+        <h2>Status real, métricas honestas e comunidade</h2>
+        <p class="section-sub">Nunca fabricamos números de usuários, uptime ou depoimentos. Os indicadores abaixo consultam a API pública do GitHub com fallback transparente.</p>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <span class="metric-label">Estrelas no GitHub</span>
+            <strong id="m-stars">—</strong>
+            <span class="muted">Fonte: GitHub API</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Forks</span>
+            <strong id="m-forks">—</strong>
+            <span class="muted">Fonte: GitHub API</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Issues e PRs abertos</span>
+            <strong id="m-issues">—</strong>
+            <span class="muted">Fonte: GitHub API</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Usuários ativos</span>
+            <strong>Não medido</strong>
+            <span class="muted">Sem telemetria oculta (PRIVACY.md)</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Estado do projeto</span>
+            <strong id="m-status">Em desenvolvimento ativo</strong>
+            <span id="m-updated" class="muted">Aguardando consulta…</span>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-top: 1.5rem;">
+          <article class="panel">
+            <h3>🤝 Contribua sem precisar programar</h3>
+            <p>Aprendeu algo útil ou evitou um erro difícil? Compartilhe voluntariamente para entrar na revisão da bola de neve:</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=conhecimento.yml" target="_blank" rel="noopener noreferrer">Compartilhar conhecimento</a>
+              <a class="btn btn-secondary" href="https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=problema.yml" target="_blank" rel="noopener noreferrer">Relatar problema / sugestão</a>
+            </div>
+          </article>
+          <article class="panel">
+            <h3>💬 Avaliações e resultados reais</h3>
+            <p>Conte o que funcionou, o que falhou e quanto tempo levou. Você escolhe o que compartilhar publicamente.</p>
+            <a href="https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=experiencia.yml">Enviar um relato voluntário</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="apoie" class="section section-alt">
+      <div class="container">
+        <h2>Apoie o desenvolvimento (voluntário)</h2>
+        <p class="section-sub">O acesso ao Kanex Snowball é e continua gratuito. Apoios voluntários ajudam a custear testes de modelos de IA, hardware, APIs e segurança.</p>
+        <table class="rules-table">
+          <thead>
+            <tr><th>Princípio</th><th>Compromisso</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Acesso ao Kanex Snowball</td><td>Sempre gratuito</td></tr>
+            <tr><td>Doações</td><td>100% voluntárias</td></tr>
+            <tr><td>Recursos exclusivos para doadores</td><td>Não</td></tr>
+            <tr><td>Poder administrativo para doadores</td><td>Não (governança exclusiva de @Kanexxxxx)</td></tr>
+            <tr><td>Transparência</td><td>Relatórios agregados quando o recebimento estiver ativo</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top: 1rem;">
+          <a class="btn btn-primary" href="https://github.com/sponsors/Kanexxxxx" target="_blank" rel="noopener noreferrer">Abrir GitHub Sponsors</a>
+          <a class="btn btn-ghost" href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/APOIE.md">Política de apoio</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>KANEX SNOWBALL</strong> · Criado por um. Aprimorado por muitos. Construído para todos.</p>
+      <p class="muted">Mantenedor oficial: <a href="https://github.com/Kanexxxxx" target="_blank" rel="noopener noreferrer">@Kanexxxxx</a> · <a href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/GOVERNANCE.md" target="_blank" rel="noopener noreferrer">Governança</a> · <a href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacidade</a> · <a href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a></p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

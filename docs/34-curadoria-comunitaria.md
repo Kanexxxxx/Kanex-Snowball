@@ -9,4 +9,16 @@ Este procedimento aplica a [governança oficial](../GOVERNANCE.md). **Kanex é o
 
 O pacote `curadoria-comunitaria` separa três responsabilidades. A avaliação confirma consentimento e utilidade. A auditoria examina dados, direitos e comportamento de código. A curadoria reduz a proposta ao aprendizado reproduzível e aponta divergências. Cada parecer deve identificar a proposta avaliada e seu resultado. O fundador recebe os três pareceres e decide se a contribuição passa a integrar uma revisão pública.
 
+`ferramentas/avaliar_contribuicao.py` gera triagem consultiva e digest SHA-256. Para registrar uma decisão, o módulo de quarentena confere um comentário público de Kanex no PR oficial. A linha de decisão segue o formato `snowball aprovar SHA_DO_PR SHA256_DO_CONTEUDO`. O registro de incorporação também confere que o merge foi realizado por Kanex. Mudança de SHA exige nova avaliação. Uma proposta continua fora do carregamento de conhecimento enquanto estiver armazenada na quarentena.
+
+O catálogo oficial fica em `knowledge/indice.json`. Use `python -m core.memoria "termo" --limite 3` para obter poucos resultados do índice revisado. A distribuição é versionada pelo histórico Git.
+
+```text
+python -m security.quarentena receber proposta-revisada.json
+python -m security.quarentena avaliar ID
+python -m security.quarentena situacao ID
+```
+
+O comando de avaliação registra a triagem. O parecer especializado considera o diff, os testes, o contexto e as limitações da proposta. A decisão autenticada e o registro do merge podem ser conferidos com `python -m security.quarentena decidir --help` e `python -m security.quarentena incorporacao --help`.
+
 O catálogo inicial reúne aprendizados de vídeo, animação, voz local, checkout e jogos. [Registros de conhecimento](../knowledge/catalogo.json) · [Como contribuir](../CONTRIBUINDO.md)

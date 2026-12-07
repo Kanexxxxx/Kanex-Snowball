@@ -8,6 +8,7 @@
     "entrevistador-de-gosto",
     "editor-de-originalidade",
     "analista-de-publico",
+    "psicologia-do-publico",
     "analista-de-plataformas",
     "estrategista-faceless",
     "revisor-de-linguagem",
@@ -17,11 +18,13 @@
     "roteirista",
     "produtor",
     "revisor-de-video",
-    "seo-titulos"
+    "seo-titulos",
+    "gestor-de-orcamento"
   ],
   "youtube": [
     "analista-de-plataformas",
-    "estrategista-faceless"
+    "estrategista-faceless",
+    "psicologia-do-publico"
   ],
   "tiktok-reels": [
     "analista-de-plataformas",
@@ -29,10 +32,12 @@
     "revisor-de-continuidade"
   ],
   "social-carrossel": [
-    "especialista-de-posts"
+    "especialista-de-posts",
+    "psicologia-do-publico"
   ],
   "pesquisa-editorial": [
-    "analista-de-publico"
+    "analista-de-publico",
+    "psicologia-do-publico"
   ],
   "originalidade": [
     "entrevistador-de-gosto",
@@ -43,11 +48,15 @@
   "ia-local": [
     "curador-de-modelos",
     "planejador-de-recursos",
-    "pesquisador-de-ferramentas"
+    "pesquisador-de-ferramentas",
+    "auditor-de-dependencias",
+    "gestor-de-orcamento"
   ],
   "ia-na-nuvem": [
     "curador-de-modelos",
-    "pesquisador-de-ferramentas"
+    "pesquisador-de-ferramentas",
+    "gestor-de-orcamento",
+    "auditor-de-dependencias"
   ],
   "qa-completo": [
     "revisor-de-sincronia",
@@ -60,38 +69,69 @@
   ],
   "lotes-e-contexto": [
     "otimizador-de-contexto",
-    "documentador-de-processos"
+    "documentador-de-processos",
+    "recuperador-de-projetos"
   ],
   "sites": [
     "orientador-de-ideias",
-    "arquiteto-de-site"
+    "arquiteto-de-site",
+    "psicologia-do-publico",
+    "auditor-de-dependencias"
   ],
   "apis": [
     "revisor-de-documentos",
     "arquiteto-de-api",
-    "especialista-de-checkout"
+    "especialista-de-checkout",
+    "auditor-de-dependencias"
   ],
   "negocio-crm": [
     "orientador-de-ideias",
-    "estrategista-de-marketing"
+    "estrategista-de-marketing",
+    "gestor-de-orcamento"
   ],
   "marketing": [
     "analista-de-publico",
+    "psicologia-do-publico",
     "especialista-de-posts",
     "estrategista-de-marketing"
   ],
   "automacoes": [
-    "designer-de-automacao"
+    "designer-de-automacao",
+    "auditor-de-dependencias"
   ],
-  "dados-simulacao": [],
+  "dados-simulacao": [
+    "planejador-de-recursos",
+    "revisor-de-documentos"
+  ],
+  "jogos": [
+    "designer-de-jogos",
+    "gestor-de-orcamento"
+  ],
   "jogos-producao": [
-    "designer-de-jogos"
+    "designer-de-jogos",
+    "recuperador-de-projetos"
   ],
   "descoberta": [
     "orientador-de-ideias",
     "entrevistador-de-gosto",
+    "psicologia-do-publico",
+    "gestor-de-orcamento",
     "documentador-de-processos",
-    "pesquisador-de-ferramentas"
+    "pesquisador-de-ferramentas",
+    "recuperador-de-projetos"
+  ],
+  "projeto-geral": [
+    "orientador-de-ideias",
+    "entrevistador-de-gosto",
+    "pesquisador-de-ferramentas",
+    "gestor-de-orcamento",
+    "recuperador-de-projetos"
+  ],
+  "governanca-snowball": [
+    "avaliador-de-contribuicoes",
+    "auditor-de-seguranca-comunitaria",
+    "curador-de-conhecimento-coletivo",
+    "auditor-de-dependencias"
   ],
   "essencial": [
     "roteirista",
@@ -112,7 +152,8 @@
   ],
   "direcao-criativa": [
     "entrevistador-de-gosto",
-    "editor-de-originalidade"
+    "editor-de-originalidade",
+    "psicologia-do-publico"
   ],
   "pos-producao": [
     "especialista-em-edicao",
@@ -121,11 +162,13 @@
   ],
   "modelos-e-plugins": [
     "pesquisador-de-ferramentas",
-    "curador-de-modelos"
+    "curador-de-modelos",
+    "auditor-de-dependencias"
   ],
   "design-e-interface": [
     "arquiteto-de-site",
-    "editor-de-originalidade"
+    "editor-de-originalidade",
+    "psicologia-do-publico"
   ],
   "vue-e-frontend": [
     "arquiteto-de-site"
@@ -139,11 +182,47 @@
   ],
   "pesquisa-infantil": [
     "pesquisador-de-nicho",
-    "editor-de-originalidade"
+    "editor-de-originalidade",
+    "gestor-de-orcamento"
+  ],
+  "infantil-gratis": [
+    "editor-de-originalidade",
+    "gestor-de-orcamento",
+    "revisor-de-video"
+  ],
+  "3d-blender": [
+    "curador-visual",
+    "planejador-de-recursos"
+  ],
+  "blender-modelagem": [
+    "curador-visual",
+    "planejador-de-recursos"
+  ],
+  "audio": [
+    "revisor-de-sincronia",
+    "especialista-em-edicao"
+  ],
+  "motion": [
+    "especialista-em-edicao",
+    "revisor-de-continuidade"
+  ],
+  "notas-e-planejamento": [
+    "documentador-de-processos",
+    "otimizador-de-contexto"
+  ],
+  "shorts-faceless": [
+    "estrategista-faceless",
+    "revisor-de-video"
+  ],
+  "video-ia-gerado": [
+    "curador-de-modelos",
+    "revisor-de-continuidade",
+    "gestor-de-orcamento"
   ],
   "vendas-e-planilhas": [
     "especialista-de-checkout",
-    "estrategista-de-marketing"
+    "estrategista-de-marketing",
+    "gestor-de-orcamento"
   ],
   "documentos-para-entrega": [
     "revisor-de-documentos",

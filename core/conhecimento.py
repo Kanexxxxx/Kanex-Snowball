@@ -46,9 +46,9 @@ def registrar(raiz, nome):
     return ident
 
 
-def preparar_para_revisao(raiz, nome):
+def previa_publica(raiz, nome, exigir_consentimento=False):
     origem=objeto_json(arquivo_do_projeto(raiz,nome))
-    if origem.get("consentimento_para_propor") is not True:
+    if exigir_consentimento and origem.get("consentimento_para_propor") is not True:
         raise ValueError("Autorize explicitamente a preparação de um rascunho para contribuição.")
     if set(origem) != {*CAMPOS_PUBLICOS,"consentimento_para_propor"}:
         raise ValueError("Use os campos públicos do modelo. Dados e evidências privadas ficam no projeto.")
@@ -58,6 +58,11 @@ def preparar_para_revisao(raiz, nome):
         if not isinstance(valor,str) or not valor.strip() or len(valor)>3000 or DADOS_PRIVADOS.search(valor):
             raise ValueError(f"O campo {campo} está vazio ou precisa ser sanitizado.")
         dados[campo]=valor.strip()
+    return dados
+
+
+def preparar_para_revisao(raiz, nome):
+    dados = previa_publica(raiz, nome, exigir_consentimento=True)
     pasta=diario(raiz).parent/"contribuicoes-em-revisao"
     if not pasta.resolve().is_relative_to(raiz):
         raise ValueError("A área de contribuições precisa ficar dentro do projeto.")
@@ -72,10 +77,14 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("proposta",help="JSON voluntário dentro do projeto")
     p.add_argument("--projeto",type=Path,default=Path.cwd())
-    p.add_argument("--preparar-rascunho",action="store_true")
+    modo = p.add_mutually_exclusive_group()
+    modo.add_argument("--preparar-rascunho",action="store_true")
+    modo.add_argument("--previa",action="store_true")
     a=p.parse_args()
     try:
-        if a.preparar_rascunho:
+        if a.previa:
+            print(json.dumps(previa_publica(a.projeto.resolve(), a.proposta), ensure_ascii=True, indent=2))
+        elif a.preparar_rascunho:
             ident=preparar_para_revisao(a.projeto.resolve(),a.proposta)
             print(f"Rascunho em revisão local: {ident}")
         else:

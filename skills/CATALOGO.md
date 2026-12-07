@@ -7,11 +7,11 @@ Cada pacote instala somente a seleção indicada. Consulte [origens](ORIGENS.md)
 | [acao-com-reacao](acao-com-reacao/SKILL.md) | Montar uma sequência com causa, consequência e reação. | pesquisa-infantil, pos-producao |
 | [algorithmic-art](algorithmic-art/SKILL.md) | Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather than copying existing artists' work to avoid copyright violations. | design-e-interface |
 | [animacao-infantil](animacao-infantil/SKILL.md) | Transformar uma história infantil em poses legíveis. | infantil-gratis, pesquisa-infantil |
-| [auditoria-de-fontes](auditoria-de-fontes/SKILL.md) | Verificar uma afirmação com fontes reproduzíveis. | curadoria-comunitaria, dados-simulacao, pesquisa-editorial |
+| [auditoria-de-fontes](auditoria-de-fontes/SKILL.md) | Verificar uma afirmação com fontes reproduzíveis. | curadoria-comunitaria, dados-simulacao, governanca-snowball, pesquisa-editorial |
 | [automacao-de-e-mail](automacao-de-e-mail/SKILL.md) | Preparar fluxo de e-mail com simulação local. | automacoes |
 | [blender-previs-local](blender-previs-local/SKILL.md) | Testar câmera e leitura da ação em Blender. | 3d-blender, infantil-gratis |
 | [briefing-de-projeto](briefing-de-projeto/SKILL.md) | Converter uma ideia de qualquer domínio em uma entrega verificável. | projeto-geral |
-| [briefing-de-site](briefing-de-site/SKILL.md) | Definir a tarefa principal de um site. | sites |
+| [briefing-de-site](briefing-de-site/SKILL.md) | Planejar e validar sites, landing pages, lojas ou SaaS com foco em tarefa real do usuário, mobile, acessibilidade, estados de erro e segurança. | sites |
 | [briefing-do-canal](briefing-do-canal/SKILL.md) | Conduzir a entrevista do primeiro canal. | essencial |
 | [briefing-para-arte-original](briefing-para-arte-original/SKILL.md) | Converter referências em direção visual original. | direcao-criativa |
 | [captions-overlay](captions-overlay/SKILL.md) | Overlay doctrine for captions in HyperFrames videos — the caption MODEL (drop / rail / embed) and the rule that captions are an OVERLAY composited on top of the film, never a reserved bottom band you shift content up to avoid. Load when adding captions/subtitles to a talking-head or launch video, when deciding whether a phrase should be dropped, ride the verbatim rail, or be promoted to a scarce embedded climax, when laying out a composition that will carry captions (do NOT reserve a keep-out band), or when centering a composition on the true frame center under captions. Applies ON TOP of the `/hyperframes` skill's references/captions.md. | motion, shorts-faceless |
@@ -21,7 +21,7 @@ Cada pacote instala somente a seleção indicada. Consulte [origens](ORIGENS.md)
 | [comentarios-para-pauta](comentarios-para-pauta/SKILL.md) | Extrair pautas de comentários com evidência. | pesquisa-editorial, youtube |
 | [contexto-por-entrega](contexto-por-entrega/SKILL.md) | Reduzir contexto mantendo critérios de qualidade. | lotes-e-contexto |
 | [continuidade-de-elenco](continuidade-de-elenco/SKILL.md) | Fixar detalhes visuais entre clipes gerados. | video-ia-gerado |
-| [contrato-de-api](contrato-de-api/SKILL.md) | Especificar API com exemplos e estados de erro. | apis |
+| [contrato-de-api](contrato-de-api/SKILL.md) | Definir e testar contratos de API (rotas, schemas, autenticação, limites, idempotência e erros) antes de acoplar clientes ou integrações. | apis |
 | [cortes-sem-mudar-promessa](cortes-sem-mudar-promessa/SKILL.md) | Recortar vídeo para formato vertical com sentido. | pos-producao |
 | [critica-de-interface](critica-de-interface/SKILL.md) | Detectar sinais de interface genérica. | sites |
 | [critica-de-tipografia](critica-de-tipografia/SKILL.md) | Testar hierarquia e legibilidade em tamanho real. | design-e-interface, direcao-criativa |
@@ -29,11 +29,11 @@ Cada pacote instala somente a seleção indicada. Consulte [origens](ORIGENS.md)
 | [curadoria-de-quadrinhos](curadoria-de-quadrinhos/SKILL.md) | Escolher e preparar quadros para dublagem. | quadrinhos-dublados |
 | [custo-por-episodio](custo-por-episodio/SKILL.md) | Planejar e acompanhar tentativas pagas. | audio, video-ia-gerado |
 | [defuddle](defuddle/SKILL.md) | Extract clean Markdown from HTML pages with Defuddle CLI. | pesquisa-metricas |
-| [diagnostico-de-generico](diagnostico-de-generico/SKILL.md) | Revisar uma entrega rejeitada por parecer genérica. | direcao-criativa |
+| [diagnostico-de-generico](diagnostico-de-generico/SKILL.md) | Detectar sinais de entrega genérica ou com "cara de IA" e substituir clichês por decisões específicas de identidade, público e propósito. | direcao-criativa, projeto-geral |
 | [direcao-com-consequencia](direcao-com-consequencia/SKILL.md) | Substituir enfeites por escolhas de direção. | canal-dark, originalidade |
 | [ensaio-de-interface](ensaio-de-interface/SKILL.md) | Verificar um site com uma tarefa real. | design-e-interface |
 | [ensaio-modelo-local](ensaio-modelo-local/SKILL.md) | Testar um modelo de IA antes de baixar vários. | ia-local, ia-na-nuvem, modelos-e-plugins |
-| [entrevista-de-gosto](entrevista-de-gosto/SKILL.md) | Descobrir preferências por exemplos e feedback. | canal-dark, descoberta, originalidade |
+| [entrevista-de-gosto](entrevista-de-gosto/SKILL.md) | Descobrir preferências por exemplos e feedback. | canal-dark, descoberta, originalidade, projeto-geral |
 | [experimento-de-loja](experimento-de-loja/SKILL.md) | Verificar busca, filtro e intenção de compra. | vendas-e-planilhas |
 | [ficha-de-bichos](ficha-de-bichos/SKILL.md) | Pesquisar fatos para animação de animais. | pesquisa-infantil |
 | [ficha-de-documentacao](ficha-de-documentacao/SKILL.md) | Escrever uma instrução que outra pessoa consegue executar. | curadoria-comunitaria, documentos-para-entrega, testes-e-documentacao-web |
@@ -44,9 +44,9 @@ Cada pacote instala somente a seleção indicada. Consulte [origens](ORIGENS.md)
 | [gpu-em-compartilhamento](gpu-em-compartilhamento/SKILL.md) | Planejar execução local sem bloquear o computador. | ia-local |
 | [hyperframes-cli](hyperframes-cli/SKILL.md) | HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project history; read JSON and recover from failures. | motion |
 | [hyperframes-registry](hyperframes-registry/SKILL.md) | About 450 ready-made HyperFrames blocks and components installed as editable source - transitions, overlays, titles, kinetic type, captions, charts, map overlays, 3D, camera moves. Use it before hand-building any named visual (CRT scanlines, glitch, film grain, a chart); also for hyperframes add and catalog. | motion |
-| [ideia-em-uma-frase](ideia-em-uma-frase/SKILL.md) | Transformar uma ideia vaga em um primeiro teste. | descoberta, negocio-crm, sites |
-| [ideia-faceless](ideia-faceless/SKILL.md) | Escolher um formato sem mostrar o rosto. | canal-dark, youtube |
-| [licenca-por-insumo](licenca-por-insumo/SKILL.md) | Registrar direitos de mídia, voz, fonte e pesos de IA. | canal-dark, ia-local, social-carrossel |
+| [ideia-em-uma-frase](ideia-em-uma-frase/SKILL.md) | Transformar uma ideia inicial (mesmo vaga) em tese verificável de problema, público, diferencial e primeira prova concreta. | descoberta, negocio-crm, projeto-geral, sites |
+| [ideia-faceless](ideia-faceless/SKILL.md) | Estruturar um canal faceless original com diferenciação real, regras de plataforma, viabilidade de produção e teste de piloto antes de escalar. | canal-dark, youtube |
+| [licenca-por-insumo](licenca-por-insumo/SKILL.md) | Registrar direitos de mídia, voz, fonte e pesos de IA. | canal-dark, governanca-snowball, ia-local, social-carrossel |
 | [mapa-de-plugin](mapa-de-plugin/SKILL.md) | Mapear um plugin ou MCP por tarefa e escopo. | modelos-e-plugins |
 | [mapa-de-referencias](mapa-de-referencias/SKILL.md) | Analisar referências sem copiar a identidade. | canal-dark, pesquisa-editorial |
 | [marketing-de-experimento](marketing-de-experimento/SKILL.md) | Testar mensagem e oferta com orçamento explícito. | marketing, negocio-crm, vendas-e-planilhas |
@@ -57,9 +57,9 @@ Cada pacote instala somente a seleção indicada. Consulte [origens](ORIGENS.md)
 | [obsidian-bases](obsidian-bases/SKILL.md) | Create and edit Obsidian Bases (.base files) with views, filters, formulas, and summaries. Use when working with .base files, creating database-like views of notes, or when the user mentions Bases, table views, card views, kanban boards, filters, or formulas in Obsidian. | notas-e-planejamento |
 | [obsidian-cli](obsidian-cli/SKILL.md) | Interact with Obsidian vaults using the Obsidian CLI to read, create, search, and manage notes, tasks, properties, and more. Also supports plugin and theme development with commands to reload plugins, run JavaScript, capture errors, take screenshots, and inspect the DOM. Use when the user asks to interact with their Obsidian vault, manage notes, search vault content, perform vault operations from the command line, or develop and debug Obsidian plugins and themes. | notas-e-planejamento |
 | [obsidian-markdown](obsidian-markdown/SKILL.md) | Create and edit Obsidian Flavored Markdown with wikilinks, embeds, callouts, properties, and other Obsidian-specific syntax. Use when working with .md files in Obsidian, or when the user mentions wikilinks, callouts, frontmatter, tags, embeds, or Obsidian notes. | notas-e-planejamento |
-| [pagamento-em-sandbox](pagamento-em-sandbox/SKILL.md) | Desenhar checkout com conciliação e idempotência. | apis |
+| [pagamento-em-sandbox](pagamento-em-sandbox/SKILL.md) | Implementar e validar fluxos de pagamento, PIX, checkout e assinaturas estritamente em ambiente sandbox antes de qualquer ativação em produção. | apis |
 | [passagem-editor-manual](passagem-editor-manual/SKILL.md) | Entregar materiais para edição manual. | edicao-hibrida |
-| [pesquisa-de-ferramenta](pesquisa-de-ferramenta/SKILL.md) | Preencher uma lacuna pelo catálogo ou por fonte oficial. | curadoria-comunitaria, descoberta, ia-local, ia-na-nuvem, modelos-e-plugins |
+| [pesquisa-de-ferramenta](pesquisa-de-ferramenta/SKILL.md) | Preencher uma lacuna pelo catálogo ou por fonte oficial. | curadoria-comunitaria, descoberta, ia-local, ia-na-nuvem, modelos-e-plugins, projeto-geral |
 | [pesquisa-de-nicho-economica](pesquisa-de-nicho-economica/SKILL.md) | Encontrar uma brecha de conteúdo com pesquisa pequena. | canal-dark, marketing, pesquisa-editorial |
 | [pinia](pinia/SKILL.md) | Pinia official Vue state management library, type-safe and extensible. Use when defining stores, working with state/getters/actions, or implementing store patterns in Vue apps. | vue-e-frontend |
 | [pipeline-de-assets-3d](pipeline-de-assets-3d/SKILL.md) | Passar um modelo 3D entre criação e motor. | design-jogavel, jogos-producao |
@@ -70,7 +70,7 @@ Cada pacote instala somente a seleção indicada. Consulte [origens](ORIGENS.md)
 | [qa-documento-e-idioma](qa-documento-e-idioma/SKILL.md) | Revisar documento, alinhamento e linguística. | apis, documentos-para-entrega, qa-completo, testes-e-documentacao-web |
 | [qa-narracao-sync](qa-narracao-sync/SKILL.md) | Conferir frase, legenda e durações de narração. | canal-dark, edicao-hibrida, pos-producao, qa-completo |
 | [qualidade-de-planilha](qualidade-de-planilha/SKILL.md) | Revisar dados e fórmulas de uma planilha. | documentos-para-entrega, vendas-e-planilhas |
-| [registro-de-aprendizado](registro-de-aprendizado/SKILL.md) | Transformar correção em regra reutilizável. | curadoria-comunitaria, descoberta, lotes-e-contexto, originalidade |
+| [registro-de-aprendizado](registro-de-aprendizado/SKILL.md) | Transformar problemas resolvidos, erros corrigidos e experimentos em conhecimento estruturado, sanitizado e reutilizável para futuras sessões ou contribuição Snowball. | curadoria-comunitaria, descoberta, governanca-snowball, lotes-e-contexto, originalidade, projeto-geral |
 | [repurpose-com-proposito](repurpose-com-proposito/SKILL.md) | Adaptar uma peça para posts e vídeos curtos. | marketing, social-carrossel, tiktok-reels |
 | [revisao-mobile](revisao-mobile/SKILL.md) | Revisar um vídeo na tela do celular. | essencial, infantil-gratis, quadrinhos-dublados, shorts-faceless, video-ia-gerado |
 | [ritmo-com-impacto](ritmo-com-impacto/SKILL.md) | Sincronizar contato, ritmo e efeito sonoro. | pos-producao |
@@ -95,12 +95,12 @@ Cada pacote instala somente a seleção indicada. Consulte [origens](ORIGENS.md)
 | [seam-craft](seam-craft/SKILL.md) | Render-correctness doctrine for scene-to-scene seams in HyperFrames launch videos — the prerequisites that make transitions composite correctly on the master timeline. Load when assembling the master timeline / index.html, when a white flash appears at a cut or crossfade seam (especially on dark films), when reasoning about why a transition opacity dip shows through, or when verifying the render-side mechanics of how overlapping scene wrappers blend. Covers the opaque stage-ground (#root background) white-flash guard and how the injector overlaps wrappers, holds final frames, ping-pongs tracks, and stamps lint-clean template code onto the master timeline. Does NOT contain the per-transition catalog — see the transition registry for individual transition entries. | motion, video-ia-gerado |
 | [simulacao-de-estrategia](simulacao-de-estrategia/SKILL.md) | Construir experimento financeiro somente simulado. | dados-simulacao |
 | [som-e-mixagem](som-e-mixagem/SKILL.md) | Misturar narração e efeito local. | audio, edicao-hibrida, quadrinhos-dublados, shorts-faceless |
-| [teste-de-mecanica](teste-de-mecanica/SKILL.md) | Avaliar uma mecânica com partida curta. | jogos-producao |
+| [teste-de-mecanica](teste-de-mecanica/SKILL.md) | Validar o núcleo jogável de um jogo (objetivo, controles, feedback, vitória, derrota e reinício) antes de investir em arte extensa ou compras. | jogos-producao |
 | [thumbnail-e-primeiro-quadro](thumbnail-e-primeiro-quadro/SKILL.md) | Alinhar imagem de capa e abertura à promessa. | tiktok-reels, youtube |
 | [timing-de-humor](timing-de-humor/SKILL.md) | Revisar expectativa, pausa e desfecho. | quadrinhos-dublados |
 | [titulos-e-creditos](titulos-e-creditos/SKILL.md) | Preparar título e descrição para revisão manual. | pesquisa-metricas |
 | [transcricao-local](transcricao-local/SKILL.md) | Conferir fala com transcrição local. | audio |
-| [verification-before-completion](verification-before-completion/SKILL.md) | Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always | jogos, notas-e-planejamento, projeto-geral |
+| [verification-before-completion](verification-before-completion/SKILL.md) | Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always | governanca-snowball, jogos, notas-e-planejamento, projeto-geral |
 | [vite](vite/SKILL.md) | Vite build tool configuration, plugin API, SSR, and Vite 8 Rolldown migration. Use when working with Vite projects, vite.config.ts, Vite plugins, or building libraries/SSR apps with Vite. | vue-e-frontend |
 | [vitepress](vitepress/SKILL.md) | VitePress static site generator powered by Vite and Vue. Use when building documentation sites, configuring themes, or writing Markdown with Vue components. | testes-e-documentacao-web |
 | [vitest](vitest/SKILL.md) | Vitest fast unit testing framework powered by Vite with Jest-compatible API. Use when writing tests, mocking, configuring coverage, or working with test filtering and fixtures. | testes-e-documentacao-web |
