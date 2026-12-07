@@ -43,6 +43,13 @@ class DiretorTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             diretor.registrar(self.raiz,"descoberta","concluido","Conteúdo privado",["../prova.md"],"diretor")
 
+    def test_diario_aceita_caminho_alternativo_da_mesma_pasta(self):
+        subpasta = self.raiz / "subpasta"
+        subpasta.mkdir()
+        mesma_raiz = subpasta / ".."
+        diretor.registrar(mesma_raiz, "descoberta", "concluido", "Evidência local", ["prova.md"], "diretor")
+        self.assertEqual(diretor.estado(mesma_raiz)["descoberta"]["estado"], "concluido")
+
     def test_contribuicao_exige_consentimento_e_ausencia_de_dados_privados(self):
         proposta = self.raiz / "proposta.json"
         dados = dict.fromkeys(conhecimento.CAMPOS_PUBLICOS, "Exemplo sintético de teste.")

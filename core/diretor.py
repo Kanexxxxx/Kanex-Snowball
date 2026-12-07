@@ -24,6 +24,7 @@ ESTADOS = ("concluido", "em-correcao", "bloqueado")
 
 
 def diario(raiz):
+    raiz = raiz.resolve()
     if not (raiz / ".projeto-diretor").is_file():
         raise ValueError("Aponte para uma pasta de projeto Kanex Snowball.")
     local = raiz / ".agente-local"
@@ -36,7 +37,7 @@ def ler(raiz):
     arq = diario(raiz)
     if not arq.is_file():
         return []
-    if not arq.resolve().is_relative_to(raiz):
+    if not arq.resolve().is_relative_to(raiz.resolve()):
         raise ValueError("Diário aponta para fora do projeto.")
     eventos = []
     with arq.open(encoding="utf-8") as stream:
@@ -49,6 +50,7 @@ def ler(raiz):
 
 
 def estado(raiz, eventos=None):
+    raiz = raiz.resolve()
     eventos = ler(raiz) if eventos is None else eventos
     ultimo = {ev["etapa"]: (i, ev) for i, ev in enumerate(eventos)}
     resultado = {}
@@ -76,6 +78,7 @@ def estado(raiz, eventos=None):
 
 
 def registrar(raiz, etapa, situacao, nota, evidencias, responsavel):
+    raiz = raiz.resolve()
     if not nota.strip():
         raise ValueError("Registre uma decisão ou impedimento.")
     arq = diario(raiz)
