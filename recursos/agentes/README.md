@@ -11,6 +11,9 @@ Cada arquivo fica na biblioteca até o pacote instalado selecioná-lo. Em outro 
 | [analista-de-publico](analista-de-publico.md) | Encontrar uma brecha de conteúdo com pesquisa pequena. |
 | [arquiteto-de-api](arquiteto-de-api.md) | Especificar API com exemplos e estados de erro. |
 | [arquiteto-de-site](arquiteto-de-site.md) | Definir a tarefa principal de um site. |
+| [auditor-de-seguranca-comunitaria](auditor-de-seguranca-comunitaria.md) | Inspecionar propostas em quarentena e verificar exposição de dados, direitos e riscos de execução. |
+| [avaliador-de-contribuicoes](avaliador-de-contribuicoes.md) | Verificar consentimento, evidência e relevância de uma proposta. |
+| [curador-de-conhecimento-coletivo](curador-de-conhecimento-coletivo.md) | Consolidar um aprendizado testável e encaminhar a proposta ao fundador. |
 | [curador-de-modelos](curador-de-modelos.md) | Testar um modelo de IA antes de baixar vários. |
 | [curador-visual](curador-visual.md) | Escolher imagens legíveis com origem rastreável. |
 | [designer-de-automacao](designer-de-automacao.md) | Montar bot com base e encaminhamento humano. |

@@ -2,9 +2,9 @@
   {
     "nome": "Kokoro-82M",
     "categoria": "modelo voz local",
-    "uso": "Narração leve. Verifique variante, voz PT-BR e pronúncia em uma frase própria.",
+    "uso": "Narração leve. A rota Kokoro ONNX gerou WAV PT-BR de 3,477 s em CPU no Windows com a voz pf_dora. Ouça o próprio texto antes de escolher.",
     "fonte": "https://huggingface.co/hexgrad/Kokoro-82M",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Prova local de geração. Naturalidade e demais vozes sem revisão registrada."
   },
   {
     "nome": "Qwen3-TTS",
@@ -30,9 +30,9 @@
   {
     "nome": "whisper.cpp",
     "categoria": "programa transcrição local",
-    "uso": "Transcrição com executável local e pesos compatíveis. Faça teste em CPU.",
+    "uso": "Transcrição local com pesos compatíveis. Na prova via FFmpeg Whisper e ggml-small, a frase PT-BR produziu SRT e trocou uma palavra por outra.",
     "fonte": "https://github.com/ggml-org/whisper.cpp",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Prova local via filtro Whisper do FFmpeg. O binário avulso não foi exercitado."
   },
   {
     "nome": "Ollama",
@@ -2033,5 +2033,77 @@
     "fonte": "recursos/agentes/seo-titulos.md",
     "licenca": "MIT",
     "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
+  },
+  {
+    "nome": "Voz Kokoro no Snowball",
+    "categoria": "script narração voz PT-BR local",
+    "uso": "Gera WAV com ambiente Kokoro ONNX já disponível e arquivos de modelo e voz fornecidos pela pessoa.",
+    "fonte": "ferramentas/voz_kokoro.py",
+    "licenca": "MIT para o script. Confira modelo e voz separadamente.",
+    "validacao": "Executado em CPU no Windows com uma frase sintética."
+  },
+  {
+    "nome": "Transcrição FFmpeg Whisper no Snowball",
+    "categoria": "script legendas transcrição local",
+    "uso": "Transcreve um WAV para SRT com filtro Whisper do FFmpeg e peso local. Depois compare falas esperadas e revisão humana.",
+    "fonte": "ferramentas/transcricao_local.py",
+    "licenca": "MIT para o script. Confira FFmpeg e pesos separadamente.",
+    "validacao": "Executado em CPU no Windows. O QA detectou diferença entre a fala esperada e a transcrição."
+  },
+  {
+    "nome": "avaliador-de-contribuicoes",
+    "categoria": "agente por pacote",
+    "uso": "Verificar escopo, consentimento e evidência de uma contribuição comunitária.",
+    "fonte": "recursos/agentes/avaliador-de-contribuicoes.md",
+    "licenca": "MIT",
+    "compatibilidade": "Arquivos adaptáveis por ambiente. Revisão manual também disponível."
+  },
+  {
+    "nome": "auditor-de-seguranca-comunitaria",
+    "categoria": "agente por pacote",
+    "uso": "Inspecionar propostas em quarentena para detectar exposição de dados, problemas de direitos e execução imprevista.",
+    "fonte": "recursos/agentes/auditor-de-seguranca-comunitaria.md",
+    "licenca": "MIT",
+    "compatibilidade": "Arquivos adaptáveis por ambiente. Revisão manual também disponível."
+  },
+  {
+    "nome": "curador-de-conhecimento-coletivo",
+    "categoria": "agente por pacote",
+    "uso": "Consolidar um aprendizado reproduzível e encaminhar os pareceres ao fundador.",
+    "fonte": "recursos/agentes/curador-de-conhecimento-coletivo.md",
+    "licenca": "MIT",
+    "compatibilidade": "Arquivos adaptáveis por ambiente. Revisão manual também disponível."
+  },
+  {
+    "nome": "auditor-de-dependencias",
+    "categoria": "agente por pacote",
+    "uso": "Inspecionar procedência, licença, manutenção, segurança e custo de ferramentas, pacotes, plugins e modelos externos antes de recomendar instalação.",
+    "fonte": "recursos/agentes/auditor-de-dependencias.md",
+    "validacao": "Especialista distribuído na biblioteca oficial.",
+    "nivel_maturidade": 2
+  },
+  {
+    "nome": "gestor-de-orcamento",
+    "categoria": "agente por pacote",
+    "uso": "Estimar custos iniciais e recorrentes, proteger teto financeiro e propor alternativas acessíveis ou gratuitas com transparência de limitações.",
+    "fonte": "recursos/agentes/gestor-de-orcamento.md",
+    "validacao": "Especialista distribuído na biblioteca oficial.",
+    "nivel_maturidade": 2
+  },
+  {
+    "nome": "psicologia-do-publico",
+    "categoria": "agente por pacote",
+    "uso": "Analisar motivações, percepção, clareza de comunicação e expectativas do público de forma ética e fundamentada, sem manipulação nem diagnósticos clínicos.",
+    "fonte": "recursos/agentes/psicologia-do-publico.md",
+    "validacao": "Especialista distribuído na biblioteca oficial.",
+    "nivel_maturidade": 2
+  },
+  {
+    "nome": "recuperador-de-projetos",
+    "categoria": "agente por pacote",
+    "uso": "Diagnosticar projetos interrompidos, falhas de execução ou perda de contexto e montar um plano seguro de retomada sem reiniciar do zero.",
+    "fonte": "recursos/agentes/recuperador-de-projetos.md",
+    "validacao": "Especialista distribuído na biblioteca oficial.",
+    "nivel_maturidade": 2
   }
 ]

@@ -48,7 +48,13 @@ python ferramentas/piloto_gate.py render fila/piloto/evidencias.json
 python ferramentas/piloto_gate.py entrega fila/piloto/evidencias.json
 ```
 
-A primeira chamada verifica se as evidências existem. A segunda mede o arquivo com ffprobe e verifica decodificação, resolução, taxa, duração e trilhas. O resultado `corrigir` pede reparo antes da entrega. `prévia com pendência` significa que a etapa técnica passou, mas falta audição editorial. O script não interpreta uma cena nem ouve uma voz. A conferência dos tempos, atuação e intenção continua explícita no relatório.
+A primeira chamada decodifica a prova visual, os quadros e a prova de voz. Reaproveitar uma imagem com nomes diferentes não satisfaz a evidência da referência. A segunda chamada mede o master com ffprobe e decodifica as trilhas com FFmpeg. Confira resolução, FPS, duração, conteúdo de voz e tempos no mesmo arquivo.
+
+1. Rode `python -m core.diretor identificar prontos/piloto.mp4`. Use o `projeto_id`, `artefato` e `sha256` retornados no [modelo de relatório](../templates/relatorio-piloto.json).
+2. Faça um relatório para cada tipo, `visual`, `audio` e `legenda`. Inclua a pessoa responsável, o resultado e pelo menos dois tempos distintos com observação específica. Quando fizer outra exportação, refaça a revisão do arquivo alterado.
+3. Para legenda, indique o SRT em `legenda.evidencia`, o texto aprovado em `legenda.falas_esperadas` e o JSON em `legenda.relatorio`. No JSON `legenda`, acrescente `sha256_legenda` e `alinhamento`, uma lista ordenada de objetos com `inicio` e `fim` em segundos observados para cada bloco de fala. O gate exige diferença de até 250 ms nas duas extremidades de cada bloco. O QA também confere texto, sobreposições, leitura e duração. Se a pessoa dispensar legenda, registre a decisão editorial e marque `sem-legenda-aprovado` na ficha.
+
+O resultado `corrigir` pede reparo antes da entrega e tem código 2. `prévia com pendência` tem código 3 e indica audição editorial em aberto. Código 0 indica que o gate encontrou as evidências exigidas. A atuação, o sentido da cena, a pronúncia e o gosto do público continuam sendo decisões de revisão.
 
 ## 6. Entregue na versão certa
 

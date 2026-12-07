@@ -25,7 +25,9 @@
   "visualmente_conferido": false,
   "legenda": {
     "modo": "",
-    "evidencia": ""
+    "evidencia": "",
+    "falas_esperadas": "",
+    "relatorio": ""
   },
   "revisao_som": "pendente",
   "relatorio_audio": "",

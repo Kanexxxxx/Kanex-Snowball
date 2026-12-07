@@ -1,0 +1,39 @@
+name: CI e Segurança — Kanex Snowball
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Permissões estritamente mínimas (somente leitura) — nunca usa pull_request_target nem segredos
+permissions:
+  contents: read
+
+jobs:
+  seguranca:
+    name: Inspeção de conteúdo e catálogo
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout seguro
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.11"
+
+      - name: Verificar integridade do catálogo de skills e pacotes
+        env:
+          PYTHONUTF8: "1"
+        run: python ferramentas/gerar_catalogo.py
+
+      - name: Scanner estático de segredos e prompt injection em knowledge/ e models/
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          python security/scanner.py knowledge
+          python security/scanner.py models

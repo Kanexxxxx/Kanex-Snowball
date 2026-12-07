@@ -7,6 +7,28 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from ambiente import detectar
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from core.adaptadores import ambiente_do_projeto, recursos_locais
+
+
+def registrar(raiz, revisao, pacote):
+    if not (raiz/".projeto-diretor").is_file() or not re.fullmatch("[0-9a-f]{40}",revisao):
+        raise ValueError("A ativação precisa de um projeto Kanex Snowball e uma revisão Git verificada.")
+    local=raiz/".agente-local"
+    if not local.resolve().is_relative_to(raiz):
+        raise ValueError("O registro precisa ficar dentro do projeto.")
+    local.mkdir(exist_ok=True)
+    recursos = recursos_locais(raiz,ambiente_do_projeto(raiz))
+    skills,agentes=recursos["skills"],recursos["agentes"]
+    if not skills and not agentes:
+        raise ValueError("O pacote inicial precisa trazer ao menos uma skill ou um especialista.")
+    registro={"protocolo":1,"revisao":revisao,"pacote_inicial":pacote,
+              "verificado_em":datetime.now(timezone.utc).isoformat(),
+              "diagnostico":detectar(raiz),**recursos}
+    destino=local/"ativacao.json"
+    with destino.open("x",encoding="utf-8") as arq:
+        json.dump(registro,arq,ensure_ascii=False,indent=2)
+    return registro
 
 
 def main():
@@ -15,27 +37,11 @@ def main():
     p.add_argument("--revisao",required=True)
     p.add_argument("--pacote",required=True)
     a=p.parse_args()
-    raiz=a.projeto.resolve()
-    if not (raiz/".projeto-diretor").is_file() or not re.fullmatch("[0-9a-f]{40}",a.revisao):
-        p.error("A ativação precisa de um projeto do Agente e uma revisão Git verificada.")
-    local=raiz/".agente-local"
-    if not local.resolve().is_relative_to(raiz):
-        p.error("O registro precisa ficar dentro do projeto.")
-    local.mkdir(exist_ok=True)
-    skills=sorted(p.parent.name for p in (raiz/".claude/skills").glob("*/SKILL.md"))
-    agentes=sorted(p.stem for p in (raiz/".claude/agents").glob("*.md"))
-    if not skills or not agentes:
-        p.error("O pacote inicial precisa trazer skills e agentes. Use canal-dark ou descoberta.")
-    registro={"protocolo":1,"revisao":a.revisao,"pacote_inicial":a.pacote,
-              "verificado_em":datetime.now(timezone.utc).isoformat(),
-              "diagnostico":detectar(),"skills":skills,"agentes":agentes}
-    destino=local/"ativacao.json"
-    if destino.exists():
-        p.error("Esta pasta já tem um registro de ativação. Confira o arquivo existente.")
-    with destino.open("x",encoding="utf-8") as arq:
-        json.dump(registro,arq,ensure_ascii=False,indent=2)
-    print(json.dumps({"ativacao":str(destino),"revisao":a.revisao,"skills":skills,"agentes":agentes,
-                      "ferramentas":registro["diagnostico"]["comandos"]},ensure_ascii=True))
+    try:
+        registro=registrar(a.projeto.resolve(),a.revisao,a.pacote)
+    except (ValueError, OSError) as erro:
+        p.error(str(erro))
+    print(json.dumps(registro,ensure_ascii=True))
 
 
 if __name__=="__main__":

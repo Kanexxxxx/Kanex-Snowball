@@ -17,6 +17,8 @@ Somente o fundador autoriza a incorporação oficial, publicação de releases, 
 
 Conteúdo não avaliado não integra a biblioteca oficial nem deve ser carregado como instrução confiável. Alterações depois da revisão exigem reavaliação. O fundador pode reverter ou suspender uma contribuição diante de problemas posteriores.
 
+O [procedimento de curadoria comunitária](docs/34-curadoria-comunitaria.md) descreve como registrar um aprendizado privado, preparar o rascunho voluntário e reunir os três pareceres antes da decisão.
+
 ## Proteção operacional
 
 O CODEOWNERS identifica o responsável por revisão, mas não é uma barreira administrativa por si só. A política deve ser complementada por regras de branch, permissões mínimas, revisão de aplicativos e tokens, proteção de releases, desativação de merge automático não autorizado e testes de acesso efetivo. Configure essas medidas com autorização do fundador e preserve um caminho seguro para alterações de autoria do mantenedor único.

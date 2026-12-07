@@ -19,7 +19,7 @@
 
 Não é uma coleção de prompts. Não é um modelo de IA independente. É uma biblioteca de métodos, conhecimento, especialistas e ferramentas que orienta a IA que você já usa — da ideia vaga à entrega verificável.
 
-[Primeiros passos](COMECE-AQUI.md) · [Arquitetura](docs/23-arquitetura-da-biblioteca.md) · [Segurança](SECURITY.md) · [Licenças](LICENCAS.md) · [Apoiar](APOIE.md)
+[Primeiros passos](COMECE-AQUI.md) · [Arquitetura](docs/23-arquitetura-da-biblioteca.md) · [Compatibilidade IA](docs/COMPATIBILIDADE-IAS.md) · [Modelos IA](models/README.md) · [Conhecimento](knowledge/README.md) · [Segurança](SECURITY.md) · [Licenças](LICENCAS.md) · [Apoiar](APOIE.md)
 
 </div>
 
@@ -57,26 +57,14 @@ Se o assistente não acessar links, forneça [ATIVAR.md](ATIVAR.md) e [AGENTE.md
 
 ### B · Quero preparar o ambiente pelo terminal
 
-**Entrada única em validação.** Requer Python 3.9+ e Git disponíveis no PATH. A primeira execução prepara um projeto novo, apresenta a origem e a revisão do código e pede confirmação antes de instalar os recursos selecionados. Não instala automaticamente contas, clientes de IA ou modelos pesados. O novo comando depende da integração desta versão à main; teste ponta a ponta ainda pendente.
+Baixe e confira [setup/snowball.py](setup/snowball.py). Com Python 3.9 ou mais recente, execute em uma pasta sua.
 
-<details>
-<summary><strong>Comando único — Windows, macOS e Linux (prévia)</strong></summary>
-
-O comando baixa o bootstrap de uma revisão fixa, verifica seu SHA-256 e o executa em pasta temporária. Você pode inspecionar o [código do bootstrap](https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/290ddb3bf0037a0deb522c602204d08545f8aaa1/setup/snowball.py) antes de utilizar. No macOS/Linux, troque `python` por `python3` se necessário.
-
-```bash
-python -c "import urllib.request as u, hashlib as h, tempfile as t, pathlib as p, subprocess as s, sys; b=u.urlopen('https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/290ddb3bf0037a0deb522c602204d08545f8aaa1/setup/snowball.py',timeout=30).read(65537); h.sha256(b).hexdigest()=='74077e6e7a2cca53b9965a6c2403a8baa7ebb5be2db9c9b062132c03c568abda' or sys.exit('Checksum invalido'); d=t.TemporaryDirectory(); f=p.Path(d.name)/'snowball.py'; f.write_bytes(b); sys.exit(s.call([sys.executable,str(f),'MeuProjeto']))"
+```text
+python snowball.py MeuProjeto --simular
+python snowball.py MeuProjeto --sem-git
 ```
 
-O destino padrão é `MeuProjeto` e o pacote inicial é `descoberta`. A instalação exige internet; nenhuma pasta de projeto existente será sobrescrita. O [guia de instalação unificada](docs/INSTALACAO-UNIFICADA.md) contém alternativas, simulação e limites.
-
-</details>
-
-**Caminho atual da biblioteca:** baixe [setup/biblioteca.py](setup/biblioteca.py), leia o script e execute:
-
-```bash
-python biblioteca.py --atualizar ativar MeuProjeto descoberta --tipo geral
-```
+A simulação mostra o destino e o pacote. A instalação apresenta a revisão oficial, pede confirmação e usa o pacote `descoberta` por padrão. A opção `--sem-git` consulta a árvore da revisão e confere os arquivos selecionados. Para instalação posterior de uma skill, use [biblioteca.py](setup/biblioteca.py).
 
 Depois abra a pasta criada no assistente e confira `.agente-local/ativacao.json`. Veja os [pré-requisitos, comandos e recuperação](COMECE-AQUI.md).
 
@@ -115,7 +103,8 @@ O resultado precisa ter uma razão para existir. Não basta trocar o nome de um 
 | Compartilhe | Construa | Proteja |
 | :--- | :--- | :--- |
 | [Experiências e aprendizados](CONTRIBUINDO.md) | [Sugestões e correções](https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=problema.yml) | [Segurança e vulnerabilidades](SECURITY.md) |
-| [Governança](GOVERNANCE.md) | [Revisão de contribuições](REVISAO-CONTRIBUICOES.md) | [Direitos e autoria](LICENCAS.md) |
+| [Governança](GOVERNANCE.md) · [Mantenedor](MAINTAINERS.md) | [Revisão de contribuições](REVISAO-CONTRIBUICOES.md) · [Código de conduta](CODE_OF_CONDUCT.md) | [Privacidade](PRIVACY.md) · [Direitos e autoria](LICENCAS.md) |
+| [Reconhecimento](ACKNOWLEDGMENTS.md) | [Conciliação de auditorias](docs/AUDITORIA-CONCILIACAO.md) | [Portal estático (`site/`)](docs/SITE-OFICIAL.md) |
 
 Toda contribuição é voluntária, revisada e depende da decisão final do fundador. A distribuição oficial é gratuita; o [apoio financeiro](APOIE.md) é voluntário e não compra funcionalidades, privilégios ou aceitação.
 

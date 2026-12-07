@@ -1,0 +1,18 @@
+{
+  "projeto_id": "",
+  "artefato": "",
+  "sha256": "",
+  "tipo": "visual",
+  "responsavel": "",
+  "resultado": "pendente",
+  "momentos": [
+    {
+      "segundo": 0.1,
+      "observacao": ""
+    },
+    {
+      "segundo": 1.2,
+      "observacao": ""
+    }
+  ]
+}

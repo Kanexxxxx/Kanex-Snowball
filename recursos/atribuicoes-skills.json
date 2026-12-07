@@ -98,7 +98,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "cbe19f3d480984b62754c2608af555d1ea8359764054001d728d268607b35a12",
+    "sha256_manifesto": "11e585804527aa5cd55478a89b02fc8bdd866d55573767dfb8a43df580064407",
     "aviso": "skills/briefing-de-site/LICENSE",
     "caminho": "skills/briefing-de-site/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -228,7 +228,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "4776fbdd13a17929d9d2413b887f6646781b96611f6892c7fa27ec27cd16b01c",
+    "sha256_manifesto": "dee7632067991af3614c431e79b3582bbcd233a85dd892d2746fb0f71de1f3e5",
     "aviso": "skills/contrato-de-api/LICENSE",
     "caminho": "skills/contrato-de-api/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -332,7 +332,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "9656f86a3aa47d7f0008d33282b47ec9dd26553885c3492719ebd9fb07f9b6d9",
+    "sha256_manifesto": "a9499b934c0b5f6efe70dc74d51d7681e5ad0e54d9a094cc771a44f1470e4f63",
     "aviso": "skills/diagnostico-de-generico/LICENSE",
     "caminho": "skills/diagnostico-de-generico/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -381,10 +381,10 @@
     "categoria": "skill instalável",
     "uso": "Descobrir preferências por exemplos e feedback.",
     "fonte": "Agente / Kanex",
-    "versao": "edição no repositório",
+    "versao": "revisão de reconstrução do Kanex Snowball",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "8261fa62525b890adf663ac22d988dc28f0044162885f0f90aa7df1a0d3977aa",
+    "sha256_manifesto": "79d436ef05301eaa09003cd79d5f5d04e035f7b7978bb5ca115e3187bdde00ef",
     "aviso": "skills/entrevista-de-gosto/LICENSE",
     "caminho": "skills/entrevista-de-gosto/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -527,7 +527,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "38195d9b1b11a3194f3b2e4e71d257473c73118d1b69cedab2309dcbc4f42072",
+    "sha256_manifesto": "de9e1d753c34532ea2d3756d5d1c65e1f3996613ee5ab9ea62298d51668de7b8",
     "aviso": "skills/ideia-em-uma-frase/LICENSE",
     "caminho": "skills/ideia-em-uma-frase/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -540,7 +540,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "1124a42b1b0d75993035e32f976ffe613eaf0e3f0efc7120ce19952ff0876b90",
+    "sha256_manifesto": "70f5cdc9e6d078bfcc3b89f32bb8d89e1330a8547d48db5e05408417e2abcbe5",
     "aviso": "skills/ideia-faceless/LICENSE",
     "caminho": "skills/ideia-faceless/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -696,7 +696,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "ea55f641efba842d06388684da2f442f851601627681302ee87a46bf8d66b9cd",
+    "sha256_manifesto": "0e7127577aec8b88b996285dd2a1ecccfb19ddd455b07f8ce5428dd869f5c471",
     "aviso": "skills/pagamento-em-sandbox/LICENSE",
     "caminho": "skills/pagamento-em-sandbox/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -719,10 +719,10 @@
     "categoria": "skill instalável",
     "uso": "Preencher uma lacuna pelo catálogo ou por fonte oficial.",
     "fonte": "Agente / Kanex",
-    "versao": "edição no repositório",
+    "versao": "revisão de reconstrução do Kanex Snowball",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "a4712b8e16b41720f458e6234ed8ad96775e8b04c5aa64b3cc2f7af3fd33c5eb",
+    "sha256_manifesto": "63447c268415da224253f5b5a7f710be8d99cf47da9662c77d48f604935c9d9b",
     "aviso": "skills/pesquisa-de-ferramenta/LICENSE",
     "caminho": "skills/pesquisa-de-ferramenta/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -810,10 +810,10 @@
     "categoria": "skill instalável",
     "uso": "Inspecionar identidade, composição e continuidade.",
     "fonte": "Agente / Kanex",
-    "versao": "edição no repositório",
+    "versao": "revisão de reconstrução do Kanex Snowball",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "6467275db8f826979fee143c9ad68a161c1b693cec6cfdf7e761acddca54e31e",
+    "sha256_manifesto": "f896977d86483eee7d006e684b2b422b9459823edbbb460fea074e3d5d335008",
     "aviso": "skills/qa-cena-e-continuidade/LICENSE",
     "caminho": "skills/qa-cena-e-continuidade/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -836,10 +836,10 @@
     "categoria": "skill instalável",
     "uso": "Conferir frase, legenda e durações de narração.",
     "fonte": "Agente / Kanex",
-    "versao": "edição no repositório",
+    "versao": "revisão de reconstrução do Kanex Snowball",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "09429daf8e07a194098435056983d5ba010b0b3e3c5a515cccd2188544dbd152",
+    "sha256_manifesto": "3719f90e05cf74e5b2eb5726e6b59409084834a9fd97e9294dff949ef639e46e",
     "aviso": "skills/qa-narracao-sync/LICENSE",
     "caminho": "skills/qa-narracao-sync/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -865,7 +865,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "64ae62ca7206cf198466fea700169230acce97b1840e614faf412d00c2de8164",
+    "sha256_manifesto": "f80ba259b641bb8a4d833d2ce3112b747d6e32df2caeb0158380eb2d14d91721",
     "aviso": "skills/registro-de-aprendizado/LICENSE",
     "caminho": "skills/registro-de-aprendizado/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -1190,7 +1190,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "4dc26589696017ab30ec28f433a268b1fcd2ce16d17a59c20254c17ea9d95dec",
+    "sha256_manifesto": "6d27380c4ee55d39e5d53b1c387e704b090bb850a1c55be680719262a4af7146",
     "aviso": "skills/teste-de-mecanica/LICENSE",
     "caminho": "skills/teste-de-mecanica/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."

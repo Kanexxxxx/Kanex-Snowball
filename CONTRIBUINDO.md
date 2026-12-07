@@ -15,6 +15,9 @@ Criado por um. Aprimorado por muitos. Construído para todos.
 O Snowball cresce com experiências verificadas. A participação é voluntária, gratuita e não exige conhecimento de programação. Não há envio automático de históricos, arquivos ou dados pessoais, recompensa prometida ou direito automático a integração.
 
 ## 1. Escolha o tipo de contribuição
+
+Na pasta do projeto, prepare uma [proposta voluntária](templates/contribuicao-publica.json) e confira a prévia com `python -m core.conhecimento proposta.json --previa`. Se quiser guardá-la, use `--preparar-rascunho`. O envio ao formulário é uma ação separada do autor. [Curadoria por revisão](docs/34-curadoria-comunitaria.md)
+
 | Você quer compartilhar | Canal |
 |---|---|
 | Uma descoberta, técnica, correção, experiência humana ou pesquisa | [Formulário de conhecimento](https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=conhecimento.yml) |

@@ -1,4 +1,4 @@
-"""Entrada única do Kanex Snowball. Requer Python 3.9+ e Git."""
+"""Entrada única do Kanex Snowball para Python 3.9+."""
 import argparse
 import json
 import re
@@ -12,6 +12,7 @@ from pathlib import Path
 REPO = "https://github.com/Kanexxxxx/Kanex-Snowball.git"
 RAW = "https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball"
 SHA = re.compile(r"[0-9a-f]{40}")
+API_REF = "https://api.github.com/repos/Kanexxxxx/Kanex-Snowball/git/ref/heads/main"
 NOME = re.compile(r"[a-z0-9][a-z0-9-]{0,79}")
 
 
@@ -36,6 +37,15 @@ def baixar_biblioteca(revisao):
     return dados
 
 
+def resolver_revisao_http():
+    pedido = urllib.request.Request(API_REF, headers={"User-Agent": "Kanex-Snowball/1"})
+    with urllib.request.urlopen(pedido, timeout=25) as resposta:
+        revisao = json.loads(resposta.read(65536))["object"]["sha"]
+    if not SHA.fullmatch(revisao):
+        raise ValueError("Não foi possível identificar a revisão oficial por HTTPS.")
+    return revisao
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("projeto", nargs="?", default="MeuProjeto", type=Path)
@@ -43,6 +53,7 @@ def main(argv=None):
     parser.add_argument("--tipo", choices=("geral", "canal", "jogo"), default="geral")
     parser.add_argument("--simular", action="store_true", help="Mostra o plano sem baixar nem executar código.")
     parser.add_argument("--sim", action="store_true", help="Confirma explicitamente a instalação local.")
+    parser.add_argument("--sem-git", action="store_true", help="Usa o transporte seletivo HTTPS.")
     args = parser.parse_args(argv)
     destino = args.projeto.resolve()
     if not NOME.fullmatch(args.pacote):
@@ -58,10 +69,9 @@ def main(argv=None):
     if args.simular:
         print("Simulação: nenhuma consulta remota ou alteração executada.")
         return 0
-    if not shutil.which("git"):
-        parser.error("Git não encontrado. Instale pela fonte oficial e tente novamente.")
+    sem_git = args.sem_git or not shutil.which("git")
     try:
-        revisao = resolver_revisao()
+        revisao = resolver_revisao_http() if sem_git else resolver_revisao()
         print(f"Origem: {REPO}\nRevisão a utilizar: {revisao}")
         if not args.sim:
             try:
@@ -74,15 +84,17 @@ def main(argv=None):
         with tempfile.TemporaryDirectory(prefix="snowball-") as temporario:
             arquivo = Path(temporario) / "biblioteca.py"
             arquivo.write_bytes(baixar_biblioteca(revisao))
-            comando = [sys.executable, str(arquivo), "--revisao", revisao,
-                       "ativar", str(destino), args.pacote, "--tipo", args.tipo]
+            comando = [sys.executable, str(arquivo), "--revisao", revisao]
+            if sem_git:
+                comando.append("--sem-git")
+            comando.extend(("ativar", str(destino), args.pacote, "--tipo", args.tipo))
             subprocess.run(comando, check=True)
         registro = destino / ".agente-local" / "ativacao.json"
         if not registro.is_file():
             raise ValueError("A execução não produziu o registro de ativação esperado.")
         prova = json.loads(registro.read_text(encoding="utf-8"))
         if (prova.get("revisao") != revisao or prova.get("pacote_inicial") != args.pacote
-                or not prova.get("skills") or not prova.get("agentes")
+                or not (prova.get("skills") or prova.get("agentes"))
                 or not isinstance(prova.get("diagnostico"), dict)):
             raise ValueError("Registro de ativação incompleto ou de outra revisão.")
         print(f"Confira o registro de ativação: {registro}")

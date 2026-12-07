@@ -2,6 +2,8 @@
 
 Comece com uma ferramenta de cada vez. Para modelo local, escolha o checkpoint pelo idioma e preço efetivo de rodar. A instalação e os requisitos dependem da versão. Teste RAM e VRAM num trecho curto. Antes de redistribuir material, confira a licença do código, dos pesos, da voz e da saída separadamente.
 
+As duas provas locais exercitaram [síntese Kokoro](../ferramentas/voz_kokoro.py) e [transcrição pelo FFmpeg](../ferramentas/transcricao_local.py). Consulte os parâmetros, resultados e limites no [guia de modelos locais](../docs/31-modelos-locais.md). As outras opções nesta página são referências de pesquisa até haver um resultado registrado para o cenário desejado.
+
 | Recurso | Tipo | Por que considerar |
 |---|---|---|
 | [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) | modelo voz local | Narração leve. Verifique variante, voz PT-BR e pronúncia em uma frase própria. |
