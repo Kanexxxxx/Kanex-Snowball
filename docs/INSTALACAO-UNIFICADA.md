@@ -39,3 +39,9 @@ Alternativa: baixe e inspecione setup/snowball.py; execute `python snowball.py M
 | Segurança | Main protegida, revisão de cadeia de dependências, releases e checksums, teste de falhas e rollback |
 
 O nome de comando global é uma meta, não um comando disponível hoje. Não anuncie `snowball init`, `npx snowball` ou outros aliases sem pacote e teste efetivo. Coordenar esta entrada com a reconstrução local antes de publicar como estável.
+
+## Evidência dos testes isolados
+
+Em 2026-12-07, quatro testes de `python -m unittest discover -s tests -p test_snowball_bootstrap.py -v` passaram em Python local, com rede e subprocesso simulados. Foram verificadas simulação sem download, recusa de instalação, proteção de pasta existente, propagação do SHA e exigência do comprovante de ativação. Os blobs dos arquivos testados coincidiram com os da branch. SHA-256 do bootstrap: `74077e6e7a2cca53b9965a6c2403a8baa7ebb5be2db9c9b062132c03c568abda`.
+
+O ambiente de teste não resolveu raw.githubusercontent.com por DNS; não houve instalação real pela rede, teste da biblioteca completa, teste em Windows/macOS ou descoberta nativa de assistentes. A prévia não deve ser apresentada como instalação estável até esses testes.
