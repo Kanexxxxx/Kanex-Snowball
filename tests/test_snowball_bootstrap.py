@@ -4,19 +4,36 @@ import hashlib
 import importlib.util
 import io
 import json
+import re
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from html import unescape
 from unittest.mock import patch
 
-spec = importlib.util.spec_from_file_location("snowball", Path(__file__).resolve().parents[1] / "setup" / "snowball.py")
+RAIZ = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location("snowball", RAIZ / "setup" / "snowball.py")
 snowball = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(snowball)
 REV = "a" * 40
 
 
 class BootstrapTest(unittest.TestCase):
+    def test_comando_publicado_e_unico_e_confere_com_bootstrap(self):
+        readme, guia, portal = [
+            (RAIZ / caminho).read_text(encoding="utf-8")
+            for caminho in ("README.md", "COMECE-AQUI.md", "site/index.html")
+        ]
+        padrao = r"^python -I -c .+$"
+        comandos = re.findall(padrao, readme, re.MULTILINE)
+        self.assertEqual(len(comandos), 1)
+        self.assertEqual(re.findall(padrao, guia, re.MULTILINE), comandos)
+        self.assertEqual(unescape(re.search(r'<code id="cmd-terminal">([^<]+)</code>', portal)[1]), comandos[0])
+        fonte = Path(snowball.__file__).read_text(encoding="utf-8").encode("utf-8")
+        self.assertIn(hashlib.sha256(fonte).hexdigest(), comandos[0])
+        self.assertRegex(comandos[0], r"Kanexxxxx/Kanex-Snowball/[0-9a-f]{40}/setup/snowball\.py")
+
     def test_simulacao_nao_acessa_rede(self):
         with tempfile.TemporaryDirectory() as pasta, patch.object(snowball.shutil, "which", return_value="git"), patch.object(snowball, "resolver_revisao") as resolver, patch.object(snowball, "baixar_biblioteca") as baixar:
             destino = Path(pasta) / "novo"

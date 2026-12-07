@@ -1,57 +1,26 @@
-# 🌐 Portal oficial Kanex Snowball — especificação
+# Portal oficial Kanex Snowball
 
-**Estado: planejamento, não publicado.** Hospedar o código do site no mesmo repositório. Coordenar com a reconstrução em andamento.
+O [portal público](https://kanexxxxx.github.io/Kanex-Snowball/) foi publicado pela primeira vez a partir da `main` em `c0574a6`. O workflow é acionado manualmente pela conta do fundador e publica apenas da `main`. A atualização do comando único segue o fluxo de revisão do repositório. [Primeira publicação](https://github.com/Kanexxxxx/Kanex-Snowball/actions/runs/47886967867)
 
-## Produto e identidade
+## Gerar e abrir
 
-Criar uma porta de entrada gratuita, com descoberta de skills inspirada na experiência de catálogos como Find Skill (sem copiar marca, código ou ativos). Identidade própria: azul gelo, fundos profundos, SVGs locais, cards, temas claro/escuro, animações discretas, responsividade, teclado, contraste e prefers-reduced-motion. Não esconder conteúdo essencial em efeitos.
+Execute `python ferramentas/gerar_site_dados.py` na raiz. Aponte um servidor HTTP local para `site/` e carregue a página. O HTML, o CSS, o JavaScript, a ilustração e o catálogo usam caminhos relativos para funcionar sob `/Kanex-Snowball/`.
 
-| Página | Conteúdo |
+O site usa o mesmo comando de início do README e do guia inicial. Os guias e formulários apontam para o repositório oficial. A interface segue o tema do dispositivo na primeira visita e respeita a preferência por movimento reduzido.
+
+## Fontes dos dados
+
+| Informação | Fonte e comportamento |
 |---|---|
-| Início | Missão, exemplos, fluxo de trabalho, status real |
-| Instalação | Windows/macOS/Linux, terminal e chats; adaptadores, comandos copiáveis, pré-requisitos, diagnóstico, simulação e reversão |
-| Biblioteca | Busca e filtros por capacidade, licença, origem, maturidade, plataforma, idioma, hardware e custo; página por recurso |
-| Guias | Projetos, IA local, nuvem, segurança, orçamento e solução de problemas |
-| Licenças | Direitos vigentes, autores, créditos, proposta futura separada |
-| Segurança | Uso responsável, riscos, permissões, comunicação privada de vulnerabilidades |
-| Comunidade | Formulários, contribuições, feedback e casos reais autorizados |
-| Atualizações/status | Revisão publicada, changelog, releases, testes, incidentes e manutenção |
-| Apoie | Doações voluntárias, finalidade e transparência, sem acesso condicionado |
+| Skills, agentes e ferramentas | [Índice da biblioteca](../recursos/indice.json), classificado por categoria. |
+| Modelos e conhecimento | [Catálogo de modelos](../models/catalogo.json) e [índice de conhecimento](../knowledge/indice.json). |
+| Pacotes | Listas em [pacotes/](../pacotes/), um arquivo por pacote. |
+| Data e revisão do catálogo | Registradas no JSON pelo gerador. Um build de checkout limpo inclui o SHA. |
+| Estrelas, forks, issues e PRs abertos | API pública do repositório. `open_issues_count` inclui issues e PRs. Se a consulta falhar, aparece uma mensagem de indisponibilidade e o catálogo continua acessível. |
+| Instalações e usuários ativos | Sem medição. |
 
-## Arquitetura
+## Publicação
 
-Usar GitHub Pages para conteúdo estático gratuito (ver limites e termos atuais). Proposta: site/ para fontes e build estático; publicação por workflow oficial somente após aprovação do fundador, com permissões mínimas. Avaliar gerador estático leve ou HTML/CSS/JS; não exigir servidor, banco ou login no MVP. Tratar Markdown e dados comunitários como não confiáveis, sanitizar HTML, evitar execução de código externo, fixar dependências. Não expor tokens no cliente. Testar base path /Kanex-Snowball/ e links relativos. O endereço esperado após ativação é https://kanexxxxx.github.io/Kanex-Snowball/; não anunciar como ativo antes de testar.
+Em Settings → Pages, a fonte é **GitHub Actions**. O [workflow](../.github/workflows/pages-portal.yml) empacota `site/` em um job e publica no ambiente `github-pages` em outro. O fundador pode gerar o artefato em uma branch de revisão. Só a `main` publica. Em caso de falha transitória no deploy, reexecute o job de publicação para reutilizar o artefato do build.
 
-Gerar o catálogo a partir dos manifestos reais do repositório (recursos/indice.json e atribuições), vinculado a SHA e data. Diferenciar referências, recursos instaláveis e recursos testados. Não duplicar manualmente contagens. Instalação: conferir scripts e documentação na revisão publicada, inclusive migração do nome antigo e suporte real por assistente. Não divulgar comandos novos ainda não validados.
-
-## Indicadores honestos
-
-| Indicador | Fonte / regra |
-|---|---|
-| Estrelas, forks, issues | API pública GitHub, cache e data da coleta |
-| Downloads | Downloads de assets de releases, não total de usuários |
-| Usuários/instalações | Desconhecido até medição voluntária legítima; não inferir de estrelas, clones ou visitas |
-| Avaliações | Feedback voluntário moderado, tamanho da amostra e método; incluir críticas |
-| Resultados | Estudos de caso autorizados, distinguindo relato de verificação independente |
-| Estado | Últimos testes e deploy observáveis, data, manutenção/incidente registrado; não inventar uptime |
-| Doações | Valores agregados confirmados, taxas e despesas; sem dados privados |
-
-Se a API falhar, mostrar último dado com data ou indisponível. Não fabricar testemunhos, estrelas, número de usuários ou avaliações. Telemetria opcional e desativada por padrão; sem envio de histórico pessoal. Qualquer medição persistente exige revisão de privacidade e consentimento adequado.
-
-## Doações e comunidade
-
-GitHub Pages permite links de doação e financiamento coletivo, mas não é hospedagem para comércio eletrônico/SaaS comercial. Usar link externo de provedor autorizado (avaliar GitHub Sponsors, Pix via provedor, alternativas), não receber dados de cartão no site nem criar conta financeira sem autorização. Configurar FUNDING.yml apenas com destinos reais aprovados. Enquanto não configurado, mostrar estado transparente. Ver [APOIE.md](../APOIE.md).
-
-MVP: encaminhar feedback para issues e contribuições existentes; avaliar Discussions quando habilitado. Não publicar depoimento sem consentimento, moderar spam, preservar avaliações negativas legítimas. Vulnerabilidades em canal privado. Backend futuro somente se necessário, com autenticação, proteção contra abuso, retenção e custos aprovados.
-
-## Fases e critérios de aceite
-
-1. Validar identidade e navegação; publicar documentação estática com links testados.
-2. Integrar catálogo, pesquisa e instruções de instalação comprovadas.
-3. Integrar métricas reais, feedback e estudos de caso; validar consentimento.
-4. Ativar doações após escolha do fundador; testar links sem cobrança não autorizada.
-5. Testar mobile/desktop, teclado, contraste, movimento reduzido, desempenho, links, falha de API, deploy e rollback. Registrar revisão, evidência e pendências.
-
-Somente o fundador aprova publicação oficial. Não declarar site, integração de pagamento, monitoramento ou métricas funcionando antes de validação.
-
-Referências: [Termos do GitHub Pages](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features) · [Documentação Pages](https://docs.github.com/en/pages).
+Após executar o workflow na revisão aprovada, abra a URL sem login e confira CSS, JavaScript, catálogo, busca, comando e os links de guias e apoio. O [canal oficial de apoio](../APOIE.md) é voluntário e tem valor livre.

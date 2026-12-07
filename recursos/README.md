@@ -1,6 +1,6 @@
 # Biblioteca de recursos
 
-Se estiver começando, [pegue o agente](../AGENTE.md). Para buscar por função, rode `python biblioteca.py buscar "voz local"` com o [cliente de terminal](../setup/biblioteca.py). Acrescente `--referencias` se quiser consultar nomes que ainda dependem de verificação na origem. A busca traz só os resultados relevantes.
+Se estiver começando, use o [guia da primeira sessão](../COMECE-AQUI.md). Para busca no navegador, abra a [biblioteca no portal](https://kanexxxxx.github.io/Kanex-Snowball/#biblioteca). Em um projeto instalado, rode `python setup/biblioteca.py buscar "voz local"`. Acrescente `--referencias` para pesquisar o inventário de itens que ainda dependem de verificação na origem.
 
 | Preciso de… | Onde olhar |
 |---|---|
@@ -8,6 +8,8 @@ Se estiver começando, [pegue o agente](../AGENTE.md). Para buscar por função,
 | Instrução de um especialista | [Agentes](agentes/README.md) |
 | Aplicativo, conector ou modelo de IA | [Ferramentas, modelos e serviços](FERRAMENTAS.md) |
 | Código e formatos para adaptar | [Modelos de scripts](../modelos/README.md) |
+| Conhecimento revisto para reutilizar | [Índice de conhecimento](../knowledge/README.md) |
+| Termo que apareceu pela primeira vez | [Glossário](../docs/16-glossario.md) |
 | Uma opção ainda não presente na biblioteca | [Inventário de referência](inventario-nomes.csv) · [Como pesquisar na origem](../docs/22-pesquisar-ferramentas.md) |
 | Saber de onde veio um item e o que foi revisado | [Vistoria](VISTORIA.md) · [Atribuições por skill](atribuicoes-skills.json) |
 

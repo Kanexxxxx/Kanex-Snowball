@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="260" viewBox="0 0 360 260">
+<style>
+  .bg { fill:#101d28 } .ring { stroke:#304d5c } .chain { stroke:#79dcec }
+  .primary { fill:#f3fafb } .quiet { fill:#adc8d1 } .node { fill:#8de9f3 }
+  .seed { fill:#f5c980 }
+  @media (prefers-color-scheme:light) {
+    .bg { fill:#e9f5f5 } .ring { stroke:#a5c8d0 } .chain { stroke:#107c91 }
+    .primary { fill:#163140 } .quiet { fill:#365b6a } .node { fill:#138395 }
+    .seed { fill:#995018 }
+  }
+</style>
+<g transform="translate(27 10)" aria-hidden="true">
+  <circle class="ring" cx="165" cy="120" r="106" fill="none"/>
+  <circle class="ring" cx="165" cy="120" r="76" fill="none" stroke-dasharray="3 8"/>
+  <path class="chain" d="M12 157C56 189 117 173 147 138s17-78-16-90c-27-10-58 4-51 37 8 39 82 59 138 50 32-5 54-21 83-53" fill="none" stroke-width="2" stroke-linecap="round"/>
+  <circle class="seed" cx="12" cy="157" r="5"/>
+  <circle class="node" cx="87" cy="174" r="7"/>
+  <circle class="node" cx="147" cy="138" r="9"/>
+  <circle class="node" cx="218" cy="135" r="13"/>
+  <circle class="node" cx="301" cy="82" r="18"/>
+  <path class="ring" d="M165 4v15m0 202v15M50 120h15m200 0h15" fill="none"/>
+</g>
+</svg>

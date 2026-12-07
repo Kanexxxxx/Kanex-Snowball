@@ -35,55 +35,47 @@
     showToast._t = setTimeout(() => el.classList.remove("show"), 2000);
   }
 
-  function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => showToast("Comando copiado!")).catch(() => showToast("Copie manualmente."));
-    } else {
-      showToast("Selecione e copie manualmente.");
+  async function copyText(code) {
+    try {
+      await navigator.clipboard.writeText(code.textContent.trim());
+      showToast("Comando copiado!");
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      showToast("Texto selecionado. Use o atalho de copiar.");
     }
   }
 
   // Tema claro/escuro
   const root = document.documentElement;
   const themeBtn = document.getElementById("theme-toggle");
-  const savedTheme = localStorage.getItem("snowball-theme");
-  if (savedTheme === "light" || savedTheme === "dark") {
-    root.setAttribute("data-theme", savedTheme);
-  }
+  let savedTheme;
+  try { savedTheme = localStorage.getItem("snowball-theme"); } catch { /* Tema só na sessão. */ }
+  const preferredTheme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  root.dataset.theme = ["light", "dark"].includes(savedTheme) ? savedTheme : preferredTheme;
   function syncThemeLabel() {
     if (!themeBtn) return;
     themeBtn.textContent = root.getAttribute("data-theme") === "dark" ? "Tema claro" : "Tema escuro";
+    themeBtn.setAttribute("aria-label", "Ativar " + themeBtn.textContent.toLowerCase());
   }
   syncThemeLabel();
   if (themeBtn) {
     themeBtn.addEventListener("click", () => {
       const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
-      localStorage.setItem("snowball-theme", next);
+      try { localStorage.setItem("snowball-theme", next); } catch { /* Tema só na sessão. */ }
       syncThemeLabel();
     });
   }
-
-  // Abas de instalação
-  document.querySelectorAll(".tab").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".tab").forEach((b) => {
-        b.classList.remove("active");
-        b.setAttribute("aria-selected", "false");
-      });
-      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
-      btn.classList.add("active");
-      btn.setAttribute("aria-selected", "true");
-      const target = document.getElementById("panel-" + btn.dataset.tab);
-      if (target) target.classList.add("active");
-    });
-  });
 
   // Botões de cópia estáticos
   document.querySelectorAll("[data-copy]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const el = document.getElementById(btn.dataset.copy);
-      if (el) copyText(el.textContent.trim());
+      if (el) copyText(el);
     });
   });
 
@@ -96,7 +88,7 @@
     const palavras = normalizar(termoBusca).split(/\s+/).filter((w) => w.length >= 2);
     const expandidas = new Set();
     palavras.forEach((p) => {
-      if (SINONIMOS[p]) SINONIMOS[p].forEach((s) => expandidas.add(s));
+      if (Object.hasOwn(SINONIMOS, p)) SINONIMOS[p].forEach((s) => expandidas.add(s));
       Object.entries(SINONIMOS).forEach(([k, arr]) => {
         if (arr.includes(p)) expandidas.add(k);
       });
@@ -174,10 +166,13 @@
       cBtn.style.padding = "0.2rem 0.55rem";
       cBtn.style.fontSize = "0.75rem";
       cBtn.textContent = "Copiar";
-      cBtn.addEventListener("click", () => copyText(item.comando || ""));
-      cmdBox.append(code, cBtn);
-
-      card.append(badges, h3, p, cmdBox);
+      cBtn.setAttribute("aria-label", `Copiar comando de ${item.nome}`);
+      cBtn.addEventListener("click", () => copyText(code));
+      card.append(badges, h3, p);
+      if (item.comando) {
+        cmdBox.append(code, cBtn);
+        card.appendChild(cmdBox);
+      }
       grid.appendChild(card);
     });
   }
@@ -192,7 +187,8 @@
         const t = data.totais;
         const atualizado = data.gerado_em ? new Date(data.gerado_em).toLocaleDateString("pt-BR") : "";
         meta.textContent = `${t.skills} skills · ${t.agentes} especialistas · ${t.modelos} modelos IA · ${t.pacotes} pacotes`
-          + (atualizado ? ` · Catálogo gerado em ${atualizado}` : "");
+          + (atualizado ? ` · Gerado em ${atualizado}` : "")
+          + (data.revisao_git ? ` · Revisão ${data.revisao_git.slice(0, 7)}` : "");
       }
       renderCatalogo();
     })
@@ -218,8 +214,10 @@
   }
   document.querySelectorAll(".pill").forEach((pill) => {
     pill.addEventListener("click", () => {
-      document.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
-      pill.classList.add("active");
+      document.querySelectorAll(".pill").forEach((p) => {
+        p.classList.toggle("active", p === pill);
+        p.setAttribute("aria-pressed", String(p === pill));
+      });
       filtroTipo = pill.dataset.type || "todos";
       renderCatalogo();
     });
@@ -240,6 +238,6 @@
     })
     .catch(() => {
       const el = document.getElementById("m-updated");
-      if (el) el.textContent = "API do GitHub indisponível no momento (sem números fabricados).";
+      if (el) el.textContent = "Métricas indisponíveis. A biblioteca continua acessível.";
     });
 })();

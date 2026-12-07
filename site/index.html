@@ -24,46 +24,39 @@
         <a href="#status">Status</a>
         <a href="#apoie">Apoie</a>
       </nav>
-      <button id="theme-toggle" class="btn btn-ghost" type="button" aria-label="Alternar tema claro ou escuro">
+      <button id="theme-toggle" class="btn btn-ghost" type="button" aria-label="Ativar tema claro">
         Tema claro
       </button>
     </div>
   </header>
 
-  <main id="conteudo-principal">
+  <main id="conteudo-principal" tabindex="-1">
     <section id="inicio" class="hero">
       <div class="container hero-inner">
-        <p class="eyebrow">ECOSSISTEMA GRATUITO · GOVERNANÇA TRANSPARENTE · MULTI-IA</p>
-        <h1>Da ideia à realidade.<br><span class="accent">Conhecimento que cresce a cada experiência.</span></h1>
-        <p class="lead">
-          O <strong>Kanex Snowball</strong> não é um modelo de IA fechado nem uma lista solta de prompts.
-          É uma infraestrutura aberta de métodos, especialistas, skills curadas, adaptadores multi-IA e validações reais
-          para ajudar qualquer pessoa — iniciante ou experiente — a tirar projetos do papel com segurança.
-        </p>
-        <blockquote class="motto">
-          “Criado por um. Aprimorado por muitos. Construído para todos.”
-        </blockquote>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#instalar">Começar em 2 minutos</a>
-          <a class="btn btn-secondary" href="#biblioteca">Explorar biblioteca</a>
-          <a class="btn btn-ghost" href="https://github.com/Kanexxxxx/Kanex-Snowball" target="_blank" rel="noopener noreferrer">Ver no GitHub</a>
+        <div class="hero-layout">
+          <div>
+            <h1>Kanex Snowball</h1>
+            <p class="lead">Prepare a IA que você já usa para tirar uma ideia do papel. Comece com um pacote pequeno de métodos, agentes e skills e teste uma primeira entrega.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#instalar">Começar pelo terminal</a>
+              <a class="btn btn-secondary" href="#biblioteca">Explorar biblioteca</a>
+            </div>
+          </div>
+          <img class="hero-art" src="assets/trajectory.svg" width="360" height="260" alt="">
         </div>
 
         <div class="steps-grid" aria-label="Fluxo de trabalho">
           <article class="step-card">
-            <span class="step-num">01 · Entender</span>
-            <h2>Ideia antes da ferramenta</h2>
-            <p>Diagnóstico humano e de hardware real (inclusive orçamento R$ 0 e PC simples) sem interrogatórios nem moldes genéricos.</p>
+            <h2>Defina a primeira entrega</h2>
+            <p>Escolha o que alguém poderá assistir, usar ou testar, considerando tempo, hardware e orçamento.</p>
           </article>
           <article class="step-card">
-            <span class="step-num">02 · Construir</span>
-            <h2>Prova pequena primeiro</h2>
-            <p>Seleção seletiva de skills, especialistas e modelos para Claude Code, Antigravity, Codex, Gemini ou chat sem terminal.</p>
+            <h2>Construa uma prova curta</h2>
+            <p>Grave uma cena, conclua uma tarefa no celular ou jogue uma fase curta antes de ampliar o projeto.</p>
           </article>
           <article class="step-card">
-            <span class="step-num">03 · Evoluir</span>
-            <h2>Revisão e bola de neve</h2>
-            <p>QA técnico, revisão especializada, aprovação humana explícita e compartilhamento voluntário de aprendizados sanitizados.</p>
+            <h2>Compartilhe se quiser</h2>
+            <p>Registre o que funcionou e ofereça à revisão da comunidade os aprendizados que você puder publicar.</p>
           </article>
         </div>
       </div>
@@ -71,50 +64,14 @@
 
     <section id="instalar" class="section">
       <div class="container">
-        <h2>Instalação e primeiro contato</h2>
-        <p class="section-sub">Escolha seu ambiente. Nenhuma pasta existente é sobrescrita e nenhum serviço pago é cobrado automaticamente.</p>
-
-        <div class="tabs" role="tablist" aria-label="Modos de instalação">
-          <button class="tab active" role="tab" aria-selected="true" data-tab="terminal" type="button">Terminal (Windows / macOS / Linux)</button>
-          <button class="tab" role="tab" aria-selected="false" data-tab="chat" type="button">Chat de IA sem terminal</button>
-          <button class="tab" role="tab" aria-selected="false" data-tab="simular" type="button">Simular &amp; Reverter</button>
+        <h2>Comece pelo terminal</h2>
+        <p class="section-sub">Você precisa de internet e de <strong>Python 3.9+</strong> disponível como <code>python</code> no terminal (Windows, macOS ou Linux).</p>
+        <div class="code-box">
+          <pre><code id="cmd-terminal">python -I -c "import hashlib,sys,urllib.request; b=urllib.request.urlopen('https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/83d4f96d973526112da8826d3a3b49e16f790f44/setup/snowball.py',timeout=30).read(65537); hashlib.sha256(b).hexdigest()=='5bb3fd1432de080c8691936e8d1fd0006e892bfd3f8a0b438b7f6eb7fdaf93f8' or sys.exit('Falha de integridade do Snowball'); sys.argv[1:]=['--interativo','--sem-git']; exec(compile(b,'snowball.py','exec'),{'__name__':'__main__'})"</code></pre>
+          <button class="btn btn-copy" type="button" data-copy="cmd-terminal">Copiar comando</button>
         </div>
-
-        <div class="tab-panel active" id="panel-terminal" role="tabpanel">
-          <p><strong>Pré-requisitos:</strong> Python 3.9+ e Git no PATH. Cria projeto multi-IA (<code>.claude/</code>, <code>.agents/</code>, <code>AGENTS.md</code>, <code>GEMINI.md</code>) com diagnóstico real:</p>
-          <div class="code-box">
-            <pre><code id="cmd-terminal">python snowball.py MeuProjeto --sem-git</code></pre>
-            <button class="btn btn-copy" type="button" data-copy="cmd-terminal">Copiar</button>
-          </div>
-          <p class="muted">Baixe e inspecione <a href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/setup/snowball.py">snowball.py</a> antes de executar. O terminal pede confirmação e baixa somente o pacote escolhido. Use Python 3.9 ou mais recente.</p>
-        </div>
-
-        <div class="tab-panel" id="panel-chat" role="tabpanel">
-          <p>Cole esta mensagem no ChatGPT, Claude, Gemini, Antigravity ou Codex:</p>
-          <div class="code-box">
-            <pre><code id="cmd-chat">ATIVAR SNOWBALL.
-Leia https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/ATIVAR.md
-e siga o protocolo oficial. Minha ideia é: [explique do seu jeito].
-Referências, se houver: [anexe, descreva ou informe o link].
-Prepare o que for possível e informe evidências e limites reais.</code></pre>
-            <button class="btn btn-copy" type="button" data-copy="cmd-chat">Copiar</button>
-          </div>
-        </div>
-
-        <div class="tab-panel" id="panel-simular" role="tabpanel">
-          <p>Sempre visualize o plano antes de instalar novos pacotes e use o recibo SHA-256 para desfazer arquivos intactos:</p>
-          <div class="code-box">
-            <pre><code id="cmd-simular"># Simular instalação sem modificar arquivos
-python biblioteca.py instalar MeuProjeto sites --simular
-
-# Aplicar pacote escolhido (gera recibo em .agente-local/instalacoes/)
-python biblioteca.py instalar MeuProjeto sites
-
-# Reverter instalação usando o recibo impresso
-python biblioteca.py reverter MeuProjeto &lt;id-do-recibo&gt;</code></pre>
-            <button class="btn btn-copy" type="button" data-copy="cmd-simular">Copiar</button>
-          </div>
-        </div>
+        <p>Informe uma pasta nova, confira a revisão oficial e confirme com <kbd>s</kbd>. Abra a pasta criada no seu assistente e confira <code>.agente-local/ativacao.json</code>.</p>
+        <p><a href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/COMECE-AQUI.md#celular-ou-ia-no-navegador">Começar por um chat</a> · <a href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/docs/INSTALACAO-UNIFICADA.md">Referência do instalador</a></p>
       </div>
     </section>
 
@@ -123,9 +80,9 @@ python biblioteca.py reverter MeuProjeto &lt;id-do-recibo&gt;</code></pre>
         <div class="section-head">
           <div>
             <h2>Biblioteca pesquisável</h2>
-            <p class="section-sub">Gerada diretamente dos manifestos reais do repositório (<code>recursos/indice.json</code>, <code>models/catalogo.json</code> e <code>knowledge/indice.json</code>).</p>
+            <p class="section-sub">Gerada diretamente dos manifestos reais do repositório, do índice de conhecimento e das listas de pacotes. <a href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/docs/SITE-OFICIAL.md#fontes-dos-dados">Ver fontes</a>.</p>
           </div>
-          <div id="catalog-meta" class="meta-pill">Carregando catálogo…</div>
+          <div id="catalog-meta" class="meta-pill" role="status">Carregando catálogo…</div>
         </div>
 
         <div class="search-bar">
@@ -140,16 +97,16 @@ python biblioteca.py reverter MeuProjeto &lt;id-do-recibo&gt;</code></pre>
         </div>
 
         <div class="filter-pills" role="group" aria-label="Filtrar por tipo">
-          <button class="pill active" data-type="todos" type="button">Todos</button>
-          <button class="pill" data-type="skill" type="button">Skills</button>
-          <button class="pill" data-type="agente" type="button">Especialistas</button>
-          <button class="pill" data-type="modelo" type="button">Modelos de IA</button>
-          <button class="pill" data-type="ferramenta" type="button">Ferramentas</button>
-          <button class="pill" data-type="conhecimento" type="button">Conhecimento Gen-1</button>
+          <button class="pill active" data-type="todos" aria-pressed="true" type="button">Todos</button>
+          <button class="pill" data-type="skill" aria-pressed="false" type="button">Skills</button>
+          <button class="pill" data-type="agente" aria-pressed="false" type="button">Especialistas</button>
+          <button class="pill" data-type="modelo" aria-pressed="false" type="button">Modelos de IA</button>
+          <button class="pill" data-type="ferramenta" aria-pressed="false" type="button">Ferramentas</button>
+          <button class="pill" data-type="conhecimento" aria-pressed="false" type="button">Conhecimento Gen-1</button>
         </div>
 
-        <p id="results-count" class="muted"></p>
-        <div id="catalog-grid" class="catalog-grid" aria-live="polite"></div>
+        <p id="results-count" class="muted" role="status"></p>
+        <div id="catalog-grid" class="catalog-grid"></div>
       </div>
     </section>
 
@@ -161,7 +118,7 @@ python biblioteca.py reverter MeuProjeto &lt;id-do-recibo&gt;</code></pre>
           <a class="guide-card" href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/COMECE-AQUI.md" target="_blank" rel="noopener noreferrer">
             <h3>Primeiros Passos</h3><p>Instalação, pré-requisitos e como iniciar sem saber programar.</p>
           </a>
-          <a class="guide-card" href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/docs/COMPATIBILIDADE-IAS.md" target="_blank" rel="noopener noreferrer">
+          <a class="guide-card" href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/docs/29-compatibilidade.md" target="_blank" rel="noopener noreferrer">
             <h3>Compatibilidade Multi-IA</h3><p>Claude Code, Antigravity, Codex, Gemini CLI e chats portáteis.</p>
           </a>
           <a class="guide-card" href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/docs/GUIA-SITES-E-SISTEMAS.md" target="_blank" rel="noopener noreferrer">
@@ -222,7 +179,7 @@ python biblioteca.py reverter MeuProjeto &lt;id-do-recibo&gt;</code></pre>
     <section id="status" class="section">
       <div class="container">
         <h2>Status real, métricas honestas e comunidade</h2>
-        <p class="section-sub">Nunca fabricamos números de usuários, uptime ou depoimentos. Os indicadores abaixo consultam a API pública do GitHub com fallback transparente.</p>
+        <p class="section-sub">Os indicadores públicos vêm da API do GitHub. A biblioteca usa um catálogo publicado junto com o portal.</p>
 
         <div class="metrics-grid">
           <div class="metric-card">
@@ -273,19 +230,7 @@ python biblioteca.py reverter MeuProjeto &lt;id-do-recibo&gt;</code></pre>
     <section id="apoie" class="section section-alt">
       <div class="container">
         <h2>Apoie o desenvolvimento (voluntário)</h2>
-        <p class="section-sub">O acesso ao Kanex Snowball é e continua gratuito. Apoios voluntários ajudam a custear testes de modelos de IA, hardware, APIs e segurança.</p>
-        <table class="rules-table">
-          <thead>
-            <tr><th>Princípio</th><th>Compromisso</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Acesso ao Kanex Snowball</td><td>Sempre gratuito</td></tr>
-            <tr><td>Doações</td><td>100% voluntárias</td></tr>
-            <tr><td>Recursos exclusivos para doadores</td><td>Não</td></tr>
-            <tr><td>Poder administrativo para doadores</td><td>Não (governança exclusiva de @Kanexxxxx)</td></tr>
-            <tr><td>Transparência</td><td>Relatórios agregados quando o recebimento estiver ativo</td></tr>
-          </tbody>
-        </table>
+        <p class="section-sub">O acesso ao projeto é gratuito. Quem quiser apoiar pode contribuir com valor livre pelo GitHub Sponsors, o canal oficial.</p>
         <p style="margin-top: 1rem;">
           <a class="btn btn-primary" href="https://github.com/sponsors/Kanexxxxx" target="_blank" rel="noopener noreferrer">Abrir GitHub Sponsors</a>
           <a class="btn btn-ghost" href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/APOIE.md">Política de apoio</a>
