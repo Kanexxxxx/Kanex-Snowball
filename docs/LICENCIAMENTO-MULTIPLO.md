@@ -4,7 +4,7 @@
 
 ## O que já existe
 
-Na revisão `2afbc2ffea2bb2a8feb3a797965443089efad8d6`, o [manifesto](../recursos/atribuicoes-skills.json) registra 105 skills: 80 MIT, 7 Apache-2.0 e 18 com aviso permissivo próprio. As origens declaradas são 69 Kanex, 15 Scenario Labs, 7 antfu, 4 Obsidian, 4 HyperFrames, 3 Anthropic, 2 Superpowers e 1 Rossark. São metadados, não uma certificação de titularidade ou auditoria individual. Recalcular após a reconstrução.
+Na revisão `2afbc2ffea2bb2a8feb3a797965443089efad8d6`, o [manifesto](../recursos/atribuicoes-skills.json) registra 105 skills: 80 MIT, 7 Apache-2.0 e 18 com aviso permissivo próprio. As origens declaradas são 69 Kanex, 15 Scenario Labs, 7 antfu, 4 Obsidian, 4 HyperFrames, 3 Anthropic, 2 Superpowers e 1 Rossark. São metadados, não uma certificação de titularidade ou auditoria individual. A árvore Git consultada nessa revisão não estava truncada: 692 arquivos; os 105 caminhos de aviso de licença declarados no manifesto estavam presentes (105/105). Este teste comprova presença, não validade, conteúdo ou autorização de cada aviso. Recalcular após a reconstrução.
 
 ## Arquitetura recomendada
 
