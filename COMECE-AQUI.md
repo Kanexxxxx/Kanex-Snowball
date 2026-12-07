@@ -31,13 +31,13 @@ O instalador detecta automaticamente **Node.js 18+** *ou* **Python 3.9+** (não 
 ### Windows (PowerShell, sem administrador)
 
 ```powershell
-irm https://kanexxxxx.github.io/Kanex-Snowball/instalar.ps1 -OutFile instalar-snowball.ps1; powershell -ExecutionPolicy Bypass -File .\instalar-snowball.ps1
+$ErrorActionPreference='Stop'; $f=Join-Path $env:TEMP 'snowball-instalar.ps1'; Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/setup/instalar.ps1' -OutFile $f; & $f
 ```
 
 ### macOS / Linux (sem `sudo`)
 
 ```sh
-curl -fsSLO https://kanexxxxx.github.io/Kanex-Snowball/instalar.sh && sh ./instalar.sh
+f="$(mktemp "${TMPDIR:-/tmp}/snowball-instalar.XXXXXX")" && curl -fsSL "https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/setup/instalar.sh" -o "$f" && sh "$f"; rm -f "$f"
 ```
 
 ### Depois de instalar (funciona em qualquer pasta)

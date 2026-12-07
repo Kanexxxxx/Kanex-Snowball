@@ -21,23 +21,25 @@ REV = "a" * 40
 
 class BootstrapTest(unittest.TestCase):
     def test_comando_publicado_e_unico_e_confere_com_bootstrap(self):
-        cmd_win_safe = "$ErrorActionPreference='Stop'; $f=Join-Path $env:TEMP 'snowball-instalar.ps1'; Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/setup/instalar.ps1' -OutFile $f; & $f"
-        cmd_win_safe_html = cmd_win_safe.replace("&", "&amp;")
-        cmd_unix_safe = "f=$(mktemp \"${TMPDIR:-/tmp}/snowball-instalar.XXXXXX.sh\") && curl -fsSL 'https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/setup/instalar.sh' -o \"$f\" && sh \"$f\""
-        cmd_unix_safe_html = cmd_unix_safe.replace("&&", "&amp;&amp;")
-        # README.md e site/index.html devem usar obrigatoriamente os comandos seguros desacoplados do Pages
-        for caminho in ("README.md", "site/index.html"):
-            texto = (RAIZ / caminho).read_text(encoding="utf-8")
-            esp_win = cmd_win_safe_html if caminho.endswith(".html") else cmd_win_safe
-            esp_unix = cmd_unix_safe_html if caminho.endswith(".html") else cmd_unix_safe
-            self.assertIn(esp_win, texto, f"Comando Windows seguro ausente em {caminho}")
-            self.assertIn(esp_unix, texto, f"Comando macOS/Linux seguro ausente em {caminho}")
-            self.assertNotIn("kanexxxxx.github.io/Kanex-Snowball/instalar.", texto, f"Dependencia do Pages ainda presente em {caminho}")
+        cmd_win_md = "$ErrorActionPreference='Stop'; $f=Join-Path $env:TEMP 'snowball-instalar.ps1'; Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/setup/instalar.ps1' -OutFile $f; & $f"
+        cmd_win_html = "$ErrorActionPreference='Stop'; $f=Join-Path $env:TEMP 'snowball-instalar.ps1'; Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/setup/instalar.ps1' -OutFile $f; &amp; $f"
+        cmd_unix_md = 'f="$(mktemp "${TMPDIR:-/tmp}/snowball-instalar.XXXXXX")" && curl -fsSL "https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/setup/instalar.sh" -o "$f" && sh "$f"; rm -f "$f"'
+        cmd_unix_html = 'f="$(mktemp "${TMPDIR:-/tmp}/snowball-instalar.XXXXXX")" &amp;&amp; curl -fsSL "https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/setup/instalar.sh" -o "$f" &amp;&amp; sh "$f"; rm -f "$f"'
         for caminho in ("README.md", "COMECE-AQUI.md", "site/index.html", "site/instalar.html"):
             texto = (RAIZ / caminho).read_text(encoding="utf-8")
+            esperado_win = cmd_win_html if caminho.endswith(".html") else cmd_win_md
+            esperado_unix = cmd_unix_html if caminho.endswith(".html") else cmd_unix_md
+            self.assertIn(esperado_win, texto, f"Comando Windows ausente em {caminho}")
+            self.assertIn(esperado_unix, texto, f"Comando macOS/Linux ausente em {caminho}")
+            self.assertNotIn("kanexxxxx.github.io/Kanex-Snowball/instalar.ps1", texto, f"Dependência indevida do Pages em {caminho}")
+            self.assertNotIn("kanexxxxx.github.io/Kanex-Snowball/instalar.sh", texto, f"Dependência indevida do Pages em {caminho}")
             self.assertNotIn("python -I -c \"import hashlib", texto, f"Comando inline legado ainda presente em {caminho}")
             self.assertNotIn("| sh", texto, f"Remote pipe inseguro presente em {caminho}")
             self.assertNotIn("| iex", texto, f"Remote pipe inseguro presente em {caminho}")
+        self.assertTrue((RAIZ / "setup/instalar.ps1").is_file())
+        self.assertTrue((RAIZ / "setup/instalar.sh").is_file())
+        self.assertFalse((RAIZ / "site/instalar.ps1").exists(), "site/instalar.ps1 não deve duplicar setup/instalar.ps1")
+        self.assertFalse((RAIZ / "site/instalar.sh").exists(), "site/instalar.sh não deve duplicar setup/instalar.sh")
 
     def test_simulacao_nao_acessa_rede(self):
         with tempfile.TemporaryDirectory() as pasta, patch.object(snowball.shutil, "which", return_value="git"), patch.object(snowball, "resolver_revisao") as resolver, patch.object(snowball, "baixar_biblioteca") as baixar:

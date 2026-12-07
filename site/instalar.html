@@ -65,7 +65,7 @@ Minha ideia inicial: [escreva sua ideia aqui]</pre>
             </p>
             <div class="code-box">
               <button class="btn btn-sm btn-copy" type="button" data-copy="code-inst-win">Copiar</button>
-              <pre id="code-inst-win">irm https://kanexxxxx.github.io/Kanex-Snowball/instalar.ps1 -OutFile instalar-snowball.ps1; powershell -ExecutionPolicy Bypass -File .\instalar-snowball.ps1</pre>
+              <pre id="code-inst-win">$ErrorActionPreference='Stop'; $f=Join-Path $env:TEMP 'snowball-instalar.ps1'; Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/setup/instalar.ps1' -OutFile $f; &amp; $f</pre>
             </div>
             <p class="muted">Após instalar, use de qualquer pasta (inclusive com espaços ou acentos):</p>
             <div class="code-box">
@@ -74,7 +74,7 @@ Minha ideia inicial: [escreva sua ideia aqui]</pre>
 snowball search "quero criar um site moderno"
 snowball init "meu novo projeto"</pre>
             </div>
-            <p class="muted">Quer auditar o script antes de rodar? <a href="instalar.ps1">Abra instalar.ps1 em texto puro</a>.</p>
+            <p class="muted">Quer auditar o script antes de rodar? <a href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/setup/instalar.ps1" target="_blank" rel="noopener noreferrer">Abra setup/instalar.ps1 no GitHub</a>.</p>
           </div>
         </div>
 
@@ -88,9 +88,9 @@ snowball init "meu novo projeto"</pre>
             </p>
             <div class="code-box">
               <button class="btn btn-sm btn-copy" type="button" data-copy="code-inst-unix">Copiar</button>
-              <pre id="code-inst-unix">curl -fsSLO https://kanexxxxx.github.io/Kanex-Snowball/instalar.sh &amp;&amp; sh ./instalar.sh</pre>
+              <pre id="code-inst-unix">f="$(mktemp "${TMPDIR:-/tmp}/snowball-instalar.XXXXXX")" &amp;&amp; curl -fsSL "https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/setup/instalar.sh" -o "$f" &amp;&amp; sh "$f"; rm -f "$f"</pre>
             </div>
-            <p class="muted">Quer revisar antes de executar? <a href="instalar.sh">Abra instalar.sh em texto puro</a>.</p>
+            <p class="muted">Quer revisar antes de executar? <a href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/setup/instalar.sh" target="_blank" rel="noopener noreferrer">Abra setup/instalar.sh no GitHub</a>.</p>
           </div>
         </div>
 

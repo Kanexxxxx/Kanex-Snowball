@@ -1,11 +1,12 @@
-#!/usr/bin/env bash
-# Instalador Universal Endurecido do Kanex Snowball para macOS, Linux, WSL e Termux (sem sudo)
-# Inspecione antes de executar: https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/setup/instalar.sh
-set -euo pipefail
+#!/bin/sh
+# Instalador Universal Endurecido do Kanex Snowball para macOS, Linux, WSL e Termux (POSIX sh puro, sem sudo)
+# Fonte oficial (independente do GitHub Pages):
+#   https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/setup/instalar.sh
+set -eu
 
 API_BASE="${SNOWBALL_API_BASE:-https://api.github.com/repos/Kanexxxxx/Kanex-Snowball}"
 RAW_BASE="${SNOWBALL_RAW_BASE:-https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball}"
-USER_AGENT="Kanex-Snowball-Installer/2.1"
+USER_AGENT="Kanex-Snowball-Installer/2.2"
 INSTALL_ROOT="${SNOWBALL_INSTALL_ROOT:-${HOME}/.local/share/kanex-snowball}"
 BIN_DIR="${SNOWBALL_BIN_DIR:-${HOME}/.local/bin}"
 MAX_SCRIPT_BYTES=2500000
@@ -18,7 +19,7 @@ FORCAR=0
 SIM=0
 MODO_SCRIPT=0
 
-while [ $# -gt 0 ]; do
+while [ "$#" -gt 0 ]; do
   case "$1" in
     --revisao) REVISAO="${2:-}"; shift 2 ;;
     --sha256) SHA256_ESPERADO="${2:-}"; shift 2 ;;
@@ -26,7 +27,7 @@ while [ $# -gt 0 ]; do
     --forcar) FORCAR=1; shift ;;
     --sim) SIM=1; shift ;;
     --modo-script) MODO_SCRIPT=1; shift ;;
-    *) echo "Opção desconhecida: $1" >&2; exit 2 ;;
+    *) printf 'Erro: opção desconhecida: %s\n' "$1" >&2; exit 2 ;;
   esac
 done
 
@@ -38,12 +39,15 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
-fail() { echo "Erro: $*" >&2; exit 1; }
+fail() {
+  printf 'Erro: %s\n' "$*" >&2
+  exit 1
+}
 
 check_no_symlink() {
-  local p="$1"
-  [ -L "$p" ] && fail "Link simbólico não permitido no caminho de instalação: $p"
-  return 0
+  if [ -L "$1" ]; then
+    fail "Link simbólico não permitido no caminho de instalação: $1"
+  fi
 }
 
 sha256_file() {
@@ -57,70 +61,68 @@ sha256_file() {
 }
 
 git_blob_sha1_file() {
-  local f="$1"
-  local sz
-  sz="$(wc -c < "$f" | tr -d ' ')"
+  sz="$(wc -c < "$1" | tr -d '[:space:]')"
   if command -v sha1sum >/dev/null 2>&1; then
-    (printf 'blob %s\0' "$sz"; cat "$f") | sha1sum | awk '{print $1}'
+    (printf 'blob %s\0' "$sz"; cat "$1") | sha1sum | awk '{print $1}'
   elif command -v shasum >/dev/null 2>&1; then
-    (printf 'blob %s\0' "$sz"; cat "$f") | shasum -a 1 | awk '{print $1}'
+    (printf 'blob %s\0' "$sz"; cat "$1") | shasum -a 1 | awk '{print $1}'
   else
     fail "Nem sha1sum nem shasum disponíveis para verificar integridade de blob Git."
   fi
 }
 
 download_limited() {
-  local url="$1" out="$2" limit="$3"
+  url="$1"
+  out="$2"
+  limit="$3"
   curl -fsSL -H "User-Agent: $USER_AGENT" --max-time 25 --max-filesize "$limit" "$url" -o "$out" \
     || fail "Falha ao baixar (ou tamanho acima de ${limit} bytes): $url"
-  local actual
-  actual="$(wc -c < "$out" | tr -d ' ')"
-  [ "$actual" -le "$limit" ] || fail "Arquivo baixado excedeu o limite seguro (${actual} > ${limit})."
+  actual="$(wc -c < "$out" | tr -d '[:space:]')"
+  if [ "$actual" -le 0 ] || [ "$actual" -gt "$limit" ]; then
+    fail "Arquivo baixado inválido ou acima do limite seguro (${actual} bytes)."
+  fi
 }
 
-check_node_version() {
-  if ! command -v node >/dev/null 2>&1; then
-    NODE_OK=0; NODE_VER="ausente"; return
-  fi
-  NODE_VER="$(node -v 2>/dev/null || echo "")"
-  local maj
+NODE_OK=0
+NODE_VER="ausente"
+if command -v node >/dev/null 2>&1; then
+  NODE_VER="$(node -v 2>/dev/null || printf '')"
   maj="$(printf '%s' "$NODE_VER" | sed -n 's/^v\([0-9][0-9]*\)\..*/\1/p')"
   if [ -n "$maj" ] && [ "$maj" -ge 18 ]; then
     NODE_OK=1
   else
-    NODE_OK=0; NODE_VER="${NODE_VER} (exige >= v18)"
+    NODE_VER="${NODE_VER} (exige >= v18)"
   fi
-}
+fi
 
-check_python_version() {
-  PY_OK=0; PY_CMD=""; PY_VER="ausente"
-  for cand in python3 python; do
-    if command -v "$cand" >/dev/null 2>&1; then
-      local ver
-      ver="$("$cand" -c "import sys; print(f'{sys.version_info[0]}.{sys.version_info[1]}.{sys.version_info[2]}')" 2>/dev/null || echo "")"
-      local maj min
-      maj="$(printf '%s' "$ver" | cut -d. -f1)"
-      min="$(printf '%s' "$ver" | cut -d. -f2)"
-      if [ -n "$maj" ] && [ -n "$min" ] && { [ "$maj" -gt 3 ] || { [ "$maj" -eq 3 ] && [ "$min" -ge 9 ]; }; }; then
-        PY_OK=1; PY_CMD="$cand"; PY_VER="$ver"; return
+PY_OK=0
+PY_CMD=""
+PY_VER="ausente"
+for cand in python3 python; do
+  if command -v "$cand" >/dev/null 2>&1; then
+    ver="$("$cand" -c "import sys; print(f'{sys.version_info[0]}.{sys.version_info[1]}.{sys.version_info[2]}')" 2>/dev/null || printf '')"
+    maj="$(printf '%s' "$ver" | cut -d. -f1)"
+    min="$(printf '%s' "$ver" | cut -d. -f2)"
+    if [ -n "$maj" ] && [ -n "$min" ]; then
+      if [ "$maj" -gt 3 ] || { [ "$maj" -eq 3 ] && [ "$min" -ge 9 ]; }; then
+        PY_OK=1
+        PY_CMD="$cand"
+        PY_VER="$ver"
+        break
       else
         PY_VER="${ver} (exige >= 3.9)"
       fi
     fi
-  done
-}
+  fi
+done
 
-printf "\n  KANEX SNOWBALL | Instalador Universal Endurecido (macOS / Linux / WSL)\n"
-
+printf '\n  KANEX SNOWBALL | Instalador Universal (POSIX sh, sem sudo)\n'
 check_no_symlink "$INSTALL_ROOT"
 check_no_symlink "$BIN_DIR"
 check_no_symlink "$BIN_DIR/snowball"
 
-check_node_version
-check_python_version
-
-printf "  - Node.js (>= 18): %s\n" "$NODE_VER"
-printf "  - Python (>= 3.9): %s\n" "$PY_VER"
+printf '  - Node.js (>= 18): %s\n' "$NODE_VER"
+printf '  - Python (>= 3.9): %s\n' "$PY_VER"
 
 OS_NAME="$(uname -s | tr '[:upper:]' '[:lower:]')"
 ARCH_RAW="$(uname -m)"
@@ -137,24 +139,28 @@ RELEASE_PKG_URL=""
 RELEASE_SUMS_URL=""
 RELEASE_PKG_NAME="snowball-${OS_NAME}-${ARCH_NAME}.tar.gz"
 
-if [ "$MODO_SCRIPT" -eq 0 ] && [ -z "$REVISAO" ] && [ -n "$ARCH_NAME" ] && { [ "$OS_NAME" = "linux" ] || [ "$OS_NAME" = "darwin" ]; }; then
-  REL_JSON="$(curl -fsSL -H "User-Agent: $USER_AGENT" --max-time 15 "${API_BASE}/releases/latest" 2>/dev/null || true)"
-  if printf '%s' "$REL_JSON" | grep -q "$RELEASE_PKG_NAME" && printf '%s' "$REL_JSON" | grep -q "SHA256SUMS.txt"; then
-    RELEASE_PKG_URL="$(printf '%s' "$REL_JSON" | grep -oE "https://[^\"]+${RELEASE_PKG_NAME}" | head -n 1)"
-    RELEASE_SUMS_URL="$(printf '%s' "$REL_JSON" | grep -oE 'https://[^"]+SHA256SUMS\.txt' | head -n 1)"
+if [ "$MODO_SCRIPT" -eq 0 ] && [ -z "$REVISAO" ] && [ -n "$ARCH_NAME" ]; then
+  if [ "$OS_NAME" = "linux" ] || [ "$OS_NAME" = "darwin" ]; then
+    REL_JSON="$(curl -fsSL -H "User-Agent: $USER_AGENT" --max-time 15 "${API_BASE}/releases/latest" 2>/dev/null || true)"
+    if printf '%s' "$REL_JSON" | grep -q "$RELEASE_PKG_NAME" && printf '%s' "$REL_JSON" | grep -q "SHA256SUMS.txt"; then
+      RELEASE_PKG_URL="$(printf '%s' "$REL_JSON" | grep -oE "https://[^\"]+${RELEASE_PKG_NAME}" | head -n 1)"
+      RELEASE_SUMS_URL="$(printf '%s' "$REL_JSON" | grep -oE 'https://[^"]+SHA256SUMS\.txt' | head -n 1)"
+    fi
   fi
 fi
 
 if [ -n "$RELEASE_PKG_URL" ] && [ -n "$RELEASE_SUMS_URL" ]; then
   MODO="native-release"
 elif [ "$NODE_OK" -eq 1 ]; then
-  MODO="node"; TARGET_REL="cli/snowball.mjs"
+  MODO="node"
+  TARGET_REL="cli/snowball.mjs"
 elif [ "$PY_OK" -eq 1 ]; then
-  MODO="python"; TARGET_REL="setup/snowball.py"
+  MODO="python"
+  TARGET_REL="setup/snowball.py"
 else
-  printf "\n  Nenhuma Release binária publicada e nenhum runtime suportado (Node.js >= 18 ou Python >= 3.9) encontrado.\n"
-  printf "  1) Modo Chat/Celular (zero instalação): https://kanexxxxx.github.io/Kanex-Snowball/instalar.html\n"
-  printf "  2) Instale Node.js 18+ ou Python 3.9+ e execute novamente.\n"
+  printf '\n  Nenhuma Release binária publicada e nenhum runtime suportado (Node.js >= 18 ou Python >= 3.9) encontrado.\n'
+  printf '  1) Modo Chat/Celular (zero instalação): https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/COMECE-AQUI.md\n'
+  printf '  2) Instale Node.js 18+ ou Python 3.9+ e execute este instalador novamente.\n'
   exit 1
 fi
 
@@ -168,24 +174,28 @@ if [ "$MODO" != "native-release" ]; then
   fi
 fi
 
-printf "\n  Modo escolhido : %s\n" "$MODO"
-printf "  Destino local  : %s (sem sudo)\n" "$BIN_DIR/snowball"
+printf '\n  Modo escolhido : %s\n' "$MODO"
+printf '  Destino local  : %s (sem sudo)\n' "$BIN_DIR/snowball"
 if [ "$MODO" != "native-release" ]; then
-  printf "  Revisão fixada : %s (%s)\n" "$SHA" "$TARGET_REL"
-  printf "  Aviso honesto  : HTTPS + SHA Git verificam integridade contra o GitHub, mas não substituem assinatura PGP/SSH offline.\n"
+  printf '  Revisão fixada : %s (%s)\n' "$SHA" "$TARGET_REL"
+  printf '  Nota honesta   : Git blob SHA-1 + SHA-256 validam integridade contra o GitHub, mas não substituem assinatura PGP/SSH offline.\n'
 fi
 
 if [ "$SIMULAR" -eq 1 ]; then
-  printf "  Simulação concluída: nenhum arquivo foi gravado.\n"
+  printf '  Simulação concluída: nenhum arquivo foi gravado.\n'
   exit 0
 fi
 
 if [ "$SIM" -eq 0 ]; then
-  printf "  Autoriza baixar, validar hashes e instalar o comando 'snowball'? [s/N] "
-  read -r RESP </dev/tty || RESP=""
+  printf '  Autoriza baixar, validar hashes e instalar o comando snowball? [s/N] '
+  if [ -r /dev/tty ]; then
+    read -r RESP </dev/tty || RESP=""
+  else
+    read -r RESP || RESP=""
+  fi
   case "$(printf '%s' "$RESP" | tr '[:upper:]' '[:lower:]')" in
     s|sim) ;;
-    *) echo "  Instalação cancelada."; exit 1 ;;
+    *) printf '  Instalação cancelada.\n'; exit 1 ;;
   esac
 fi
 
@@ -195,7 +205,7 @@ if [ -e "$BIN_DIR/snowball" ] && [ "$FORCAR" -eq 0 ]; then
   fi
 fi
 
-STAGE_DIR="$(mktemp -d)"
+STAGE_DIR="$(mktemp -d "${TMPDIR:-/tmp}/snowball-inst.XXXXXX")"
 mkdir -p "$INSTALL_ROOT" "$BIN_DIR"
 check_no_symlink "$INSTALL_ROOT"
 check_no_symlink "$BIN_DIR"
@@ -217,20 +227,22 @@ if [ "$MODO" = "native-release" ]; then
   check_no_symlink "$STAGE_DIR/snowball"
   chmod +x "$STAGE_DIR/snowball"
   mv "$STAGE_DIR/snowball" "$BIN_DIR/snowball"
-  printf "  Binário nativo verificado (SHA-256: %s) instalado em %s\n" "$ACTUAL_HASH" "$BIN_DIR/snowball"
+  printf '  Binário nativo verificado (SHA-256: %s) instalado em %s\n' "$ACTUAL_HASH" "$BIN_DIR/snowball"
 else
   META_JSON="$(curl -fsSL -H "User-Agent: $USER_AGENT" --max-time 25 "${API_BASE}/contents/${TARGET_REL}?ref=${SHA}")"
   META_SHA="$(printf '%s' "$META_JSON" | grep -oE '"sha"[[:space:]]*:[[:space:]]*"[0-9a-f]{40}"' | head -n 1 | grep -oE '[0-9a-f]{40}')"
   META_SIZE="$(printf '%s' "$META_JSON" | grep -oE '"size"[[:space:]]*:[[:space:]]*[0-9]+' | head -n 1 | grep -oE '[0-9]+')"
-  [ -n "$META_SHA" ] && [ -n "$META_SIZE" ] && [ "$META_SIZE" -gt 0 ] && [ "$META_SIZE" -le "$MAX_SCRIPT_BYTES" ] \
-    || fail "Metadados inválidos ou tamanho fora do limite para ${TARGET_REL}."
+  if [ -z "$META_SHA" ] || [ -z "$META_SIZE" ] || [ "$META_SIZE" -le 0 ] || [ "$META_SIZE" -gt "$MAX_SCRIPT_BYTES" ]; then
+    fail "Metadados inválidos ou tamanho fora do limite para ${TARGET_REL}."
+  fi
 
   download_limited "${RAW_BASE}/${SHA}/${TARGET_REL}" "$STAGE_DIR/cli-payload" "$META_SIZE"
-  ACTUAL_SIZE="$(wc -c < "$STAGE_DIR/cli-payload" | tr -d ' ')"
+  ACTUAL_SIZE="$(wc -c < "$STAGE_DIR/cli-payload" | tr -d '[:space:]')"
   ACTUAL_BLOB="$(git_blob_sha1_file "$STAGE_DIR/cli-payload")"
   ACTUAL_SHA256="$(sha256_file "$STAGE_DIR/cli-payload")"
-  [ "$ACTUAL_SIZE" -eq "$META_SIZE" ] && [ "$ACTUAL_BLOB" = "$META_SHA" ] \
-    || fail "Falha de integridade: tamanho ou blob SHA-1 divergente (${ACTUAL_BLOB} != ${META_SHA})."
+  if [ "$ACTUAL_SIZE" -ne "$META_SIZE" ] || [ "$ACTUAL_BLOB" != "$META_SHA" ]; then
+    fail "Falha de integridade: tamanho ou blob SHA-1 divergente (${ACTUAL_BLOB} != ${META_SHA})."
+  fi
   if [ -n "$SHA256_ESPERADO" ] && [ "$ACTUAL_SHA256" != "$SHA256_ESPERADO" ]; then
     fail "SHA-256 (${ACTUAL_SHA256}) diverge de --sha256 (${SHA256_ESPERADO})."
   fi
@@ -245,14 +257,14 @@ else
   check_no_symlink "$DEST_FILE"
   mv "$STAGE_DIR/cli-payload" "$DEST_FILE"
   cat > "$STAGE_DIR/snowball" <<EOF
-#!/usr/bin/env bash
+#!/bin/sh
 # KANEX-SNOWBALL-MANAGED sha256=${ACTUAL_SHA256} rev=${SHA}
 ${EXEC_LINE}
 EOF
   chmod +x "$STAGE_DIR/snowball"
   mv "$STAGE_DIR/snowball" "$BIN_DIR/snowball"
-  printf "  Verificado: Git blob SHA-1 = %s\n" "$ACTUAL_BLOB"
-  printf "  Verificado: SHA-256        = %s\n" "$ACTUAL_SHA256"
+  printf '  Verificado: Git blob SHA-1 = %s\n' "$ACTUAL_BLOB"
+  printf '  Verificado: SHA-256        = %s\n' "$ACTUAL_SHA256"
 fi
 
-printf "\n  Instalação íntegra concluída! Execute: snowball doctor\n\n"
+printf '\n  Instalação íntegra concluída! Execute: snowball doctor\n\n'

@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://kanexxxxx.github.io/Kanex-Snowball/">Portal</a> ·
   <a href="COMECE-AQUI.md">Comece Aqui</a> ·
-  <a href="docs/">Documentação</a> ·
+  <a href="docs/README.md">Documentação</a> ·
   <a href="LICENCAS.md">Licenças</a> ·
   <a href="https://github.com/sponsors/Kanexxxxx">Apoio Voluntário</a>
 </p>
@@ -57,7 +57,7 @@ $ErrorActionPreference='Stop'; $f=Join-Path $env:TEMP 'snowball-instalar.ps1'; I
 **macOS e Linux (POSIX `sh`, sem `sudo`):**
 
 ```sh
-f=$(mktemp "${TMPDIR:-/tmp}/snowball-instalar.XXXXXX.sh") && curl -fsSL 'https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/setup/instalar.sh' -o "$f" && sh "$f"
+f="$(mktemp "${TMPDIR:-/tmp}/snowball-instalar.XXXXXX")" && curl -fsSL "https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/setup/instalar.sh" -o "$f" && sh "$f"; rm -f "$f"
 ```
 
 > Quer inspecionar os instaladores antes de rodar? Leia [`setup/instalar.ps1`](setup/instalar.ps1) e [`setup/instalar.sh`](setup/instalar.sh). Ferramentas como **FFmpeg**, **Blender** ou **GPU local** são totalmente opcionais — só entram quando o seu projeto pede vídeo, 3D ou IA local.
@@ -91,7 +91,7 @@ snowball verify --pasta "meu projeto"             # valida integridade (SHA-256)
 ## Documentação e Portal
 
 - **Primeiros passos:** [`COMECE-AQUI.md`](COMECE-AQUI.md) — guia direto para a primeira sessão.
-- **Índice da documentação:** [`docs/`](docs/) — guias de instalação ([`INSTALACAO-UNIFICADA.md`](docs/INSTALACAO-UNIFICADA.md)), CLI ([`ARQUITETURA-CLI.md`](docs/ARQUITETURA-CLI.md)) e compatibilidade multi-IA ([`38-compatibilidade-multi-ia-real.md`](docs/38-compatibilidade-multi-ia-real.md)).
+- **Índice oficial da documentação:** [`docs/README.md`](docs/README.md) — mapa canônico de instalação ([`INSTALACAO-UNIFICADA.md`](docs/INSTALACAO-UNIFICADA.md)), CLI ([`ARQUITETURA-CLI.md`](docs/ARQUITETURA-CLI.md)), compatibilidade multi-IA ([`38-compatibilidade-multi-ia-real.md`](docs/38-compatibilidade-multi-ia-real.md)) e auditoria estrutural.
 - **Portal interativo:** [kanexxxxx.github.io/Kanex-Snowball](https://kanexxxxx.github.io/Kanex-Snowball/) — busca de skills, comparador de modelos por GPU e estudo das direções visuais.
 - **Segurança e transparência:** [`SECURITY.md`](SECURITY.md) — quarentena de contribuições, scanner automatizado e bloqueio de autoaprovação simulada.
 
@@ -101,5 +101,5 @@ snowball verify --pasta "meu projeto"             # valida integridade (SHA-256)
 
 Você não precisa saber programar para contribuir: relatar onde travou, sugerir melhorias de texto ou propor novas ideias ajuda o projeto tanto quanto código. Veja como participar em [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
-- **Licença:** o código e a documentação originais do repositório estão sob a **[Licença MIT](LICENSE)**. Recursos de terceiros preservam suas licenças e créditos explícitos em [`LICENCAS.md`](LICENCAS.md).
+- **Licença:** o código e a documentação originais do repositório estão sob a **[Licença MIT](LICENSE)**. Recursos de terceiros preservam suas licenças e créditos explícitos em [`LICENCAS.md`](LICENCAS.md) e [`ACKNOWLEDGMENTS.md`](ACKNOWLEDGMENTS.md).
 - **100% gratuito, sem paywall:** todo o ecossistema é livre para usar. Se quiser apoiar a continuidade do trabalho de forma voluntária, o canal oficial é [GitHub Sponsors](https://github.com/sponsors/Kanexxxxx).

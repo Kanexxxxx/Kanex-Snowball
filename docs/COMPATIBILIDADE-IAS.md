@@ -1,3 +1,6 @@
 # Compatibilidade com assistentes
 
-Consulte [adaptadores e níveis de verificação](29-compatibilidade.md) para escolher o formato e verificar a descoberta. O instalador seleciona um ambiente por projeto. Por exemplo, use `python biblioteca.py ativar MeuProjeto descoberta --tipo geral --ambiente codex`. O modo portátil oferece instruções e especialistas em arquivos para leitura manual.
+- **Provas reais em clientes e limites honestos (fonte canônica atual):** [38-compatibilidade-multi-ia-real.md](38-compatibilidade-multi-ia-real.md)
+- **Adaptadores e formatos suportados:** [29-compatibilidade.md](29-compatibilidade.md)
+
+Use `snowball init --ambiente <claude|codex|antigravity|gemini|portatil>` para gerar o formato correspondente ao seu ambiente, ou o modo portátil para leitura manual.

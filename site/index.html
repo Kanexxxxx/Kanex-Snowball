@@ -134,9 +134,9 @@ Minha ideia: [descreva em 1 frase]</pre>
           </div>
           <div class="code-box">
             <button class="btn btn-sm btn-copy" type="button" data-copy="cmd-home-unix">Copiar macOS / Linux</button>
-            <pre id="cmd-home-unix">f=$(mktemp "${TMPDIR:-/tmp}/snowball-instalar.XXXXXX.sh") &amp;&amp; curl -fsSL 'https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/setup/instalar.sh' -o "$f" &amp;&amp; sh "$f"</pre>
+            <pre id="cmd-home-unix">f="$(mktemp "${TMPDIR:-/tmp}/snowball-instalar.XXXXXX")" &amp;&amp; curl -fsSL "https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/setup/instalar.sh" -o "$f" &amp;&amp; sh "$f"; rm -f "$f"</pre>
           </div>
-          <p class="muted">Depois, em qualquer pasta: <code>snowball doctor</code>, <code>snowball search "sua ideia"</code> ou <code>snowball init "meu projeto"</code>.</p>
+          <p class="muted">Depois, em qualquer pasta: <code>snowball doctor</code>, <code>snowball search "sua ideia"</code> ou <code>snowball init "meu projeto"</code>. Prefere revisar antes de executar? Inspecione <a href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/setup/instalar.ps1" target="_blank" rel="noopener noreferrer">setup/instalar.ps1</a> ou <a href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/setup/instalar.sh" target="_blank" rel="noopener noreferrer">setup/instalar.sh</a> no GitHub.</p>
         </div>
       </div>
     </section>

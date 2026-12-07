@@ -6,6 +6,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+concurrency:
+  group: validar-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 permissions:
   contents: read
 
@@ -49,6 +53,9 @@ jobs:
             choco install ffmpeg -y --no-progress
             if ($LASTEXITCODE -ne 0) { throw 'A instalação de FFmpeg falhou.' }
           }
+      - name: Validar POSIX sh em setup/instalar.sh (Linux/macOS)
+        if: runner.os != 'Windows'
+        run: sh -n setup/instalar.sh
       - name: Conferir ferramentas e executar regressões
         run: |
           ffmpeg -version
