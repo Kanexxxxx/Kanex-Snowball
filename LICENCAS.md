@@ -1,26 +1,44 @@
-# Licenças e atribuições
+# Licenças e atribuições — Kanex Snowball
 
-## O que você pode reaproveitar
+O projeto oficial é disponibilizado gratuitamente por Kanex. O código, os modelos de scripts, exemplos sintéticos e instruções originais abrangidos pela licença principal permanecem sob a [MIT](LICENSE). Este guia explica essa licença e a coexistência de componentes de terceiros; não modifica nem restringe os direitos concedidos pelo texto da licença.
 
-O Agente é oferecido gratuitamente. O código, os modelos, os exemplos sintéticos e as instruções originais de Kanex usam MIT. Você pode adaptar esses materiais para um projeto pessoal ou comercial, inclusive um canal monetizado. Se redistribuir material original do Agente, preserve o aviso de copyright e a licença na forma prevista em MIT.
+## Seus direitos e responsabilidades
 
-Exemplo. Você criou uma planilha e usou o agente para revisar suas fórmulas. Se distribuir também uma cópia substancial de um script MIT do Agente, leve o aviso com o script. Para usar imagens, fontes, músicas, modelos ou gravações na própria planilha ou em um vídeo, confira os direitos de cada insumo.
+| Situação | Condição |
+|---|---|
+| Usar, estudar, adaptar ou criar projetos pessoais e comerciais | Permitido pela MIT para materiais nela licenciados. |
+| Monetizar um canal, site, jogo ou serviço criado com o projeto | Permitido pela MIT; verifique separadamente os direitos dos insumos, serviços e resultados. |
+| Distribuir, sublicenciar ou vender cópias do material MIT | Permitido sob as condições da MIT, inclusive preservação dos avisos exigidos. |
+| Criar forks e versões modificadas | Permitido sob os termos aplicáveis; não implica vínculo oficial ou acesso administrativo. |
+| Utilizar componentes de terceiros | Observe as licenças específicas de cada componente. |
 
-## De onde vêm os outros componentes
+A gratuidade da distribuição oficial não implica gratuidade de APIs, computação, serviços externos, modelos ou recursos de terceiros. O software MIT é fornecido sem garantias, conforme seu texto.
+
+O projeto incentiva o compartilhamento gratuito, mas isso não constitui uma proibição de comercialização do material MIT. A licença não concede autorização para se passar pelo mantenedor, sugerir endosso inexistente ou utilizar sinais distintivos além dos direitos aplicáveis. Consulte [IDENTIDADE.md](IDENTIDADE.md).
+
+## Origem e escopo
 
 | Componente | Licença ou condição a consultar |
 |---|---|
-| Código e documentação originais do Agente | [MIT](LICENSE) |
+| Código e documentação originais abrangidos pela licença principal | [MIT](LICENSE) |
 | Skills próprias com aviso permissivo individual | Arquivo LICENSE dentro da skill |
-| Obsidian Skills, Superpowers, Scenario e HyperFrames | Aviso original anexado. Veja a revisão e os termos por skill |
+| Obsidian Skills, Superpowers, Scenario e HyperFrames | Aviso original anexado; verifique a revisão e os termos por skill |
 | Importações de Anthropic e antfu | Licença do pacote ou da skill e registro de procedência |
-| Modelos de IA, vozes, músicas, fontes e assets | Termos da variante, do arquivo ou do serviço. Links ficam no catálogo |
+| Modelos de IA, pesos, vozes, músicas, fontes e assets | Termos da variante, do arquivo ou do serviço; links no catálogo |
 | Conteúdo próprio tratado no projeto | Direitos e autorizações acordados com o criador |
 
-Os registros por skill indicam repositório de origem ou autoria, versão quando identificada, licença, caminho do aviso e hash do manifesto. Consulte o aviso do componente antes de redistribuir. Quando uma cópia foi modificada, a lista de origens registra a mudança conhecida.
+Os avisos específicos de componentes de terceiros devem ser preservados. A MIT da raiz não relicencia material alheio. Os registros por skill indicam autoria ou origem, revisão quando identificada, licença, caminho do aviso e hash do manifesto. Quando os termos não forem confirmados, mantenha a referência sem distribuir o material.
 
-## Para quem contribui
+## Contribuições e conhecimento coletivo
 
-Envie conteúdo que você tenha direito de licenciar. Identifique o que escreveu e o que veio de outra fonte. Se houver regra adicional, cite o arquivo e a revisão. Materiais com procedência indefinida entram como referência. Para marcas, nome de terceiros, vozes e imagens de pessoas, confira a autorização separadamente.
+Envie somente conteúdo que tenha direito de compartilhar e licenciar. Identifique autoria, origem, modificações, termos de terceiros e evidências. A contribuição original segue a licença aplicável à área em que será incorporada, salvo acordo explícito diferente antes da incorporação. Não transfere automaticamente a titularidade autoral ao fundador, nem concede participação societária, remuneração ou autoridade administrativa.
 
-[Licença principal](LICENSE) · [Procedência](skills/ORIGENS.md) · [Atribuições por skill](recursos/atribuicoes-skills.json) · [Como contribuir](CONTRIBUINDO.md)
+Não publique dados pessoais, conversas privadas, credenciais ou material de clientes. Generalize o aprendizado e use exemplos sintéticos. Consulte [CONTRIBUINDO.md](CONTRIBUINDO.md) e [GOVERNANCE.md](GOVERNANCE.md).
+
+## Mudanças futuras de licença
+
+Qualquer proposta de alteração deve identificar titulares, componentes afetados, compatibilidade e direitos já concedidos. Uma nova licença não elimina retroativamente as permissões válidas de cópias anteriormente distribuídas sob MIT. Restrições à revenda exigem análise própria e não devem ser acrescentadas ao texto MIT como se fossem parte dele.
+
+## Referências
+
+[Licença principal](LICENSE) · [Procedência](skills/ORIGENS.md) · [Atribuições por skill](recursos/atribuicoes-skills.json) · [MIT (OSI)](https://opensource.org/license/mit) · [Licenciamento no GitHub](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)
