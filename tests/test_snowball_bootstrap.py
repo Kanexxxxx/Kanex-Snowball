@@ -2,6 +2,7 @@
 import contextlib
 import importlib.util
 import io
+import json
 import subprocess
 import tempfile
 import unittest
@@ -44,7 +45,7 @@ class BootstrapTest(unittest.TestCase):
             def executar(*args, **kwargs):
                 registro = destino / ".agente-local" / "ativacao.json"
                 registro.parent.mkdir(parents=True)
-                registro.write_text("{}", encoding="utf-8")
+                registro.write_text(json.dumps({"revisao": REV, "pacote_inicial": "descoberta", "skills": ["teste"], "agentes": ["teste"], "diagnostico": {}}), encoding="utf-8")
                 return subprocess.CompletedProcess(args[0], 0)
             run.side_effect = executar
             self.assertEqual(snowball.main([str(destino), "--sim"]), 0)
