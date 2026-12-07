@@ -1,6 +1,8 @@
-"""Consulta o Agente no GitHub e materializa apenas os recursos escolhidos."""
+"""Consulta o Kanex Snowball no GitHub e materializa apenas os recursos escolhidos."""
 import argparse
+from collections import Counter
 import json
+import math
 import os
 import re
 import subprocess
@@ -11,8 +13,9 @@ import unicodedata
 import urllib.request
 from pathlib import Path
 
-REPO = "https://github.com/Kanexxxxx/Agente.git"
-RAW = "https://raw.githubusercontent.com/Kanexxxxx/Agente"
+REPO = "https://github.com/Kanexxxxx/Kanex-Snowball.git"
+RAW = "https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball"
+AMBIENTES = ("claude","codex","antigravity","gemini","portatil")
 INDICES = ("recursos/indice.json", "recursos/curadoria.json")
 NOME = re.compile(r"[a-z0-9][a-z0-9-]{0,79}")
 REV = re.compile(r"[0-9a-f]{40}")
@@ -39,7 +42,7 @@ def gravar_json(arquivo, dados):
 def json_remoto(rev, nome):
     if not REV.fullmatch(rev) or nome not in INDICES:
         raise ValueError("Destino de consulta inválido.")
-    pedido = urllib.request.Request(f"{RAW}/{rev}/{nome}", headers={"User-Agent": "Agente-Biblioteca/1"})
+    pedido = urllib.request.Request(f"{RAW}/{rev}/{nome}", headers={"User-Agent": "Kanex-Snowball/1"})
     with urllib.request.urlopen(pedido, timeout=20) as resposta:
         dados = resposta.read(2_500_001)
     if len(dados) > 2_500_000:
@@ -78,27 +81,64 @@ def palavras(s):
     return set(re.findall(r"[a-z0-9]+", simples))
 
 
-def buscar(dados, termo, limite, candidatos):
-    consulta=palavras(termo)
+SINONIMOS = (
+    ("legenda", "legendas", "subtitle", "subtitles", "caption", "captions", "srt"),
+    ("transcrever", "transcricao", "transcription", "whisper", "stt"),
+    ("narracao", "voz", "locucao", "speech", "voice", "tts"),
+    ("sincronia", "sincronizar", "sync", "alinhamento", "timing"),
+    ("editavel", "edicao", "editar", "montagem", "editing"),
+    ("cobranca", "pagamento", "checkout", "payment", "gateway", "faturamento"),
+    ("brincar", "jogo", "jogos", "game", "gameplay"),
+    ("interface", "frontend", "ui", "layout"),
+    ("latencia", "desempenho", "performance", "rapidez"),
+    ("permissoes", "escopo", "privacidade", "privacy"),
+    ("baixo", "leve", "economico", "fraco", "simples"),
+)
+IGNORAR = palavras("o a os as um uma de da do e ou por pra para com em no na quero fazer preciso como minha meu")
+
+
+def busca_ordenada(itens, termo, limite):
+    consulta = palavras(termo) - IGNORAR
     if not consulta:
         raise ValueError("Informe uma tarefa para pesquisar.")
+    sinonimos = {p:set(grupo) for grupo in SINONIMOS for p in grupo}
+    corpus = [(item,palavras(item["nome"]),palavras(item["categoria"]),palavras(item.get("uso","")))
+              for item in itens]
+    frequencia = Counter(p for _, titulo, categoria, uso in corpus for p in titulo|categoria|uso)
     selecao = []
-    for item in dados["oficial"]:
-        nome = item["nome"]
-        titulo=palavras(nome)
-        palavras_item=titulo | palavras(item["categoria"] + " " + item["uso"])
-        total=len(consulta & palavras_item)
-        if total:
-            selecao.append((total,len(consulta & titulo),nome,item["categoria"],item["fonte"]))
+    for item, titulo, categoria, uso in corpus:
+        todo = titulo|categoria|uso
+        score = 0
+        termos_encontrados = set()
+        for p in consulta:
+            peso = 1 + math.log((len(corpus)+1)/(frequencia[p]+1))
+            equivalentes = sinonimos.get(p,set()) - {p}
+            if p in todo:
+                score += peso * (3 if p in titulo else 1.4 if p in categoria else 1)
+                termos_encontrados.add(p)
+            elif equivalentes & todo:
+                score += peso * (1.25 if equivalentes & titulo else 0.55)
+                termos_encontrados.add(p)
+        if termos_encontrados:
+            score *= 0.6 + 0.4*len(termos_encontrados)/len(consulta)
+            if item.get("referencia"):
+                score *= 0.6
+            selecao.append((score,item["nome"],item,sorted(termos_encontrados)))
+    return [(item,motivos) for _,_,item,motivos in sorted(selecao,key=lambda r:(-r[0],r[1]))[:limite]]
+
+
+def buscar(dados, termo, limite, candidatos):
+    itens = list(dados["oficial"])
     if candidatos:
+        oficiais = {item["nome"] for item in itens}
         for item in dados["curadoria"]:
-            titulo=palavras(item["nome"])
-            total=len(consulta & (titulo | palavras(item["categoria"])))
-            if total:
-                selecao.append((total,0,item["nome"],item["estado"],"recursos/inventario-nomes.csv"))
+            if item["nome"] not in oficiais:
+                itens.append({**item,"uso":item["categoria"],"categoria":item["estado"],
+                              "fonte":"recursos/inventario-nomes.csv","referencia":True})
+    selecao = busca_ordenada(itens,termo,limite)
     print(f"Catálogo na revisão {dados['versao'][:12]}")
-    for _, _, nome, tipo, fonte in sorted(selecao, key=lambda r:(-r[0],-r[1],r[3].startswith("referência"),r[2]))[:limite]:
-        print(f"{nome} | {tipo} | {fonte}")
+    for item, motivos in selecao:
+        print(f"{item['nome']} | {item['categoria']} | {item['fonte']} | {', '.join(motivos)}")
     if not selecao:
         print("Nenhum resultado. Reformule pela função ou leia docs/22-pesquisar-ferramentas.md.")
 
@@ -165,11 +205,13 @@ def main():
     c.add_argument("pacote")
     c.add_argument("--tipo",choices=["canal","geral","jogo"],default="canal")
     c.add_argument("--motor",choices=["indefinido","web","godot","roblox"],default="indefinido")
+    c.add_argument("--ambiente",choices=AMBIENTES,default="claude")
     a=sub.add_parser("ativar",help="prepara o pacote inicial e realiza diagnóstico antes da entrevista")
     a.add_argument("projeto",type=Path)
     a.add_argument("pacote",nargs="?",default="canal-dark")
     a.add_argument("--tipo",choices=["canal","geral","jogo"],default="canal")
     a.add_argument("--motor",choices=["indefinido","web","godot","roblox"],default="indefinido")
+    a.add_argument("--ambiente",choices=AMBIENTES,default="claude")
     i=sub.add_parser("instalar")
     i.add_argument("projeto",type=Path)
     i.add_argument("pacote")
@@ -196,8 +238,8 @@ def main():
             if not (destino/".projeto-diretor").is_file() or not perfil.is_file():
                 raise ValueError("Use uma pasta nova para preservar o projeto existente.")
             registro=json.loads(perfil.read_text(encoding="utf-8"))
-            if registro.get("pacote") != args.pacote or registro.get("tipo") != args.tipo:
-                raise ValueError("A pasta existente tem outro tipo ou pacote. Confira projeto.json.")
+            if (registro.get("pacote"),registro.get("tipo"),registro.get("ambiente","claude")) != (args.pacote,args.tipo,args.ambiente):
+                raise ValueError("A pasta existente usa outro tipo, pacote ou ambiente. Confira projeto.json.")
             if ativacao.is_file():
                 print(f"Projeto já ativado. Confira o registro: {ativacao}")
                 return
@@ -216,7 +258,9 @@ def main():
         with caixa:
             if args.acao in {"criar","ativar"}:
                 comando = [kit/"ferramentas/novo_projeto.py",destino,"--pacote",args.pacote,
-                           "--tipo",args.tipo,"--motor",args.motor]
+                           "--tipo",args.tipo,"--motor",args.motor,"--ambiente",args.ambiente]
+                if args.acao == "ativar":
+                    comando.extend(("--revisao-ativacao",dados["versao"]))
             elif args.acao == "instalar":
                 comando = [kit/"ferramentas/recursos.py","instalar",destino,args.pacote]
                 if args.simular:
@@ -230,8 +274,7 @@ def main():
             ambiente = {**os.environ,"AGENTE_REVISAO":dados["versao"]}
             subprocess.run([sys.executable,*map(str,comando)],check=True,env=ambiente)
         if args.acao == "ativar":
-            subprocess.run([sys.executable,str(destino/"ferramentas/ativacao.py"),str(destino),
-                            "--revisao",dados["versao"],"--pacote",args.pacote],check=True)
+            print(f"Comprovante da ativação: {destino / '.agente-local/ativacao.json'}")
         print(f"Biblioteca usada: {dados['versao']}")
     except (OSError, ValueError, subprocess.SubprocessError) as erro:
         p.error(str(erro))

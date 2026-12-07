@@ -1,0 +1,20 @@
+# Aceitação da reconstrução
+
+Base pública examinada `bc5d6ea`. Rode `python -m unittest discover -s tests -v` no checkout a validar. Testes audiovisuais usam FFmpeg e ffprobe. Uma falha assinalada como prévia é um resultado esperado quando falta a revisão de audição.
+
+| Perfil solicitado | Evidência nesta rodada |
+|---|---|
+| Computador fraco e orçamento zero | Rota manual e benchmark pendente em máquina fraca |
+| Canal faceless em PC com GPU | Diagnóstico NVIDIA no Windows, mídia local e verificação de provas. Render editorial real no novo fluxo pendente |
+| Animação infantil | Rota de preparação e voz local PT-BR testada. Episódio completo pendente |
+| Primeiro site | Pasta e modelo criados. Tarefa com pessoa externa e acessibilidade pendentes |
+| Jogo | Jogo web e reinício exercitados no Chrome. Instalações Godot e Roblox sem transação no motor nesta rodada |
+| Sistema de vendas | SQLite com pagamento repetido e reembolso exercitados com dados de teste |
+| Outro idioma | Teste atual em PT-BR. Outro idioma pendente |
+| Computador em nuvem | Escopo do diagnóstico documentado. Execução remota pendente |
+| Projeto interrompido | Retomada com artefato alterado reabre etapa e dependências |
+| Ideia fora do catálogo | Busca equivalente e caminho de pesquisa. Produção representativa pendente |
+| Computador usado ao mesmo tempo | Registro de RAM e VRAM disponíveis. Medição concorrente pendente |
+| Ideia vaga e pessoa iniciante | Modelos de conversa e de perfil. Sessão ao vivo com iniciante pendente |
+
+O Windows disponível tinha FFmpeg, Python 3.12, Claude Code, Codex e Antigravity. O Gemini CLI e o ambiente Linux via WSL não estavam disponíveis. Os modelos reais foram executados localmente sem chamada paga. Custos de energia, treinamento, preparação de dependências e experiência em planos comerciais não foram medidos.

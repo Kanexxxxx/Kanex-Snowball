@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## Reconstrução Kanex Snowball
+
+- Identidade e URLs do repositório atualizadas. `ATIVAR AGENTE`, `AGENTE.md` e a configuração de cache existente continuam disponíveis.
+- Ativação por ambiente, relatório de disponibilidade e diário local com evidências vinculadas à revisão.
+- Pilotos com decodificação efetiva, conferência de legendas e hashes dos arquivos avaliados.
+- Busca unificada, prova local de voz e transcrição, regras de curadoria voluntária e documentação da cobertura dos testes.
+
 ## Biblioteca consultada pelo agente
 
 - Ativação obrigatória antes da entrevista e da análise da referência em pedidos iniciados pelo protocolo.

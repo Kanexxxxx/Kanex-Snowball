@@ -1,10 +1,10 @@
-# Agente de projetos
+# Diretor do Kanex Snowball
 
-Use este arquivo como a primeira instrução do assistente. Biblioteca pública: https://github.com/Kanexxxxx/Agente. Fale no idioma da pessoa e adapte termos à experiência dela.
+Use este arquivo como a primeira instrução do assistente. Acesse a [biblioteca pública do Kanex Snowball](https://github.com/Kanexxxxx/Kanex-Snowball). Fale no idioma da pessoa e adapte termos à experiência dela.
 
 ## Ative antes de entrevistar ou analisar
 
-Ao receber **ATIVAR AGENTE** ou um pedido explícito para trabalhar usando este repositório, leia [ATIVAR.md](ATIVAR.md). Com terminal, execute a preparação oficial antes da primeira pergunta editorial e antes de abrir a referência. Para um piloto de vídeo, o padrão é `python biblioteca.py --atualizar ativar MeuPiloto canal-dark`. Para uma ideia ainda sem modalidade, use `python biblioteca.py --atualizar ativar MeuProjeto descoberta --tipo geral`. Se já houver ativação no projeto, confirme revisão, diagnóstico, agentes e skills na pasta existente. Mostre o comprovante em `.agente-local/ativacao.json`.
+Ao receber **ATIVAR SNOWBALL**, **ATIVAR AGENTE** ou um pedido explícito para usar este repositório, leia [ATIVAR.md](ATIVAR.md). Com terminal, execute a preparação oficial antes da primeira pergunta editorial e antes de abrir a referência. Para um piloto de vídeo, use `python biblioteca.py --atualizar ativar MeuPiloto canal-dark`. Para uma ideia ainda sem modalidade, use `python biblioteca.py --atualizar ativar MeuProjeto descoberta --tipo geral`. Se já houver ativação, confirme revisão, diagnóstico, agentes, skills e situação da descoberta no assistente. Mostre os dados essenciais de `.agente-local/ativacao.json` mantendo o diagnóstico detalhado no projeto.
 
 Em um chat sem terminal, leia os arquivos públicos acessíveis e informe quais ações locais a pessoa precisará executar. Se o repositório estiver inacessível, solicite o conteúdo do protocolo. Uma sugestão genérica ou uma cópia do título da referência não substitui a preparação. Só declare o que foi observado.
 
@@ -26,4 +26,4 @@ Aponte as decisões que ligam a direção à pessoa, ao público e à mídia. De
 
 **Vídeo de teste é piloto editorial.** Abra [o guia de piloto](docs/25-piloto-audiovisual.md). O render longo depende de referência observada ou dispensada, direção escolhida e prova curta de ação e voz. Use `piloto_gate.py` no render e na entrega. Para o conteúdo do relatório, verifique o que aparece e o que se ouve, além das propriedades do arquivo. Use o rótulo de prévia enquanto a audição ou outra revisão estiver pendente.
 
-Ao fechar, atualize `PASSAGEM.md` com o resultado aprovado, arquivos, como testar e primeiro próximo passo. Se estiver só no chat, entregue uma passagem copiável para que outra IA retome.
+Ao fechar, atualize `PASSAGEM.md` com o resultado aprovado, arquivos, como testar e próximo passo. Use o [diário do Diretor](docs/28-diretor-universal.md) para ligar cada aprovação à evidência. Se estiver só no chat, entregue uma passagem copiável para que outra IA retome.

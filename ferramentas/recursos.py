@@ -6,12 +6,15 @@ import json
 import os
 import re
 import shutil
+import sys
 import tempfile
-import unicodedata
 import uuid
 from pathlib import Path
 
 KIT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(KIT))
+from core import adaptadores
+from setup.biblioteca import busca_ordenada
 NOME = re.compile(r"[a-z0-9-]+")
 
 
@@ -53,7 +56,8 @@ def projeto_local(destino):
 
 def assinaturas(alvo):
     entradas = sorted(alvo.rglob("*")) if alvo.is_dir() else [alvo]
-    if alvo.is_symlink() or any(p.is_symlink() for p in entradas):
+    raiz = alvo.resolve()
+    if alvo.is_symlink() or any(p.is_symlink() or not p.resolve().is_relative_to(raiz) for p in entradas):
         raise ValueError(f"Links simbólicos exigem revisão manual: {alvo.name}")
     return {p.relative_to(alvo).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
             if p.is_file() else None for p in entradas}
@@ -78,18 +82,20 @@ def pasta_recibos(destino):
 
 def instalar(destino, pacote, simular=False, tipo=None):
     destino = projeto_local(destino)
+    ambiente = adaptadores.ambiente_do_projeto(destino)
     escolhas = [selecionar(tipo, pacote)] if tipo else componentes(pacote)
     instalados = {}
     recibo = pasta_recibos(destino) / (uuid.uuid4().hex + ".json")
     registro = {"recurso":pacote,"revisao":os.environ.get("AGENTE_REVISAO","cópia local"),"arquivos":instalados}
-    for origem, relativo in escolhas:
+    for origem, canonico in escolhas:
+        relativo = adaptadores.destino(ambiente, canonico)
         alvo = destino / relativo
         if not alvo.resolve().is_relative_to(destino):
             raise ValueError(f"Destino fora do projeto: {relativo}")
         if simular or alvo.exists():
             print(f"{'Existente' if alvo.exists() else 'Planejado'}: {relativo}")
             continue
-        assinatura = assinaturas(origem)
+        assinaturas(origem)
         alvo.parent.mkdir(parents=True, exist_ok=True)
         recibo.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=alvo.parent) as pasta:
@@ -97,7 +103,8 @@ def instalar(destino, pacote, simular=False, tipo=None):
             if origem.is_dir():
                 shutil.copytree(origem, copia)
             else:
-                shutil.copy2(origem, copia)
+                copia.write_text(adaptadores.especialista(origem, ambiente),encoding="utf-8")
+            assinatura = assinaturas(copia)
             if alvo.exists():
                 raise ValueError(f"O recurso apareceu durante a instalação: {relativo}")
             copia.rename(alvo)
@@ -117,7 +124,7 @@ def reverter(destino, ident, simular):
     arquivos=registro["arquivos"]
     for relativo, esperado in list(arquivos.items()):
         partes=Path(relativo).parts
-        if len(partes)!=3 or partes[:2] not in {(".claude","skills"),(".claude","agents")}:
+        if len(partes)!=3 or "/".join(partes[:2]) not in adaptadores.DIRETORIOS:
             raise ValueError("O recibo contém um caminho inválido.")
         alvo=destino/relativo
         if not alvo.resolve().is_relative_to(destino) or alvo.is_symlink():
@@ -139,32 +146,19 @@ def reverter(destino, ident, simular):
             atualizar_recibo(recibo, registro)
 
 
-def normalizar(s):
-    return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().casefold()
-
-
 def buscar(termo, limite, inventario=False):
-    consultas = (normalizar(p) for p in termo.split())
-    palavras = tuple(p for p in consultas if p)
-    if not palavras:
-        raise ValueError("Informe um termo de busca.")
     if inventario:
         fonte = KIT / "recursos/inventario-nomes.csv"
         if not fonte.is_file():
             raise ValueError("Inventário ausente na cópia seletiva. Abra recursos/inventario-nomes.csv no GitHub.")
         with fonte.open(encoding="utf-8", newline="") as arquivo:
-            dados = [{"nome": r["nome"], "categoria": r["tipo"], "uso": r["estado"],
+            dados = [{"nome": r["nome"], "categoria": r.get("categoria",r["tipo"]), "uso": r["estado"],
                       "fonte": "recursos/inventario-nomes.csv"} for r in csv.DictReader(arquivo)]
     else:
         dados = json.loads((KIT / "recursos/indice.json").read_text(encoding="utf-8"))
-    encontrados = 0
-    for item in dados:
-        texto = normalizar(" ".join((item["nome"], item["categoria"], item["uso"])))
-        if all(p in texto for p in palavras):
-            print(f"{item['nome']} | {item['categoria']} | {item['uso']} | {item['fonte']}")
-            encontrados += 1
-            if encontrados == limite:
-                return
+    encontrados = busca_ordenada(dados,termo,limite)
+    for item,motivos in encontrados:
+        print(f"{item['nome']} | {item['categoria']} | {item['uso']} | {item['fonte']} | {', '.join(motivos)}")
     if not encontrados:
         print("Sem correspondência. Use docs/22-pesquisar-ferramentas.md para buscar uma fonte oficial.")
 

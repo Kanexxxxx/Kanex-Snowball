@@ -1,0 +1,72 @@
+[
+  {
+    "id": "video-tempos-autenticados",
+    "dominio": "audiovisual",
+    "problema": "O arquivo passa na inspeção técnica e as palavras aparecem fora do momento da fala.",
+    "tentativa": "Dividir o intervalo pelo tamanho de cada frase.",
+    "resultado": "A montagem parecia sincronizada sem ter evidência de alinhamento.",
+    "correcao": "Obter os tempos do áudio usado, comparar inícios e fins e identificar a versão pelo hash.",
+    "aplicacao": "Pilotos, narração e vídeos legendados.",
+    "limite": "Transcrição e alinhamento automático ainda precisam de revisão humana.",
+    "evidencia": "docs/26-retrospectiva-do-piloto.md",
+    "recurso": "ferramentas/piloto_gate.py",
+    "licenca": "MIT",
+    "validacao": 3
+  },
+  {
+    "id": "animacao-especificar-continuidade",
+    "dominio": "animação e 3D",
+    "problema": "Planos gerados separadamente mudam peças do figurino ou aparência.",
+    "tentativa": "Gerar todas as cenas com descrições sobrepostas de roupa e plano.",
+    "resultado": "O diagnóstico documentou conflitos entre prompt, ficha e imagem.",
+    "correcao": "Manter uma ficha vigente por personagem e verificar arte de entrada antes de comprar mais gerações.",
+    "aplicacao": "Séries curtas, montagens e anúncios com personagens recorrentes.",
+    "limite": "Não prova que o próximo render manterá identidade.",
+    "evidencia": "exemplos/frutas/README.md",
+    "recurso": "skills/continuidade-de-elenco/SKILL.md",
+    "licenca": "MIT",
+    "validacao": 2
+  },
+  {
+    "id": "voz-local-transcricao-independente",
+    "dominio": "IA local",
+    "problema": "A voz sintética produz áudio válido, mas pode gerar ambiguidades na leitura automática.",
+    "tentativa": "Sintetizar uma frase e confiar na transcrição gerada.",
+    "resultado": "A prova local transcreveu abriu como abril. O QA sinalizou a divergência.",
+    "correcao": "Preservar roteiro e SRT separados, comparar texto e pedir escuta dos pontos discrepantes.",
+    "aplicacao": "Voz local e material de ensino.",
+    "limite": "Uma frase testada em uma máquina Windows.",
+    "evidencia": "docs/31-modelos-locais.md",
+    "recurso": "ferramentas/qa_legendas.py",
+    "licenca": "MIT",
+    "validacao": 3
+  },
+  {
+    "id": "pedido-eventos-repetidos",
+    "dominio": "comércio e sistemas",
+    "problema": "O mesmo evento pode ser entregue duas vezes.",
+    "tentativa": "Atualizar o estado do pedido a cada notificação.",
+    "resultado": "Um fluxo sem identidade de evento fica exposto a transições repetidas.",
+    "correcao": "Registrar evento e transição na mesma transação e rejeitar a reutilização incoerente do identificador.",
+    "aplicacao": "Checkout, fila de pedidos e automações.",
+    "limite": "O modelo local não substitui validação e assinatura do provedor.",
+    "evidencia": "modelos/projetos/pedidos_demo.py",
+    "recurso": "modelos/projetos/pedidos_demo.py",
+    "licenca": "MIT",
+    "validacao": 3
+  },
+  {
+    "id": "jogo-reinicio",
+    "dominio": "jogos",
+    "problema": "A partida funciona uma vez e carrega estado da rodada anterior.",
+    "tentativa": "Conferir apenas que o avatar e os controles aparecem.",
+    "resultado": "A validação visual não cobre entrada, condição de vitória ou reinício.",
+    "correcao": "Executar partida, condição de derrota quando disponível e reinício com a mesma entrada.",
+    "aplicacao": "Protótipos web e jogos com ciclos curtos.",
+    "limite": "O exemplo web não comprova o mesmo comportamento em outros motores.",
+    "evidencia": "modelos/README.md",
+    "recurso": "skills/teste-de-mecanica/SKILL.md",
+    "licenca": "MIT",
+    "validacao": 2
+  }
+]

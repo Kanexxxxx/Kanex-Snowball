@@ -2,8 +2,9 @@
   {
     "nome": "Kokoro-82M",
     "categoria": "modelo voz local",
-    "uso": "Narração leve. Verifique variante, voz PT-BR e pronúncia em uma frase própria.",
-    "fonte": "https://huggingface.co/hexgrad/Kokoro-82M"
+    "uso": "Narração leve. A rota Kokoro ONNX gerou WAV PT-BR de 3,477 s em CPU no Windows com a voz pf_dora. Ouça o próprio texto antes de escolher.",
+    "fonte": "https://huggingface.co/hexgrad/Kokoro-82M",
+    "validacao": "Prova local de geração. Naturalidade e demais vozes sem revisão registrada."
   },
   {
     "nome": "Qwen3-TTS",
@@ -26,8 +27,9 @@
   {
     "nome": "whisper.cpp",
     "categoria": "programa transcrição local",
-    "uso": "Transcrição com executável local e pesos compatíveis. Faça teste em CPU.",
-    "fonte": "https://github.com/ggml-org/whisper.cpp"
+    "uso": "Transcrição local com pesos compatíveis. Na prova via FFmpeg Whisper e ggml-small, a frase PT-BR produziu SRT e trocou uma palavra por outra.",
+    "fonte": "https://github.com/ggml-org/whisper.cpp",
+    "validacao": "Prova local via filtro Whisper do FFmpeg. O binário avulso não foi exercitado."
   },
   {
     "nome": "Ollama",
@@ -256,5 +258,21 @@
     "categoria": "referência medição",
     "uso": "Meça uso reportado pelas ferramentas que você utiliza. Compare com dados do provedor.",
     "fonte": "docs/21-contexto-e-rotina.md"
+  },
+  {
+    "nome": "Voz Kokoro no Snowball",
+    "categoria": "script narração voz PT-BR local",
+    "uso": "Gera WAV com ambiente Kokoro ONNX já disponível e arquivos de modelo e voz fornecidos pela pessoa.",
+    "fonte": "ferramentas/voz_kokoro.py",
+    "licenca": "MIT para o script. Confira modelo e voz separadamente.",
+    "validacao": "Executado em CPU no Windows com uma frase sintética."
+  },
+  {
+    "nome": "Transcrição FFmpeg Whisper no Snowball",
+    "categoria": "script legendas transcrição local",
+    "uso": "Transcreve um WAV para SRT com filtro Whisper do FFmpeg e peso local. Depois compare falas esperadas e revisão humana.",
+    "fonte": "ferramentas/transcricao_local.py",
+    "licenca": "MIT para o script. Confira FFmpeg e pesos separadamente.",
+    "validacao": "Executado em CPU no Windows. O QA detectou diferença entre a fala esperada e a transcrição."
   }
 ]

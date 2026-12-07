@@ -1,10 +1,10 @@
-# Sua primeira sessão com o Agente
+# Sua primeira sessão com o Kanex Snowball
 
 ## Celular ou IA no navegador
 
 Copie esta mensagem para o ChatGPT, Claude, Gemini ou outro assistente que você já use.
 
-> ATIVAR AGENTE. Leia https://raw.githubusercontent.com/Kanexxxxx/Agente/main/ATIVAR.md. Confira primeiro se tem ambiente para preparar o projeto e siga esse protocolo. Minha ideia é ____. Minha referência é ____. Se estiver só no navegador, diga quais passos consigo fazer daqui.
+> ATIVAR SNOWBALL. Leia https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/ATIVAR.md. Confira primeiro se tem ambiente para preparar o projeto e siga esse protocolo. Minha ideia é ____. Minha referência é ____. Se estiver só no navegador, diga quais passos consigo fazer daqui.
 
 Se a IA não acessar a página, copie o conteúdo de [AGENTE.md](AGENTE.md). Para um vídeo, diga se pretende gravar a voz, quais imagens já tem e onde quer publicar. Para outro projeto, diga o que a primeira pessoa precisa conseguir fazer. Anote orçamento e tempo quando isso mudar o plano. O primeiro resultado pode ser um briefing, roteiro ou lista de cortes que você consegue usar no aparelho atual.
 
@@ -17,7 +17,7 @@ Para baixar arquivos e rodar ferramentas, tenha **Python 3.9+** e **Git** no ter
 1. Abra [setup/biblioteca.py](setup/biblioteca.py), use **Download raw file** no GitHub e salve o arquivo em uma pasta sua. Abra o terminal nessa pasta.
 2. Rode `python biblioteca.py buscar "legenda transcrição"`. O resultado mostra a revisão do catálogo e poucas opções por relevância. Use `--referencias` para incluir itens que ainda exigem conferência na origem.
 3. Para um piloto use `python biblioteca.py --atualizar ativar MeuCanal canal-dark`. Em seguida leia a revisão, os agentes, as skills e as ferramentas do registro de ativação. Para uma ideia ainda indefinida use `python biblioteca.py --atualizar ativar MeuProjeto descoberta --tipo geral`. Se já escolheu o domínio, veja os outros pacotes no [catálogo por objetivo](pacotes/README.md).
-4. Reabra o assistente na pasta criada. Claude Code usa `CLAUDE.md` e as skills do projeto. Outros assistentes podem ler `AGENTE.md` e `PASSAGEM.md`. Preencha os perfis reais em `.agente-local/`. Os modelos em `docs/` servem de referência para compartilhar estrutura.
+4. Reabra o assistente na pasta criada. Se usa outro ambiente, escolha `--ambiente` no momento da ativação. Confira nele quais recursos realmente carrega e abra `AGENTE.md` e `PASSAGEM.md` diretamente se precisar. Preencha os perfis em `.agente-local/`. [Caminhos por assistente](docs/29-compatibilidade.md)
 5. Quando faltar algo, rode, a partir da pasta onde salvou o script, `python biblioteca.py instalar MeuCanal qa-completo --simular`. Após conferir a lista, retire `--simular`. Para uma skill individual use `python biblioteca.py instalar MeuCanal qa-narracao-sync --recurso skill --simular`. Guarde o recibo que o comando imprime.
 6. Se quiser desfazer uma instalação posterior, rode `python biblioteca.py reverter MeuCanal ID_DO_RECIBO --simular`. Confira os nomes e aplique retirando `--simular`. O instalador preserva arquivos que já existiam ou foram modificados.
 

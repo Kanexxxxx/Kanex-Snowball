@@ -9,7 +9,7 @@ if (Test-Path -LiteralPath $Destino) {throw 'Escolha um diretório novo para o k
 foreach ($pacote in $Pacotes) {
     if ($pacote -notmatch '^[a-z0-9-]+$') {throw 'Escolha um nome simples de pacote.'}
 }
-Git-Ok clone --filter=blob:none --no-checkout https://github.com/Kanexxxxx/Agente.git $Destino
+Git-Ok clone --filter=blob:none --no-checkout https://github.com/Kanexxxxx/Kanex-Snowball.git $Destino
 Git-Ok -C $Destino sparse-checkout set --no-cone '/*' '!/skills/*/' '!/exemplos/' '!/recursos/agentes/*' '!/ferramentas/xinka/' '!/modelos/jogos/' '!/recursos/inventario-nomes.csv' '/templates/' '/docs/'
 Git-Ok -C $Destino checkout main
 $agentes = Get-Content -LiteralPath "$Destino/pacotes/agentes.json" -Raw | ConvertFrom-Json

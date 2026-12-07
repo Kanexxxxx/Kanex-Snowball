@@ -34,5 +34,6 @@ No terminal da biblioteca, use `python ferramentas/recursos.py instalar ../MeuPr
 | Transformar uma observação sobre animais em cena infantil | pesquisa-infantil |
 | Testar uma jornada de loja ou conferir uma planilha | vendas-e-planilhas |
 | Entregar documentação que pode ser executada por outra pessoa | documentos-para-entrega |
+| Revisar uma contribuição voluntária antes de propor a publicação | curadoria-comunitaria |
 
 Com terminal, instale na pasta de trabalho usando [biblioteca.py](../setup/biblioteca.py). Use o modo de simulação antes de materializar novos recursos.

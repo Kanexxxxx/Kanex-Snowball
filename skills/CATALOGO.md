@@ -7,7 +7,7 @@ Cada pacote instala somente a seleção indicada. Consulte [origens](ORIGENS.md)
 | [acao-com-reacao](acao-com-reacao/SKILL.md) | Montar uma sequência com causa, consequência e reação. | pesquisa-infantil, pos-producao |
 | [algorithmic-art](algorithmic-art/SKILL.md) | Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather than copying existing artists' work to avoid copyright violations. | design-e-interface |
 | [animacao-infantil](animacao-infantil/SKILL.md) | Transformar uma história infantil em poses legíveis. | infantil-gratis, pesquisa-infantil |
-| [auditoria-de-fontes](auditoria-de-fontes/SKILL.md) | Verificar uma afirmação com fontes reproduzíveis. | dados-simulacao, pesquisa-editorial |
+| [auditoria-de-fontes](auditoria-de-fontes/SKILL.md) | Verificar uma afirmação com fontes reproduzíveis. | curadoria-comunitaria, dados-simulacao, pesquisa-editorial |
 | [automacao-de-e-mail](automacao-de-e-mail/SKILL.md) | Preparar fluxo de e-mail com simulação local. | automacoes |
 | [blender-previs-local](blender-previs-local/SKILL.md) | Testar câmera e leitura da ação em Blender. | 3d-blender, infantil-gratis |
 | [briefing-de-projeto](briefing-de-projeto/SKILL.md) | Converter uma ideia de qualquer domínio em uma entrega verificável. | projeto-geral |
@@ -36,7 +36,7 @@ Cada pacote instala somente a seleção indicada. Consulte [origens](ORIGENS.md)
 | [entrevista-de-gosto](entrevista-de-gosto/SKILL.md) | Descobrir preferências por exemplos e feedback. | canal-dark, descoberta, originalidade |
 | [experimento-de-loja](experimento-de-loja/SKILL.md) | Verificar busca, filtro e intenção de compra. | vendas-e-planilhas |
 | [ficha-de-bichos](ficha-de-bichos/SKILL.md) | Pesquisar fatos para animação de animais. | pesquisa-infantil |
-| [ficha-de-documentacao](ficha-de-documentacao/SKILL.md) | Escrever uma instrução que outra pessoa consegue executar. | documentos-para-entrega, testes-e-documentacao-web |
+| [ficha-de-documentacao](ficha-de-documentacao/SKILL.md) | Escrever uma instrução que outra pessoa consegue executar. | curadoria-comunitaria, documentos-para-entrega, testes-e-documentacao-web |
 | [ficha-de-modelo-e-peso](ficha-de-modelo-e-peso/SKILL.md) | Registrar origem e licença de modelos locais de IA. | modelos-e-plugins |
 | [ficha-de-referencia](ficha-de-referencia/SKILL.md) | Analisar o ritmo de um vídeo autorizado. | pesquisa-metricas, shorts-faceless |
 | [fila-com-retomada](fila-com-retomada/SKILL.md) | Criar fila local retomável e versionada. | automacoes, lotes-e-contexto |
@@ -59,7 +59,7 @@ Cada pacote instala somente a seleção indicada. Consulte [origens](ORIGENS.md)
 | [obsidian-markdown](obsidian-markdown/SKILL.md) | Create and edit Obsidian Flavored Markdown with wikilinks, embeds, callouts, properties, and other Obsidian-specific syntax. Use when working with .md files in Obsidian, or when the user mentions wikilinks, callouts, frontmatter, tags, embeds, or Obsidian notes. | notas-e-planejamento |
 | [pagamento-em-sandbox](pagamento-em-sandbox/SKILL.md) | Desenhar checkout com conciliação e idempotência. | apis |
 | [passagem-editor-manual](passagem-editor-manual/SKILL.md) | Entregar materiais para edição manual. | edicao-hibrida |
-| [pesquisa-de-ferramenta](pesquisa-de-ferramenta/SKILL.md) | Preencher uma lacuna pelo catálogo ou por fonte oficial. | descoberta, ia-local, ia-na-nuvem, modelos-e-plugins |
+| [pesquisa-de-ferramenta](pesquisa-de-ferramenta/SKILL.md) | Preencher uma lacuna pelo catálogo ou por fonte oficial. | curadoria-comunitaria, descoberta, ia-local, ia-na-nuvem, modelos-e-plugins |
 | [pesquisa-de-nicho-economica](pesquisa-de-nicho-economica/SKILL.md) | Encontrar uma brecha de conteúdo com pesquisa pequena. | canal-dark, marketing, pesquisa-editorial |
 | [pinia](pinia/SKILL.md) | Pinia official Vue state management library, type-safe and extensible. Use when defining stores, working with state/getters/actions, or implementing store patterns in Vue apps. | vue-e-frontend |
 | [pipeline-de-assets-3d](pipeline-de-assets-3d/SKILL.md) | Passar um modelo 3D entre criação e motor. | design-jogavel, jogos-producao |
@@ -70,7 +70,7 @@ Cada pacote instala somente a seleção indicada. Consulte [origens](ORIGENS.md)
 | [qa-documento-e-idioma](qa-documento-e-idioma/SKILL.md) | Revisar documento, alinhamento e linguística. | apis, documentos-para-entrega, qa-completo, testes-e-documentacao-web |
 | [qa-narracao-sync](qa-narracao-sync/SKILL.md) | Conferir frase, legenda e durações de narração. | canal-dark, edicao-hibrida, pos-producao, qa-completo |
 | [qualidade-de-planilha](qualidade-de-planilha/SKILL.md) | Revisar dados e fórmulas de uma planilha. | documentos-para-entrega, vendas-e-planilhas |
-| [registro-de-aprendizado](registro-de-aprendizado/SKILL.md) | Transformar correção em regra reutilizável. | descoberta, lotes-e-contexto, originalidade |
+| [registro-de-aprendizado](registro-de-aprendizado/SKILL.md) | Transformar correção em regra reutilizável. | curadoria-comunitaria, descoberta, lotes-e-contexto, originalidade |
 | [repurpose-com-proposito](repurpose-com-proposito/SKILL.md) | Adaptar uma peça para posts e vídeos curtos. | marketing, social-carrossel, tiktok-reels |
 | [revisao-mobile](revisao-mobile/SKILL.md) | Revisar um vídeo na tela do celular. | essencial, infantil-gratis, quadrinhos-dublados, shorts-faceless, video-ia-gerado |
 | [ritmo-com-impacto](ritmo-com-impacto/SKILL.md) | Sincronizar contato, ritmo e efeito sonoro. | pos-producao |

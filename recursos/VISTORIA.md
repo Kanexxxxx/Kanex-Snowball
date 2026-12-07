@@ -6,6 +6,8 @@ A revisão juntou o inventário bruto anterior com uma nova busca nas biblioteca
 
 Depois da passagem local, o conector permitiu conferir os índices das duas contas. O primeiro índice tinha 28 pastas de projeto. No volume que estava desmontado, as quatro áreas principais reuniam 35 subpastas. A conferência foi de metadados. Os descendentes dessas pastas não contaram como manifestos lidos.
 
+Na reconstrução Kanex Snowball, os dois volumes montados passaram por uma nova listagem até quatro níveis. Foram 2.641 pastas percorridas e 21.580 arquivos listados, com 103 pastas candidatas pela busca temática. Cópias e espelhos podem aparecer nos dois volumes. Esse levantamento não altera a contagem anterior de manifestos e serve para apontar onde aprofundar a leitura.
+
 | Medida | Resultado |
 |---|---:|
 | Ocorrências de manifestos cruzadas por caminho | 10.223 |
@@ -15,7 +17,10 @@ Depois da passagem local, o conector permitiu conferir os índices das duas cont
 | Nomes distintos de agentes | 195 |
 | Nomes sem manifesto legível | 21 |
 | Entradas exportadas para busca pública | 2.283 |
-| Skills instaláveis, agentes e pacotes | 105 / 33 / 42 |
+| Skills instaláveis, agentes e pacotes na reconstrução | 105 / 36 / 43 |
+| Entradas pesquisáveis no índice instalável e de ferramentas | 186 |
+
+O inventário de 2.283 referências registra origens encontradas. Entre elas, 37 nomes correspondem a itens distribuídos. O manifesto de 105 skills inclui material original e importações com atribuição, inclusive itens sem correspondência nesse inventário. Assim, as 37 correspondências representam a interseção dos dois levantamentos. Para instalar, consulte o catálogo de skills e de pacotes. Para validar uma ferramenta ou modelo, abra seu teste e verifique em que ambiente foi executado.
 
 Cada manifesto legível passou por leitura automatizada, agrupamento por nome e hash, extração de descrição, classificação temática e verificação de indícios de licença. Licenças anexas e versões divergentes foram registradas como evidência para a curadoria. Procedência e pacote completo foram conferidos separadamente para as novas importações. As referências ainda dependem de confirmação da origem, licença, compatibilidade e revisão de scripts. A varredura não executou skills encontradas.
 
