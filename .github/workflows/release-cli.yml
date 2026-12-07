@@ -1,34 +1,48 @@
-name: Compilar e Verificar CLI Nativo (Go)
+name: Compilar, Testar e Publicar CLI Nativo (Go)
 
 on:
   push:
     branches: [main]
-    paths:
-      - "cli/go/**"
-      - ".github/workflows/release-cli.yml"
+    tags:
+      - "v*.*.*"
   pull_request:
     paths:
       - "cli/go/**"
+      - ".github/workflows/release-cli.yml"
   workflow_dispatch:
+    inputs:
+      publicar_release:
+        description: "Publicar release oficial (somente autorizado para @Kanexxxxx)"
+        required: false
+        default: false
+        type: boolean
+      tag:
+        description: "Tag da release oficial (ex.: v2.2.0)"
+        required: false
+        default: ""
+        type: string
+      rascunho:
+        description: "Criar release como rascunho para revisão final"
+        required: false
+        default: true
+        type: boolean
+
+concurrency:
+  group: release-cli-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') && github.ref != 'refs/heads/main' }}
 
 permissions:
   contents: read
 
 jobs:
-  build-matrix:
-    name: Build Go (${{ matrix.goos }}/${{ matrix.goarch }})
-    runs-on: ubuntu-latest
+  test-go:
+    name: Go Vet & Unit Tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { goos: windows, goarch: amd64, ext: ".exe" }
-          - { goos: windows, goarch: arm64, ext: ".exe" }
-          - { goos: linux, goarch: amd64, ext: "" }
-          - { goos: linux, goarch: arm64, ext: "" }
-          - { goos: darwin, goarch: amd64, ext: "" }
-          - { goos: darwin, goarch: arm64, ext: "" }
+        os: [ubuntu-24.04, windows-latest]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
@@ -36,18 +50,173 @@ jobs:
       - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5.5.0
         with:
           go-version: "1.23"
-      - name: Compilar binário independente sem CGO
+          cache: false
+      - name: Verificar estaticamente e rodar testes Go
         working-directory: cli/go
+        run: |
+          go vet ./...
+          go test -v ./...
+
+  build-and-package:
+    name: Build & Package (${{ matrix.goos }}/${{ matrix.goarch }})
+    needs: test-go
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { goos: windows, goarch: amd64, ext: ".exe", archive: "zip" }
+          - { goos: windows, goarch: arm64, ext: ".exe", archive: "zip" }
+          - { goos: linux, goarch: amd64, ext: "", archive: "tar.gz" }
+          - { goos: linux, goarch: arm64, ext: "", archive: "tar.gz" }
+          - { goos: darwin, goarch: amd64, ext: "", archive: "tar.gz" }
+          - { goos: darwin, goarch: arm64, ext: "", archive: "tar.gz" }
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5.5.0
+        with:
+          go-version: "1.23"
+          cache: false
+      - name: Compilar binário estático e empacotar com checksum SHA-256
         env:
           CGO_ENABLED: "0"
           GOOS: ${{ matrix.goos }}
           GOARCH: ${{ matrix.goarch }}
+          EXT: ${{ matrix.ext }}
+          ARCHIVE: ${{ matrix.archive }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_TAG: ${{ inputs.tag }}
         run: |
-          mkdir -p ../../dist-cli
-          go build -trimpath -ldflags="-s -w" -o "../../dist-cli/snowball-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.ext }}" .
-          sha256sum "../../dist-cli/snowball-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.ext }}"
-      - name: Smoke test nativo (Linux amd64)
-        if: matrix.goos == 'linux' && matrix.goarch == 'amd64'
+          set -euo pipefail
+          VER="2.2.0"
+          if [ -n "$INPUT_TAG" ]; then
+            VER="${INPUT_TAG#v}"
+          elif [[ "$REF_NAME" == v* ]]; then
+            VER="${REF_NAME#v}"
+          fi
+          mkdir -p dist-stage dist-out
+          BIN_NAME="snowball${EXT}"
+          (cd cli/go && go build -trimpath -ldflags="-s -w -X main.version=${VER}" -o "../../dist-stage/${BIN_NAME}" .)
+          cp LICENSE README.md dist-stage/
+          PKG_BASE="snowball-${GOOS}-${GOARCH}"
+          if [ "$ARCHIVE" = "zip" ]; then
+            (cd dist-stage && zip -q "../dist-out/${PKG_BASE}.zip" "${BIN_NAME}" LICENSE README.md)
+            PKG_FILE="${PKG_BASE}.zip"
+          else
+            tar -czf "dist-out/${PKG_BASE}.tar.gz" -C dist-stage "${BIN_NAME}" LICENSE README.md
+            PKG_FILE="${PKG_BASE}.tar.gz"
+          fi
+          (cd dist-out && sha256sum "${PKG_FILE}" > "${PKG_FILE}.sha256")
+          cat "dist-out/${PKG_FILE}.sha256"
+      - name: Enviar artefato compilado e checksum
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: snowball-${{ matrix.goos }}-${{ matrix.goarch }}
+          path: dist-out/*
+          if-no-files-found: error
+
+  test-runtime-free:
+    name: Teste Nativo Sem Node/Python/Git (${{ matrix.label }})
+    needs: build-and-package
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { label: "Linux amd64", os: ubuntu-24.04, artifact: "snowball-linux-amd64" }
+          - { label: "Windows amd64", os: windows-latest, artifact: "snowball-windows-amd64" }
+          - { label: "macOS arm64", os: macos-latest, artifact: "snowball-darwin-arm64" }
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: downloaded
+      - name: Executar binário em ambiente isolado sem Node, Python ou Git (Unix)
+        if: runner.os != 'Windows'
+        shell: sh
         run: |
-          ./dist-cli/snowball-linux-amd64 version
-          ./dist-cli/snowball-linux-amd64 doctor
+          set -eu
+          PKG="downloaded/${{ matrix.artifact }}.tar.gz"
+          if command -v sha256sum >/dev/null 2>&1; then
+            (cd downloaded && sha256sum -c "${{ matrix.artifact }}.tar.gz.sha256")
+          else
+            (cd downloaded && shasum -a 256 -c "${{ matrix.artifact }}.tar.gz.sha256")
+          fi
+          mkdir -p bin-test
+          tar -xzf "$PKG" -C bin-test
+          BIN="$(pwd)/bin-test/snowball"
+          WORK="$(mktemp -d)"
+          env -i HOME="$WORK" PATH="/nonexistent" "$BIN" version
+          env -i HOME="$WORK" PATH="/nonexistent" "$BIN" doctor
+      - name: Executar binário em ambiente isolado sem Node, Python ou Git (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $pkg = Join-Path (Get-Location) "downloaded\${{ matrix.artifact }}.zip"
+          $expected = (Get-Content "downloaded\${{ matrix.artifact }}.zip.sha256").Split()[0].ToLower()
+          $actual = (Get-FileHash -Algorithm SHA256 $pkg).Hash.ToLower()
+          if ($actual -ne $expected) { throw "SHA-256 divergente: $actual != $expected" }
+          Expand-Archive -Path $pkg -DestinationPath "bin-test" -Force
+          $bin = Join-Path (Get-Location) "bin-test\snowball.exe"
+          $env:PATH = "$env:SystemRoot\System32"
+          foreach ($cmd in @("node", "python", "python3", "git")) {
+            if (Get-Command $cmd -ErrorAction SilentlyContinue) { throw "$cmd ainda está no PATH isolado" }
+          }
+          & $bin version; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $bin doctor; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+  publish-release:
+    name: Publicar Release Oficial (Autorização do Fundador)
+    needs: [build-and-package, test-runtime-free]
+    if: >-
+      (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) ||
+      (github.event_name == 'workflow_dispatch' && inputs.publicar_release == true && github.actor == 'Kanexxxxx' && inputs.tag != '')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          path: all-artifacts
+          merge-multiple: true
+      - name: Consolidar SHA256SUMS.txt e publicar Release autorizada
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+          DRAFT_FLAG: ${{ inputs.rascunho }}
+        run: |
+          set -euo pipefail
+          TAG="$REF_NAME"
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            TAG="$INPUT_TAG"
+          fi
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]; then
+            echo "Tag inválida: $TAG" >&2
+            exit 1
+          fi
+          mkdir -p release-files
+          cp all-artifacts/*.zip all-artifacts/*.tar.gz release-files/
+          (cd release-files && sha256sum snowball-* | sort -k2 > SHA256SUMS.txt)
+          (cd release-files && sha256sum -c SHA256SUMS.txt)
+          EXTRA_ARGS=()
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$DRAFT_FLAG" = "true" ]; then
+            EXTRA_ARGS+=(--draft)
+          fi
+          gh release create "$TAG" release-files/* \
+            --title "Kanex Snowball CLI ${TAG}" \
+            --notes "Release oficial do CLI nativo Kanex Snowball (${TAG}). Confira SHA256SUMS.txt antes de executar." \
+            "${EXTRA_ARGS[@]}"

@@ -1,6 +1,7 @@
 name: Publicar Portal Oficial (GitHub Pages)
 
-# Disparo manual pelo fundador. A publicação oficial usa somente a main.
+# Disparo manual exclusivo do fundador. A publicação oficial usa somente a main.
+# O GitHub Pages serve apresentação, catálogo e documentação — a distribuição do CLI é independente (GitHub / Releases).
 on:
   workflow_dispatch:
 
@@ -17,7 +18,7 @@ jobs:
     permissions:
       contents: read
       pages: read
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       artifact_name: ${{ steps.artifact.outputs.name }}
     steps:
@@ -34,12 +35,18 @@ jobs:
       - name: Gerar dados atualizados do catálogo a partir dos manifestos reais
         run: python ferramentas/gerar_site_dados.py
 
+      - name: Validar artefato local antes de enviar
+        run: |
+          for f in index.html skills.html agentes.html modelos.html pacotes.html instalar.html documentacao.html direcoes.html data/catalogo.json; do
+            test -s "site/$f" || { echo "Artefato ausente ou vazio: site/$f" >&2; exit 1; }
+          done
+
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
 
-      - name: Identificar artefato deste build
+      - name: Identificar artefato único por tentativa (previne colisão em reexecuções)
         id: artifact
-        run: echo "name=github-pages-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+        run: echo "name=github-pages-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
 
       - name: Empacotar artefato estático de site/
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
@@ -57,11 +64,37 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     steps:
-
       - name: Publicar no GitHub Pages
         id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
         with:
           artifact_name: ${{ needs.build.outputs.artifact_name }}
+
+  smoke-test-publico:
+    name: Teste de Fumaça Pós-Publicação (HTTP 200 sem autenticação)
+    needs: deploy
+    if: github.ref == 'refs/heads/main'
+    timeout-minutes: 5
+    permissions: {}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Validar URLs públicas sem autenticação após publicação
+        env:
+          BASE_URL: ${{ needs.deploy.outputs.page_url }}
+        run: |
+          set -eu
+          BASE="${BASE_URL%/}"
+          sleep 10
+          for path in "" "/skills.html" "/instalar.html" "/direcoes.html" "/data/catalogo.json"; do
+            url="${BASE}${path}"
+            code="$(curl -sS -o /dev/null -w '%{http_code}' "$url")"
+            echo "HTTP ${code} -> ${url}"
+            if [ "$code" != "200" ]; then
+              echo "FALHA PÓS-PUBLICAÇÃO: ${url} retornou HTTP ${code}" >&2
+              exit 1
+            fi
+          done

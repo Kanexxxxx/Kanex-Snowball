@@ -242,11 +242,8 @@ def gerar() -> dict:
     (data_dir / "ferramentas.json").write_text(json.dumps({**meta, "ferramentas": ferramentas_out}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (data_dir / "conhecimento.json").write_text(json.dumps({**meta, "conhecimentos": conhecimento}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    # Espelha instaladores limpos na raiz de site/ para acesso direto em GitHub Pages
-    for inst in ("instalar.ps1", "instalar.sh"):
-        src = KIT / "setup" / inst
-        if src.is_file():
-            shutil.copy2(src, KIT / "site" / inst)
+    # Nota: instaladores são distribuídos exclusivamente via GitHub oficial / Releases,
+    # nunca pelo GitHub Pages (evita 404 por defasagem de deploy do portal).
 
     return totais
 

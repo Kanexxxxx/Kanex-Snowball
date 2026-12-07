@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-seguranca-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 # Permissões estritamente mínimas (somente leitura) — nunca usa pull_request_target nem segredos
 permissions:
@@ -12,8 +17,8 @@ permissions:
 
 jobs:
   seguranca:
-    name: Inspeção de conteúdo e catálogo
-    runs-on: ubuntu-latest
+    name: Inspeção de conteúdo, catálogo e instaladores
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - name: Checkout seguro
@@ -26,14 +31,18 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Verificar sintaxe POSIX de setup/instalar.sh
+        run: sh -n setup/instalar.sh
+
       - name: Verificar integridade do catálogo de skills e pacotes
         env:
           PYTHONUTF8: "1"
         run: python ferramentas/gerar_catalogo.py
 
-      - name: Scanner estático de segredos e prompt injection em knowledge/ e models/
+      - name: Scanner estático de segredos, caminhos pessoais e prompt injection
         env:
           PYTHONUTF8: "1"
         run: |
-          python security/scanner.py knowledge
-          python security/scanner.py models
+          for pasta in knowledge models setup site docs core; do
+            python security/scanner.py "$pasta"
+          done
