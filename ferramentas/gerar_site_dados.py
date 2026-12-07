@@ -242,11 +242,8 @@ def gerar() -> dict:
     (data_dir / "ferramentas.json").write_text(json.dumps({**meta, "ferramentas": ferramentas_out}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (data_dir / "conhecimento.json").write_text(json.dumps({**meta, "conhecimentos": conhecimento}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    # Espelha instaladores limpos e slot da logo oficial na raiz de site/ para GitHub Pages
-    for inst in ("instalar.ps1", "instalar.sh"):
-        src = KIT / "setup" / inst
-        if src.is_file():
-            shutil.copy2(src, KIT / "site" / inst)
+    # Espelha slot da logo oficial na raiz de site/ para GitHub Pages.
+    # Instaladores são distribuídos exclusivamente via GitHub / Releases (independentes do Pages).
     logo_slot = KIT / "assets" / "brand" / "logo-fundador-slot.svg"
     if logo_slot.is_file():
         shutil.copy2(logo_slot, KIT / "site" / "logo-fundador-slot.svg")

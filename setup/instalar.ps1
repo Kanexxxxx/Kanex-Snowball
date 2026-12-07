@@ -1,5 +1,6 @@
-﻿# Instalador Universal Endurecido do Kanex Snowball para Windows (sem administrador)
-# Inspecione antes de executar: https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/setup/instalar.ps1
+﻿# Instalador Universal Endurecido do Kanex Snowball para Windows (PowerShell 5.1 e 7, sem administrador)
+# Fonte oficial (independente do GitHub Pages):
+#   https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/setup/instalar.ps1
 [CmdletBinding()]
 param(
     [string]$Revisao = "",
@@ -14,14 +15,20 @@ param(
 $ErrorActionPreference = "Stop"
 Set-StrictMode -Version Latest
 
+# Garante TLS 1.2 no PowerShell 5.1 / .NET Framework 4.x
+try {
+    [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072
+} catch {}
+
 $ApiBase = if ($env:SNOWBALL_API_BASE) { $env:SNOWBALL_API_BASE.TrimEnd("/") } else { "https://api.github.com/repos/Kanexxxxx/Kanex-Snowball" }
 $RawBase = if ($env:SNOWBALL_RAW_BASE) { $env:SNOWBALL_RAW_BASE.TrimEnd("/") } else { "https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball" }
-$UserAgent = "Kanex-Snowball-Installer/2.1"
+$UserAgent = "Kanex-Snowball-Installer/2.2"
 $MaxScriptBytes = 2500000
 $MaxReleaseBytes = 26214400
 
 if (-not $InstallRoot) {
-    $InstallRoot = Join-Path $env:LOCALAPPDATA "KanexSnowball"
+    $baseLocal = if ($env:LOCALAPPDATA) { $env:LOCALAPPDATA } else { Join-Path $env:USERPROFILE "AppData\Local" }
+    $InstallRoot = Join-Path $baseLocal "KanexSnowball"
 }
 $InstallRoot = [System.IO.Path]::GetFullPath($InstallRoot)
 $BinDir = Join-Path $InstallRoot "bin"
@@ -92,6 +99,9 @@ function Invoke-DownloadLimited {
     $req.ReadWriteTimeout = 25000
     $resp = $req.GetResponse()
     try {
+        if ([int]$resp.StatusCode -ne 200) {
+            throw "HTTP $([int]$resp.StatusCode) inesperado ao baixar $Uri"
+        }
         $stream = $resp.GetResponseStream()
         $fs = [System.IO.File]::Create($OutFile)
         try {
@@ -103,6 +113,9 @@ function Invoke-DownloadLimited {
                     throw "Download excedeu o limite seguro de $MaxBytes bytes: $Uri"
                 }
                 $fs.Write($buf, 0, $n)
+            }
+            if ($total -le 0) {
+                throw "Download retornou arquivo vazio: $Uri"
             }
             return $total
         } finally {
@@ -139,7 +152,7 @@ function Get-BytesSha256 {
 }
 
 Write-Host ""
-Write-Host "  KANEX SNOWBALL | Instalador Universal Endurecido (Windows)" -ForegroundColor Cyan
+Write-Host "  KANEX SNOWBALL | Instalador Universal (Windows)" -ForegroundColor Cyan
 
 Assert-NoSymlinkChain -TargetPath $InstallRoot
 Assert-NoSymlinkChain -TargetPath $BinDir
@@ -153,7 +166,7 @@ Write-Host ("  - Node.js (>= 18): " + $nodeInfo.Versao + ($(if ($nodeInfo.Ok) { 
 Write-Host ("  - Python (>= 3.9): " + $pyInfo.Versao + ($(if ($pyInfo.Ok) { " [OK]" } else { " [indisponivel/antigo]" })))
 Write-Host ("  - Git (opcional):  " + ($(if ($hasGit) { "encontrado" } else { "nao encontrado" })))
 
-# 1. Tenta localizar binário nativo de Release oficial (quando publicado com SHA256SUMS.txt)
+# 1. Tenta localizar binário nativo de Release oficial no GitHub (independente do GitHub Pages)
 $releasePkgUrl = $null
 $releaseSumsUrl = $null
 $releasePkgName = "snowball-windows-$arch.zip"
@@ -188,8 +201,8 @@ if ($releasePkgUrl) {
 } else {
     Write-Host ""
     Write-Host "  Nenhuma Release binária publicada e nenhum runtime suportado (Node.js >= 18 ou Python >= 3.9) encontrado." -ForegroundColor Yellow
-    Write-Host "  1) Modo Chat/Celular (zero instalação): https://kanexxxxx.github.io/Kanex-Snowball/instalar.html"
-    Write-Host "  2) Instale Node.js 18+ ou Python 3.9+ e rode novamente."
+    Write-Host "  1) Modo Chat/Celular (zero instalação): https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/COMECE-AQUI.md"
+    Write-Host "  2) Instale Node.js 18+ ou Python 3.9+ e execute este instalador novamente."
     exit 1
 }
 
@@ -206,12 +219,12 @@ if ($modo -ne "native-release") {
 
 Write-Host ""
 Write-Host "  Modo escolhido : $modo"
-Write-Host "  Destino local  : $InstallRoot (usuário atual, sem administrador)"
+Write-Host "  Destino local  : $InstallRoot (perfil do usuário, sem depender da pasta atual)"
 if ($modo -eq "native-release") {
     Write-Host "  Release oficial: $releaseTag ($releasePkgName + SHA256SUMS.txt)"
 } else {
     Write-Host "  Revisão fixada : $sha ($targetRelPath)"
-    Write-Host "  Aviso honesto  : HTTPS + SHA Git verificam integridade contra o GitHub, mas não substituem assinatura PGP/SSH offline." -ForegroundColor Gray
+    Write-Host "  Nota honesta   : Git blob SHA-1 + SHA-256 validam integridade contra o GitHub, mas não substituem assinatura PGP/SSH offline." -ForegroundColor Gray
 }
 
 if ($Simular) {
@@ -235,6 +248,7 @@ if ((Test-Path -LiteralPath $wrapperPath) -and -not $Forcar) {
     }
 }
 
+# Todos os arquivos temporários ficam exclusivamente em %TEMP%, nunca na pasta atual (seguro mesmo em System32)
 $stageDir = Join-Path ([System.IO.Path]::GetTempPath()) ("snowball-inst-" + [guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Force -Path $stageDir | Out-Null
 

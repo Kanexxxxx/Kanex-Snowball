@@ -23,8 +23,8 @@ class SegurancaInstaladoresTest(unittest.TestCase):
     def test_instalar_sh_contem_controles_obrigatorios_de_seguranca(self):
         sh_text = (RAIZ / "setup/instalar.sh").read_text(encoding="utf-8")
         for must in (
-            "check_node_version",
-            "check_python_version",
+            "NODE_OK",
+            "PY_OK",
             "git_blob_sha1_file",
             "sha256_file",
             "--max-filesize",

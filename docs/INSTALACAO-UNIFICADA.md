@@ -10,11 +10,11 @@ Todos os pontos de entrada (`README.md`, `COMECE-AQUI.md`, `site/index.html` e `
 
 - **Windows (PowerShell, sem administrador):**
   ```powershell
-  irm https://kanexxxxx.github.io/Kanex-Snowball/instalar.ps1 -OutFile instalar-snowball.ps1; powershell -ExecutionPolicy Bypass -File .\instalar-snowball.ps1
+  $ErrorActionPreference='Stop'; $f=Join-Path $env:TEMP 'snowball-instalar.ps1'; Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/setup/instalar.ps1' -OutFile $f; & $f
   ```
 - **macOS / Linux (POSIX, sem `sudo`):**
   ```sh
-  curl -fsSLO https://kanexxxxx.github.io/Kanex-Snowball/instalar.sh && sh ./instalar.sh
+  f="$(mktemp "${TMPDIR:-/tmp}/snowball-instalar.XXXXXX")" && curl -fsSL "https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/setup/instalar.sh" -o "$f" && sh "$f"; rm -f "$f"
   ```
 
 Os scripts originais vivem em [`setup/instalar.ps1`](../setup/instalar.ps1) e [`setup/instalar.sh`](../setup/instalar.sh) e são espelhados em `site/` durante a geração do portal (`ferramentas/gerar_site_dados.py`).
