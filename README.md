@@ -186,7 +186,7 @@ Todos os números abaixo são extraídos automaticamente dos arquivos reais do r
 | Componente | Quantidade Real | Onde vive |
 | :--- | :---: | :--- |
 | **Skills curadas** | **105** | [`skills/`](skills/) |
-| **Especialistas de IA** | **40** | [`agentes/`](agentes/) |
+| **Especialistas de IA** | **40** | [`recursos/agentes/`](recursos/agentes/) |
 | **Pacotes por objetivo** | **44** | [`pacotes/`](pacotes/) |
 | **Fichas técnicas de Modelos IA** | **14** | [`models/`](models/) |
 | **Ferramentas catalogadas** | **45** | [`ferramentas/`](ferramentas/) |
@@ -304,7 +304,7 @@ Se o projeto ajudou você a economizar tempo ou tirar uma ideia do papel e você
 ## ⚖️ Licenças e Transparência Legal
 
 - **Licença vigente hoje:** o código, documentação e portal do repositório principal estão sob a **[Licença MIT](LICENSE)**.
-- **Recursos de terceiros:** cada skill, ferramenta e modelo de IA mantém sua licença original — verifique [`LICENCAS-E-ATRIBUICOES.md`](LICENCAS-E-ATRIBUICOES.md) antes de uso comercial.
+- **Recursos de terceiros:** cada skill, ferramenta e modelo de IA mantém sua licença original — verifique [`LICENCAS.md`](LICENCAS.md) antes de uso comercial.
 - **Rascunho futuro (não vigente):** [`PROPOSTA-LICENCA.md`](PROPOSTA-LICENCA.md) é apenas uma proposta em estudo sobre proteção contra revenda sem valor agregado; **não substitui a licença MIT atual** sem revisão jurídica formal e aprovação explícita do fundador.
 
 ---
@@ -346,7 +346,7 @@ Abra o <a href="https://kanexxxxx.github.io/Kanex-Snowball/modelos.html">Compara
 
 ### Créditos e Reconhecimentos
 - **Fundador e Curadoria:** [@Kanexxxxx](https://github.com/Kanexxxxx)
-- **Ecossistema aberto:** agradecimentos a todos os autores das skills, modelos abertos e ferramentas listados em [`LICENCAS-E-ATRIBUICOES.md`](LICENCAS-E-ATRIBUICOES.md) e aos colaboradores comunitários.
+- **Ecossistema aberto:** agradecimentos a todos os autores das skills, modelos abertos e ferramentas listados em [`LICENCAS.md`](LICENCAS.md) e [`ACKNOWLEDGMENTS.md`](ACKNOWLEDGMENTS.md) e aos colaboradores comunitários.
 
 ---
 
