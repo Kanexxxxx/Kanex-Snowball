@@ -16,19 +16,21 @@
 | Computador com terminal | Diagnóstico e instalação seletiva |
 | Máquina remota | Confirme o hardware real do ambiente que executará o projeto |
 
-As instruções a seguir descrevem a revisão publicada. O comando de ativação legado é preservado até a validação do novo protocolo.
+**Escolha como quer começar:** [uma mensagem para a IA](#celular-ou-ia-no-navegador) ou [preparação pelo terminal](#terminal-pesquisar-e-instalar). A [instalação unificada](docs/INSTALACAO-UNIFICADA.md) está em prévia e exige validação ponta a ponta.
 
 ## Celular ou IA no navegador
 
 Copie esta mensagem para o ChatGPT, Claude, Gemini ou outro assistente que você já use.
 
-> ATIVAR AGENTE. Leia https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/ATIVAR.md. Confira primeiro se tem ambiente para preparar o projeto e siga esse protocolo. Minha ideia é ____. Minha referência é ____. Se estiver só no navegador, diga quais passos consigo fazer daqui.
+> ATIVAR SNOWBALL. Leia https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/ATIVAR.md. Confira primeiro se tem ambiente para preparar o projeto e siga esse protocolo. Minha ideia é ____. Minhas referências, se houver, são ____. Se estiver só no navegador, diga quais passos consigo fazer daqui.
 
-Se a IA não acessar a página, copie o conteúdo de [AGENTE.md](AGENTE.md). Para um vídeo, diga se pretende gravar a voz, quais imagens já tem e onde quer publicar. Para outro projeto, diga o que a primeira pessoa precisa conseguir fazer. Anote orçamento e tempo quando isso mudar o plano. O primeiro resultado pode ser um briefing, roteiro ou lista de cortes que você consegue usar no aparelho atual.
+Se a IA não acessar a página, copie o conteúdo de [AGENTE.md](AGENTE.md). Para um vídeo, diga se pretende gravar a voz, quais imagens já tem e onde quer publicar. Para outro projeto, diga o que a primeira pessoa precisa conseguir fazer. Anote orçamento e tempo quando isso mudar o plano. Aceite mensagens, prints, imagens, desenhos, áudio, vídeo, documentos, código, sites ou nenhuma referência. O primeiro resultado deve corresponder ao objetivo e ao ambiente disponíveis. Não force um formato audiovisual. Leia [o contrato de qualidade](docs/QUALIDADE-SEM-GENERICIDADE.md).
 
 **Exemplo de pedido.** “Quero um canal sobre consertos de apartamento. Tenho um celular, uma hora por semana e gosto de vídeos que mostram o problema e a solução sem enrolar. Queria começar por uma porta que raspa.” Peça dois primeiros testes, veja qual cabe no seu tempo e diga o que soaria genérico para você. [Exemplos em mais áreas](exemplos/tres-pessoas.md)
 
 ## Terminal, pesquisar e instalar
+
+Para o fluxo de entrada única, veja [o guia de instalação unificada](docs/INSTALACAO-UNIFICADA.md). A prévia apresenta a revisão e exige autorização antes de executar o código remoto; não instala clientes externos automaticamente. O caminho abaixo mantém a instalação seletiva convencional.
 
 Para baixar arquivos e rodar ferramentas, tenha **Python 3.9+** e **Git** no terminal. Use [o guia de instalação](docs/02-instalacao-passo-a-passo.md) se um deles estiver faltando. FFmpeg entra quando você decidir montar um vídeo com scripts. Claude Code é opcional para quem já usa um assistente com terminal.
 
@@ -41,7 +43,7 @@ Para baixar arquivos e rodar ferramentas, tenha **Python 3.9+** e **Git** no ter
 
 Se `python` estiver ausente no macOS/Linux, use `python3`. Se o GitHub estiver offline depois da primeira consulta, use `python biblioteca.py --offline buscar "legenda"`. Se precisar da revisão mais recente, use `python biblioteca.py --atualizar buscar "legenda"`. A consulta sozinha deixa uma cópia local dos índices e não muda o projeto.
 
-## Antes de rodar o primeiro vídeo
+## Opcional: quando o projeto envolver vídeo
 
 Diga ao Snowball se quer edição manual ou automatizada. Para edição manual, peça a lista de cortes, a voz separada e as legendas. Para montagem local, confira FFmpeg e ffprobe e teste `python ferramentas/piloto_local.py fila/teste-tecnico` na pasta do canal. O teste usa imagens coloridas sintéticas e um tom para confirmar exportação. Antes do primeiro vídeo real, confira licença, rótulo de IA, política da plataforma e o quanto pode gastar. [Guia de vídeo](docs/10-pipeline-de-video-curto.md) · [Plataformas e riscos](docs/17-plataformas-e-riscos.md)
 

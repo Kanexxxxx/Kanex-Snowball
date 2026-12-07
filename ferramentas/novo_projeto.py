@@ -64,7 +64,7 @@ def criar(destino, pacote=None, tipo="canal", motor="indefinido"):
             }
             for nome in modelos_por_pacote.get(pacote, ()):
                 copiar("modelos/projetos/"+nome, projeto)
-            for guia in ("18-qualidade-e-gosto", "19-ia-editor-e-dispositivo", "21-contexto-e-rotina", "22-pesquisar-ferramentas"):
+            for guia in ("18-qualidade-e-gosto", "19-ia-editor-e-dispositivo", "21-contexto-e-rotina", "22-pesquisar-ferramentas", "QUALIDADE-SEM-GENERICIDADE"):
                 copiar("docs/"+guia+".md", projeto)
         for nome in ("perfil-criativo.md", "orcamento-e-qa.md"):
             copiar("templates/"+nome,projeto,".agente-local/"+nome)
