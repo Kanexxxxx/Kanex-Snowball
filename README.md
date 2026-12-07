@@ -210,11 +210,11 @@ Reproduza na sua máquina com `python ferramentas/medir_contexto.py`.
 
 | Ambiente / Assistente | Modo Recomendado | Estado Real |
 | :--- | :--- | :--- |
-| **Antigravity / VS Code / Cursor** | CLI `snowball init` + adaptadores em `adapters/` | ✅ Verificado em workspace real |
-| **Codex CLI / Claude Code / Gemini CLI** | CLI `snowball init` + `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` | ✅ Adaptadores gerados e testados |
-| **ChatGPT / Claude / Gemini (Web ou Celular)** | Modo 1 (Prompt de entrada sem pasta + `ATIVAR.md`) | ✅ Funciona sem instalar nada |
-| **Windows 10/11** | `instalar.ps1` ou `node cli/snowball.mjs` / `python` | ✅ Testado (inclusive caminhos com espaços e acentos) |
-| **macOS / Linux** | `instalar.sh` ou `node cli/snowball.mjs` / `python` | ✅ Validado na CI (`tests`) |
+| **Antigravity** | CLI `snowball init --ambiente antigravity` | ✅ Verificado em sessão viva (skills, especialista, `verify` e `PASSAGEM.md`) |
+| **Claude Code** | CLI `snowball init --ambiente claude` | ⚠️ Instalado (`2.1.334`), materialização verificada; teste ao vivo bloqueado por cota semanal da conta |
+| **Codex CLI / Gemini CLI** | CLI `snowball init --ambiente codex\|gemini` | ⏳ Adaptadores `.toml`/`.md` materializados e validados; clientes não instalados no host de teste |
+| **ChatGPT / Claude / Gemini (Web ou Celular)** | Modo 1 (Prompt de entrada sem pasta + `ATIVAR.md`) | ℹ️ Fluxo manual sem instalação |
+| **Windows / macOS / Linux** | `instalar.ps1` / `instalar.sh` / binário Go nativo (`release-cli.yml`) | ✅ Instaladores verificados com blob SHA-1 + SHA-256; binários Go testados na CI sem Node/Python/Git |
 
 Veja detalhes completos de compatibilidade em [`docs/29-compatibilidade.md`](docs/29-compatibilidade.md) e [`docs/ARQUITETURA-CLI.md`](docs/ARQUITETURA-CLI.md).
 
@@ -224,13 +224,13 @@ Veja detalhes completos de compatibilidade em [`docs/29-compatibilidade.md`](doc
 
 Testes passando não bastam para declarar um produto aprovado. O núcleo do Kanex Snowball agora aplica duas barreiras técnicas reais:
 
-1. **Bloqueio de aprovação humana simulada ([`core/diretor.py`](core/diretor.py)):**
-   - Passar `--responsavel humano` sozinho **não aprova mais** o gate `aprovacao-humana`.
-   - É obrigatório fornecer `--comprovante-humano <arquivo.json>` com nome real (rejeita `bot`, `ia`, `agente`, `diretor`, `sistema`), `decisao: "aprovado"`, `origem_interacao` e `artefato_sha256` idêntico ao hash real do artefato verificado.
-   - O sistema grava `nivel_verificacao` com honestidade (ex.: `decisao_humana_documentada_sem_assinatura_criptografica`).
-2. **Avaliador de Qualidade em 8 Dimensões ([`core/avaliacao.py`](core/avaliacao.py)):**
-   - Avalia intenção real (15%), UX (15%), identidade visual (15%), solidez técnica (15%), eficiência de contexto (10%), segurança/honestidade (15%), documentação (10%) e reusabilidade (5%).
-   - Aplica **8 bloqueadores absolutos** (como dados fabricados, vazamento de caminho/segredo ou aprovação visual do fundador pendente).
+1. **Aprovação humana verdadeira com verificação criptográfica ou plataforma externa ([`core/diretor.py`](core/diretor.py) + [`core/assinatura.py`](core/assinatura.py)):**
+   - Um JSON local na pasta controlada pelo agente **não** é aceito como autenticação criptográfica (mesmo que contenha campo `"assinatura_externa"`): é classificado honestamente como `aprovacao_declarada_nao_autenticada` e bloqueado em modo estrito (`--exigir-autenticacao`).
+   - Suporta verificação criptográfica real via OpenSSH (`ssh-keygen -Y verify` com `allowed_signers` externo) -> `aprovacao_criptografica_verificada` e confirmação externa por revisão `APPROVED` de mantenedor humano em Pull Request do GitHub -> `aprovacao_externa_github_verificada`.
+2. **Orquestrador Operacional Fechado ([`core/orquestrador.py`](core/orquestrador.py)):**
+   - Liga planejamento, seleção/materialização real de recursos, execução concreta, diagnóstico e recuperação automática limitada de falhas, validação independente (SHA-256 + scanner) e parada honesta antes de `aprovacao-humana`.
+3. **Avaliador de Qualidade em 8 Dimensões ([`core/avaliacao.py`](core/avaliacao.py)):**
+   - Avalia 8 dimensões ponderadas com bloqueadores absolutos; aprovação visual e de release permanecem exclusivas do fundador ([`docs/39-checklist-aceitacao-humana.md`](docs/39-checklist-aceitacao-humana.md)).
 
 ---
 
