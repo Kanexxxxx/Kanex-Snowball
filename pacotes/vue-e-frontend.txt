@@ -1,0 +1,6 @@
+vue
+pinia
+nuxt
+vite
+pnpm
+frontend-design

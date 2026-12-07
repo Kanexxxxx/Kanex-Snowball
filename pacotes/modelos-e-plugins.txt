@@ -1,0 +1,4 @@
+ficha-de-modelo-e-peso
+mapa-de-plugin
+pesquisa-de-ferramenta
+ensaio-modelo-local

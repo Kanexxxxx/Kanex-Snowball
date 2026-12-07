@@ -104,5 +104,44 @@
     "analista-de-metricas",
     "analista-de-comentarios",
     "seo-titulos"
+  ],
+  "direcao-criativa": [
+    "entrevistador-de-gosto",
+    "editor-de-originalidade"
+  ],
+  "pos-producao": [
+    "especialista-em-edicao",
+    "revisor-de-sincronia",
+    "revisor-de-continuidade"
+  ],
+  "modelos-e-plugins": [
+    "pesquisador-de-ferramentas",
+    "curador-de-modelos"
+  ],
+  "design-e-interface": [
+    "arquiteto-de-site",
+    "editor-de-originalidade"
+  ],
+  "vue-e-frontend": [
+    "arquiteto-de-site"
+  ],
+  "testes-e-documentacao-web": [
+    "revisor-de-documentos",
+    "documentador-de-processos"
+  ],
+  "design-jogavel": [
+    "designer-de-jogos"
+  ],
+  "pesquisa-infantil": [
+    "pesquisador-de-nicho",
+    "editor-de-originalidade"
+  ],
+  "vendas-e-planilhas": [
+    "especialista-de-checkout",
+    "estrategista-de-marketing"
+  ],
+  "documentos-para-entrega": [
+    "revisor-de-documentos",
+    "documentador-de-processos"
   ]
 }

@@ -19,3 +19,20 @@ Comece com uma pergunta do criador e uma entrega curta. Um canal faceless começ
 | Criar jogo ou animação | jogos-producao, 3d-blender, infantil-gratis |
 
 No terminal da biblioteca, use `python ferramentas/recursos.py instalar ../MeuProjeto canal-dark`. Use `--simular` para ver o que entra. Os pacotes antigos continuam listados no catálogo de skills.
+
+## Trilhas ampliadas
+
+| Próxima etapa | Pacote |
+|---|---|
+| Revisar um projeto rejeitado por parecer genérico | direcao-criativa |
+| Resolver atuação, transição, corte vertical ou impacto sonoro | pos-producao |
+| Conferir requisitos, licença de modelo ou plugin | modelos-e-plugins |
+| Criar e testar uma interface com identidade própria | design-e-interface |
+| Trabalhar com Vue, Nuxt, Pinia, Vite e pnpm | vue-e-frontend |
+| Testar a aplicação e preparar sua documentação web | testes-e-documentacao-web |
+| Fazer uma primeira área de jogo com terreno e mecânica | design-jogavel |
+| Transformar uma observação sobre animais em cena infantil | pesquisa-infantil |
+| Testar uma jornada de loja ou conferir uma planilha | vendas-e-planilhas |
+| Entregar documentação que pode ser executada por outra pessoa | documentos-para-entrega |
+
+Com terminal, instale na pasta de trabalho usando [biblioteca.py](../setup/biblioteca.py). Use o modo de simulação antes de materializar novos recursos.

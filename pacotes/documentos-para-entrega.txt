@@ -1,0 +1,3 @@
+ficha-de-documentacao
+qualidade-de-planilha
+qa-documento-e-idioma

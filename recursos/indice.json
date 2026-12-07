@@ -3,936 +3,2035 @@
     "nome": "Kokoro-82M",
     "categoria": "modelo voz local",
     "uso": "Narração leve. Verifique variante, voz PT-BR e pronúncia em uma frase própria.",
-    "fonte": "https://huggingface.co/hexgrad/Kokoro-82M"
+    "fonte": "https://huggingface.co/hexgrad/Kokoro-82M",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "Qwen3-TTS",
     "categoria": "modelo voz local",
     "uso": "Compare idiomas disponíveis, variante e capacidade da GPU antes de instalar.",
-    "fonte": "https://github.com/QwenLM/Qwen3-TTS"
+    "fonte": "https://github.com/QwenLM/Qwen3-TTS",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "Chatterbox",
     "categoria": "modelo voz local",
     "uso": "Narração e clonagem autorizada. Confira checkpoints, língua e consentimento.",
-    "fonte": "https://github.com/resemble-ai/chatterbox"
+    "fonte": "https://github.com/resemble-ai/chatterbox",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "Whisper",
     "categoria": "modelo transcrição local",
     "uso": "Transcreva trechos e compare legenda com a fala aprovada. Escolha tamanho conforme RAM e GPU.",
-    "fonte": "https://github.com/openai/whisper"
+    "fonte": "https://github.com/openai/whisper",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "whisper.cpp",
     "categoria": "programa transcrição local",
     "uso": "Transcrição com executável local e pesos compatíveis. Faça teste em CPU.",
-    "fonte": "https://github.com/ggml-org/whisper.cpp"
+    "fonte": "https://github.com/ggml-org/whisper.cpp",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "Ollama",
     "categoria": "programa texto local",
     "uso": "Execute modelos de texto etiquetados. Compare licença, tamanho e saída do modelo específico.",
-    "fonte": "https://ollama.com/library"
+    "fonte": "https://ollama.com/library",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "ComfyUI",
     "categoria": "programa imagem vídeo local",
     "uso": "Pipeline visual por nós. Revise licença de cada checkpoint e código dos nós adicionais.",
-    "fonte": "https://github.com/Comfy-Org/ComfyUI"
+    "fonte": "https://github.com/Comfy-Org/ComfyUI",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "WanGP",
     "categoria": "programa vídeo GPU",
     "uso": "Gerenciador de modelos de vídeo. Compare VRAM, espaço e termos de Wan ou LTX conforme a variante.",
-    "fonte": "https://github.com/deepbeepmeep/WanGP"
+    "fonte": "https://github.com/deepbeepmeep/WanGP",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "Wan 2.1",
     "categoria": "modelo vídeo local",
     "uso": "Geração de vídeo por variante. Comece com um teste curto e inspecione licença dos pesos.",
-    "fonte": "https://github.com/Wan-Video/Wan2.1"
+    "fonte": "https://github.com/Wan-Video/Wan2.1",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "LTX-Video",
     "categoria": "modelo vídeo local",
     "uso": "Geração de clipes por variante. Compare resolução, movimento e licença antes de produção.",
-    "fonte": "https://github.com/Lightricks/LTX-Video"
+    "fonte": "https://github.com/Lightricks/LTX-Video",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "ACE-Step",
     "categoria": "modelo música local",
     "uso": "Música a partir de instruções. Confirme variante, licença e uso dos resultados na rede.",
-    "fonte": "https://github.com/ACE-Music/ACE-Step"
+    "fonte": "https://github.com/ACE-Music/ACE-Step",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "Demucs",
     "categoria": "modelo áudio local",
     "uso": "Separação de fontes. Trabalhe com áudio autorizado e compare ruído residual.",
-    "fonte": "https://github.com/facebookresearch/demucs"
+    "fonte": "https://github.com/facebookresearch/demucs",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "Rhubarb Lip Sync",
     "categoria": "programa animação local",
     "uso": "Gere marcas de boca para animação 2D. Compare consonantes e pausas no trecho de teste.",
-    "fonte": "https://github.com/DanielSWolf/rhubarb-lip-sync"
+    "fonte": "https://github.com/DanielSWolf/rhubarb-lip-sync",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "ElevenLabs",
     "categoria": "serviço voz transcrição áudio",
     "uso": "API opcional. Confirme créditos, consentimento e direitos comerciais do plano.",
-    "fonte": "https://elevenlabs.io/pricing"
+    "fonte": "https://elevenlabs.io/pricing",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "Midjourney",
     "categoria": "serviço imagem",
     "uso": "Direção visual e quadros de referência. Confira termos, privacidade e uso da saída.",
-    "fonte": "https://docs.midjourney.com/"
+    "fonte": "https://docs.midjourney.com/",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "GitHub Codespaces",
     "categoria": "ambiente remoto",
     "uso": "Terminal para protótipos e scripts leves. Verifique limites e elegibilidade antes de criar ambiente.",
-    "fonte": "https://docs.github.com/en/codespaces"
+    "fonte": "https://docs.github.com/en/codespaces",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "RunPod",
     "categoria": "ambiente remoto GPU",
     "uso": "VM com GPU. Estime computação, armazenamento e cópia de resultados separadamente.",
-    "fonte": "https://docs.runpod.io/"
+    "fonte": "https://docs.runpod.io/",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "Blender",
     "categoria": "programa 3D local",
     "uso": "Modele, anime e renderize. Meça custo por quadro primeiro.",
-    "fonte": "https://www.blender.org/"
+    "fonte": "https://www.blender.org/",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "Audacity",
     "categoria": "programa edição áudio",
     "uso": "Grave narração e inspecione ruído, pausas e volume.",
-    "fonte": "https://www.audacityteam.org/"
+    "fonte": "https://www.audacityteam.org/",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "FFmpeg",
     "categoria": "programa edição vídeo",
     "uso": "Renderize, transcodifique e faça QA local sem enviar o arquivo.",
-    "fonte": "https://ffmpeg.org/"
+    "fonte": "https://ffmpeg.org/",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "OBS Studio",
     "categoria": "programa captura",
     "uso": "Grave demonstração e gameplay com resolução compatível com a máquina.",
-    "fonte": "https://obsproject.com/"
+    "fonte": "https://obsproject.com/",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "CapCut",
     "categoria": "programa edição manual",
     "uso": "Monte pela lista de cortes. Valide disponibilidade dos recursos no aparelho e no plano.",
-    "fonte": "https://www.capcut.com/"
+    "fonte": "https://www.capcut.com/",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "Premiere",
     "categoria": "programa edição manual",
     "uso": "Importe áudio, mídia e SRT. Confirme licença e recursos no plano.",
-    "fonte": "https://www.adobe.com/products/premiere.html"
+    "fonte": "https://www.adobe.com/products/premiere.html",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "DaVinci Resolve",
     "categoria": "programa edição manual",
     "uso": "Monte e confira exportação, áudio e cor. Compare recursos da versão escolhida.",
-    "fonte": "https://www.blackmagicdesign.com/products/davinciresolve"
+    "fonte": "https://www.blackmagicdesign.com/products/davinciresolve",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "Krita",
     "categoria": "programa imagem",
     "uso": "Faça storyboard, ilustração e retoque de material próprio.",
-    "fonte": "https://krita.org/"
+    "fonte": "https://krita.org/",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "HyperFrames",
     "categoria": "programa motion",
     "uso": "Renderize composições em HTML. Revise as dependências e os serviços opcionais.",
-    "fonte": "https://github.com/heygen-com/hyperframes"
+    "fonte": "https://github.com/heygen-com/hyperframes",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "Obsidian",
     "categoria": "programa documentação",
     "uso": "Busque notas sem abrir o projeto inteiro. Sua CLI é opcional.",
-    "fonte": "https://obsidian.md/help/cli"
+    "fonte": "https://obsidian.md/help/cli",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "Drive API",
     "categoria": "conector arquivos",
     "uso": "Leia a pasta de insumos autorizada. Use somente o escopo necessário.",
-    "fonte": "https://developers.google.com/workspace/drive/api/guides/about-sdk"
+    "fonte": "https://developers.google.com/workspace/drive/api/guides/about-sdk",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "Blender MCP",
     "categoria": "conector 3D",
     "uso": "Explore operação de cenas pelo agente. Teste numa cena nova e confira a porta, os efeitos e a licença.",
-    "fonte": "https://github.com/ahujasid/blender-mcp"
+    "fonte": "https://github.com/ahujasid/blender-mcp",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "Roblox Studio",
     "categoria": "programa jogos",
     "uso": "Teste a mecânica em lugar privado com scripts próprios e modelo de objetivo.",
-    "fonte": "https://create.roblox.com/docs/studio"
+    "fonte": "https://create.roblox.com/docs/studio",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "Godot",
     "categoria": "programa jogos",
     "uso": "Prototipe objetivos, sinais e rotas num projeto local.",
-    "fonte": "https://godotengine.org/"
+    "fonte": "https://godotengine.org/",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "Stripe",
     "categoria": "serviço gateway pagamento",
     "uso": "Implemente e teste eventos de pagamento sem transação real.",
-    "fonte": "https://docs.stripe.com/webhooks"
+    "fonte": "https://docs.stripe.com/webhooks",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "Mercado Pago",
     "categoria": "serviço gateway pagamento",
     "uso": "Compare Checkout Pro e integração própria. Use credenciais de teste isoladas.",
-    "fonte": "https://www.mercadopago.com.br/developers/pt"
+    "fonte": "https://www.mercadopago.com.br/developers/pt",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "OpenAPI",
     "categoria": "especificação API",
     "uso": "Documente recursos, entradas, respostas e erros por operação.",
-    "fonte": "https://spec.openapis.org/oas/latest.html"
+    "fonte": "https://spec.openapis.org/oas/latest.html",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "n8n",
     "categoria": "programa automação",
     "uso": "Simule lotes e roteamento de tarefas com dados fictícios. Verifique licença e termos de hospedagem.",
-    "fonte": "https://docs.n8n.io/"
+    "fonte": "https://docs.n8n.io/",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "Google AI Studio",
     "categoria": "serviço IA multimodal",
     "uso": "Compare modalidades suportadas no endpoint e no plano. Use amostras autorizadas.",
-    "fonte": "https://aistudio.google.com/docs"
+    "fonte": "https://aistudio.google.com/docs",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "OpenAI Platform",
     "categoria": "serviço IA multimodal",
     "uso": "Compare API de texto, voz, transcrição e imagem conforme o caso e o orçamento.",
-    "fonte": "https://platform.openai.com/docs/"
+    "fonte": "https://platform.openai.com/docs/",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "Claude Code",
     "categoria": "agente terminal",
     "uso": "Carregue skills e agentes isolados por projeto. Confira assinatura ou API e permissões.",
-    "fonte": "https://code.claude.com/docs/en/quickstart"
+    "fonte": "https://code.claude.com/docs/en/quickstart",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "Codex",
     "categoria": "agente terminal",
     "uso": "Use instruções AGENTS.md e consulte skills por tarefa. Confira ferramentas e escopo do projeto.",
-    "fonte": "https://developers.openai.com/codex"
+    "fonte": "https://developers.openai.com/codex",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "Playwright",
     "categoria": "programa revisão web",
     "uso": "Teste tarefas reais num site seu com dados fictícios e tela estreita.",
-    "fonte": "https://playwright.dev/"
+    "fonte": "https://playwright.dev/",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "GitHub Actions",
     "categoria": "serviço validação",
     "uso": "Rode verificações reproduzíveis no projeto. Confira consumo, permissões e arquivos do fluxo.",
-    "fonte": "https://docs.github.com/en/actions"
+    "fonte": "https://docs.github.com/en/actions",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "Defuddle",
     "categoria": "programa pesquisa",
     "uso": "Extraia texto de página autorizada para analisar trechos com menos contexto.",
-    "fonte": "https://github.com/obsidianmd/defuddle"
+    "fonte": "https://github.com/obsidianmd/defuddle",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {
     "nome": "TokenTab",
     "categoria": "referência medição",
     "uso": "Meça uso reportado pelas ferramentas que você utiliza. Compare com dados do provedor.",
-    "fonte": "docs/21-contexto-e-rotina.md"
+    "fonte": "docs/21-contexto-e-rotina.md",
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+  },
+  {
+    "nome": "acao-com-reacao",
+    "categoria": "skill instalável",
+    "uso": "Montar uma sequência com causa, consequência e reação.",
+    "fonte": "skills/acao-com-reacao/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "1cf9d4007b1c5fe829955c59dffb371cbdca083b10858c03d677c0ac8ae2bd46",
+    "aviso": "skills/acao-com-reacao/LICENSE",
+    "caminho": "skills/acao-com-reacao/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
+  },
+  {
+    "nome": "algorithmic-art",
+    "categoria": "skill instalável",
+    "uso": "Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather than copying existing artists' work to avoid copyright violations.",
+    "fonte": "skills/algorithmic-art/SKILL.md",
+    "versao": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "licenca": "Apache-2.0",
+    "sha256_manifesto": "6688fc81bb2051d3f234385b50ce160834eb0b0510ed8a5816cc412c1d28c352",
+    "validacao": "Procedência e pacote de arquivos conferidos. Exemplos do upstream sob revisão no ambiente do criador.",
+    "aviso": "skills/algorithmic-art/LICENSE",
+    "caminho": "skills/algorithmic-art/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/algorithmic-art"
   },
   {
     "nome": "animacao-infantil",
     "categoria": "skill instalável",
     "uso": "Transformar uma história infantil em poses legíveis.",
-    "fonte": "skills/animacao-infantil/SKILL.md"
+    "fonte": "skills/animacao-infantil/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "Aviso permissivo próprio",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "4305ce040a8661040705d82de99617c891908282d824dea692585583412a8f7e",
+    "aviso": "skills/animacao-infantil/LICENSE",
+    "caminho": "skills/animacao-infantil/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "auditoria-de-fontes",
     "categoria": "skill instalável",
     "uso": "Verificar uma afirmação com fontes reproduzíveis.",
-    "fonte": "skills/auditoria-de-fontes/SKILL.md"
+    "fonte": "skills/auditoria-de-fontes/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "020ba417b939db7383a387fc39457aeb4ef78def8053b36600bb4762dd25694e",
+    "aviso": "skills/auditoria-de-fontes/LICENSE",
+    "caminho": "skills/auditoria-de-fontes/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "automacao-de-e-mail",
     "categoria": "skill instalável",
     "uso": "Preparar fluxo de e-mail com simulação local.",
-    "fonte": "skills/automacao-de-e-mail/SKILL.md"
+    "fonte": "skills/automacao-de-e-mail/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "fb7ce71a39d67efae0594d4e6c521801ea83adff94f4b7538784f549ccffa09e",
+    "aviso": "skills/automacao-de-e-mail/LICENSE",
+    "caminho": "skills/automacao-de-e-mail/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "blender-previs-local",
     "categoria": "skill instalável",
     "uso": "Testar câmera e leitura da ação em Blender.",
-    "fonte": "skills/blender-previs-local/SKILL.md"
+    "fonte": "skills/blender-previs-local/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "Aviso permissivo próprio",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "0f12fe0d1882f376b2fef79390d1f88e8fed01fce6a4d1e62269ed4dcbd3ae24",
+    "aviso": "skills/blender-previs-local/LICENSE",
+    "caminho": "skills/blender-previs-local/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "briefing-de-projeto",
     "categoria": "skill instalável",
     "uso": "Converter uma ideia de qualquer domínio em uma entrega verificável.",
-    "fonte": "skills/briefing-de-projeto/SKILL.md"
+    "fonte": "skills/briefing-de-projeto/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "Aviso permissivo próprio",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "21dbbe9fd9a033054538301135700871cfcb7693abddf7f272c418e50152f6e8",
+    "aviso": "skills/briefing-de-projeto/LICENSE",
+    "caminho": "skills/briefing-de-projeto/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "briefing-de-site",
     "categoria": "skill instalável",
     "uso": "Definir a tarefa principal de um site.",
-    "fonte": "skills/briefing-de-site/SKILL.md"
+    "fonte": "skills/briefing-de-site/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "cbe19f3d480984b62754c2608af555d1ea8359764054001d728d268607b35a12",
+    "aviso": "skills/briefing-de-site/LICENSE",
+    "caminho": "skills/briefing-de-site/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "briefing-do-canal",
     "categoria": "skill instalável",
     "uso": "Conduzir a entrevista do primeiro canal.",
-    "fonte": "skills/briefing-do-canal/SKILL.md"
+    "fonte": "skills/briefing-do-canal/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "Aviso permissivo próprio",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "71d19e6ad52d6401122129c1b6ab510832b3569eaff5b11f943d27f299648876",
+    "aviso": "skills/briefing-do-canal/LICENSE",
+    "caminho": "skills/briefing-do-canal/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
+  },
+  {
+    "nome": "briefing-para-arte-original",
+    "categoria": "skill instalável",
+    "uso": "Converter referências em direção visual original.",
+    "fonte": "skills/briefing-para-arte-original/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "dd3bd560545980fe5333448945d492add8211a04c9c2294c6f23a6470627fa72",
+    "aviso": "skills/briefing-para-arte-original/LICENSE",
+    "caminho": "skills/briefing-para-arte-original/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "captions-overlay",
     "categoria": "skill instalável",
     "uso": "Overlay doctrine for captions in HyperFrames videos — the caption MODEL (drop / rail / embed) and the rule that captions are an OVERLAY composited on top of the film, never a reserved bottom band you shift content up to avoid. Load when adding captions/subtitles to a talking-head or launch video, when deciding whether a phrase should be dropped, ride the verbatim rail, or be promoted to a scarce embedded climax, when laying out a composition that will carry captions (do NOT reserve a keep-out band), or when centering a composition on the true frame center under captions. Applies ON TOP of the `/hyperframes` skill's references/captions.md.",
-    "fonte": "skills/captions-overlay/SKILL.md"
+    "fonte": "skills/captions-overlay/SKILL.md",
+    "versao": "c328763ae0f2a1eac694273d1e92cd7d3062bbe6",
+    "licenca": "Apache-2.0",
+    "validacao": "Distribuição com aviso preservado",
+    "sha256_manifesto": "95edff863c75088bb9f603790fb9991e5ef1a2b1887ecff04e499031c7e46655",
+    "aviso": "skills/captions-overlay/LICENSE",
+    "caminho": "skills/captions-overlay/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/heygen-com/hyperframes/tree/c328763ae0f2a1eac694273d1e92cd7d3062bbe6/.claude/skills/captions-overlay"
   },
   {
     "nome": "carrossel-visual",
     "categoria": "skill instalável",
     "uso": "Estruturar um carrossel legível em celular.",
-    "fonte": "skills/carrossel-visual/SKILL.md"
+    "fonte": "skills/carrossel-visual/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "de5c9b5ade18474ca1efaebbfc97edd0b5ae72fa241c1fd85c8673d973f1d3f1",
+    "aviso": "skills/carrossel-visual/LICENSE",
+    "caminho": "skills/carrossel-visual/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "chatbot-de-atendimento",
     "categoria": "skill instalável",
     "uso": "Montar bot com base e encaminhamento humano.",
-    "fonte": "skills/chatbot-de-atendimento/SKILL.md"
+    "fonte": "skills/chatbot-de-atendimento/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "a08da871e9f58fcd2e72727b7e99680366b465e7083ce134270260efe4a6e809",
+    "aviso": "skills/chatbot-de-atendimento/LICENSE",
+    "caminho": "skills/chatbot-de-atendimento/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "checagem-editorial-multiplataforma",
     "categoria": "skill instalável",
     "uso": "Verificar origem, contexto e risco de publicação.",
-    "fonte": "skills/checagem-editorial-multiplataforma/SKILL.md"
+    "fonte": "skills/checagem-editorial-multiplataforma/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "1ddefb7c991b7de54395ac5f231db8b89929d1a68c13cb0a82ca7898f2dcdbeb",
+    "aviso": "skills/checagem-editorial-multiplataforma/LICENSE",
+    "caminho": "skills/checagem-editorial-multiplataforma/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "comentarios-para-pauta",
     "categoria": "skill instalável",
     "uso": "Extrair pautas de comentários com evidência.",
-    "fonte": "skills/comentarios-para-pauta/SKILL.md"
+    "fonte": "skills/comentarios-para-pauta/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "7c34e9a133043c845d6ace4bc0f1b75741e3b5818f11eed2dd2abd0229da70ad",
+    "aviso": "skills/comentarios-para-pauta/LICENSE",
+    "caminho": "skills/comentarios-para-pauta/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "contexto-por-entrega",
     "categoria": "skill instalável",
     "uso": "Reduzir contexto mantendo critérios de qualidade.",
-    "fonte": "skills/contexto-por-entrega/SKILL.md"
+    "fonte": "skills/contexto-por-entrega/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "fd62487614b18825a04a28e23e569eb27b6d9339b484ec368f57bb4c2ba0170c",
+    "aviso": "skills/contexto-por-entrega/LICENSE",
+    "caminho": "skills/contexto-por-entrega/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "continuidade-de-elenco",
     "categoria": "skill instalável",
     "uso": "Fixar detalhes visuais entre clipes gerados.",
-    "fonte": "skills/continuidade-de-elenco/SKILL.md"
+    "fonte": "skills/continuidade-de-elenco/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "Aviso permissivo próprio",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "760b171721f5276ce2cd18b25cf0a835877573398d1eb8ceb8c90fe1d9d5985b",
+    "aviso": "skills/continuidade-de-elenco/LICENSE",
+    "caminho": "skills/continuidade-de-elenco/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "contrato-de-api",
     "categoria": "skill instalável",
     "uso": "Especificar API com exemplos e estados de erro.",
-    "fonte": "skills/contrato-de-api/SKILL.md"
+    "fonte": "skills/contrato-de-api/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "4776fbdd13a17929d9d2413b887f6646781b96611f6892c7fa27ec27cd16b01c",
+    "aviso": "skills/contrato-de-api/LICENSE",
+    "caminho": "skills/contrato-de-api/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
+  },
+  {
+    "nome": "cortes-sem-mudar-promessa",
+    "categoria": "skill instalável",
+    "uso": "Recortar vídeo para formato vertical com sentido.",
+    "fonte": "skills/cortes-sem-mudar-promessa/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "f4c6387081c166d784fcd7e02ec2e8334495d9fa447d13c9fc28240964a8fd55",
+    "aviso": "skills/cortes-sem-mudar-promessa/LICENSE",
+    "caminho": "skills/cortes-sem-mudar-promessa/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "critica-de-interface",
     "categoria": "skill instalável",
     "uso": "Detectar sinais de interface genérica.",
-    "fonte": "skills/critica-de-interface/SKILL.md"
+    "fonte": "skills/critica-de-interface/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "e9930a696d6a3d693fd0bf77f77ecd376e989fcd807748cd62d5b79e41cb8387",
+    "aviso": "skills/critica-de-interface/LICENSE",
+    "caminho": "skills/critica-de-interface/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
+  },
+  {
+    "nome": "critica-de-tipografia",
+    "categoria": "skill instalável",
+    "uso": "Testar hierarquia e legibilidade em tamanho real.",
+    "fonte": "skills/critica-de-tipografia/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "370c047158cf2a4dcb5f46227306936dbe5212a75edfd71dd155cc58b26e9de0",
+    "aviso": "skills/critica-de-tipografia/LICENSE",
+    "caminho": "skills/critica-de-tipografia/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "crm-com-casos-reais",
     "categoria": "skill instalável",
     "uso": "Modelar um CRM ou fluxo de atendimento.",
-    "fonte": "skills/crm-com-casos-reais/SKILL.md"
+    "fonte": "skills/crm-com-casos-reais/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "d257f0d8f118e3bf3bc6eaddb210664f89c8f47c54a9d4e8eeae0a0ab328d667",
+    "aviso": "skills/crm-com-casos-reais/LICENSE",
+    "caminho": "skills/crm-com-casos-reais/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "curadoria-de-quadrinhos",
     "categoria": "skill instalável",
     "uso": "Escolher e preparar quadros para dublagem.",
-    "fonte": "skills/curadoria-de-quadrinhos/SKILL.md"
+    "fonte": "skills/curadoria-de-quadrinhos/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "Aviso permissivo próprio",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "e0937452c80621a131e1b145682c37ab3e25a272333605c1cb7348c88f2ff017",
+    "aviso": "skills/curadoria-de-quadrinhos/LICENSE",
+    "caminho": "skills/curadoria-de-quadrinhos/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "custo-por-episodio",
     "categoria": "skill instalável",
     "uso": "Planejar e acompanhar tentativas pagas.",
-    "fonte": "skills/custo-por-episodio/SKILL.md"
+    "fonte": "skills/custo-por-episodio/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "Aviso permissivo próprio",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "04e684550bf3e7a5624a213abcd647b5a227a1abd4bfacd83784a67a3dca4fb0",
+    "aviso": "skills/custo-por-episodio/LICENSE",
+    "caminho": "skills/custo-por-episodio/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "defuddle",
     "categoria": "skill instalável",
     "uso": "Extract clean Markdown from HTML pages with Defuddle CLI.",
-    "fonte": "skills/defuddle/SKILL.md"
+    "fonte": "skills/defuddle/SKILL.md",
+    "versao": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
+    "licenca": "MIT",
+    "validacao": "Distribuição com aviso preservado",
+    "sha256_manifesto": "ce6dc62c258a62a7fa6a7a701d2a04b74fcfbf0d64afd700d4087a7f21136599",
+    "aviso": "skills/defuddle/LICENSE",
+    "caminho": "skills/defuddle/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/obsidianmd/obsidian-skills/tree/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian/skills/defuddle"
+  },
+  {
+    "nome": "diagnostico-de-generico",
+    "categoria": "skill instalável",
+    "uso": "Revisar uma entrega rejeitada por parecer genérica.",
+    "fonte": "skills/diagnostico-de-generico/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "9656f86a3aa47d7f0008d33282b47ec9dd26553885c3492719ebd9fb07f9b6d9",
+    "aviso": "skills/diagnostico-de-generico/LICENSE",
+    "caminho": "skills/diagnostico-de-generico/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "direcao-com-consequencia",
     "categoria": "skill instalável",
     "uso": "Substituir enfeites por escolhas de direção.",
-    "fonte": "skills/direcao-com-consequencia/SKILL.md"
+    "fonte": "skills/direcao-com-consequencia/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "b0ce6f5bdb8055c47347afc2cc854cfd99ec6c8d6074bc307ef353bf79b87c6c",
+    "aviso": "skills/direcao-com-consequencia/LICENSE",
+    "caminho": "skills/direcao-com-consequencia/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
+  },
+  {
+    "nome": "ensaio-de-interface",
+    "categoria": "skill instalável",
+    "uso": "Verificar um site com uma tarefa real.",
+    "fonte": "skills/ensaio-de-interface/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "f10d3ea72a635ade28b70faad4cf8582f3629dcf3022f710a1770383d30bca2d",
+    "aviso": "skills/ensaio-de-interface/LICENSE",
+    "caminho": "skills/ensaio-de-interface/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "ensaio-modelo-local",
     "categoria": "skill instalável",
     "uso": "Testar um modelo de IA antes de baixar vários.",
-    "fonte": "skills/ensaio-modelo-local/SKILL.md"
+    "fonte": "skills/ensaio-modelo-local/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "236a44c0546fdaae62cdeb39235c73c7fd7c838ee105878c22f8b89d1467a544",
+    "aviso": "skills/ensaio-modelo-local/LICENSE",
+    "caminho": "skills/ensaio-modelo-local/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "entrevista-de-gosto",
     "categoria": "skill instalável",
     "uso": "Descobrir preferências por exemplos e feedback.",
-    "fonte": "skills/entrevista-de-gosto/SKILL.md"
+    "fonte": "skills/entrevista-de-gosto/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "8261fa62525b890adf663ac22d988dc28f0044162885f0f90aa7df1a0d3977aa",
+    "aviso": "skills/entrevista-de-gosto/LICENSE",
+    "caminho": "skills/entrevista-de-gosto/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
+  },
+  {
+    "nome": "experimento-de-loja",
+    "categoria": "skill instalável",
+    "uso": "Verificar busca, filtro e intenção de compra.",
+    "fonte": "skills/experimento-de-loja/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "06d89d494f1638e9cd26dac650092e3b7b9ed45b4928e3fad3d2156314719f2d",
+    "aviso": "skills/experimento-de-loja/LICENSE",
+    "caminho": "skills/experimento-de-loja/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
+  },
+  {
+    "nome": "ficha-de-bichos",
+    "categoria": "skill instalável",
+    "uso": "Pesquisar fatos para animação de animais.",
+    "fonte": "skills/ficha-de-bichos/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "3cdae9486ef36adaad5d95202e4e98ad70470d5277baeb43f3895782ab470ff7",
+    "aviso": "skills/ficha-de-bichos/LICENSE",
+    "caminho": "skills/ficha-de-bichos/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
+  },
+  {
+    "nome": "ficha-de-documentacao",
+    "categoria": "skill instalável",
+    "uso": "Escrever uma instrução que outra pessoa consegue executar.",
+    "fonte": "skills/ficha-de-documentacao/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "bd9b4cd2b0cc6b0eb54f0197342e5873918284016b0c71319e6dc4603c96d45d",
+    "aviso": "skills/ficha-de-documentacao/LICENSE",
+    "caminho": "skills/ficha-de-documentacao/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
+  },
+  {
+    "nome": "ficha-de-modelo-e-peso",
+    "categoria": "skill instalável",
+    "uso": "Registrar origem e licença de modelos locais de IA.",
+    "fonte": "skills/ficha-de-modelo-e-peso/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "134162eead3f517533fa6efad5f4a6dc6626075610ac104e0d61bb54c894f4ea",
+    "aviso": "skills/ficha-de-modelo-e-peso/LICENSE",
+    "caminho": "skills/ficha-de-modelo-e-peso/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "ficha-de-referencia",
     "categoria": "skill instalável",
     "uso": "Analisar o ritmo de um vídeo autorizado.",
-    "fonte": "skills/ficha-de-referencia/SKILL.md"
+    "fonte": "skills/ficha-de-referencia/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "Aviso permissivo próprio",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "3db63af9c9e3362778d0c4423cb30a445e5263fc84db2c8a1a211d96b4d21fb2",
+    "aviso": "skills/ficha-de-referencia/LICENSE",
+    "caminho": "skills/ficha-de-referencia/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "fila-com-retomada",
     "categoria": "skill instalável",
     "uso": "Criar fila local retomável e versionada.",
-    "fonte": "skills/fila-com-retomada/SKILL.md"
+    "fonte": "skills/fila-com-retomada/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "e86ae2c5f185edd6bebfe3efeeed3d3e96c68361544d5960e208a55e444b03ef",
+    "aviso": "skills/fila-com-retomada/LICENSE",
+    "caminho": "skills/fila-com-retomada/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
+  },
+  {
+    "nome": "frontend-design",
+    "categoria": "skill instalável",
+    "uso": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.",
+    "fonte": "skills/frontend-design/SKILL.md",
+    "versao": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "licenca": "Apache-2.0",
+    "sha256_manifesto": "b8009ae690dfa69edc7f08bb8715f32db8817112cfa4388741dbaf876c237df8",
+    "validacao": "Procedência e pacote de arquivos conferidos. Exemplos do upstream sob revisão no ambiente do criador.",
+    "aviso": "skills/frontend-design/LICENSE",
+    "caminho": "skills/frontend-design/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design"
   },
   {
     "nome": "gpu-em-compartilhamento",
     "categoria": "skill instalável",
     "uso": "Planejar execução local sem bloquear o computador.",
-    "fonte": "skills/gpu-em-compartilhamento/SKILL.md"
+    "fonte": "skills/gpu-em-compartilhamento/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "469bcc425f7a5cd36a09d7acb05777710b5c0be32308202d7b6dad2384e81dd1",
+    "aviso": "skills/gpu-em-compartilhamento/LICENSE",
+    "caminho": "skills/gpu-em-compartilhamento/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "hyperframes-cli",
     "categoria": "skill instalável",
     "uso": "HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project history; read JSON and recover from failures.",
-    "fonte": "skills/hyperframes-cli/SKILL.md"
+    "fonte": "skills/hyperframes-cli/SKILL.md",
+    "versao": "c328763ae0f2a1eac694273d1e92cd7d3062bbe6",
+    "licenca": "Apache-2.0",
+    "validacao": "Distribuição com aviso preservado",
+    "sha256_manifesto": "a1c6605f1eac6e0145082024543ea232de29ef3de9c6219d678236412dffdef7",
+    "aviso": "skills/hyperframes-cli/LICENSE",
+    "caminho": "skills/hyperframes-cli/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/heygen-com/hyperframes/tree/c328763ae0f2a1eac694273d1e92cd7d3062bbe6/skills/hyperframes-cli"
   },
   {
     "nome": "hyperframes-registry",
     "categoria": "skill instalável",
     "uso": "About 450 ready-made HyperFrames blocks and components installed as editable source - transitions, overlays, titles, kinetic type, captions, charts, map overlays, 3D, camera moves. Use it before hand-building any named visual (CRT scanlines, glitch, film grain, a chart); also for hyperframes add and catalog.",
-    "fonte": "skills/hyperframes-registry/SKILL.md"
+    "fonte": "skills/hyperframes-registry/SKILL.md",
+    "versao": "c328763ae0f2a1eac694273d1e92cd7d3062bbe6",
+    "licenca": "Apache-2.0",
+    "validacao": "Distribuição com aviso preservado",
+    "sha256_manifesto": "dc17b1d44ad2cf992e5ab7e3edb83ce0d7ad847ebc660ec513b0c40e660abf09",
+    "aviso": "skills/hyperframes-registry/LICENSE",
+    "caminho": "skills/hyperframes-registry/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/heygen-com/hyperframes/tree/c328763ae0f2a1eac694273d1e92cd7d3062bbe6/skills/hyperframes-registry"
   },
   {
     "nome": "ideia-em-uma-frase",
     "categoria": "skill instalável",
     "uso": "Transformar uma ideia vaga em um primeiro teste.",
-    "fonte": "skills/ideia-em-uma-frase/SKILL.md"
+    "fonte": "skills/ideia-em-uma-frase/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "38195d9b1b11a3194f3b2e4e71d257473c73118d1b69cedab2309dcbc4f42072",
+    "aviso": "skills/ideia-em-uma-frase/LICENSE",
+    "caminho": "skills/ideia-em-uma-frase/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "ideia-faceless",
     "categoria": "skill instalável",
     "uso": "Escolher um formato sem mostrar o rosto.",
-    "fonte": "skills/ideia-faceless/SKILL.md"
+    "fonte": "skills/ideia-faceless/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "1124a42b1b0d75993035e32f976ffe613eaf0e3f0efc7120ce19952ff0876b90",
+    "aviso": "skills/ideia-faceless/LICENSE",
+    "caminho": "skills/ideia-faceless/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "licenca-por-insumo",
     "categoria": "skill instalável",
     "uso": "Registrar direitos de mídia, voz, fonte e pesos de IA.",
-    "fonte": "skills/licenca-por-insumo/SKILL.md"
+    "fonte": "skills/licenca-por-insumo/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "ce2ca1692d060539e66cccedc2b8ad152cfaba1e991a45fe7a62ccb9caac7fd4",
+    "aviso": "skills/licenca-por-insumo/LICENSE",
+    "caminho": "skills/licenca-por-insumo/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
+  },
+  {
+    "nome": "mapa-de-plugin",
+    "categoria": "skill instalável",
+    "uso": "Mapear um plugin ou MCP por tarefa e escopo.",
+    "fonte": "skills/mapa-de-plugin/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "f8a69b42051e9062c2214942908aa25790e24a696b496faa6551862c43bc5e30",
+    "aviso": "skills/mapa-de-plugin/LICENSE",
+    "caminho": "skills/mapa-de-plugin/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "mapa-de-referencias",
     "categoria": "skill instalável",
     "uso": "Analisar referências sem copiar a identidade.",
-    "fonte": "skills/mapa-de-referencias/SKILL.md"
+    "fonte": "skills/mapa-de-referencias/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "326d5831e0dc2bc5e48fa07c197f8e686ecee9794d1ca75b260bf37dc0ccfdf1",
+    "aviso": "skills/mapa-de-referencias/LICENSE",
+    "caminho": "skills/mapa-de-referencias/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "marketing-de-experimento",
     "categoria": "skill instalável",
     "uso": "Testar mensagem e oferta com orçamento explícito.",
-    "fonte": "skills/marketing-de-experimento/SKILL.md"
+    "fonte": "skills/marketing-de-experimento/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "2690f513111eb7784eabfad9f6ff35cb0211b0c780b62c56108c06862968330c",
+    "aviso": "skills/marketing-de-experimento/LICENSE",
+    "caminho": "skills/marketing-de-experimento/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "metricas-por-coorte",
     "categoria": "skill instalável",
     "uso": "Comparar vídeos a partir dos dados do Studio.",
-    "fonte": "skills/metricas-por-coorte/SKILL.md"
+    "fonte": "skills/metricas-por-coorte/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "Aviso permissivo próprio",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "f86385e5ade7a6f87c1641487ea1db688e07b9d162e35e64015582f38976dbb8",
+    "aviso": "skills/metricas-por-coorte/LICENSE",
+    "caminho": "skills/metricas-por-coorte/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
+  },
+  {
+    "nome": "nivel-com-identidade",
+    "categoria": "skill instalável",
+    "uso": "Escolher terreno e materiais de jogo pela mecânica.",
+    "fonte": "skills/nivel-com-identidade/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "67e6f33ecbc8ec27c91e52c618472bf190e5c334c75c96795aa4be98ce74e8f1",
+    "aviso": "skills/nivel-com-identidade/LICENSE",
+    "caminho": "skills/nivel-com-identidade/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "nuvem-com-teto",
     "categoria": "skill instalável",
     "uso": "Estimar uma sessão de trabalho em nuvem.",
-    "fonte": "skills/nuvem-com-teto/SKILL.md"
+    "fonte": "skills/nuvem-com-teto/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "ff7577b06a323009e75cfb5146d08e8cadf648955b5ec59592954f889baafff5",
+    "aviso": "skills/nuvem-com-teto/LICENSE",
+    "caminho": "skills/nuvem-com-teto/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
+  },
+  {
+    "nome": "nuxt",
+    "categoria": "skill instalável",
+    "uso": "Nuxt full-stack Vue framework with SSR, auto-imports, and file-based routing. Use when working with Nuxt apps, server routes, useFetch, middleware, or hybrid rendering.",
+    "fonte": "skills/nuxt/SKILL.md",
+    "versao": "891e3274dce6202665d6ad8bf5c5e629c102f31f",
+    "licenca": "MIT",
+    "sha256_manifesto": "a6f1f4512a22ba7ed6e5dec730ad6d55dc5ab57e763d0b1cf7b0b792db963929",
+    "validacao": "Procedência e pacote de arquivos conferidos. Exemplos do upstream sob revisão no ambiente do criador.",
+    "aviso": "skills/nuxt/LICENSE",
+    "caminho": "skills/nuxt/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/nuxt"
   },
   {
     "nome": "obsidian-bases",
     "categoria": "skill instalável",
     "uso": "Create and edit Obsidian Bases (.base files) with views, filters, formulas, and summaries. Use when working with .base files, creating database-like views of notes, or when the user mentions Bases, table views, card views, kanban boards, filters, or formulas in Obsidian.",
-    "fonte": "skills/obsidian-bases/SKILL.md"
+    "fonte": "skills/obsidian-bases/SKILL.md",
+    "versao": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
+    "licenca": "MIT",
+    "validacao": "Distribuição com aviso preservado",
+    "sha256_manifesto": "d08e5664884513068a2983c5784b0ba249393d48e0d67954ae4884e1cc225164",
+    "aviso": "skills/obsidian-bases/LICENSE",
+    "caminho": "skills/obsidian-bases/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/obsidianmd/obsidian-skills/tree/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian/skills/obsidian-bases"
   },
   {
     "nome": "obsidian-cli",
     "categoria": "skill instalável",
     "uso": "Interact with Obsidian vaults using the Obsidian CLI to read, create, search, and manage notes, tasks, properties, and more. Also supports plugin and theme development with commands to reload plugins, run JavaScript, capture errors, take screenshots, and inspect the DOM. Use when the user asks to interact with their Obsidian vault, manage notes, search vault content, perform vault operations from the command line, or develop and debug Obsidian plugins and themes.",
-    "fonte": "skills/obsidian-cli/SKILL.md"
+    "fonte": "skills/obsidian-cli/SKILL.md",
+    "versao": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
+    "licenca": "MIT",
+    "validacao": "Distribuição com aviso preservado",
+    "sha256_manifesto": "292be4041aef5f97d44e012184db4c64834c25eb82e7c611a88f49355c71a59a",
+    "aviso": "skills/obsidian-cli/LICENSE",
+    "caminho": "skills/obsidian-cli/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/obsidianmd/obsidian-skills/tree/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian/skills/obsidian-cli"
   },
   {
     "nome": "obsidian-markdown",
     "categoria": "skill instalável",
     "uso": "Create and edit Obsidian Flavored Markdown with wikilinks, embeds, callouts, properties, and other Obsidian-specific syntax. Use when working with .md files in Obsidian, or when the user mentions wikilinks, callouts, frontmatter, tags, embeds, or Obsidian notes.",
-    "fonte": "skills/obsidian-markdown/SKILL.md"
+    "fonte": "skills/obsidian-markdown/SKILL.md",
+    "versao": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
+    "licenca": "MIT",
+    "validacao": "Distribuição com aviso preservado",
+    "sha256_manifesto": "efbbbc1623ae3b210f833bdb02c3b6d2449c4fd1a78eea0ad72bb2cd1d035a02",
+    "aviso": "skills/obsidian-markdown/LICENSE",
+    "caminho": "skills/obsidian-markdown/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/obsidianmd/obsidian-skills/tree/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian/skills/obsidian-markdown"
   },
   {
     "nome": "pagamento-em-sandbox",
     "categoria": "skill instalável",
     "uso": "Desenhar checkout com conciliação e idempotência.",
-    "fonte": "skills/pagamento-em-sandbox/SKILL.md"
+    "fonte": "skills/pagamento-em-sandbox/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "ea55f641efba842d06388684da2f442f851601627681302ee87a46bf8d66b9cd",
+    "aviso": "skills/pagamento-em-sandbox/LICENSE",
+    "caminho": "skills/pagamento-em-sandbox/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "passagem-editor-manual",
     "categoria": "skill instalável",
     "uso": "Entregar materiais para edição manual.",
-    "fonte": "skills/passagem-editor-manual/SKILL.md"
+    "fonte": "skills/passagem-editor-manual/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "d92862d5d591d0ab1bd261747d410df61627efda6ff15cc6e1589e3b69d5a379",
+    "aviso": "skills/passagem-editor-manual/LICENSE",
+    "caminho": "skills/passagem-editor-manual/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "pesquisa-de-ferramenta",
     "categoria": "skill instalável",
     "uso": "Preencher uma lacuna pelo catálogo ou por fonte oficial.",
-    "fonte": "skills/pesquisa-de-ferramenta/SKILL.md"
+    "fonte": "skills/pesquisa-de-ferramenta/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "a4712b8e16b41720f458e6234ed8ad96775e8b04c5aa64b3cc2f7af3fd33c5eb",
+    "aviso": "skills/pesquisa-de-ferramenta/LICENSE",
+    "caminho": "skills/pesquisa-de-ferramenta/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "pesquisa-de-nicho-economica",
     "categoria": "skill instalável",
     "uso": "Encontrar uma brecha de conteúdo com pesquisa pequena.",
-    "fonte": "skills/pesquisa-de-nicho-economica/SKILL.md"
+    "fonte": "skills/pesquisa-de-nicho-economica/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "b888259e1c967654bbf165a54577e779634eb2d14f03c62fadfd715260a0ce6e",
+    "aviso": "skills/pesquisa-de-nicho-economica/LICENSE",
+    "caminho": "skills/pesquisa-de-nicho-economica/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
+  },
+  {
+    "nome": "pinia",
+    "categoria": "skill instalável",
+    "uso": "Pinia official Vue state management library, type-safe and extensible. Use when defining stores, working with state/getters/actions, or implementing store patterns in Vue apps.",
+    "fonte": "skills/pinia/SKILL.md",
+    "versao": "891e3274dce6202665d6ad8bf5c5e629c102f31f",
+    "licenca": "MIT",
+    "sha256_manifesto": "504786e177f4e7d00ab1e269f3c84ff7e987ed73868f914266b263f1715775b1",
+    "validacao": "Procedência e pacote de arquivos conferidos. Exemplos do upstream sob revisão no ambiente do criador.",
+    "aviso": "skills/pinia/LICENSE",
+    "caminho": "skills/pinia/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/pinia"
   },
   {
     "nome": "pipeline-de-assets-3d",
     "categoria": "skill instalável",
     "uso": "Passar um modelo 3D entre criação e motor.",
-    "fonte": "skills/pipeline-de-assets-3d/SKILL.md"
+    "fonte": "skills/pipeline-de-assets-3d/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "a5fc626a98883a3d7a20bbdeab7ad2e0674d657dd1efc8c31acbc3664952aa0a",
+    "aviso": "skills/pipeline-de-assets-3d/LICENSE",
+    "caminho": "skills/pipeline-de-assets-3d/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
+  },
+  {
+    "nome": "pnpm",
+    "categoria": "skill instalável",
+    "uso": "Node.js package manager with strict dependency resolution. Use when running pnpm specific commands, configuring workspaces via pnpm-workspace.yaml, or managing dependencies with catalogs, patches, overrides, config dependencies, or the global virtual store.",
+    "fonte": "skills/pnpm/SKILL.md",
+    "versao": "891e3274dce6202665d6ad8bf5c5e629c102f31f",
+    "licenca": "MIT",
+    "sha256_manifesto": "62e713303c5a7e9a0332e37b70bae0cc13516ae1544c3a7254fcd9217e0b64a6",
+    "validacao": "Procedência e pacote de arquivos conferidos. Exemplos do upstream sob revisão no ambiente do criador.",
+    "aviso": "skills/pnpm/LICENSE",
+    "caminho": "skills/pnpm/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/pnpm"
   },
   {
     "nome": "prompt-de-clipe",
     "categoria": "skill instalável",
     "uso": "Transformar uma cena em instruções para um gerador.",
-    "fonte": "skills/prompt-de-clipe/SKILL.md"
+    "fonte": "skills/prompt-de-clipe/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "Aviso permissivo próprio",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "31aaf2540efef77402cf049212e2cb8a25666017e390c7ba10fe892d4237922a",
+    "aviso": "skills/prompt-de-clipe/LICENSE",
+    "caminho": "skills/prompt-de-clipe/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "prototipo-de-jogo",
     "categoria": "skill instalável",
     "uso": "Criar uma mecânica jogável e testá-la no motor escolhido pelo criador.",
-    "fonte": "skills/prototipo-de-jogo/SKILL.md"
+    "fonte": "skills/prototipo-de-jogo/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "Aviso permissivo próprio",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "8997cebd6842ef21449ddb92dada8c4b8d421b2e921fbdc1f3e841f9d32a1b48",
+    "aviso": "skills/prototipo-de-jogo/LICENSE",
+    "caminho": "skills/prototipo-de-jogo/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "qa-cena-e-continuidade",
     "categoria": "skill instalável",
     "uso": "Inspecionar identidade, composição e continuidade.",
-    "fonte": "skills/qa-cena-e-continuidade/SKILL.md"
+    "fonte": "skills/qa-cena-e-continuidade/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "6467275db8f826979fee143c9ad68a161c1b693cec6cfdf7e761acddca54e31e",
+    "aviso": "skills/qa-cena-e-continuidade/LICENSE",
+    "caminho": "skills/qa-cena-e-continuidade/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "qa-documento-e-idioma",
     "categoria": "skill instalável",
     "uso": "Revisar documento, alinhamento e linguística.",
-    "fonte": "skills/qa-documento-e-idioma/SKILL.md"
+    "fonte": "skills/qa-documento-e-idioma/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "7d38dbbf5391ea23fffa56b55e68bca48837e17a86462f68ebc0891e2fafb02a",
+    "aviso": "skills/qa-documento-e-idioma/LICENSE",
+    "caminho": "skills/qa-documento-e-idioma/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "qa-narracao-sync",
     "categoria": "skill instalável",
     "uso": "Conferir frase, legenda e durações de narração.",
-    "fonte": "skills/qa-narracao-sync/SKILL.md"
+    "fonte": "skills/qa-narracao-sync/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "09429daf8e07a194098435056983d5ba010b0b3e3c5a515cccd2188544dbd152",
+    "aviso": "skills/qa-narracao-sync/LICENSE",
+    "caminho": "skills/qa-narracao-sync/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
+  },
+  {
+    "nome": "qualidade-de-planilha",
+    "categoria": "skill instalável",
+    "uso": "Revisar dados e fórmulas de uma planilha.",
+    "fonte": "skills/qualidade-de-planilha/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "51f480d0be43a9d4dd3a7f25f641770c1def3ab3715a8ed4177086c78b6aeae3",
+    "aviso": "skills/qualidade-de-planilha/LICENSE",
+    "caminho": "skills/qualidade-de-planilha/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "registro-de-aprendizado",
     "categoria": "skill instalável",
     "uso": "Transformar correção em regra reutilizável.",
-    "fonte": "skills/registro-de-aprendizado/SKILL.md"
+    "fonte": "skills/registro-de-aprendizado/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "64ae62ca7206cf198466fea700169230acce97b1840e614faf412d00c2de8164",
+    "aviso": "skills/registro-de-aprendizado/LICENSE",
+    "caminho": "skills/registro-de-aprendizado/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "repurpose-com-proposito",
     "categoria": "skill instalável",
     "uso": "Adaptar uma peça para posts e vídeos curtos.",
-    "fonte": "skills/repurpose-com-proposito/SKILL.md"
+    "fonte": "skills/repurpose-com-proposito/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "93447f23cdb054ecc71253335b9ea2c5d87c24888e13be38f21ba84f26cfd86e",
+    "aviso": "skills/repurpose-com-proposito/LICENSE",
+    "caminho": "skills/repurpose-com-proposito/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "revisao-mobile",
     "categoria": "skill instalável",
     "uso": "Revisar um vídeo na tela do celular.",
-    "fonte": "skills/revisao-mobile/SKILL.md"
+    "fonte": "skills/revisao-mobile/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "Aviso permissivo próprio",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "90ba64574d84f55011ef2696570b0623c28bfbe757c0120c51604c07243b6a24",
+    "aviso": "skills/revisao-mobile/LICENSE",
+    "caminho": "skills/revisao-mobile/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
+  },
+  {
+    "nome": "ritmo-com-impacto",
+    "categoria": "skill instalável",
+    "uso": "Sincronizar contato, ritmo e efeito sonoro.",
+    "fonte": "skills/ritmo-com-impacto/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "7c0d4d8cff9ff4abbecc20a6561055ae4bb9a0836b0ec2545ea985859917d562",
+    "aviso": "skills/ritmo-com-impacto/LICENSE",
+    "caminho": "skills/ritmo-com-impacto/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "rossark-motion-skill",
     "categoria": "skill instalável",
     "uso": "Bring anything drawn to life with calm, believable motion. It covers characters and creatures (gliding pupils, blinks, breathing, head tilts), full-body acting (landing, waving, leaning, levitating, kicking a ball), plants, fabric, fire, smoke, water, weather, lights, machines, vehicles, icons, logos, charts and whole scenes. Use it whenever someone asks to animate an illustration, an icon, a mascot or a scene, to make something \"feel alive\", to add idle motion, to turn a static drawing into a living one, or to recreate the motion of a reference video. Comes with a small motion engine and templates for React Native (react-native-svg + Reanimated) and SwiftUI (TimelineView + Canvas), tools that measure a reference video frame by frame, and offline rendering to video, in a phone frame too. The method also works on the web.",
-    "fonte": "skills/rossark-motion-skill/SKILL.md"
+    "fonte": "skills/rossark-motion-skill/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Distribuição com aviso preservado",
+    "sha256_manifesto": "d43405646f54eac0490313ebc2ed8d21386ec92669f3eaa05b997d5d457bcfca",
+    "aviso": "skills/rossark-motion-skill/LICENSE",
+    "caminho": "skills/rossark-motion-skill/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Acervo redistribuível Rossark"
   },
   {
     "nome": "roteiro-com-voz-humana",
     "categoria": "skill instalável",
     "uso": "Revisar falas para o dialeto e público.",
-    "fonte": "skills/roteiro-com-voz-humana/SKILL.md"
+    "fonte": "skills/roteiro-com-voz-humana/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "c1710cb9e2e6e606bec7edb195d209f13ba47c2554a9b7443004f36dd11275e4",
+    "aviso": "skills/roteiro-com-voz-humana/LICENSE",
+    "caminho": "skills/roteiro-com-voz-humana/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "roteiro-por-cena",
     "categoria": "skill instalável",
     "uso": "Escrever um roteiro filmável.",
-    "fonte": "skills/roteiro-por-cena/SKILL.md"
+    "fonte": "skills/roteiro-por-cena/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "Aviso permissivo próprio",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "b37b90e5fdc4b01978004712549ebdea10407126890ec2c373f436f694ea58b1",
+    "aviso": "skills/roteiro-por-cena/LICENSE",
+    "caminho": "skills/roteiro-por-cena/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "scenario-blender-animation",
     "categoria": "skill instalável",
     "uso": "\"Use when animating characters or objects in Blender through Python, a bouncing ball, walk or run cycle, jump, acting shot, lip sync, eye darts or facial animation, blocking in stepped keys, splining, polish, timing and spacing, arcs, overlap, squash and stretch, graph editor handles, slotted actions or NLA layers, staging a playblast, or when animation looks floaty, stiff, slides, pops, chatters, the subject is too small in frame, or a knee pops and needs an expert review.\"",
-    "fonte": "skills/scenario-blender-animation/SKILL.md"
+    "fonte": "skills/scenario-blender-animation/SKILL.md",
+    "versao": "65cdc363ac004173c644c0758265946c1fcdef22",
+    "licenca": "MIT",
+    "validacao": "Distribuição com aviso preservado",
+    "sha256_manifesto": "0e69c29ff17a33759619c57cc62472d00f80f3c4e2a9d41703e35178d1f81476",
+    "aviso": "skills/scenario-blender-animation/LICENSE",
+    "caminho": "skills/scenario-blender-animation/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-animation"
   },
   {
     "nome": "scenario-blender-blockout",
     "categoria": "skill instalável",
     "uso": "\"Use when a text brief or a reference image must become a Blender blockout whose playblast guides a render-to-real video pass (a video model that takes a reference clip, such as Seedance, or the Render Video lane of the Scenario Blender Plugin): graybox or previs built for a video model, color-coded proxies at metric scale from rough to detailed, density levels from a simple shot to an expert scene with crowds, traffic and many cuts, character stand-ins chosen per video model (colored capsules, capsules with signature features, rigged gray mannequins), a camera locked to the timeline, rail or tracking camera rigs, lens per shot, framing and occlusion checks, a playblast, a hand-off sheet for the video prompt. Also when a render-to-real pass renders the proxies as boxes, reads one figure as two people, gives runners a stiff, lockstep or sliding gait, swaps a car's front and rear, drifts at the end, or the guide camera pops on a cut.\"",
-    "fonte": "skills/scenario-blender-blockout/SKILL.md"
+    "fonte": "skills/scenario-blender-blockout/SKILL.md",
+    "versao": "65cdc363ac004173c644c0758265946c1fcdef22",
+    "licenca": "MIT",
+    "validacao": "Distribuição com aviso preservado",
+    "sha256_manifesto": "04ff227fea90f55a626049dc461fd8bc098d6f12101fceb108b0d5c918603134",
+    "aviso": "skills/scenario-blender-blockout/LICENSE",
+    "caminho": "skills/scenario-blender-blockout/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-blockout"
   },
   {
     "nome": "scenario-blender-expert",
     "categoria": "skill instalável",
     "uso": "\"Use when doing any 3D work in Blender through Python or an MCP bridge, headless or in a live session: modeling, sculpting a character or head, retopology, UV unwrapping, baking, texturing, rigging, animating, previs, geometry nodes, lighting and rendering, grease pencil, or finishing an AI-generated mesh into a production asset. Also before exporting or handing off an asset, to check it is ready for a game engine, a render or a 3D print (floating parts, z-fighting, inside-out normals, unapplied scale, missing UVs). Also when a bpy script fails on Blender 5.x API changes, a brush or sculpt operator fails or crashes headless, or a result has to be judged like a professional 3D artist would.\"",
-    "fonte": "skills/scenario-blender-expert/SKILL.md"
+    "fonte": "skills/scenario-blender-expert/SKILL.md",
+    "versao": "65cdc363ac004173c644c0758265946c1fcdef22",
+    "licenca": "MIT",
+    "validacao": "Distribuição com aviso preservado",
+    "sha256_manifesto": "ff4082359885ced91791b4dc315185bbdb0f41eb75fe9bb950275f6b9ed10404",
+    "aviso": "skills/scenario-blender-expert/LICENSE",
+    "caminho": "skills/scenario-blender-expert/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-expert"
   },
   {
     "nome": "scenario-blender-export",
     "categoria": "skill instalável",
     "uso": "\"Use when exporting a model, character or animation from Blender to a game engine, the web or a 3D printer: FBX, glTF/GLB, USD/USDZ or STL for Unity, Unreal Engine, Godot, Roblox, three.js or Apple AR Quick Look. Also when an export arrives at the wrong scale (100x, 0.01), rotated 90 degrees, facing backwards, with extra leaf bones, without its animation, blend shapes or textures; when an FBX loses its metallic or roughness map; when a generated model needs its real size and its pivot on the floor; when making LODs or collision meshes (UCX_, -colonly) for an engine; when converting a folder of models in batch; or when checking an exported file by re-importing it.\"",
-    "fonte": "skills/scenario-blender-export/SKILL.md"
+    "fonte": "skills/scenario-blender-export/SKILL.md",
+    "versao": "65cdc363ac004173c644c0758265946c1fcdef22",
+    "licenca": "MIT",
+    "validacao": "Distribuição com aviso preservado",
+    "sha256_manifesto": "655a91149a45b3ebcbc5a0067f50b51f9c056365f50babc9cbf33745d7e37f01",
+    "aviso": "skills/scenario-blender-export/LICENSE",
+    "caminho": "skills/scenario-blender-export/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-export"
   },
   {
     "nome": "scenario-blender-geometry-nodes",
     "categoria": "skill instalável",
     "uso": "\"Use when building or debugging Geometry Nodes, headless or live: procedural modeling, scattering objects on a surface, arrays along a curve, repeat or for-each loops, simulation zones, 5.2 physics (cloth, colliders, forces, effectors), closures, bundles, matrices, node-group assets with gizmos. Also when a GN script links nothing, shows red links, ignores modifier inputs, loses instances in a bounding box, or a simulation resets or jumps.\"",
-    "fonte": "skills/scenario-blender-geometry-nodes/SKILL.md"
+    "fonte": "skills/scenario-blender-geometry-nodes/SKILL.md",
+    "versao": "65cdc363ac004173c644c0758265946c1fcdef22",
+    "licenca": "MIT",
+    "validacao": "Distribuição com aviso preservado",
+    "sha256_manifesto": "c5a01c6130cc4a1ebf94ae88ed44a0447711267504516b3e6a49fa16a13497e2",
+    "aviso": "skills/scenario-blender-geometry-nodes/LICENSE",
+    "caminho": "skills/scenario-blender-geometry-nodes/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-geometry-nodes"
   },
   {
     "nome": "scenario-blender-grease-pencil",
     "categoria": "skill instalável",
     "uso": "\"Use when drawing or animating with Grease Pencil in Blender 5.x from Python: 2D or 2.5D illustration, frame-by-frame animation, a cutout or part-based 2D character, strokes with pressure, filled shapes with holes, in-betweens and interpolation, onion skin, Line Art outlines, strokes on 3D meshes, NPR or hybrid motion graphics. Also when GP code fails (GPENCIL, frame.strokes, grease_pencil_modifiers), fills do not show, colors render dark, or draw brushes will not run from a script.\"",
-    "fonte": "skills/scenario-blender-grease-pencil/SKILL.md"
+    "fonte": "skills/scenario-blender-grease-pencil/SKILL.md",
+    "versao": "65cdc363ac004173c644c0758265946c1fcdef22",
+    "licenca": "MIT",
+    "validacao": "Distribuição com aviso preservado",
+    "sha256_manifesto": "cb5ad3f7f9f58ca20b2fd365b5a67b2c8ae178c387def17efa793665705e63a0",
+    "aviso": "skills/scenario-blender-grease-pencil/LICENSE",
+    "caminho": "skills/scenario-blender-grease-pencil/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-grease-pencil"
   },
   {
     "nome": "scenario-blender-hair",
     "categoria": "skill instalável",
     "uso": "\"Use when grooming hair or fur in Blender with hair curves, such as a character hairstyle, animal fur, procedural fur in geometry nodes, or hair cards and mesh hair for games. Also covers the Essentials hair node assets (Interpolate, Clump, Curl, Frizz, Noise, Trim), density masks, bald spots, parting lines, strand shading in Cycles or EEVEE, and slow grooms. Use it too when a hair script misbehaves headless, for example stale modifier inputs or curve sculpt brushes that do nothing.\"",
-    "fonte": "skills/scenario-blender-hair/SKILL.md"
+    "fonte": "skills/scenario-blender-hair/SKILL.md",
+    "versao": "65cdc363ac004173c644c0758265946c1fcdef22",
+    "licenca": "MIT",
+    "validacao": "Distribuição com aviso preservado",
+    "sha256_manifesto": "8676a6b43059aa7f250fd09867c25947661b48075e5e7d28e771e03105c1c508",
+    "aviso": "skills/scenario-blender-hair/LICENSE",
+    "caminho": "skills/scenario-blender-hair/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-hair"
   },
   {
     "nome": "scenario-blender-hard-surface",
     "categoria": "skill instalável",
     "uso": "\"Use when modeling hard-surface objects in Blender (sci-fi panels, props, weapons, vehicles, robots, machined or product parts) with booleans and cutters, bevel modifiers, weighted normals, or subdivision with support loops or creases. Also when shading is broken (smears on flat faces, stretching near a cut, pinching), a bevel shrinks or vanishes after a boolean, a boolean empties the mesh or leaves holes, choosing n-gons vs quads, or making a game-ready mid-poly.\"",
-    "fonte": "skills/scenario-blender-hard-surface/SKILL.md"
+    "fonte": "skills/scenario-blender-hard-surface/SKILL.md",
+    "versao": "65cdc363ac004173c644c0758265946c1fcdef22",
+    "licenca": "MIT",
+    "validacao": "Distribuição com aviso preservado",
+    "sha256_manifesto": "5ea3ae0ab9e05c50dfc2b6a39b2a66b038c400f8a73b1337673b6b6c1de312fc",
+    "aviso": "skills/scenario-blender-hard-surface/LICENSE",
+    "caminho": "skills/scenario-blender-hard-surface/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-hard-surface"
   },
   {
     "nome": "scenario-blender-lighting-rendering",
     "categoria": "skill instalável",
     "uso": "\"Use when lighting, rendering or compositing in Blender: light a character, product or hero shot, interior at dusk or night, three-point or motivated lighting, sun and sky, HDRI, EEVEE vs Cycles settings, light leaks or noise, flat or muddy renders, subject not standing out, AgX/ACES color management, render passes, EXR, light groups, bloom and vignette in the 5.x compositor, rule of thirds and value checks, toon/NPR looks, or judging a render like a lighter.\"",
-    "fonte": "skills/scenario-blender-lighting-rendering/SKILL.md"
+    "fonte": "skills/scenario-blender-lighting-rendering/SKILL.md",
+    "versao": "65cdc363ac004173c644c0758265946c1fcdef22",
+    "licenca": "MIT",
+    "validacao": "Distribuição com aviso preservado",
+    "sha256_manifesto": "4d29cc85bd604ed691d54e35a0105be438f33205d450024f6872012750dd8277",
+    "aviso": "skills/scenario-blender-lighting-rendering/LICENSE",
+    "caminho": "skills/scenario-blender-lighting-rendering/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-lighting-rendering"
   },
   {
     "nome": "scenario-blender-previs-storyboard",
     "categoria": "skill instalável",
     "uso": "\"Use when turning a script or story into previs, layout, storyboards or an animatic in Blender: beats to shot list, camera and lens per shot, staging, camera height, 180-degree rule, screen direction, shot sizes, when to cut, camera moves, timing stills in the Video Sequencer, markers bound to cameras, Story Tools, Grease Pencil or 2D/3D hybrid boards. Also when an animatic shows the wrong frame, blocking keys are not stepped, Rigify operators are missing, or viewport render fails headless.\"",
-    "fonte": "skills/scenario-blender-previs-storyboard/SKILL.md"
+    "fonte": "skills/scenario-blender-previs-storyboard/SKILL.md",
+    "versao": "65cdc363ac004173c644c0758265946c1fcdef22",
+    "licenca": "MIT",
+    "validacao": "Distribuição com aviso preservado",
+    "sha256_manifesto": "a67746d8b4df656e9d287ba6d24dfd7415a6669f483318deb40bba24b94ab11b",
+    "aviso": "skills/scenario-blender-previs-storyboard/LICENSE",
+    "caminho": "skills/scenario-blender-previs-storyboard/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-previs-storyboard"
   },
   {
     "nome": "scenario-blender-retopology",
     "categoria": "skill instalável",
     "uso": "\"Use when turning a dense sculpt, scan or AI-generated mesh into clean topology in Blender, for animation, subdivision or a game low poly with a triangle budget. Also when choosing between QuadriFlow or voxel remesh and manual retopo, placing loops around eyes, mouth and joints, deciding pole placement, setting up a Shrinkwrap cage, fixing volume loss after subdivision, preparing a low poly for baking, or auditing topology for spirals, 6-poles and triangles. Keywords: retopo, retopology, quad remesh, clean up an AI mesh, edge flow, low poly, bake prep.\"",
-    "fonte": "skills/scenario-blender-retopology/SKILL.md"
+    "fonte": "skills/scenario-blender-retopology/SKILL.md",
+    "versao": "65cdc363ac004173c644c0758265946c1fcdef22",
+    "licenca": "MIT",
+    "validacao": "Distribuição com aviso preservado",
+    "sha256_manifesto": "bf462aa82b99b0f56e019f20dcc16367ce1205d7c1233b647b93401552d6ff66",
+    "aviso": "skills/scenario-blender-retopology/LICENSE",
+    "caminho": "skills/scenario-blender-retopology/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-retopology"
   },
   {
     "nome": "scenario-blender-rigging",
     "categoria": "skill instalável",
     "uso": "'Use when rigging a character, creature or prop in Blender through Python: \"rig this character\", Rigify metarig fitting or generation errors, automatic weights or \"Bone Heat Weighting failed\", weight painting fixes, clothes that do not follow, IK/FK switch, foot roll, twist bones, drivers and custom properties, corrective shape keys, a stylized face rig, ARKit 52 blend shapes or viseme shape keys for face capture, lip sync or a game engine, a mechanical or hard-surface rig, or testing how a rig deforms.'",
-    "fonte": "skills/scenario-blender-rigging/SKILL.md"
+    "fonte": "skills/scenario-blender-rigging/SKILL.md",
+    "versao": "65cdc363ac004173c644c0758265946c1fcdef22",
+    "licenca": "MIT",
+    "validacao": "Distribuição com aviso preservado",
+    "sha256_manifesto": "5d68f18715e97ede8689893a718e0edfe8e14edf241240c11dfe1c9a3d83ca7b",
+    "aviso": "skills/scenario-blender-rigging/LICENSE",
+    "caminho": "skills/scenario-blender-rigging/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-rigging"
   },
   {
     "nome": "scenario-blender-sculpting",
     "categoria": "skill instalável",
     "uso": "\"Use when sculpting in Blender through Python: sculpt a head, face or bust, a stylized or cartoon character, a creature or a realistic portrait; block out from primitives; cut planes, a jaw or gonial angle, cheekbones; fix a jaw or face that looks like a ball or balloon; stylized hair clumps; eyelids; an expression or smirk; plan remesh or multires resolution; reproduce Clay Strips, Crease, Draw Sharp, Scrape, Grab or mask moves without a tablet; final clay renders; or when a sculpt operator crashes headless.\"",
-    "fonte": "skills/scenario-blender-sculpting/SKILL.md"
+    "fonte": "skills/scenario-blender-sculpting/SKILL.md",
+    "versao": "65cdc363ac004173c644c0758265946c1fcdef22",
+    "licenca": "MIT",
+    "validacao": "Distribuição com aviso preservado",
+    "sha256_manifesto": "5d4ebb08e2ef89dda2a4f0fee5c0f530a1bdc5875fcb27384af112609db921ca",
+    "aviso": "skills/scenario-blender-sculpting/LICENSE",
+    "caminho": "skills/scenario-blender-sculpting/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-sculpting"
   },
   {
     "nome": "scenario-blender-texturing-shading",
     "categoria": "skill instalável",
     "uso": "\"Use when texturing, shading or look-developing in Blender: building a PBR material from a texture set, displacement, procedural materials, edge wear, dirt, grime, color variation, decals, box or triplanar mapping on meshes without UVs, stylized character skin (subsurface, pores), eyes and cornea, hand-painted stylized textures, texture painting or painting masks headless. Also when a material looks plastic, CG, waxy or blown out, color spaces are wrong, or EEVEE and Cycles disagree.\"",
-    "fonte": "skills/scenario-blender-texturing-shading/SKILL.md"
+    "fonte": "skills/scenario-blender-texturing-shading/SKILL.md",
+    "versao": "65cdc363ac004173c644c0758265946c1fcdef22",
+    "licenca": "MIT",
+    "validacao": "Distribuição com aviso preservado",
+    "sha256_manifesto": "c622738e3026c0a59bef653996a6a97f0fd09240ae0ae9f659694f4827e5b3b3",
+    "aviso": "skills/scenario-blender-texturing-shading/LICENSE",
+    "caminho": "skills/scenario-blender-texturing-shading/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-texturing-shading"
   },
   {
     "nome": "scenario-blender-uv-baking",
     "categoria": "skill instalável",
     "uso": "\"Use when UV unwrapping, placing seams, straightening or packing UVs, setting texel density, laying out UDIMs or mirrored UVs, or baking normal, AO, curvature, ID or displacement maps from a sculpt or high poly onto a low poly or retopo in Blender, including Multires bakes. Also when a bake has black or inverted patches, flat areas, cracks, seams, wavy lines or AO ghosts, bpy.ops.object.bake returns CANCELED, or uv.unwrap silently fails.\"",
-    "fonte": "skills/scenario-blender-uv-baking/SKILL.md"
+    "fonte": "skills/scenario-blender-uv-baking/SKILL.md",
+    "versao": "65cdc363ac004173c644c0758265946c1fcdef22",
+    "licenca": "MIT",
+    "validacao": "Distribuição com aviso preservado",
+    "sha256_manifesto": "5891e74126f44fbc6543260cb3d069bd13bf377a1581a6bc6af1abe04648e0af",
+    "aviso": "skills/scenario-blender-uv-baking/LICENSE",
+    "caminho": "skills/scenario-blender-uv-baking/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-uv-baking"
   },
   {
     "nome": "seam-craft",
     "categoria": "skill instalável",
     "uso": "Render-correctness doctrine for scene-to-scene seams in HyperFrames launch videos — the prerequisites that make transitions composite correctly on the master timeline. Load when assembling the master timeline / index.html, when a white flash appears at a cut or crossfade seam (especially on dark films), when reasoning about why a transition opacity dip shows through, or when verifying the render-side mechanics of how overlapping scene wrappers blend. Covers the opaque stage-ground (#root background) white-flash guard and how the injector overlaps wrappers, holds final frames, ping-pongs tracks, and stamps lint-clean template code onto the master timeline. Does NOT contain the per-transition catalog — see the transition registry for individual transition entries.",
-    "fonte": "skills/seam-craft/SKILL.md"
+    "fonte": "skills/seam-craft/SKILL.md",
+    "versao": "c328763ae0f2a1eac694273d1e92cd7d3062bbe6",
+    "licenca": "Apache-2.0",
+    "validacao": "Distribuição com aviso preservado",
+    "sha256_manifesto": "c5aa27c6d6c088fa0bec2941692927975dcd382bc568f6f0ba8518e049e092fe",
+    "aviso": "skills/seam-craft/LICENSE",
+    "caminho": "skills/seam-craft/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/heygen-com/hyperframes/tree/c328763ae0f2a1eac694273d1e92cd7d3062bbe6/.claude/skills/seam-craft"
   },
   {
     "nome": "simulacao-de-estrategia",
     "categoria": "skill instalável",
     "uso": "Construir experimento financeiro somente simulado.",
-    "fonte": "skills/simulacao-de-estrategia/SKILL.md"
+    "fonte": "skills/simulacao-de-estrategia/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "2adebc7715dfaa57eace5fa6b89a9d26dfcd8a04c1ccfff0588f2e894db83123",
+    "aviso": "skills/simulacao-de-estrategia/LICENSE",
+    "caminho": "skills/simulacao-de-estrategia/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "som-e-mixagem",
     "categoria": "skill instalável",
     "uso": "Misturar narração e efeito local.",
-    "fonte": "skills/som-e-mixagem/SKILL.md"
+    "fonte": "skills/som-e-mixagem/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "Aviso permissivo próprio",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "066011a9d2535d28b3a027e1e7ff5908eba89246e2ff1b84f9083bfb25799bc2",
+    "aviso": "skills/som-e-mixagem/LICENSE",
+    "caminho": "skills/som-e-mixagem/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "teste-de-mecanica",
     "categoria": "skill instalável",
     "uso": "Avaliar uma mecânica com partida curta.",
-    "fonte": "skills/teste-de-mecanica/SKILL.md"
+    "fonte": "skills/teste-de-mecanica/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "4dc26589696017ab30ec28f433a268b1fcd2ce16d17a59c20254c17ea9d95dec",
+    "aviso": "skills/teste-de-mecanica/LICENSE",
+    "caminho": "skills/teste-de-mecanica/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "thumbnail-e-primeiro-quadro",
     "categoria": "skill instalável",
     "uso": "Alinhar imagem de capa e abertura à promessa.",
-    "fonte": "skills/thumbnail-e-primeiro-quadro/SKILL.md"
+    "fonte": "skills/thumbnail-e-primeiro-quadro/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "a43031edf7505f7bef7296d3f4289ce20322563fbf83ee664551b586b8005c4c",
+    "aviso": "skills/thumbnail-e-primeiro-quadro/LICENSE",
+    "caminho": "skills/thumbnail-e-primeiro-quadro/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "timing-de-humor",
     "categoria": "skill instalável",
     "uso": "Revisar expectativa, pausa e desfecho.",
-    "fonte": "skills/timing-de-humor/SKILL.md"
+    "fonte": "skills/timing-de-humor/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "Aviso permissivo próprio",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "67ae5154457f8db0054e09e45b7d9097ee37a3f521701e580d4261df388ef26d",
+    "aviso": "skills/timing-de-humor/LICENSE",
+    "caminho": "skills/timing-de-humor/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "titulos-e-creditos",
     "categoria": "skill instalável",
     "uso": "Preparar título e descrição para revisão manual.",
-    "fonte": "skills/titulos-e-creditos/SKILL.md"
+    "fonte": "skills/titulos-e-creditos/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "Aviso permissivo próprio",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "2c18f463cadd81445708a51ada459e619b77e948fa9de37a916de610c25da961",
+    "aviso": "skills/titulos-e-creditos/LICENSE",
+    "caminho": "skills/titulos-e-creditos/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "transcricao-local",
     "categoria": "skill instalável",
     "uso": "Conferir fala com transcrição local.",
-    "fonte": "skills/transcricao-local/SKILL.md"
+    "fonte": "skills/transcricao-local/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "Aviso permissivo próprio",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "2ebb7df06fde6f196726a5203d6f656e95902e3005e61e96f9fdf628cdae0398",
+    "aviso": "skills/transcricao-local/LICENSE",
+    "caminho": "skills/transcricao-local/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "verification-before-completion",
     "categoria": "skill instalável",
     "uso": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always",
-    "fonte": "skills/verification-before-completion/SKILL.md"
+    "fonte": "skills/verification-before-completion/SKILL.md",
+    "versao": "22f0b463e7a5e579904dd6211a520321035526f7",
+    "licenca": "MIT",
+    "validacao": "Distribuição com aviso preservado",
+    "sha256_manifesto": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+    "aviso": "skills/verification-before-completion/LICENSE",
+    "caminho": "skills/verification-before-completion/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion"
+  },
+  {
+    "nome": "vite",
+    "categoria": "skill instalável",
+    "uso": "Vite build tool configuration, plugin API, SSR, and Vite 8 Rolldown migration. Use when working with Vite projects, vite.config.ts, Vite plugins, or building libraries/SSR apps with Vite.",
+    "fonte": "skills/vite/SKILL.md",
+    "versao": "891e3274dce6202665d6ad8bf5c5e629c102f31f",
+    "licenca": "MIT",
+    "sha256_manifesto": "257774b56ee7535d253bfb0bf4bb7fbd9d31a32949cbba24cc364a538a70f098",
+    "validacao": "Procedência e pacote de arquivos conferidos. Exemplos do upstream sob revisão no ambiente do criador.",
+    "aviso": "skills/vite/LICENSE",
+    "caminho": "skills/vite/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/vite"
+  },
+  {
+    "nome": "vitepress",
+    "categoria": "skill instalável",
+    "uso": "VitePress static site generator powered by Vite and Vue. Use when building documentation sites, configuring themes, or writing Markdown with Vue components.",
+    "fonte": "skills/vitepress/SKILL.md",
+    "versao": "891e3274dce6202665d6ad8bf5c5e629c102f31f",
+    "licenca": "MIT",
+    "sha256_manifesto": "291230f9badc4b7d68128717de904e4ba515ba53b211b828f156b8da7af5c098",
+    "validacao": "Procedência e pacote de arquivos conferidos. Exemplos do upstream sob revisão no ambiente do criador.",
+    "aviso": "skills/vitepress/LICENSE",
+    "caminho": "skills/vitepress/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/vitepress"
+  },
+  {
+    "nome": "vitest",
+    "categoria": "skill instalável",
+    "uso": "Vitest fast unit testing framework powered by Vite with Jest-compatible API. Use when writing tests, mocking, configuring coverage, or working with test filtering and fixtures.",
+    "fonte": "skills/vitest/SKILL.md",
+    "versao": "891e3274dce6202665d6ad8bf5c5e629c102f31f",
+    "licenca": "MIT",
+    "sha256_manifesto": "7201b5584b59242741e49ecf40a1c82342836b262f94828229c3cc8af983f5ec",
+    "validacao": "Procedência e pacote de arquivos conferidos. Exemplos do upstream sob revisão no ambiente do criador.",
+    "aviso": "skills/vitest/LICENSE",
+    "caminho": "skills/vitest/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/vitest"
+  },
+  {
+    "nome": "vocabulario-da-marca",
+    "categoria": "skill instalável",
+    "uso": "Definir um vocabulário que a pessoa reconhece.",
+    "fonte": "skills/vocabulario-da-marca/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "MIT",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "bbc8076a4d50329b008295f367df2c52c3e8c6300ede9bedb98ceb95e4cc3680",
+    "aviso": "skills/vocabulario-da-marca/LICENSE",
+    "caminho": "skills/vocabulario-da-marca/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
   },
   {
     "nome": "voz-do-criador",
     "categoria": "skill instalável",
     "uso": "Preparar narração com voz própria ou sintetizada.",
-    "fonte": "skills/voz-do-criador/SKILL.md"
+    "fonte": "skills/voz-do-criador/SKILL.md",
+    "versao": "edição no repositório",
+    "licenca": "Aviso permissivo próprio",
+    "validacao": "Conteúdo original da biblioteca",
+    "sha256_manifesto": "4f41cf79e82e8eec815e8510d79fa715b7a391d66b80a8e26d5179bb19bf7a70",
+    "aviso": "skills/voz-do-criador/LICENSE",
+    "caminho": "skills/voz-do-criador/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "Agente / Kanex"
+  },
+  {
+    "nome": "vue",
+    "categoria": "skill instalável",
+    "uso": "Vue 3 Composition API, script setup macros, reactivity system, and built-in components. Use when writing Vue SFCs, defineProps/defineEmits/defineModel, watchers, or using Transition/Teleport/Suspense/KeepAlive.",
+    "fonte": "skills/vue/SKILL.md",
+    "versao": "891e3274dce6202665d6ad8bf5c5e629c102f31f",
+    "licenca": "MIT",
+    "sha256_manifesto": "deec9a7f7b589ba673829eb48336303160fa7dd7625cfebff79d77399e8ce9cc",
+    "validacao": "Procedência e pacote de arquivos conferidos. Exemplos do upstream sob revisão no ambiente do criador.",
+    "aviso": "skills/vue/LICENSE",
+    "caminho": "skills/vue/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/vue"
+  },
+  {
+    "nome": "webapp-testing",
+    "categoria": "skill instalável",
+    "uso": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.",
+    "fonte": "skills/webapp-testing/SKILL.md",
+    "versao": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "licenca": "Apache-2.0",
+    "sha256_manifesto": "8bc27790f6e6dfc2bfa6692326d4518baacf6a31dcc646d963c729adad2f7e34",
+    "validacao": "Procedência e pacote de arquivos conferidos. Exemplos do upstream sob revisão no ambiente do criador.",
+    "aviso": "skills/webapp-testing/LICENSE",
+    "caminho": "skills/webapp-testing/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing"
   },
   {
     "nome": "writing-plans",
     "categoria": "skill instalável",
     "uso": "Use when you have a spec or requirements for a multi-step task, before touching code",
-    "fonte": "skills/writing-plans/SKILL.md"
+    "fonte": "skills/writing-plans/SKILL.md",
+    "versao": "22f0b463e7a5e579904dd6211a520321035526f7",
+    "licenca": "MIT",
+    "validacao": "Distribuição com aviso preservado",
+    "sha256_manifesto": "a6c67c1900064347c2a329990dd3c555657c51c3ec53b259a08aa01a2c26139a",
+    "aviso": "skills/writing-plans/LICENSE",
+    "caminho": "skills/writing-plans/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-plans"
   },
   {
     "nome": "analista-de-canal",
     "categoria": "agente por pacote",
     "uso": "Decompor a referência por tempo e evidência.",
-    "fonte": "recursos/agentes/analista-de-canal.md"
+    "fonte": "recursos/agentes/analista-de-canal.md",
+    "licenca": "MIT",
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
   },
   {
     "nome": "analista-de-comentarios",
     "categoria": "agente por pacote",
     "uso": "Extrair pedidos e críticas de comentários.",
-    "fonte": "recursos/agentes/analista-de-comentarios.md"
+    "fonte": "recursos/agentes/analista-de-comentarios.md",
+    "licenca": "MIT",
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
   },
   {
     "nome": "analista-de-metricas",
     "categoria": "agente por pacote",
     "uso": "Comparar exportações do Studio.",
-    "fonte": "recursos/agentes/analista-de-metricas.md"
+    "fonte": "recursos/agentes/analista-de-metricas.md",
+    "licenca": "MIT",
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
   },
   {
     "nome": "analista-de-plataformas",
     "categoria": "agente por pacote",
     "uso": "Verificar origem, contexto e risco de publicação.",
-    "fonte": "recursos/agentes/analista-de-plataformas.md"
+    "fonte": "recursos/agentes/analista-de-plataformas.md",
+    "licenca": "MIT",
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
   },
   {
     "nome": "analista-de-publico",
     "categoria": "agente por pacote",
     "uso": "Encontrar uma brecha de conteúdo com pesquisa pequena.",
-    "fonte": "recursos/agentes/analista-de-publico.md"
+    "fonte": "recursos/agentes/analista-de-publico.md",
+    "licenca": "MIT",
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
   },
   {
     "nome": "arquiteto-de-api",
     "categoria": "agente por pacote",
     "uso": "Especificar API com exemplos e estados de erro.",
-    "fonte": "recursos/agentes/arquiteto-de-api.md"
+    "fonte": "recursos/agentes/arquiteto-de-api.md",
+    "licenca": "MIT",
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
   },
   {
     "nome": "arquiteto-de-site",
     "categoria": "agente por pacote",
     "uso": "Definir a tarefa principal de um site.",
-    "fonte": "recursos/agentes/arquiteto-de-site.md"
+    "fonte": "recursos/agentes/arquiteto-de-site.md",
+    "licenca": "MIT",
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
   },
   {
     "nome": "curador-de-modelos",
     "categoria": "agente por pacote",
     "uso": "Testar um modelo de IA antes de baixar vários.",
-    "fonte": "recursos/agentes/curador-de-modelos.md"
+    "fonte": "recursos/agentes/curador-de-modelos.md",
+    "licenca": "MIT",
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
   },
   {
     "nome": "curador-visual",
     "categoria": "agente por pacote",
     "uso": "Escolher imagens legíveis com origem rastreável.",
-    "fonte": "recursos/agentes/curador-visual.md"
+    "fonte": "recursos/agentes/curador-visual.md",
+    "licenca": "MIT",
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
   },
   {
     "nome": "designer-de-automacao",
     "categoria": "agente por pacote",
     "uso": "Montar bot com base e encaminhamento humano.",
-    "fonte": "recursos/agentes/designer-de-automacao.md"
+    "fonte": "recursos/agentes/designer-de-automacao.md",
+    "licenca": "MIT",
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
   },
   {
     "nome": "designer-de-jogos",
     "categoria": "agente por pacote",
     "uso": "Avaliar uma mecânica com partida curta.",
-    "fonte": "recursos/agentes/designer-de-jogos.md"
+    "fonte": "recursos/agentes/designer-de-jogos.md",
+    "licenca": "MIT",
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
   },
   {
     "nome": "diretor-de-humor",
     "categoria": "agente por pacote",
     "uso": "Revisar a piada conforme o perfil do canal.",
-    "fonte": "recursos/agentes/diretor-de-humor.md"
+    "fonte": "recursos/agentes/diretor-de-humor.md",
+    "licenca": "MIT",
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
   },
   {
     "nome": "documentador-de-processos",
     "categoria": "agente por pacote",
     "uso": "Transformar correção em regra reutilizável.",
-    "fonte": "recursos/agentes/documentador-de-processos.md"
+    "fonte": "recursos/agentes/documentador-de-processos.md",
+    "licenca": "MIT",
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
   },
   {
     "nome": "editor-de-originalidade",
     "categoria": "agente por pacote",
     "uso": "Substituir enfeites por escolhas de direção.",
-    "fonte": "recursos/agentes/editor-de-originalidade.md"
+    "fonte": "recursos/agentes/editor-de-originalidade.md",
+    "licenca": "MIT",
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
   },
   {
     "nome": "entrevistador-de-gosto",
     "categoria": "agente por pacote",
     "uso": "Descobrir preferências por exemplos e feedback.",
-    "fonte": "recursos/agentes/entrevistador-de-gosto.md"
+    "fonte": "recursos/agentes/entrevistador-de-gosto.md",
+    "licenca": "MIT",
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
   },
   {
     "nome": "especialista-de-checkout",
     "categoria": "agente por pacote",
     "uso": "Desenhar checkout com conciliação e idempotência.",
-    "fonte": "recursos/agentes/especialista-de-checkout.md"
+    "fonte": "recursos/agentes/especialista-de-checkout.md",
+    "licenca": "MIT",
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
   },
   {
     "nome": "especialista-de-posts",
     "categoria": "agente por pacote",
     "uso": "Adaptar uma peça para posts e vídeos curtos.",
-    "fonte": "recursos/agentes/especialista-de-posts.md"
+    "fonte": "recursos/agentes/especialista-de-posts.md",
+    "licenca": "MIT",
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
   },
   {
     "nome": "especialista-em-edicao",
     "categoria": "agente por pacote",
     "uso": "Entregar materiais para edição manual.",
-    "fonte": "recursos/agentes/especialista-em-edicao.md"
+    "fonte": "recursos/agentes/especialista-em-edicao.md",
+    "licenca": "MIT",
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
   },
   {
     "nome": "estrategista-de-marketing",
     "categoria": "agente por pacote",
     "uso": "Testar mensagem e oferta com orçamento explícito.",
-    "fonte": "recursos/agentes/estrategista-de-marketing.md"
+    "fonte": "recursos/agentes/estrategista-de-marketing.md",
+    "licenca": "MIT",
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
   },
   {
     "nome": "estrategista-faceless",
     "categoria": "agente por pacote",
     "uso": "Escolher um formato sem mostrar o rosto.",
-    "fonte": "recursos/agentes/estrategista-faceless.md"
+    "fonte": "recursos/agentes/estrategista-faceless.md",
+    "licenca": "MIT",
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
   },
   {
     "nome": "orientador-de-ideias",
     "categoria": "agente por pacote",
     "uso": "Transformar uma ideia vaga em um primeiro teste.",
-    "fonte": "recursos/agentes/orientador-de-ideias.md"
+    "fonte": "recursos/agentes/orientador-de-ideias.md",
+    "licenca": "MIT",
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
   },
   {
     "nome": "otimizador-de-contexto",
     "categoria": "agente por pacote",
     "uso": "Reduzir contexto mantendo critérios de qualidade.",
-    "fonte": "recursos/agentes/otimizador-de-contexto.md"
+    "fonte": "recursos/agentes/otimizador-de-contexto.md",
+    "licenca": "MIT",
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
   },
   {
     "nome": "pesquisador-de-ferramentas",
     "categoria": "agente por pacote",
     "uso": "Avaliar ferramentas para uma etapa específica.",
-    "fonte": "recursos/agentes/pesquisador-de-ferramentas.md"
+    "fonte": "recursos/agentes/pesquisador-de-ferramentas.md",
+    "licenca": "MIT",
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
   },
   {
     "nome": "pesquisador-de-nicho",
     "categoria": "agente por pacote",
     "uso": "Pesquisar audiência, referências e direitos.",
-    "fonte": "recursos/agentes/pesquisador-de-nicho.md"
+    "fonte": "recursos/agentes/pesquisador-de-nicho.md",
+    "licenca": "MIT",
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
   },
   {
     "nome": "planejador-de-recursos",
     "categoria": "agente por pacote",
     "uso": "Planejar execução local sem bloquear o computador.",
-    "fonte": "recursos/agentes/planejador-de-recursos.md"
+    "fonte": "recursos/agentes/planejador-de-recursos.md",
+    "licenca": "MIT",
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
   },
   {
     "nome": "produtor",
     "categoria": "agente por pacote",
     "uso": "Montar o piloto aprovado e gerar prévia.",
-    "fonte": "recursos/agentes/produtor.md"
+    "fonte": "recursos/agentes/produtor.md",
+    "licenca": "MIT",
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
   },
   {
     "nome": "revisor-de-continuidade",
     "categoria": "agente por pacote",
     "uso": "Inspecionar identidade, composição e continuidade.",
-    "fonte": "recursos/agentes/revisor-de-continuidade.md"
+    "fonte": "recursos/agentes/revisor-de-continuidade.md",
+    "licenca": "MIT",
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
   },
   {
     "nome": "revisor-de-documentos",
     "categoria": "agente por pacote",
     "uso": "Revisar documento, alinhamento e linguística.",
-    "fonte": "recursos/agentes/revisor-de-documentos.md"
+    "fonte": "recursos/agentes/revisor-de-documentos.md",
+    "licenca": "MIT",
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
   },
   {
     "nome": "revisor-de-linguagem",
     "categoria": "agente por pacote",
     "uso": "Revisar falas para o dialeto e público.",
-    "fonte": "recursos/agentes/revisor-de-linguagem.md"
+    "fonte": "recursos/agentes/revisor-de-linguagem.md",
+    "licenca": "MIT",
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
   },
   {
     "nome": "revisor-de-sincronia",
     "categoria": "agente por pacote",
     "uso": "Conferir frase, legenda e durações de narração.",
-    "fonte": "recursos/agentes/revisor-de-sincronia.md"
+    "fonte": "recursos/agentes/revisor-de-sincronia.md",
+    "licenca": "MIT",
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
   },
   {
     "nome": "revisor-de-video",
     "categoria": "agente por pacote",
     "uso": "Executar QA independente do master.",
-    "fonte": "recursos/agentes/revisor-de-video.md"
+    "fonte": "recursos/agentes/revisor-de-video.md",
+    "licenca": "MIT",
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
   },
   {
     "nome": "roteirista",
     "categoria": "agente por pacote",
     "uso": "Escrever falas e ações por cena.",
-    "fonte": "recursos/agentes/roteirista.md"
+    "fonte": "recursos/agentes/roteirista.md",
+    "licenca": "MIT",
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
   },
   {
     "nome": "seo-titulos",
     "categoria": "agente por pacote",
     "uso": "Preparar título, descrição, créditos e hashtags.",
-    "fonte": "recursos/agentes/seo-titulos.md"
+    "fonte": "recursos/agentes/seo-titulos.md",
+    "licenca": "MIT",
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
   }
 ]

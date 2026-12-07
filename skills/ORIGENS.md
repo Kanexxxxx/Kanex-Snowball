@@ -31,3 +31,18 @@ Versões fixadas. Cada diretório preserva a licença.
 - rossark-motion-skill — distribuição MIT de rossark0, preservada com ferramentas e templates de texto. As demonstrações em vídeo e GIF ficaram fora do pacote.
 
 Na referência preview-render da skill hyperframes-cli foi generalizado um caminho ilustrativo. Para uso do kit, envio de feedback externo depende de autorização do criador.
+
+## Importações da vistoria
+
+- [algorithmic-art](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/algorithmic-art) · Apache-2.0. Licença original preservada.
+- [frontend-design](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design) · Apache-2.0. Licença original preservada.
+- [nuxt](https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/nuxt) · MIT. Licença original preservada.
+- [pinia](https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/pinia) · MIT. Licença original preservada.
+- [pnpm](https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/pnpm) · MIT. Licença original preservada.
+- [vite](https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/vite) · MIT. Licença original preservada.
+- [vitepress](https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/vitepress) · MIT. Licença original preservada.
+- [vitest](https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/vitest) · MIT. Licença original preservada.
+- [vue](https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/vue) · MIT. Licença original preservada.
+- [webapp-testing](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing) · Apache-2.0. Licença original preservada.
+
+As cópias de Nuxt, pnpm, VitePress e webapp-testing tiveram identificadores ilustrativos substituídos. Espaços finais foram normalizados nas importações. As licenças foram preservadas.

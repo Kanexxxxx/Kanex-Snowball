@@ -1,0 +1,39 @@
+{
+  "revisao_biblioteca": "",
+  "referencia": {
+    "modo": "",
+    "url": "",
+    "analise": "",
+    "quadros": [],
+    "fala_ou_transcricao": "",
+    "motivo_sem_audio": "",
+    "decisao_criador": ""
+  },
+  "direcao": "",
+  "roteiro": "",
+  "amostra_visual": "",
+  "amostra_de_voz": "",
+  "direitos_e_custo": "",
+  "recurso_visual": "",
+  "provedor_voz": "",
+  "modelo_voz": "",
+  "idioma": "pt-BR",
+  "decisao_editorial": "",
+  "revisao_da_amostra": "pendente",
+  "master": "",
+  "relatorio_visual": "",
+  "visualmente_conferido": false,
+  "legenda": {
+    "modo": "",
+    "evidencia": ""
+  },
+  "revisao_som": "pendente",
+  "relatorio_audio": "",
+  "formato": {
+    "largura": 1080,
+    "altura": 1920,
+    "fps": 30,
+    "segundos_min": 15,
+    "segundos_max": 30
+  }
+}

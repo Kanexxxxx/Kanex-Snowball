@@ -1,6 +1,7 @@
 """Cria um projeto independente em uma pasta nova (Python 3.9+)."""
 import argparse
 import json
+import os
 import re
 import shutil
 import tempfile
@@ -33,8 +34,10 @@ def criar(destino, pacote=None, tipo="canal", motor="indefinido"):
     with tempfile.TemporaryDirectory(dir=destino.parent) as temp:
         projeto = Path(temp) / "projeto"
         projeto.mkdir()
-        for nome in ("AGENTS.md", ".gitignore", ".claude/hooks", ".claude/statusline.js", ".claude/settings.exemplo.json",
-                     "setup/verificar-ambiente.ps1", "setup/preparar-dependencias.py", "ferramentas/ambiente.py", "ferramentas/rodar_local.py"):
+        for nome in ("AGENTE.md", "AGENTS.md", "ATIVAR.md", "LICENSE", ".gitignore", ".claude/hooks", ".claude/statusline.js", ".claude/settings.exemplo.json",
+                     "setup/biblioteca.py",
+                     "setup/verificar-ambiente.ps1", "setup/preparar-dependencias.py", "ferramentas/ambiente.py",
+                     "ferramentas/ativacao.py", "ferramentas/rodar_local.py"):
             copiar(nome, projeto)
         for nome in ("briefing.md", "experimento.md", "pipeline.json", "REGRAS.md", "validar_manifesto.py", "entregar.py", "comparar_csv.py", "curar_acervo.py"):
             copiar("modelos/projetos/"+nome, projeto)
@@ -45,7 +48,7 @@ def criar(destino, pacote=None, tipo="canal", motor="indefinido"):
             for p in (KIT / "templates").glob("*"):
                 if p.is_file():
                     copiar("templates/"+p.name, projeto)
-            for nome in ("midia","sfx","eleven","piloto_local","projecao","fruta_master","fruta_qa","fruta_creditos","fruta_prompt_lint","obsidian_cofre","conectores","qa_legendas"):
+            for nome in ("midia","sfx","eleven","piloto_local","piloto_gate","projecao","fruta_master","fruta_qa","fruta_creditos","fruta_prompt_lint","obsidian_cofre","conectores","qa_legendas"):
                 copiar("ferramentas/"+nome+".py", projeto)
             if pacote == "quadrinhos-dublados":
                 copiar("ferramentas/xinka", projeto)
@@ -63,11 +66,18 @@ def criar(destino, pacote=None, tipo="canal", motor="indefinido"):
                 copiar("modelos/projetos/"+nome, projeto)
             for guia in ("18-qualidade-e-gosto", "19-ia-editor-e-dispositivo", "21-contexto-e-rotina", "22-pesquisar-ferramentas"):
                 copiar("docs/"+guia+".md", projeto)
-            if tipo == "jogo":
-                arquivos = {"web":["index.html","estado.js","memoria.js"],
-                            "godot":["objetivo.gd"],"roblox":["Objetivo.luau"],"indefinido":[]}[motor]
-                for nome in ["README.md",*arquivos]:
-                    copiar("modelos/jogos/"+nome, projeto)
+        for nome in ("perfil-criativo.md", "orcamento-e-qa.md"):
+            copiar("templates/"+nome,projeto,".agente-local/"+nome)
+        copiar("templates/perfil-de-usuario.md",projeto,".agente-local/perfil.md")
+        # Perfis com dados reais ficam fora do versionamento por padrão.
+        perfil_nome = "perfil-do-canal.md" if tipo == "canal" else "perfil-do-projeto.md"
+        copiar(("templates/canal/docs/" if tipo == "canal" else "templates/projeto/docs/")+perfil_nome,
+               projeto,".agente-local/"+perfil_nome)
+        if tipo == "jogo":
+            arquivos = {"web":["index.html","estado.js","memoria.js"],
+                        "godot":["objetivo.gd"],"roblox":["Objetivo.luau"],"indefinido":[]}[motor]
+            for nome in ["README.md",*arquivos]:
+                copiar("modelos/jogos/"+nome, projeto)
         for nome in ("fila", "prontos", "metricas", ".obsidian", ".claude/skills"):
             (projeto / nome).mkdir(parents=True, exist_ok=True)
         for origem, relativo in selecionados:
@@ -76,8 +86,12 @@ def criar(destino, pacote=None, tipo="canal", motor="indefinido"):
         if tipo == "canal":
             (projeto/".canal-diretor").touch()
         perfil = "docs/perfil-do-canal.md" if tipo == "canal" else "docs/perfil-do-projeto.md"
-        (projeto/"PASSAGEM.md").write_text(f"# Passagem\n\nTipo: {tipo}\nPerfil: {perfil}\nPróxima ação: confirmar o primeiro resultado que o criador quer testar.\n",encoding="utf-8")
-        (projeto/"projeto.json").write_text(json.dumps({"tipo":tipo,"motor":motor,"pacote":pacote},indent=2),encoding="utf-8")
+        revisao = os.environ.get("AGENTE_REVISAO", "cópia local")
+        (projeto/"PASSAGEM.md").write_text(f"# Passagem\n\nTipo: {tipo}\nPerfil local: .agente-local/{perfil_nome}\n"
+                                           f"Modelo compartilhável: {perfil}\nRevisão inicial: {revisao}\n"
+                                           "Próxima ação: confirmar o primeiro resultado que o criador quer testar.\n",encoding="utf-8")
+        (projeto/"projeto.json").write_text(json.dumps({"tipo":tipo,"motor":motor,"pacote":pacote,
+                                                        "revisao_biblioteca":revisao},indent=2),encoding="utf-8")
         if destino.exists():
             raise FileExistsError(destino)
         projeto.rename(destino)

@@ -1,13 +1,14 @@
 # Biblioteca de recursos
 
-`python ferramentas/recursos.py buscar "voz local"` mostra candidatos. `python ferramentas/recursos.py pacotes` lista pacotes. Filtre pela tarefa, ambiente e custo. Na cópia completa, acrescente `--inventario` à busca para pesquisar nomes ainda a verificar.
+Se estiver começando, [pegue o agente](../AGENTE.md). Para buscar por função, rode `python biblioteca.py buscar "voz local"` com o [cliente de terminal](../setup/biblioteca.py). Acrescente `--referencias` se quiser consultar nomes que ainda dependem de verificação na origem. A busca traz só os resultados relevantes.
 
-- [Ferramentas, modelos, conectores e serviços](FERRAMENTAS.md) com fonte e aplicação. Pesos de IA são obtidos na fonte oficial quando escolhidos.
-- [Skills prontos para instalar](../skills/CATALOGO.md) e [pacotes por objetivo](../pacotes/README.md).
-- [Inventário de referência](inventario-nomes.csv) com nomes genéricos encontrados na vistoria. Serve para descobrir o termo de pesquisa. Cada linha está **a verificar**. A entrada não inclui o arquivo original nem autoriza baixar, redistribuir ou executar.
-- [Modelos de scripts](../modelos/README.md) para montar, medir, conferir e adaptar.
-- [Como buscar fora da biblioteca](../docs/22-pesquisar-ferramentas.md), com origem, versão, compatibilidade e teste.
+| Preciso de… | Onde olhar |
+|---|---|
+| Procedimento pronto para instalar | [Skills](../skills/CATALOGO.md) · [Pacotes por objetivo](../pacotes/README.md) |
+| Instrução de um especialista | [Agentes](agentes/README.md) |
+| Aplicativo, conector ou modelo de IA | [Ferramentas, modelos e serviços](FERRAMENTAS.md) |
+| Código e formatos para adaptar | [Modelos de scripts](../modelos/README.md) |
+| Uma opção ainda não presente na biblioteca | [Inventário de referência](inventario-nomes.csv) · [Como pesquisar na origem](../docs/22-pesquisar-ferramentas.md) |
+| Saber de onde veio um item e o que foi revisado | [Vistoria](VISTORIA.md) · [Atribuições por skill](atribuicoes-skills.json) |
 
-O inventário bruto de origem tinha 2.134 nomes únicos de skills e 182 de agentes, além de cópias repetidas. A lista pública passa por filtros de nomes e escopo. O catálogo instalável licencia cada skill. Os dois números medem coisas diferentes.
-
-- [Especialistas por tarefa](agentes/README.md).
+O inventário público reúne nomes genéricos, área, ocorrências e variantes. Entradas de referência não trazem os arquivos do computador. Para sugerir um recurso, veja o estado dele e registre licença, compatibilidade, dependências e teste.

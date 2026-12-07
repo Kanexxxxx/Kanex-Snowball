@@ -1,29 +1,30 @@
-# Seu primeiro projeto
+# Sua primeira sessão com o Agente
 
-**Só tem celular ou uma IA no navegador?** Copie o [prompt inicial](templates/primeira-conversa.md). Peça um briefing, um piloto ou uma lista de cortes e salve a resposta para continuar no editor ou em outro dispositivo. Para instalar e rodar scripts, confirme se tem terminal local ou remoto. [Escolher ambiente](docs/19-ia-editor-e-dispositivo.md)
+## Celular ou IA no navegador
 
-**Quer baixar apenas seus pacotes?** Veja [a instalação seletiva](docs/02-instalacao-passo-a-passo.md#baixar-apenas-o-necessário) antes de extrair o ZIP.
+Copie esta mensagem para o ChatGPT, Claude, Gemini ou outro assistente que você já use.
 
-**Escolha sua rota.** Para um canal, siga o piloto de vídeo. Para criar um jogo ou outro projeto, faça o diagnóstico e a instalação abaixo e, na primeira conversa, diga o que deseja construir. Um exemplo: “Quero um jogo de exploração no Godot. Faça uma pergunta por vez e me ajude a testar a primeira missão.” A pasta será criada com o perfil e os modelos dessa rota. Se quiser criar pela linha de comando, use `python ferramentas/novo_projeto.py ../MeuJogo --tipo jogo` ou `--tipo geral`, abra essa pasta e digite `claude`. Para modelos adicionais volte à biblioteca e consulte [o índice](modelos/README.md).
+> ATIVAR AGENTE. Leia https://raw.githubusercontent.com/Kanexxxxx/Agente/main/ATIVAR.md. Confira primeiro se tem ambiente para preparar o projeto e siga esse protocolo. Minha ideia é ____. Minha referência é ____. Se estiver só no navegador, diga quais passos consigo fazer daqui.
 
-**macOS ou Linux?** Siga a rota do seu sistema no [guia de instalação](docs/02-instalacao-passo-a-passo.md) e volte ao passo 4. Os passos 1 e 2 abaixo são para Windows.
+Se a IA não acessar a página, copie o conteúdo de [AGENTE.md](AGENTE.md). Para um vídeo, diga se pretende gravar a voz, quais imagens já tem e onde quer publicar. Para outro projeto, diga o que a primeira pessoa precisa conseguir fazer. Anote orçamento e tempo quando isso mudar o plano. O primeiro resultado pode ser um briefing, roteiro ou lista de cortes que você consegue usar no aparelho atual.
 
-1. No GitHub, clique em **Code → Download ZIP**. Extraia tudo em Documentos. Abra a pasta que contém este arquivo. Clique na barra de endereço do Explorador, digite `powershell` e pressione Enter.
-2. Confira o que já está instalado. Cada comando abaixo ocupa uma linha. Se o Windows bloquear o script, revise o arquivo baixado e desbloqueie apenas esse arquivo em Propriedades.
+**Exemplo de pedido.** “Quero um canal sobre consertos de apartamento. Tenho um celular, uma hora por semana e gosto de vídeos que mostram o problema e a solução sem enrolar. Queria começar por uma porta que raspa.” Peça dois primeiros testes, veja qual cabe no seu tempo e diga o que soaria genérico para você. [Exemplos em mais áreas](exemplos/tres-pessoas.md)
 
-   ```powershell
-   .\setup\verificar-ambiente.ps1
-   .\setup\instalar-windows.ps1
-   ```
+## Terminal, pesquisar e instalar
 
-   Responda S apenas para o que deseja instalar. Para conversar, comece com Git e Claude Code. Para montar o piloto, acrescente Python e FFmpeg. Node serve para os hooks opcionais. Feche e reabra o terminal na mesma pasta após instalar.
-3. Digite `claude`. Na primeira abertura, confirme que reconhece a pasta e entre com a conta da sua assinatura Claude. Escolha o login da assinatura para utilizar seu plano. Uma chave da Console usa cobrança de API.
-4. Cole **“Diretor, eu tenho uma ideia. Faça uma pergunta por vez e me ajude a escolher o primeiro teste.”** Tenha à mão um link do seu canal e um vídeo que você gostaria de estudar.
-5. O Diretor cria a pasta do canal. Quando ele mostrar o caminho, abra um terminal **dentro dessa nova pasta**, digite `claude` e peça **“Leia a PASSAGEM e continue meu piloto.”** Confira o perfil e escolha uma das duas melhorias propostas.
-6. Aprove o roteiro quando estiver satisfeito. Entregue as imagens e a narração autorizadas que o Diretor pedir. O resultado fica em `prontos/` com MP4, ficha técnica e texto de postagem. Assista no celular com som antes de publicar manualmente.
+Para baixar arquivos e rodar ferramentas, tenha **Python 3.9+** e **Git** no terminal. Use [o guia de instalação](docs/02-instalacao-passo-a-passo.md) se um deles estiver faltando. FFmpeg entra quando você decidir montar um vídeo com scripts. Claude Code é opcional para quem já usa um assistente com terminal.
 
-**Se travar:** “comando não reconhecido” costuma exigir reabrir o terminal. Se continuar, execute o verificador e consulte [instalação](docs/02-instalacao-passo-a-passo.md). Sem referência acessível, envie uma transcrição e quadros que você tenha permissão para usar.
+1. Abra [setup/biblioteca.py](setup/biblioteca.py), use **Download raw file** no GitHub e salve o arquivo em uma pasta sua. Abra o terminal nessa pasta.
+2. Rode `python biblioteca.py buscar "legenda transcrição"`. O resultado mostra a revisão do catálogo e poucas opções por relevância. Use `--referencias` para incluir itens que ainda exigem conferência na origem.
+3. Para um piloto use `python biblioteca.py --atualizar ativar MeuCanal canal-dark`. Em seguida leia a revisão, os agentes, as skills e as ferramentas do registro de ativação. Para uma ideia ainda indefinida use `python biblioteca.py --atualizar ativar MeuProjeto descoberta --tipo geral`. Se já escolheu o domínio, veja os outros pacotes no [catálogo por objetivo](pacotes/README.md).
+4. Reabra o assistente na pasta criada. Claude Code usa `CLAUDE.md` e as skills do projeto. Outros assistentes podem ler `AGENTE.md` e `PASSAGEM.md`. Preencha os perfis reais em `.agente-local/`. Os modelos em `docs/` servem de referência para compartilhar estrutura.
+5. Quando faltar algo, rode, a partir da pasta onde salvou o script, `python biblioteca.py instalar MeuCanal qa-completo --simular`. Após conferir a lista, retire `--simular`. Para uma skill individual use `python biblioteca.py instalar MeuCanal qa-narracao-sync --recurso skill --simular`. Guarde o recibo que o comando imprime.
+6. Se quiser desfazer uma instalação posterior, rode `python biblioteca.py reverter MeuCanal ID_DO_RECIBO --simular`. Confira os nomes e aplique retirando `--simular`. O instalador preserva arquivos que já existiam ou foram modificados.
 
-**Teste técnico opcional.** Na pasta do canal, rode `python ferramentas/piloto_local.py fila/teste-tecnico` (no macOS/Linux use `python3`). O kit gera dois quadros coloridos com um tom de teste, monta o MP4 e extrai quatro imagens. Assim você identifica um problema de instalação antes de gastar tempo gravando voz.
+Se `python` estiver ausente no macOS/Linux, use `python3`. Se o GitHub estiver offline depois da primeira consulta, use `python biblioteca.py --offline buscar "legenda"`. Se precisar da revisão mais recente, use `python biblioteca.py --atualizar buscar "legenda"`. A consulta sozinha deixa uma cópia local dos índices e não muda o projeto.
 
-**Jogo com motor conhecido.** Acrescente `--motor web`, `--motor godot` ou `--motor roblox` a `--tipo jogo`. Na rota web, abra modelos/jogos/index.html na nova pasta para testar a partida. Para outros motores, mantenha o motor indefinido e peça ao Diretor para implementar a mecânica no ambiente escolhido.
+## Antes de rodar o primeiro vídeo
+
+Diga ao Agente se quer edição manual ou automatizada. Para edição manual, peça a lista de cortes, a voz separada e as legendas. Para montagem local, confira FFmpeg e ffprobe e teste `python ferramentas/piloto_local.py fila/teste-tecnico` na pasta do canal. O teste usa imagens coloridas sintéticas e um tom para confirmar exportação. Antes do primeiro vídeo real, confira licença, rótulo de IA, política da plataforma e o quanto pode gastar. [Guia de vídeo](docs/10-pipeline-de-video-curto.md) · [Plataformas e riscos](docs/17-plataformas-e-riscos.md)
+
+Para um piloto editorial, siga [o protocolo de análise, prova e revisão](docs/25-piloto-audiovisual.md). Na retomada, abra a passagem e releia o perfil criativo. Volte à biblioteca se a nova etapa precisar de outra ferramenta.

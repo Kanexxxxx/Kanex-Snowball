@@ -4,6 +4,13 @@
 
 ## Guias
 
+- [Ativação antes da primeira pergunta](../ATIVAR.md)
+- [Arquitetura da biblioteca consultada pelo Agente](23-arquitetura-da-biblioteca.md)
+- [Primeira conversa e perfis](24-entrada-e-perfis.md)
+- [Piloto audiovisual com prova de direção](25-piloto-audiovisual.md)
+- [Retrospectiva de dois pilotos](26-retrospectiva-do-piloto.md)
+- [Opções de voz, imagem e movimento](27-voz-e-video-por-ambiente.md)
+
 - [Quem faz o quê](01-o-que-e-claude-skill-agente-mcp.md)
 - [Instalação e diagnóstico](02-instalacao-passo-a-passo.md)
 - [Como fazer a assinatura render](03-economia-de-tokens.md)

@@ -1,0 +1,5 @@
+vitest
+vitepress
+webapp-testing
+ficha-de-documentacao
+qa-documento-e-idioma

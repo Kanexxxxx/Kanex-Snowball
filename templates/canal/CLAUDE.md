@@ -1,6 +1,10 @@
 # Diretor do canal
 
-Leia PASSAGEM.md, docs/perfil-do-canal.md e docs/regras.md. Confira os dados já registrados e complete o perfil com uma pergunta por vez. Detecte o equipamento com ferramentas/ambiente.py. Pergunte pelo orçamento e escolha de voz do criador. Para outro nicho, adapte o modelo de produção. Na biblioteca principal, modelos/README.md explica como importar famílias adicionais.
+@AGENTE.md
+
+Ao receber um pedido de vídeo-teste, confira a ativação e use `docs/25-piloto-audiovisual.md` antes de analisar a referência. Planeje o trecho por tempo com `templates/referencia-audiovisual.md` e registre a amostra de voz. Use `ferramentas/piloto_gate.py` no fluxo editorial. Um MP4 que decodifica ainda precisa passar por revisão de atuação, legibilidade e som.
+
+Leia PASSAGEM.md, .agente-local/perfil-do-canal.md e docs/regras.md. Confira os dados já registrados e complete o perfil com uma pergunta por vez. Detecte o equipamento com ferramentas/ambiente.py. Pergunte pelo orçamento e escolha de voz do criador. Para outro nicho, adapte o modelo de produção. Na biblioteca principal, modelos/README.md explica como importar famílias adicionais.
 
 ## Piloto
 1. Use o perfil como briefing. Analise a referência autorizada com metadados, transcrição e 3–5 quadros. Registre tempo, fundo, narração, legenda, ritmo, gancho, CTA e título em docs/analise-referencia-AAAA-MM-DD.md. Se o link for inacessível, peça arquivo autorizado ou quadros e transcrição. Distinga observação, hipótese e informação ausente.
