@@ -1,30 +1,93 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="276" viewBox="0 0 1120 276">
-<title>Kanex Snowball</title>
-<style>
-  .bg { fill:#101d28 } .ring { stroke:#304d5c } .chain { stroke:#79dcec }
-  .primary { fill:#f3fafb } .quiet { fill:#adc8d1 } .node { fill:#8de9f3 }
-  .seed { fill:#f5c980 }
-  @media (prefers-color-scheme:light) {
-    .bg { fill:#e9f5f5 } .ring { stroke:#a5c8d0 } .chain { stroke:#107c91 }
-    .primary { fill:#163140 } .quiet { fill:#365b6a } .node { fill:#138395 }
-    .seed { fill:#995018 }
-  }
-</style>
-<rect class="bg" width="1120" height="276" rx="22"/>
-<g transform="translate(732 18) scale(1.06)" aria-hidden="true">
-  <circle class="ring" cx="165" cy="120" r="106" fill="none"/>
-  <circle class="ring" cx="165" cy="120" r="76" fill="none" stroke-dasharray="3 8"/>
-  <path class="chain" d="M12 157C56 189 117 173 147 138s17-78-16-90c-27-10-58 4-51 37 8 39 82 59 138 50 32-5 54-21 83-53" fill="none" stroke-width="2" stroke-linecap="round"/>
-  <circle class="seed" cx="12" cy="157" r="5"/>
-  <circle class="node" cx="87" cy="174" r="7"/>
-  <circle class="node" cx="147" cy="138" r="9"/>
-  <circle class="node" cx="218" cy="135" r="13"/>
-  <circle class="node" cx="301" cy="82" r="18"/>
-  <path class="ring" d="M165 4v15m0 202v15M50 120h15m200 0h15" fill="none"/>
-</g>
-<g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
-  <text class="quiet" x="42" y="70" font-size="12" font-weight="700" letter-spacing="3">PROJETOS EM CONSTRUÇÃO</text>
-  <text class="primary" x="42" y="145" font-size="72" font-weight="720" letter-spacing="-1">Kanex Snowball</text>
-  <text class="quiet" x="43" y="192" font-size="17">Da primeira ideia à primeira entrega.</text>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="304" viewBox="0 0 1120 304" role="img" aria-label="Kanex Snowball — De uma ideia solta a um projeto real">
+  <title>Kanex Snowball — Ecossistema Vivo de Inteligência Criativa e Engenharia</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071324"/>
+      <stop offset="55%" stop-color="#0c1f36"/>
+      <stop offset="100%" stop-color="#06101d"/>
+    </linearGradient>
+    <radialGradient id="aurora1" cx="18%" cy="12%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aurora2" cx="84%" cy="52%" r="42%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.20"/>
+      <stop offset="55%" stop-color="#22d3ee" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="borderGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a5f3fc" stop-opacity="0.52"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.40"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="48%" stop-color="#a5f3fc" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#7dd3fc" fill-opacity="0.14"/>
+    </pattern>
+    <clipPath id="clipHero">
+      <rect width="1120" height="304" rx="24"/>
+    </clipPath>
+  </defs>
+  <style>
+    .sweep { animation: sweep 7.5s cubic-bezier(0.23,1,0.32,1) infinite; }
+    .orbit1 { transform-origin: 912px 152px; animation: spinSlow 28s linear infinite; }
+    .orbit2 { transform-origin: 912px 152px; animation: spinRev 38s linear infinite; }
+    .pulse { animation: pulseCore 3.6s ease-in-out infinite; }
+    @keyframes sweep { 0% { transform: translateX(-420px); } 55%, 100% { transform: translateX(1320px); } }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes pulseCore { 0%, 100% { opacity: 0.92; } 50% { opacity: 0.52; } }
+    @media (prefers-reduced-motion: reduce) {
+      .sweep, .orbit1, .orbit2, .pulse { animation: none !important; }
+    }
+  </style>
+  <g clip-path="url(#clipHero)">
+    <rect width="1120" height="304" fill="url(#bg)"/>
+    <rect width="1120" height="304" fill="url(#dots)"/>
+    <rect width="1120" height="304" fill="url(#aurora1)"/>
+    <rect width="1120" height="304" fill="url(#aurora2)"/>
+    <rect class="sweep" x="-260" y="-40" width="260" height="400" fill="url(#shine)" transform="skewX(-18)"/>
+
+    <!-- Núcleo Orbital Snowball -->
+    <g aria-hidden="true">
+      <circle cx="912" cy="152" r="112" fill="none" stroke="#38bdf8" stroke-opacity="0.18" stroke-width="1.2"/>
+      <circle cx="912" cy="152" r="76" fill="none" stroke="#a5f3fc" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="4 7"/>
+      <g class="orbit1">
+        <line x1="912" y1="152" x2="988" y2="152" stroke="#38bdf8" stroke-opacity="0.34" stroke-width="1.2"/>
+        <line x1="912" y1="152" x2="874" y2="86" stroke="#38bdf8" stroke-opacity="0.34" stroke-width="1.2"/>
+        <line x1="912" y1="152" x2="874" y2="218" stroke="#38bdf8" stroke-opacity="0.34" stroke-width="1.2"/>
+        <circle cx="988" cy="152" r="7.5" fill="#a5f3fc"/>
+        <circle cx="874" cy="86" r="6.5" fill="#38bdf8"/>
+        <circle cx="874" cy="218" r="6.5" fill="#34d399"/>
+      </g>
+      <g class="orbit2">
+        <circle cx="1024" cy="152" r="5" fill="#818cf8"/>
+        <circle cx="800" cy="152" r="5.5" fill="#fbbf24"/>
+        <circle cx="912" cy="40" r="5" fill="#34d399"/>
+        <circle cx="912" cy="264" r="5" fill="#a5f3fc"/>
+      </g>
+      <circle class="pulse" cx="912" cy="152" r="40" fill="#38bdf8" fill-opacity="0.22"/>
+      <circle cx="912" cy="152" r="24" fill="#38bdf8"/>
+      <text x="912" y="156" text-anchor="middle" fill="#04101c" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="11" font-weight="800" letter-spacing="0.8">IDEIA</text>
+    </g>
+
+    <!-- Tipografia e Pill -->
+    <g font-family="Segoe UI, Inter, system-ui, sans-serif">
+      <rect x="46" y="42" width="374" height="30" rx="15" fill="#0f2742" stroke="#38bdf8" stroke-opacity="0.45"/>
+      <circle cx="66" cy="57" r="4.5" fill="#34d399"/>
+      <text x="80" y="61" fill="#a5f3fc" font-size="11.5" font-weight="700" letter-spacing="1.6">ECOSSISTEMA ABERTO · MULTI-IA · SEM LOCK-IN</text>
+
+      <text x="46" y="144" fill="#f0f9ff" font-size="66" font-weight="800" letter-spacing="-1.6">Kanex Snowball</text>
+      <text x="48" y="184" fill="#b7d7ec" font-size="19" font-weight="500">De uma ideia solta a um projeto real, com direção, especialistas e qualidade.</text>
+
+      <rect x="46" y="216" width="600" height="44" rx="12" fill="#091a2e" fill-opacity="0.85" stroke="#38bdf8" stroke-opacity="0.28"/>
+      <rect x="46" y="216" width="4" height="44" rx="2" fill="#38bdf8"/>
+      <text x="64" y="243" fill="#e2f3ff" font-size="14.5" font-weight="600">“Criado por um. Aprimorado por muitos. Construído para todos.”</text>
+    </g>
+  </g>
+  <rect x="1" y="1" width="1118" height="302" rx="23" fill="none" stroke="url(#borderGlow)" stroke-width="1.5"/>
 </svg>

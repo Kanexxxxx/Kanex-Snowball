@@ -1,30 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="230" viewBox="0 0 420 230">
-<title>Kanex Snowball</title>
-<style>
-  .bg { fill:#101d28 } .ring { stroke:#304d5c } .chain { stroke:#79dcec }
-  .primary { fill:#f3fafb } .quiet { fill:#adc8d1 } .node { fill:#8de9f3 }
-  .seed { fill:#f5c980 }
-  @media (prefers-color-scheme:light) {
-    .bg { fill:#e9f5f5 } .ring { stroke:#a5c8d0 } .chain { stroke:#107c91 }
-    .primary { fill:#163140 } .quiet { fill:#365b6a } .node { fill:#138395 }
-    .seed { fill:#995018 }
-  }
-</style>
-<rect class="bg" width="420" height="230" rx="22"/>
-<g transform="translate(186 8) scale(.65)" aria-hidden="true">
-  <circle class="ring" cx="165" cy="120" r="106" fill="none"/>
-  <circle class="ring" cx="165" cy="120" r="76" fill="none" stroke-dasharray="3 8"/>
-  <path class="chain" d="M12 157C56 189 117 173 147 138s17-78-16-90c-27-10-58 4-51 37 8 39 82 59 138 50 32-5 54-21 83-53" fill="none" stroke-width="2" stroke-linecap="round"/>
-  <circle class="seed" cx="12" cy="157" r="5"/>
-  <circle class="node" cx="87" cy="174" r="7"/>
-  <circle class="node" cx="147" cy="138" r="9"/>
-  <circle class="node" cx="218" cy="135" r="13"/>
-  <circle class="node" cx="301" cy="82" r="18"/>
-  <path class="ring" d="M165 4v15m0 202v15M50 120h15m200 0h15" fill="none"/>
-</g>
-<g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
-  <text class="quiet" x="42" y="41" font-size="12" font-weight="700" letter-spacing="3">PROJETOS EM CONSTRUÇÃO</text>
-  <text class="primary" x="42" y="183" font-size="40" font-weight="720" letter-spacing="-1">Kanex Snowball</text>
-  <text class="quiet" x="43" y="207" font-size="17">Da ideia à primeira entrega.</text>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="280" viewBox="0 0 640 280" role="img" aria-label="Kanex Snowball Mobile">
+  <title>Kanex Snowball</title>
+  <defs>
+    <linearGradient id="bgM" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071324"/>
+      <stop offset="100%" stop-color="#0d223b"/>
+    </linearGradient>
+    <radialGradient id="glowM" cx="80%" cy="20%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="280" rx="22" fill="url(#bgM)" stroke="#38bdf8" stroke-opacity="0.38" stroke-width="1.5"/>
+  <rect width="640" height="280" rx="22" fill="url(#glowM)"/>
+  <g font-family="Segoe UI, Inter, system-ui, sans-serif">
+    <rect x="28" y="28" width="290" height="28" rx="14" fill="#0f2742" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <circle cx="46" cy="42" r="4" fill="#34d399"/>
+    <text x="58" y="46" fill="#a5f3fc" font-size="11" font-weight="700" letter-spacing="1.2">ECOSSISTEMA ABERTO · MULTI-IA</text>
+    <text x="28" y="122" fill="#f0f9ff" font-size="48" font-weight="800" letter-spacing="-1">Kanex Snowball</text>
+    <text x="28" y="160" fill="#b7d7ec" font-size="16">De uma ideia solta a um projeto real.</text>
+    <text x="28" y="186" fill="#93b4cc" font-size="14">105 skills · 40 especialistas · 14 modelos IA · CLI universal</text>
+    <rect x="28" y="212" width="584" height="38" rx="10" fill="#091a2e" stroke="#38bdf8" stroke-opacity="0.28"/>
+    <text x="44" y="236" fill="#e2f3ff" font-size="13" font-weight="600">“Criado por um. Aprimorado por muitos. Construído para todos.”</text>
+  </g>
 </svg>

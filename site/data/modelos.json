@@ -1,0 +1,518 @@
+{
+  "gerado_em": "2026-12-07T18:43:14.951023+00:00",
+  "revisao_git": "b4ea7b540a3864ca78cd60465a5e08fcc4bd0b2f",
+  "totais": {
+    "skills": 105,
+    "agentes": 40,
+    "modelos": 14,
+    "ferramentas": 45,
+    "conhecimentos": 7,
+    "pacotes": 44
+  },
+  "modelos": [
+    {
+      "id": "ollama-qwen25-7b",
+      "nome": "Qwen 2.5 7B Instruct (via Ollama)",
+      "categoria": "linguagem",
+      "tipo_execucao": "local",
+      "fonte_oficial": "https://ollama.com/library/qwen2.5",
+      "licenca_codigo": "MIT (Ollama)",
+      "licenca_pesos": "Apache-2.0 (verifique variante exata na origem)",
+      "uso_comercial_resultados": "Permitido sob Apache-2.0; confirmar variante escolhida",
+      "idiomas": [
+        "pt-BR",
+        "en",
+        "es",
+        "multilingue"
+      ],
+      "vram_min_gb": 6,
+      "ram_min_gb": 16,
+      "espaco_gb": 5,
+      "compatibilidade": [
+        "Windows",
+        "Linux",
+        "macOS"
+      ],
+      "dependencias": [
+        "Ollama"
+      ],
+      "custos": "Gratuito localmente (custo de energia)",
+      "privacidade": "100% local",
+      "limitacoes": "Raciocínio complexo inferior a modelos frontier; usar Q4_K_M em GPUs de 6-8 GB.",
+      "alternativas": [
+        "Llama 3.2 3B (PC fraco)",
+        "Mistral 7B"
+      ],
+      "comando_referencia": "ollama run qwen2.5:7b",
+      "nivel_maturidade": 1,
+      "data_verificacao": "2026-12-07"
+    },
+    {
+      "id": "kokoro-82m",
+      "nome": "Kokoro-82M",
+      "categoria": "narracao-tts",
+      "tipo_execucao": "local",
+      "fonte_oficial": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "licenca_codigo": "Apache-2.0",
+      "licenca_pesos": "Apache-2.0",
+      "uso_comercial_resultados": "Permitido sob Apache-2.0 (conferir termos atualizados no repositório)",
+      "idiomas": [
+        "pt-BR",
+        "en",
+        "es",
+        "ja"
+      ],
+      "vram_min_gb": 2,
+      "ram_min_gb": 8,
+      "espaco_gb": 1,
+      "compatibilidade": [
+        "Windows",
+        "Linux",
+        "macOS",
+        "CPU"
+      ],
+      "dependencias": [
+        "Python 3.10+",
+        "espeak-ng"
+      ],
+      "custos": "Gratuito localmente",
+      "privacidade": "100% local",
+      "limitacoes": "Naturalidade e sotaque PT-BR exigem teste de 10s em frase real antes de produzir vídeo longo.",
+      "alternativas": [
+        "Qwen3-TTS",
+        "Chatterbox",
+        "Voz própria gravada"
+      ],
+      "comando_referencia": "Consulte a página oficial no Hugging Face para a revisão atual",
+      "nivel_maturidade": 1,
+      "data_verificacao": "2026-12-07"
+    },
+    {
+      "id": "qwen3-tts",
+      "nome": "Qwen3-TTS",
+      "categoria": "sintese-voz",
+      "tipo_execucao": "local",
+      "fonte_oficial": "https://huggingface.co/Qwen",
+      "licenca_codigo": "Verificar repositório oficial da variante",
+      "licenca_pesos": "Verificar termos da variante no Hugging Face",
+      "uso_comercial_resultados": "Confirmar licença da variante antes de uso comercial",
+      "idiomas": [
+        "pt-BR",
+        "en",
+        "multilingue"
+      ],
+      "vram_min_gb": 6,
+      "ram_min_gb": 16,
+      "espaco_gb": 6,
+      "compatibilidade": [
+        "Windows",
+        "Linux"
+      ],
+      "dependencias": [
+        "Python",
+        "PyTorch CUDA"
+      ],
+      "custos": "Gratuito localmente",
+      "privacidade": "Local (nunca clonar vozes de terceiros sem consentimento expresso)",
+      "limitacoes": "Exige GPU NVIDIA para velocidade confortável.",
+      "alternativas": [
+        "Kokoro-82M",
+        "ElevenLabs (API paga)"
+      ],
+      "comando_referencia": "Seguir instruções oficiais do repositório Qwen",
+      "nivel_maturidade": 1,
+      "data_verificacao": "2026-12-07"
+    },
+    {
+      "id": "elevenlabs-api",
+      "nome": "ElevenLabs Speech & SFX API",
+      "categoria": "narracao-tts",
+      "tipo_execucao": "api-paga",
+      "fonte_oficial": "https://elevenlabs.io/docs",
+      "licenca_codigo": "Serviço proprietário",
+      "licenca_pesos": "Proprietário (nuvem)",
+      "uso_comercial_resultados": "Conforme plano contratado (plano gratuito geralmente não inclui licença comercial)",
+      "idiomas": [
+        "pt-BR",
+        "en",
+        "multilingue"
+      ],
+      "vram_min_gb": 0,
+      "ram_min_gb": 4,
+      "espaco_gb": 0,
+      "compatibilidade": [
+        "Windows",
+        "Linux",
+        "macOS",
+        "Nuvem"
+      ],
+      "dependencias": [
+        "Chave API autorizada pelo usuário"
+      ],
+      "custos": "Cota gratuita limitada; planos pagos por créditos/caracteres",
+      "privacidade": "Texto enviado aos servidores da ElevenLabs",
+      "limitacoes": "Consome créditos em cada tentativa; nunca chamar sem autorização explícita e estimativa de custo.",
+      "alternativas": [
+        "Kokoro-82M",
+        "Voz própria"
+      ],
+      "comando_referencia": "ferramentas/eleven.py (somente com autorização)",
+      "nivel_maturidade": 2,
+      "data_verificacao": "2026-12-07"
+    },
+    {
+      "id": "faster-whisper",
+      "nome": "Faster-Whisper (CTranslate2)",
+      "categoria": "transcricao",
+      "tipo_execucao": "local",
+      "fonte_oficial": "https://github.com/SYSTRAN/faster-whisper",
+      "licenca_codigo": "MIT",
+      "licenca_pesos": "MIT (modelos Whisper OpenAI)",
+      "uso_comercial_resultados": "Permitido sob MIT",
+      "idiomas": [
+        "pt-BR",
+        "en",
+        "multilingue"
+      ],
+      "vram_min_gb": 4,
+      "ram_min_gb": 8,
+      "espaco_gb": 3,
+      "compatibilidade": [
+        "Windows",
+        "Linux",
+        "macOS",
+        "CPU/CUDA"
+      ],
+      "dependencias": [
+        "Python",
+        "faster-whisper",
+        "FFmpeg"
+      ],
+      "custos": "Gratuito localmente",
+      "privacidade": "100% local",
+      "limitacoes": "Nomes próprios e gírias exigem revisão manual da legenda após alinhamento por palavra.",
+      "alternativas": [
+        "whisper.cpp"
+      ],
+      "comando_referencia": "pip install faster-whisper (em venv do projeto)",
+      "nivel_maturidade": 2,
+      "data_verificacao": "2026-12-07"
+    },
+    {
+      "id": "flux-schnell-comfyui",
+      "nome": "FLUX.1-schnell (via ComfyUI)",
+      "categoria": "imagem",
+      "tipo_execucao": "local",
+      "fonte_oficial": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+      "licenca_codigo": "Apache-2.0",
+      "licenca_pesos": "Apache-2.0",
+      "uso_comercial_resultados": "Permitido sob Apache-2.0 (não confundir com FLUX.1-dev que é não-comercial)",
+      "idiomas": [
+        "en",
+        "pt-BR (melhor em inglês)"
+      ],
+      "vram_min_gb": 8,
+      "ram_min_gb": 16,
+      "espaco_gb": 18,
+      "compatibilidade": [
+        "Windows",
+        "Linux"
+      ],
+      "dependencias": [
+        "ComfyUI",
+        "GPU NVIDIA/CUDA"
+      ],
+      "custos": "Gratuito localmente",
+      "privacidade": "100% local",
+      "limitacoes": "Versões quantizadas (GGUF/FP8) necessárias para GPUs de 8-12 GB.",
+      "alternativas": [
+        "SDXL (CreativeML Open RAIL++-M)",
+        "Arte manual/vetorial"
+      ],
+      "comando_referencia": "Usar workflow validado no ComfyUI",
+      "nivel_maturidade": 1,
+      "data_verificacao": "2026-12-07"
+    },
+    {
+      "id": "wan2-video-local",
+      "nome": "Wan 2.1 / Wan2GP",
+      "categoria": "video",
+      "tipo_execucao": "local",
+      "fonte_oficial": "https://github.com/Wan-Video/Wan2.1",
+      "licenca_codigo": "Apache-2.0",
+      "licenca_pesos": "Apache-2.0 (conferir variante exata)",
+      "uso_comercial_resultados": "Permitido sob Apache-2.0",
+      "idiomas": [
+        "en",
+        "zh"
+      ],
+      "vram_min_gb": 12,
+      "ram_min_gb": 32,
+      "espaco_gb": 25,
+      "compatibilidade": [
+        "Windows",
+        "Linux"
+      ],
+      "dependencias": [
+        "Python",
+        "PyTorch CUDA",
+        "FFmpeg"
+      ],
+      "custos": "Gratuito localmente ou via GPU em nuvem sob teto de custo",
+      "privacidade": "100% local",
+      "limitacoes": "Lento em GPUs intermediárias; exige prova curta de 1 clipe antes de lotes longos e verificação de continuidade.",
+      "alternativas": [
+        "LTX-Video",
+        "Animação 3D no Blender EEVEE Next"
+      ],
+      "comando_referencia": "Consultar documentação oficial Wan2.1 / Wan2GP",
+      "nivel_maturidade": 1,
+      "data_verificacao": "2026-12-07"
+    },
+    {
+      "id": "ace-step-musica",
+      "nome": "ACE-Step",
+      "categoria": "musica",
+      "tipo_execucao": "local",
+      "fonte_oficial": "https://github.com/ace-step/ACE-Step",
+      "licenca_codigo": "Apache-2.0 (conferir repositório oficial)",
+      "licenca_pesos": "Conferir termos na origem oficial",
+      "uso_comercial_resultados": "Verificar licença atual da versão baixada",
+      "idiomas": [
+        "pt-BR",
+        "en",
+        "instrumental"
+      ],
+      "vram_min_gb": 8,
+      "ram_min_gb": 16,
+      "espaco_gb": 10,
+      "compatibilidade": [
+        "Windows",
+        "Linux"
+      ],
+      "dependencias": [
+        "Python",
+        "PyTorch CUDA"
+      ],
+      "custos": "Gratuito localmente",
+      "privacidade": "100% local",
+      "limitacoes": "Qualidade vocal varia em português; sempre revisar com escuta real e medir loudness.",
+      "alternativas": [
+        "Bibliotecas livres de direitos (CC0 / YouTube Audio Library)"
+      ],
+      "comando_referencia": "Seguir guia oficial do repositório ACE-Step",
+      "nivel_maturidade": 1,
+      "data_verificacao": "2026-12-07"
+    },
+    {
+      "id": "audiocraft-sfx",
+      "nome": "AudioGen / SFX Local e Bibliotecas CC0",
+      "categoria": "efeitos-sonoros",
+      "tipo_execucao": "local",
+      "fonte_oficial": "https://github.com/facebookresearch/audiocraft",
+      "licenca_codigo": "MIT",
+      "licenca_pesos": "CC-BY-NC 4.0 (ATENÇÃO: não comercial nos pesos padrão!)",
+      "uso_comercial_resultados": "RESTRITO nos pesos CC-BY-NC; para uso comercial prefira síntese procedural/FFmpeg ou SFX CC0",
+      "idiomas": [
+        "en"
+      ],
+      "vram_min_gb": 8,
+      "ram_min_gb": 16,
+      "espaco_gb": 6,
+      "compatibilidade": [
+        "Linux",
+        "Windows"
+      ],
+      "dependencias": [
+        "Python",
+        "PyTorch"
+      ],
+      "custos": "Gratuito (atenção à restrição não comercial dos pesos)",
+      "privacidade": "100% local",
+      "limitacoes": "Exemplo clássico de por que código MIT NÃO significa pesos comerciais livres.",
+      "alternativas": [
+        "ferramentas/sfx.py (síntese procedural local)",
+        "Freesound CC0"
+      ],
+      "comando_referencia": "ferramentas/sfx.py",
+      "nivel_maturidade": 2,
+      "data_verificacao": "2026-12-07"
+    },
+    {
+      "id": "demucs-separacao",
+      "nome": "Demucs (Separação de Áudio)",
+      "categoria": "separacao-audio",
+      "tipo_execucao": "local",
+      "fonte_oficial": "https://github.com/adefossez/demucs",
+      "licenca_codigo": "MIT",
+      "licenca_pesos": "MIT",
+      "uso_comercial_resultados": "Permitido sob MIT (respeitando direitos autorais do áudio de entrada)",
+      "idiomas": [
+        "independente-de-idioma"
+      ],
+      "vram_min_gb": 4,
+      "ram_min_gb": 8,
+      "espaco_gb": 2,
+      "compatibilidade": [
+        "Windows",
+        "Linux",
+        "macOS"
+      ],
+      "dependencias": [
+        "Python",
+        "PyTorch",
+        "FFmpeg"
+      ],
+      "custos": "Gratuito localmente",
+      "privacidade": "100% local",
+      "limitacoes": "Não autoriza remover vozes de músicas protegidas para redistribuição sem licença.",
+      "alternativas": [
+        "Filtros FFmpeg / Audacity"
+      ],
+      "comando_referencia": "python -m demucs --two-stems=vocals arquivo.wav",
+      "nivel_maturidade": 1,
+      "data_verificacao": "2026-12-07"
+    },
+    {
+      "id": "paddleocr-tesseract",
+      "nome": "Tesseract OCR / PaddleOCR",
+      "categoria": "visao-ocr",
+      "tipo_execucao": "local",
+      "fonte_oficial": "https://github.com/tesseract-ocr/tesseract",
+      "licenca_codigo": "Apache-2.0",
+      "licenca_pesos": "Apache-2.0",
+      "uso_comercial_resultados": "Permitido sob Apache-2.0",
+      "idiomas": [
+        "pt-BR",
+        "en",
+        "multilingue"
+      ],
+      "vram_min_gb": 0,
+      "ram_min_gb": 4,
+      "espaco_gb": 1,
+      "compatibilidade": [
+        "Windows",
+        "Linux",
+        "macOS",
+        "CPU"
+      ],
+      "dependencias": [
+        "tesseract / pacote por idioma por.traineddata"
+      ],
+      "custos": "Gratuito localmente",
+      "privacidade": "100% local",
+      "limitacoes": "Fontes estilizadas de quadrinhos ou baixo contraste exigem pré-processamento e revisão humana.",
+      "alternativas": [
+        "EasyOCR",
+        "PaddleOCR"
+      ],
+      "comando_referencia": "tesseract imagem.png saida -l por",
+      "nivel_maturidade": 1,
+      "data_verificacao": "2026-12-07"
+    },
+    {
+      "id": "bge-m3-embeddings",
+      "nome": "BGE-M3 / Nomic-Embed-Text (via Ollama)",
+      "categoria": "embeddings",
+      "tipo_execucao": "local",
+      "fonte_oficial": "https://huggingface.co/BAAI/bge-m3",
+      "licenca_codigo": "MIT",
+      "licenca_pesos": "MIT",
+      "uso_comercial_resultados": "Permitido sob MIT",
+      "idiomas": [
+        "pt-BR",
+        "en",
+        "multilingue"
+      ],
+      "vram_min_gb": 2,
+      "ram_min_gb": 8,
+      "espaco_gb": 2,
+      "compatibilidade": [
+        "Windows",
+        "Linux",
+        "macOS",
+        "CPU"
+      ],
+      "dependencias": [
+        "Ollama ou sentence-transformers"
+      ],
+      "custos": "Gratuito localmente",
+      "privacidade": "100% local",
+      "limitacoes": "Usar apenas quando busca híbrida leve (palavras + sinônimos) não for suficiente.",
+      "alternativas": [
+        "Busca híbrida leve nativa em setup/biblioteca.py"
+      ],
+      "comando_referencia": "ollama pull bge-m3",
+      "nivel_maturidade": 1,
+      "data_verificacao": "2026-12-07"
+    },
+    {
+      "id": "blender-eevee-next",
+      "nome": "Blender (EEVEE Next + Cycles) — Animação e 3D",
+      "categoria": "animacao-3d",
+      "tipo_execucao": "local",
+      "fonte_oficial": "https://www.blender.org/",
+      "licenca_codigo": "GPL-3.0 (software); suas obras renderizadas pertencem a você",
+      "licenca_pesos": "Não aplicável (motor 3D determinístico)",
+      "uso_comercial_resultados": "Permitido sem royalties sobre renders, modelos e vídeos originais",
+      "idiomas": [
+        "pt-BR",
+        "en"
+      ],
+      "vram_min_gb": 4,
+      "ram_min_gb": 16,
+      "espaco_gb": 2,
+      "compatibilidade": [
+        "Windows",
+        "Linux",
+        "macOS"
+      ],
+      "dependencias": [
+        "Blender 4.2+ / 5.x"
+      ],
+      "custos": "100% gratuito",
+      "privacidade": "100% local",
+      "limitacoes": "Exige direção de arte, rigs limpos e iluminação consistente para evitar aspecto genérico.",
+      "alternativas": [
+        "Godot Engine (jogos/interativo)"
+      ],
+      "comando_referencia": "blender --background cena.blend --render-frame 1",
+      "nivel_maturidade": 3,
+      "data_verificacao": "2026-12-07"
+    },
+    {
+      "id": "triposr-3d",
+      "nome": "TripoSR / Meshy (Geração 3D assistida)",
+      "categoria": "geracao-3d",
+      "tipo_execucao": "local",
+      "fonte_oficial": "https://github.com/VAST-AI-Research/TripoSR",
+      "licenca_codigo": "MIT",
+      "licenca_pesos": "MIT (TripoSR); serviços web como Tripo3D/Meshy possuem termos próprios",
+      "uso_comercial_resultados": "Permitido sob MIT para TripoSR local; checar plano em serviços na nuvem",
+      "idiomas": [
+        "imagem-para-3d"
+      ],
+      "vram_min_gb": 6,
+      "ram_min_gb": 16,
+      "espaco_gb": 4,
+      "compatibilidade": [
+        "Windows",
+        "Linux"
+      ],
+      "dependencias": [
+        "Python",
+        "PyTorch",
+        "Blender para retopologia"
+      ],
+      "custos": "Gratuito localmente",
+      "privacidade": "100% local no TripoSR",
+      "limitacoes": "Malhas geradas quase sempre exigem retopologia, limpeza UV e rigging no Blender antes de entrar em jogo ou animação.",
+      "alternativas": [
+        "Modelagem procedural/manual no Blender"
+      ],
+      "comando_referencia": "Pipeline recomendado: conceito -> TripoSR -> retopologia no Blender",
+      "nivel_maturidade": 1,
+      "data_verificacao": "2026-12-07"
+    }
+  ]
+}

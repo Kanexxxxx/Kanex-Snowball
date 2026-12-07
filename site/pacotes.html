@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pacotes por Objetivo — Kanex Snowball</title>
+  <meta name="description" content="44 pacotes prontos do Kanex Snowball organizados por objetivo humano para montar a equipe certa em segundos.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
+  <div id="site-header"></div>
+
+  <main id="conteudo">
+    <section class="page-hero">
+      <div class="container">
+        <span class="badge badge-amber">Montagem Rápida · 44 Pacotes</span>
+        <h1>Pacotes por objetivo humano</h1>
+        <p class="lead">
+          Não sabe quais skills combinar? Escolha um pacote pelo resultado que você quer alcançar — de sites e automações
+          a vídeo faceless, dublagem, jogos, 3D no Blender ou QA completo.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="controls-bar">
+          <label class="sr-only" for="packs-search">Buscar pacote por objetivo</label>
+          <input id="packs-search" type="search" placeholder="Ex.: sites, 3d, audio, youtube, jogos, ia-local, qa, motion..." autocomplete="off">
+        </div>
+        <p id="packs-count" class="muted" aria-live="polite">Carregando pacotes...</p>
+        <div id="packs-grid" class="catalog-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

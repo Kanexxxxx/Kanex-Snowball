@@ -1,0 +1,419 @@
+{
+  "gerado_em": "2026-12-07T18:43:14.951023+00:00",
+  "revisao_git": "b4ea7b540a3864ca78cd60465a5e08fcc4bd0b2f",
+  "totais": {
+    "skills": 105,
+    "agentes": 40,
+    "modelos": 14,
+    "ferramentas": 45,
+    "conhecimentos": 7,
+    "pacotes": 44
+  },
+  "ferramentas": [
+    {
+      "nome": "Kokoro-82M",
+      "categoria": "modelo voz local",
+      "uso": "Narração leve. A rota Kokoro ONNX gerou WAV PT-BR de 3,477 s em CPU no Windows com a voz pf_dora. Ouça o próprio texto antes de escolher.",
+      "fonte": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "validacao": "Prova local de geração. Naturalidade e demais vozes sem revisão registrada.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"Kokoro-82M\""
+    },
+    {
+      "nome": "Qwen3-TTS",
+      "categoria": "modelo voz local",
+      "uso": "Compare idiomas disponíveis, variante e capacidade da GPU antes de instalar.",
+      "fonte": "https://github.com/QwenLM/Qwen3-TTS",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"Qwen3-TTS\""
+    },
+    {
+      "nome": "Chatterbox",
+      "categoria": "modelo voz local",
+      "uso": "Narração e clonagem autorizada. Confira checkpoints, língua e consentimento.",
+      "fonte": "https://github.com/resemble-ai/chatterbox",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"Chatterbox\""
+    },
+    {
+      "nome": "Whisper",
+      "categoria": "modelo transcrição local",
+      "uso": "Transcreva trechos e compare legenda com a fala aprovada. Escolha tamanho conforme RAM e GPU.",
+      "fonte": "https://github.com/openai/whisper",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"Whisper\""
+    },
+    {
+      "nome": "whisper.cpp",
+      "categoria": "programa transcrição local",
+      "uso": "Transcrição local com pesos compatíveis. Na prova via FFmpeg Whisper e ggml-small, a frase PT-BR produziu SRT e trocou uma palavra por outra.",
+      "fonte": "https://github.com/ggml-org/whisper.cpp",
+      "validacao": "Prova local via filtro Whisper do FFmpeg. O binário avulso não foi exercitado.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"whisper.cpp\""
+    },
+    {
+      "nome": "Ollama",
+      "categoria": "programa texto local",
+      "uso": "Execute modelos de texto etiquetados. Compare licença, tamanho e saída do modelo específico.",
+      "fonte": "https://ollama.com/library",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"Ollama\""
+    },
+    {
+      "nome": "ComfyUI",
+      "categoria": "programa imagem vídeo local",
+      "uso": "Pipeline visual por nós. Revise licença de cada checkpoint e código dos nós adicionais.",
+      "fonte": "https://github.com/Comfy-Org/ComfyUI",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"ComfyUI\""
+    },
+    {
+      "nome": "WanGP",
+      "categoria": "programa vídeo GPU",
+      "uso": "Gerenciador de modelos de vídeo. Compare VRAM, espaço e termos de Wan ou LTX conforme a variante.",
+      "fonte": "https://github.com/deepbeepmeep/WanGP",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"WanGP\""
+    },
+    {
+      "nome": "Wan 2.1",
+      "categoria": "modelo vídeo local",
+      "uso": "Geração de vídeo por variante. Comece com um teste curto e inspecione licença dos pesos.",
+      "fonte": "https://github.com/Wan-Video/Wan2.1",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"Wan 2.1\""
+    },
+    {
+      "nome": "LTX-Video",
+      "categoria": "modelo vídeo local",
+      "uso": "Geração de clipes por variante. Compare resolução, movimento e licença antes de produção.",
+      "fonte": "https://github.com/Lightricks/LTX-Video",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"LTX-Video\""
+    },
+    {
+      "nome": "ACE-Step",
+      "categoria": "modelo música local",
+      "uso": "Música a partir de instruções. Confirme variante, licença e uso dos resultados na rede.",
+      "fonte": "https://github.com/ACE-Music/ACE-Step",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"ACE-Step\""
+    },
+    {
+      "nome": "Demucs",
+      "categoria": "modelo áudio local",
+      "uso": "Separação de fontes. Trabalhe com áudio autorizado e compare ruído residual.",
+      "fonte": "https://github.com/facebookresearch/demucs",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"Demucs\""
+    },
+    {
+      "nome": "Rhubarb Lip Sync",
+      "categoria": "programa animação local",
+      "uso": "Gere marcas de boca para animação 2D. Compare consonantes e pausas no trecho de teste.",
+      "fonte": "https://github.com/DanielSWolf/rhubarb-lip-sync",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"Rhubarb Lip Sync\""
+    },
+    {
+      "nome": "ElevenLabs",
+      "categoria": "serviço voz transcrição áudio",
+      "uso": "API opcional. Confirme créditos, consentimento e direitos comerciais do plano.",
+      "fonte": "https://elevenlabs.io/pricing",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"ElevenLabs\""
+    },
+    {
+      "nome": "Midjourney",
+      "categoria": "serviço imagem",
+      "uso": "Direção visual e quadros de referência. Confira termos, privacidade e uso da saída.",
+      "fonte": "https://docs.midjourney.com/",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"Midjourney\""
+    },
+    {
+      "nome": "GitHub Codespaces",
+      "categoria": "ambiente remoto",
+      "uso": "Terminal para protótipos e scripts leves. Verifique limites e elegibilidade antes de criar ambiente.",
+      "fonte": "https://docs.github.com/en/codespaces",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"GitHub Codespaces\""
+    },
+    {
+      "nome": "RunPod",
+      "categoria": "ambiente remoto GPU",
+      "uso": "VM com GPU. Estime computação, armazenamento e cópia de resultados separadamente.",
+      "fonte": "https://docs.runpod.io/",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"RunPod\""
+    },
+    {
+      "nome": "Blender",
+      "categoria": "programa 3D local",
+      "uso": "Modele, anime e renderize. Meça custo por quadro primeiro.",
+      "fonte": "https://www.blender.org/",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"Blender\""
+    },
+    {
+      "nome": "Audacity",
+      "categoria": "programa edição áudio",
+      "uso": "Grave narração e inspecione ruído, pausas e volume.",
+      "fonte": "https://www.audacityteam.org/",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"Audacity\""
+    },
+    {
+      "nome": "FFmpeg",
+      "categoria": "programa edição vídeo",
+      "uso": "Renderize, transcodifique e faça QA local sem enviar o arquivo.",
+      "fonte": "https://ffmpeg.org/",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"FFmpeg\""
+    },
+    {
+      "nome": "OBS Studio",
+      "categoria": "programa captura",
+      "uso": "Grave demonstração e gameplay com resolução compatível com a máquina.",
+      "fonte": "https://obsproject.com/",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"OBS Studio\""
+    },
+    {
+      "nome": "CapCut",
+      "categoria": "programa edição manual",
+      "uso": "Monte pela lista de cortes. Valide disponibilidade dos recursos no aparelho e no plano.",
+      "fonte": "https://www.capcut.com/",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"CapCut\""
+    },
+    {
+      "nome": "Premiere",
+      "categoria": "programa edição manual",
+      "uso": "Importe áudio, mídia e SRT. Confirme licença e recursos no plano.",
+      "fonte": "https://www.adobe.com/products/premiere.html",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"Premiere\""
+    },
+    {
+      "nome": "DaVinci Resolve",
+      "categoria": "programa edição manual",
+      "uso": "Monte e confira exportação, áudio e cor. Compare recursos da versão escolhida.",
+      "fonte": "https://www.blackmagicdesign.com/products/davinciresolve",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"DaVinci Resolve\""
+    },
+    {
+      "nome": "Krita",
+      "categoria": "programa imagem",
+      "uso": "Faça storyboard, ilustração e retoque de material próprio.",
+      "fonte": "https://krita.org/",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"Krita\""
+    },
+    {
+      "nome": "HyperFrames",
+      "categoria": "programa motion",
+      "uso": "Renderize composições em HTML. Revise as dependências e os serviços opcionais.",
+      "fonte": "https://github.com/heygen-com/hyperframes",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"HyperFrames\""
+    },
+    {
+      "nome": "Obsidian",
+      "categoria": "programa documentação",
+      "uso": "Busque notas sem abrir o projeto inteiro. Sua CLI é opcional.",
+      "fonte": "https://obsidian.md/help/cli",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"Obsidian\""
+    },
+    {
+      "nome": "Drive API",
+      "categoria": "conector arquivos",
+      "uso": "Leia a pasta de insumos autorizada. Use somente o escopo necessário.",
+      "fonte": "https://developers.google.com/workspace/drive/api/guides/about-sdk",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"Drive API\""
+    },
+    {
+      "nome": "Blender MCP",
+      "categoria": "conector 3D",
+      "uso": "Explore operação de cenas pelo agente. Teste numa cena nova e confira a porta, os efeitos e a licença.",
+      "fonte": "https://github.com/ahujasid/blender-mcp",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"Blender MCP\""
+    },
+    {
+      "nome": "Roblox Studio",
+      "categoria": "programa jogos",
+      "uso": "Teste a mecânica em lugar privado com scripts próprios e modelo de objetivo.",
+      "fonte": "https://create.roblox.com/docs/studio",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"Roblox Studio\""
+    },
+    {
+      "nome": "Godot",
+      "categoria": "programa jogos",
+      "uso": "Prototipe objetivos, sinais e rotas num projeto local.",
+      "fonte": "https://godotengine.org/",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"Godot\""
+    },
+    {
+      "nome": "Stripe",
+      "categoria": "serviço gateway pagamento",
+      "uso": "Implemente e teste eventos de pagamento sem transação real.",
+      "fonte": "https://docs.stripe.com/webhooks",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"Stripe\""
+    },
+    {
+      "nome": "Mercado Pago",
+      "categoria": "serviço gateway pagamento",
+      "uso": "Compare Checkout Pro e integração própria. Use credenciais de teste isoladas.",
+      "fonte": "https://www.mercadopago.com.br/developers/pt",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"Mercado Pago\""
+    },
+    {
+      "nome": "OpenAPI",
+      "categoria": "especificação API",
+      "uso": "Documente recursos, entradas, respostas e erros por operação.",
+      "fonte": "https://spec.openapis.org/oas/latest.html",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"OpenAPI\""
+    },
+    {
+      "nome": "n8n",
+      "categoria": "programa automação",
+      "uso": "Simule lotes e roteamento de tarefas com dados fictícios. Verifique licença e termos de hospedagem.",
+      "fonte": "https://docs.n8n.io/",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"n8n\""
+    },
+    {
+      "nome": "Google AI Studio",
+      "categoria": "serviço IA multimodal",
+      "uso": "Compare modalidades suportadas no endpoint e no plano. Use amostras autorizadas.",
+      "fonte": "https://aistudio.google.com/docs",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"Google AI Studio\""
+    },
+    {
+      "nome": "OpenAI Platform",
+      "categoria": "serviço IA multimodal",
+      "uso": "Compare API de texto, voz, transcrição e imagem conforme o caso e o orçamento.",
+      "fonte": "https://platform.openai.com/docs/",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"OpenAI Platform\""
+    },
+    {
+      "nome": "Claude Code",
+      "categoria": "agente terminal",
+      "uso": "Carregue skills e agentes isolados por projeto. Confira assinatura ou API e permissões.",
+      "fonte": "https://code.claude.com/docs/en/quickstart",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"Claude Code\""
+    },
+    {
+      "nome": "Codex",
+      "categoria": "agente terminal",
+      "uso": "Use instruções AGENTS.md e consulte skills por tarefa. Confira ferramentas e escopo do projeto.",
+      "fonte": "https://developers.openai.com/codex",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"Codex\""
+    },
+    {
+      "nome": "Playwright",
+      "categoria": "programa revisão web",
+      "uso": "Teste tarefas reais num site seu com dados fictícios e tela estreita.",
+      "fonte": "https://playwright.dev/",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"Playwright\""
+    },
+    {
+      "nome": "GitHub Actions",
+      "categoria": "serviço validação",
+      "uso": "Rode verificações reproduzíveis no projeto. Confira consumo, permissões e arquivos do fluxo.",
+      "fonte": "https://docs.github.com/en/actions",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"GitHub Actions\""
+    },
+    {
+      "nome": "Defuddle",
+      "categoria": "programa pesquisa",
+      "uso": "Extraia texto de página autorizada para analisar trechos com menos contexto.",
+      "fonte": "https://github.com/obsidianmd/defuddle",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"Defuddle\""
+    },
+    {
+      "nome": "TokenTab",
+      "categoria": "referência medição",
+      "uso": "Meça uso reportado pelas ferramentas que você utiliza. Compare com dados do provedor.",
+      "fonte": "docs/21-contexto-e-rotina.md",
+      "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"TokenTab\""
+    },
+    {
+      "nome": "Voz Kokoro no Snowball",
+      "categoria": "script narração voz PT-BR local",
+      "uso": "Gera WAV com ambiente Kokoro ONNX já disponível e arquivos de modelo e voz fornecidos pela pessoa.",
+      "fonte": "ferramentas/voz_kokoro.py",
+      "validacao": "Executado em CPU no Windows com uma frase sintética.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"Voz Kokoro no Snowball\""
+    },
+    {
+      "nome": "Transcrição FFmpeg Whisper no Snowball",
+      "categoria": "script legendas transcrição local",
+      "uso": "Transcreve um WAV para SRT com filtro Whisper do FFmpeg e peso local. Depois compare falas esperadas e revisão humana.",
+      "fonte": "ferramentas/transcricao_local.py",
+      "validacao": "Executado em CPU no Windows. O QA detectou diferença entre a fala esperada e a transcrição.",
+      "maturidade": 1,
+      "comando_cli": "snowball search \"Transcrição FFmpeg Whisper no Snowball\""
+    }
+  ]
+}

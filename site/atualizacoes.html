@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atualizações, Métricas Reais &amp; Status — Kanex Snowball</title>
+  <meta name="description" content="Métricas públicas obtidas diretamente da API do GitHub, estado honesto do projeto, changelog e próximos passos.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
+  <div id="site-header"></div>
+
+  <main id="conteudo">
+    <section class="page-hero">
+      <div class="container">
+        <span class="badge">Transparência Operacional</span>
+        <h1>Status, Métricas Reais e Evolução</h1>
+        <p class="lead">
+          Números obtidos diretamente da API pública do GitHub e do catálogo real do repositório.
+          O que não temos telemetria para medir (como número total de usuários privados) é marcado honestamente como <strong>“Não medido”</strong>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="metrics-grid">
+          <div class="glass-card">
+            <span class="badge">GitHub Stars</span>
+            <div class="metric-val" id="m-stars">—</div>
+            <p class="muted">Valor ao vivo via API pública do GitHub.</p>
+          </div>
+          <div class="glass-card">
+            <span class="badge">Forks</span>
+            <div class="metric-val" id="m-forks">—</div>
+            <p class="muted">Cópias públicas do repositório.</p>
+          </div>
+          <div class="glass-card">
+            <span class="badge">Issues Abertas</span>
+            <div class="metric-val" id="m-issues">—</div>
+            <p class="muted">Itens públicos em acompanhamento.</p>
+          </div>
+          <div class="glass-card">
+            <span class="badge badge-amber">Usuários Privados</span>
+            <div class="metric-val">Não medido</div>
+            <p class="muted">Não coletamos telemetria invasiva de uso.</p>
+          </div>
+        </div>
+        <p id="m-updated" class="muted" style="margin-top:0.9rem;">Consultando API pública do GitHub...</p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <h2>Marcos recentes da reconstrução</h2>
+        <div class="card-grid-2" style="margin-top:1rem;">
+          <article class="glass-card">
+            <span class="badge badge-emerald">Entregue</span>
+            <h3>CLI Universal + Instaladores Limpos</h3>
+            <p class="muted">
+              Substituição do comando inline em Python por CLI universal em Node.js 18+ (zero dependências),
+              pacote Python/uvx, código-fonte Go com workflow de release multiplataforma e modo Chat/Celular sem pasta.
+            </p>
+          </article>
+          <article class="glass-card">
+            <span class="badge badge-emerald">Entregue</span>
+            <h3>Portal Multi-Página + Eficiência de Contexto</h3>
+            <p class="muted">
+              Reconstrução completa em 15 páginas dedicadas usando as próprias skills do Snowball
+              (<code>frontend-design</code>, <code>rossark-motion-skill</code>, <code>webapp-testing</code>) e medição real de 81,41% menos contexto bruto.
+            </p>
+          </article>
+          <article class="glass-card">
+            <span class="badge badge-emerald">Entregue</span>
+            <h3>Fim da Autoaprovação &amp; Avaliador 8D</h3>
+            <p class="muted">
+              <code>core/diretor.py</code> agora exige comprovante humano com hash SHA-256 e bloqueia bots;
+              <code>core/avaliacao.py</code> avalia 8 dimensões com bloqueadores obrigatórios.
+            </p>
+          </article>
+          <article class="glass-card">
+            <span class="badge badge-amber">Limitações Honestas</span>
+            <h3>O que ainda depende de ação externa</h3>
+            <p class="muted">
+              1) Binários pré-compilados Go serão publicados na primeira Release oficial do fundador.<br>
+              2) O servidor externo <code>blender-mcp</code> permanece incompatível com Blender 5.2; provas 3D rodam via Blender CLI headless real.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

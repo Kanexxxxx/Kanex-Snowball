@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Segurança, Quarentena e Governança — Kanex Snowball</title>
+  <meta name="description" content="Como o Kanex Snowball protege usuários contra comandos perigosos, vazamento de dados, prompt injection e aprovações simuladas.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
+  <div id="site-header"></div>
+
+  <main id="conteudo">
+    <section class="page-hero">
+      <div class="container">
+        <span class="badge badge-amber">Defesa em Camadas · Sem Teatro</span>
+        <h1>Segurança e Governança Real</h1>
+        <p class="lead">
+          Uma biblioteca aberta de skills e scripts precisa ser auditável. O Kanex Snowball combina proteções no GitHub,
+          scanner automatizado, quarentena de contribuições e bloqueio técnico contra aprovações humanas falsas.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="card-grid-2">
+          <article class="glass-card">
+            <span class="badge badge-emerald">Proteção de Branch</span>
+            <h3>Regras ativas no GitHub</h3>
+            <p class="muted">
+              A branch <code>main</code> é protegida por rulesets oficiais (<code>protecao-fluxo-pr</code>, <code>protecao-integridade-branch</code> e <code>protecao-tags-oficiais</code>),
+              com <strong>Secret Scanning</strong>, <strong>Push Protection</strong>, <strong>CodeQL</strong> e <strong>Private Vulnerability Reporting</strong> ativados.
+            </p>
+          </article>
+
+          <article class="glass-card">
+            <span class="badge">Scanner + Quarentena</span>
+            <h3>Verificação antes de entrar no catálogo</h3>
+            <p class="muted">
+              O scanner em <code>security/scanner.py</code> inspeciona scripts, conhecimento, modelos e portal em busca de caminhos pessoais vazados,
+              padrões de <em>prompt injection</em>, segredos acidentais e execução insegura. Contribuições novas passam por quarentena antes da promoção.
+            </p>
+          </article>
+
+          <article class="glass-card">
+            <span class="badge badge-indigo">Sem autoaprovação</span>
+            <h3>Comprovante humano obrigatório</h3>
+            <p class="muted">
+              No núcleo <code>core/diretor.py</code>, nenhum agente pode carimbar uma etapa como aprovação humana apenas passando um texto genérico.
+              É exigido arquivo de comprovante com nome real, origem da interação e hash <code>SHA-256</code> exato do artefato avaliado.
+            </p>
+          </article>
+
+          <article class="glass-card panel-warn">
+            <span class="badge badge-amber">Reportar vulnerabilidade</span>
+            <h3>Divulgação privada responsável</h3>
+            <p class="muted">
+              Encontrou uma falha de segurança, credencial exposta ou risco em uma skill? Não abra issue pública com o exploit.
+              Use o canal oficial de <strong>Private Vulnerability Reporting</strong> no GitHub ou leia nossa política completa em <code>SECURITY.md</code>.
+            </p>
+            <div class="badge-row" style="margin-top:0.5rem;">
+              <a class="btn btn-sm btn-primary" href="https://github.com/Kanexxxxx/Kanex-Snowball/security/advisories/new" target="_blank" rel="noopener noreferrer">Reportar privadamente</a>
+              <a class="btn btn-sm" href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Ler SECURITY.md</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

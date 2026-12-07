@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arquitetura de Conhecimento (Camadas A–E) — Kanex Snowball</title>
+  <meta name="description" content="Entenda como o Kanex Snowball organiza conhecimento em 5 camadas estruturadas e reduz em 81,4% o consumo bruto de contexto.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
+  <div id="site-header"></div>
+
+  <main id="conteudo">
+    <section class="page-hero">
+      <div class="container">
+        <span class="badge badge-emerald">Conhecimento Estruturado · Camadas A–E</span>
+        <h1>Por que o Snowball não vira uma pilha caótica de prompts</h1>
+        <p class="lead">
+          Em vez de carregar 195 arquivos de uma vez (639 KB / ~160 mil tokens estimados), o Snowball divide
+          o conhecimento em 5 camadas e lê somente o que o domínio atual exige — alcançando <strong>81,41% menos contexto bruto</strong>
+          medido por <code>ferramentas/medir_contexto.py</code>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <h2>As 5 camadas da base de conhecimento</h2>
+        <div class="card-grid-3" style="margin-top:1rem;">
+          <article class="glass-card">
+            <span class="badge">Camada A</span>
+            <h3>Fundamentos e Princípios</h3>
+            <p class="muted">Regras universais de qualidade, honestidade técnica, acessibilidade e segurança que nunca mudam de moda.</p>
+          </article>
+          <article class="glass-card">
+            <span class="badge badge-indigo">Camada B</span>
+            <h3>Domínios e Playbooks</h3>
+            <p class="muted">Skills especializadas por área (Web, Motion, 3D, Áudio, Jogos, Dados) carregadas sob demanda.</p>
+          </article>
+          <article class="glass-card">
+            <span class="badge badge-emerald">Camada C</span>
+            <h3>Modelos e Compatibilidade</h3>
+            <p class="muted">Fichas técnicas versionadas com requisitos reais de VRAM, RAM, licença de pesos e limites comerciais.</p>
+          </article>
+          <article class="glass-card">
+            <span class="badge badge-amber">Camada D</span>
+            <h3>Memória do Projeto</h3>
+            <p class="muted">Decisões, checkpoints, artefatos verificados e estado do projeto atual — isolados do catálogo global.</p>
+          </article>
+          <article class="glass-card">
+            <span class="badge">Camada E</span>
+            <h3>Lições e Auditorias</h3>
+            <p class="muted">Falhas reais encontradas em produção (como incompatibilidades de MCP ou erros de validação) viram prevenção permanente.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Registros ativos na base <code>knowledge/</code></h2>
+            <p class="muted">Cada item passa por validação automática contra o schema JSON oficial.</p>
+          </div>
+        </div>
+        <div id="knowledge-grid" class="catalog-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

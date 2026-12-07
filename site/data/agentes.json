@@ -1,0 +1,964 @@
+{
+  "gerado_em": "2026-12-07T18:43:14.951023+00:00",
+  "revisao_git": "b4ea7b540a3864ca78cd60465a5e08fcc4bd0b2f",
+  "totais": {
+    "skills": 105,
+    "agentes": 40,
+    "modelos": 14,
+    "ferramentas": 45,
+    "conhecimentos": 7,
+    "pacotes": 44
+  },
+  "agentes": [
+    {
+      "nome": "analista-de-canal",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Decompor a referência por tempo e evidência.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write",
+        "WebFetch"
+      ],
+      "pacotes": [
+        "canal-dark"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/analista-de-canal.md",
+      "comando_cli": "snowball install agent analista-de-canal"
+    },
+    {
+      "nome": "analista-de-comentarios",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Extrair pedidos e críticas de comentários.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write"
+      ],
+      "pacotes": [
+        "pesquisa-metricas"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/analista-de-comentarios.md",
+      "comando_cli": "snowball install agent analista-de-comentarios"
+    },
+    {
+      "nome": "analista-de-metricas",
+      "arquetipo": "Estratégia & Público",
+      "cor": "emerald",
+      "icone": "compass",
+      "uso": "Comparar exportações do Studio.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write"
+      ],
+      "pacotes": [
+        "pesquisa-metricas"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/analista-de-metricas.md",
+      "comando_cli": "snowball install agent analista-de-metricas"
+    },
+    {
+      "nome": "analista-de-plataformas",
+      "arquetipo": "Engenharia & Sistemas",
+      "cor": "indigo",
+      "icone": "cpu",
+      "uso": "Verificar origem, contexto e risco de publicação.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write",
+        "WebSearch",
+        "WebFetch"
+      ],
+      "pacotes": [
+        "canal-dark",
+        "tiktok-reels",
+        "youtube"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/analista-de-plataformas.md",
+      "comando_cli": "snowball install agent analista-de-plataformas"
+    },
+    {
+      "nome": "analista-de-publico",
+      "arquetipo": "Estratégia & Público",
+      "cor": "emerald",
+      "icone": "compass",
+      "uso": "Encontrar uma brecha de conteúdo com pesquisa pequena.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write",
+        "WebSearch",
+        "WebFetch"
+      ],
+      "pacotes": [
+        "canal-dark",
+        "marketing",
+        "pesquisa-editorial"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/analista-de-publico.md",
+      "comando_cli": "snowball install agent analista-de-publico"
+    },
+    {
+      "nome": "arquiteto-de-api",
+      "arquetipo": "Engenharia & Sistemas",
+      "cor": "indigo",
+      "icone": "cpu",
+      "uso": "Especificar API com exemplos e estados de erro.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write"
+      ],
+      "pacotes": [
+        "apis"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/arquiteto-de-api.md",
+      "comando_cli": "snowball install agent arquiteto-de-api"
+    },
+    {
+      "nome": "arquiteto-de-site",
+      "arquetipo": "Engenharia & Sistemas",
+      "cor": "indigo",
+      "icone": "cpu",
+      "uso": "Definir a tarefa principal de um site.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write"
+      ],
+      "pacotes": [
+        "design-e-interface",
+        "sites",
+        "vue-e-frontend"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/arquiteto-de-site.md",
+      "comando_cli": "snowball install agent arquiteto-de-site"
+    },
+    {
+      "nome": "curador-de-modelos",
+      "arquetipo": "Engenharia & Sistemas",
+      "cor": "indigo",
+      "icone": "cpu",
+      "uso": "Testar um modelo de IA antes de baixar vários.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write",
+        "WebSearch",
+        "WebFetch"
+      ],
+      "pacotes": [
+        "ia-local",
+        "ia-na-nuvem",
+        "modelos-e-plugins",
+        "video-ia-gerado"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/curador-de-modelos.md",
+      "comando_cli": "snowball install agent curador-de-modelos"
+    },
+    {
+      "nome": "curador-visual",
+      "arquetipo": "Produção & Direção Criativa",
+      "cor": "cyan",
+      "icone": "film",
+      "uso": "Escolher imagens legíveis com origem rastreável.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write"
+      ],
+      "pacotes": [
+        "3d-blender",
+        "blender-modelagem",
+        "quadrinhos-dublados"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/curador-visual.md",
+      "comando_cli": "snowball install agent curador-visual"
+    },
+    {
+      "nome": "designer-de-automacao",
+      "arquetipo": "Engenharia & Sistemas",
+      "cor": "indigo",
+      "icone": "cpu",
+      "uso": "Montar bot com base e encaminhamento humano.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write"
+      ],
+      "pacotes": [
+        "automacoes"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/designer-de-automacao.md",
+      "comando_cli": "snowball install agent designer-de-automacao"
+    },
+    {
+      "nome": "designer-de-jogos",
+      "arquetipo": "Engenharia & Sistemas",
+      "cor": "indigo",
+      "icone": "cpu",
+      "uso": "Avaliar uma mecânica com partida curta.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write"
+      ],
+      "pacotes": [
+        "design-jogavel",
+        "jogos-producao",
+        "jogos"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/designer-de-jogos.md",
+      "comando_cli": "snowball install agent designer-de-jogos"
+    },
+    {
+      "nome": "diretor-de-humor",
+      "arquetipo": "Produção & Direção Criativa",
+      "cor": "cyan",
+      "icone": "film",
+      "uso": "Revisar a piada conforme o perfil do canal.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write"
+      ],
+      "pacotes": [
+        "quadrinhos-dublados"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/diretor-de-humor.md",
+      "comando_cli": "snowball install agent diretor-de-humor"
+    },
+    {
+      "nome": "documentador-de-processos",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Transformar correção em regra reutilizável.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write"
+      ],
+      "pacotes": [
+        "descoberta",
+        "documentos-para-entrega",
+        "lotes-e-contexto",
+        "notas-e-planejamento",
+        "originalidade",
+        "testes-e-documentacao-web"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/documentador-de-processos.md",
+      "comando_cli": "snowball install agent documentador-de-processos"
+    },
+    {
+      "nome": "editor-de-originalidade",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Substituir enfeites por escolhas de direção.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write"
+      ],
+      "pacotes": [
+        "canal-dark",
+        "design-e-interface",
+        "direcao-criativa",
+        "infantil-gratis",
+        "originalidade",
+        "pesquisa-infantil"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/editor-de-originalidade.md",
+      "comando_cli": "snowball install agent editor-de-originalidade"
+    },
+    {
+      "nome": "entrevistador-de-gosto",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Descobrir preferências por exemplos e feedback.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write"
+      ],
+      "pacotes": [
+        "canal-dark",
+        "descoberta",
+        "direcao-criativa",
+        "originalidade",
+        "projeto-geral"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/entrevistador-de-gosto.md",
+      "comando_cli": "snowball install agent entrevistador-de-gosto"
+    },
+    {
+      "nome": "especialista-de-checkout",
+      "arquetipo": "Engenharia & Sistemas",
+      "cor": "indigo",
+      "icone": "cpu",
+      "uso": "Desenhar checkout com conciliação e idempotência.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write"
+      ],
+      "pacotes": [
+        "apis",
+        "vendas-e-planilhas"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/especialista-de-checkout.md",
+      "comando_cli": "snowball install agent especialista-de-checkout"
+    },
+    {
+      "nome": "especialista-de-posts",
+      "arquetipo": "Estratégia & Público",
+      "cor": "emerald",
+      "icone": "compass",
+      "uso": "Adaptar uma peça para posts e vídeos curtos.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write"
+      ],
+      "pacotes": [
+        "marketing",
+        "social-carrossel",
+        "tiktok-reels"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/especialista-de-posts.md",
+      "comando_cli": "snowball install agent especialista-de-posts"
+    },
+    {
+      "nome": "especialista-em-edicao",
+      "arquetipo": "Produção & Direção Criativa",
+      "cor": "cyan",
+      "icone": "film",
+      "uso": "Entregar materiais para edição manual.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write"
+      ],
+      "pacotes": [
+        "audio",
+        "edicao-hibrida",
+        "motion",
+        "pos-producao"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/especialista-em-edicao.md",
+      "comando_cli": "snowball install agent especialista-em-edicao"
+    },
+    {
+      "nome": "estrategista-de-marketing",
+      "arquetipo": "Estratégia & Público",
+      "cor": "emerald",
+      "icone": "compass",
+      "uso": "Testar mensagem e oferta com orçamento explícito.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write"
+      ],
+      "pacotes": [
+        "marketing",
+        "negocio-crm",
+        "vendas-e-planilhas"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/estrategista-de-marketing.md",
+      "comando_cli": "snowball install agent estrategista-de-marketing"
+    },
+    {
+      "nome": "estrategista-faceless",
+      "arquetipo": "Produção & Direção Criativa",
+      "cor": "cyan",
+      "icone": "film",
+      "uso": "Escolher um formato sem mostrar o rosto.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write"
+      ],
+      "pacotes": [
+        "canal-dark",
+        "shorts-faceless",
+        "youtube"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/estrategista-faceless.md",
+      "comando_cli": "snowball install agent estrategista-faceless"
+    },
+    {
+      "nome": "orientador-de-ideias",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Transformar uma ideia vaga em um primeiro teste.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write"
+      ],
+      "pacotes": [
+        "descoberta",
+        "negocio-crm",
+        "projeto-geral",
+        "sites"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/orientador-de-ideias.md",
+      "comando_cli": "snowball install agent orientador-de-ideias"
+    },
+    {
+      "nome": "otimizador-de-contexto",
+      "arquetipo": "Engenharia & Sistemas",
+      "cor": "indigo",
+      "icone": "cpu",
+      "uso": "Reduzir contexto mantendo critérios de qualidade.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write"
+      ],
+      "pacotes": [
+        "lotes-e-contexto",
+        "notas-e-planejamento"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/otimizador-de-contexto.md",
+      "comando_cli": "snowball install agent otimizador-de-contexto"
+    },
+    {
+      "nome": "pesquisador-de-ferramentas",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Avaliar ferramentas para uma etapa específica.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write",
+        "WebSearch",
+        "WebFetch"
+      ],
+      "pacotes": [
+        "descoberta",
+        "ia-local",
+        "ia-na-nuvem",
+        "modelos-e-plugins",
+        "projeto-geral"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/pesquisador-de-ferramentas.md",
+      "comando_cli": "snowball install agent pesquisador-de-ferramentas"
+    },
+    {
+      "nome": "pesquisador-de-nicho",
+      "arquetipo": "Estratégia & Público",
+      "cor": "emerald",
+      "icone": "compass",
+      "uso": "Pesquisar audiência, referências e direitos.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write",
+        "WebSearch",
+        "WebFetch"
+      ],
+      "pacotes": [
+        "canal-dark",
+        "pesquisa-infantil"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/pesquisador-de-nicho.md",
+      "comando_cli": "snowball install agent pesquisador-de-nicho"
+    },
+    {
+      "nome": "planejador-de-recursos",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Planejar execução local sem bloquear o computador.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write"
+      ],
+      "pacotes": [
+        "3d-blender",
+        "blender-modelagem",
+        "dados-simulacao",
+        "ia-local"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/planejador-de-recursos.md",
+      "comando_cli": "snowball install agent planejador-de-recursos"
+    },
+    {
+      "nome": "produtor",
+      "arquetipo": "Produção & Direção Criativa",
+      "cor": "cyan",
+      "icone": "film",
+      "uso": "Montar o piloto aprovado e gerar prévia.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write",
+        "Bash"
+      ],
+      "pacotes": [
+        "canal-dark",
+        "essencial",
+        "quadrinhos-dublados"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/produtor.md",
+      "comando_cli": "snowball install agent produtor"
+    },
+    {
+      "nome": "revisor-de-continuidade",
+      "arquetipo": "Produção & Direção Criativa",
+      "cor": "cyan",
+      "icone": "film",
+      "uso": "Inspecionar identidade, composição e continuidade.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write"
+      ],
+      "pacotes": [
+        "motion",
+        "pos-producao",
+        "qa-completo",
+        "tiktok-reels",
+        "video-ia-gerado"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/revisor-de-continuidade.md",
+      "comando_cli": "snowball install agent revisor-de-continuidade"
+    },
+    {
+      "nome": "revisor-de-documentos",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Revisar documento, alinhamento e linguística.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write"
+      ],
+      "pacotes": [
+        "apis",
+        "dados-simulacao",
+        "documentos-para-entrega",
+        "qa-completo",
+        "testes-e-documentacao-web"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/revisor-de-documentos.md",
+      "comando_cli": "snowball install agent revisor-de-documentos"
+    },
+    {
+      "nome": "revisor-de-linguagem",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Revisar falas para o dialeto e público.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write"
+      ],
+      "pacotes": [
+        "canal-dark",
+        "originalidade"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/revisor-de-linguagem.md",
+      "comando_cli": "snowball install agent revisor-de-linguagem"
+    },
+    {
+      "nome": "revisor-de-sincronia",
+      "arquetipo": "Produção & Direção Criativa",
+      "cor": "cyan",
+      "icone": "film",
+      "uso": "Conferir frase, legenda e durações de narração.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write"
+      ],
+      "pacotes": [
+        "audio",
+        "canal-dark",
+        "edicao-hibrida",
+        "pos-producao",
+        "qa-completo"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/revisor-de-sincronia.md",
+      "comando_cli": "snowball install agent revisor-de-sincronia"
+    },
+    {
+      "nome": "revisor-de-video",
+      "arquetipo": "Produção & Direção Criativa",
+      "cor": "cyan",
+      "icone": "film",
+      "uso": "Executar QA independente do master.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write",
+        "Bash"
+      ],
+      "pacotes": [
+        "canal-dark",
+        "essencial",
+        "infantil-gratis",
+        "quadrinhos-dublados",
+        "shorts-faceless"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/revisor-de-video.md",
+      "comando_cli": "snowball install agent revisor-de-video"
+    },
+    {
+      "nome": "roteirista",
+      "arquetipo": "Produção & Direção Criativa",
+      "cor": "cyan",
+      "icone": "film",
+      "uso": "Escrever falas e ações por cena.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write"
+      ],
+      "pacotes": [
+        "canal-dark",
+        "essencial",
+        "quadrinhos-dublados"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/roteirista.md",
+      "comando_cli": "snowball install agent roteirista"
+    },
+    {
+      "nome": "seo-titulos",
+      "arquetipo": "Estratégia & Público",
+      "cor": "emerald",
+      "icone": "compass",
+      "uso": "Preparar título, descrição, créditos e hashtags.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write"
+      ],
+      "pacotes": [
+        "canal-dark",
+        "pesquisa-metricas"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/seo-titulos.md",
+      "comando_cli": "snowball install agent seo-titulos"
+    },
+    {
+      "nome": "avaliador-de-contribuicoes",
+      "arquetipo": "Segurança & Auditoria",
+      "cor": "amber",
+      "icone": "shield",
+      "uso": "Verificar escopo, consentimento e evidência de uma contribuição comunitária.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep"
+      ],
+      "pacotes": [
+        "curadoria-comunitaria",
+        "governanca-snowball"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/avaliador-de-contribuicoes.md",
+      "comando_cli": "snowball install agent avaliador-de-contribuicoes"
+    },
+    {
+      "nome": "auditor-de-seguranca-comunitaria",
+      "arquetipo": "Segurança & Auditoria",
+      "cor": "amber",
+      "icone": "shield",
+      "uso": "Inspecionar propostas em quarentena para detectar exposição de dados, problemas de direitos e execução imprevista.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep"
+      ],
+      "pacotes": [
+        "curadoria-comunitaria",
+        "governanca-snowball"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/auditor-de-seguranca-comunitaria.md",
+      "comando_cli": "snowball install agent auditor-de-seguranca-comunitaria"
+    },
+    {
+      "nome": "curador-de-conhecimento-coletivo",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Consolidar um aprendizado reproduzível e encaminhar os pareceres ao fundador.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep"
+      ],
+      "pacotes": [
+        "curadoria-comunitaria",
+        "governanca-snowball"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/curador-de-conhecimento-coletivo.md",
+      "comando_cli": "snowball install agent curador-de-conhecimento-coletivo"
+    },
+    {
+      "nome": "auditor-de-dependencias",
+      "arquetipo": "Segurança & Auditoria",
+      "cor": "amber",
+      "icone": "shield",
+      "uso": "Inspecionar procedência, licença, manutenção, segurança e custo de ferramentas, pacotes, plugins e modelos externos antes de recomendar instalação.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash"
+      ],
+      "pacotes": [
+        "apis",
+        "automacoes",
+        "governanca-snowball",
+        "ia-local",
+        "ia-na-nuvem",
+        "modelos-e-plugins",
+        "sites"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/auditor-de-dependencias.md",
+      "comando_cli": "snowball install agent auditor-de-dependencias"
+    },
+    {
+      "nome": "gestor-de-orcamento",
+      "arquetipo": "Estratégia & Público",
+      "cor": "emerald",
+      "icone": "compass",
+      "uso": "Estimar custos iniciais e recorrentes, proteger teto financeiro e propor alternativas acessíveis ou gratuitas com transparência de limitações.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash"
+      ],
+      "pacotes": [
+        "canal-dark",
+        "descoberta",
+        "ia-local",
+        "ia-na-nuvem",
+        "infantil-gratis",
+        "jogos",
+        "negocio-crm",
+        "pesquisa-infantil",
+        "projeto-geral",
+        "vendas-e-planilhas",
+        "video-ia-gerado"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/gestor-de-orcamento.md",
+      "comando_cli": "snowball install agent gestor-de-orcamento"
+    },
+    {
+      "nome": "psicologia-do-publico",
+      "arquetipo": "Estratégia & Público",
+      "cor": "emerald",
+      "icone": "compass",
+      "uso": "Analisar motivações, percepção, clareza de comunicação e expectativas do público de forma ética e fundamentada, sem manipulação nem diagnósticos clínicos.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep"
+      ],
+      "pacotes": [
+        "canal-dark",
+        "descoberta",
+        "design-e-interface",
+        "direcao-criativa",
+        "marketing",
+        "pesquisa-editorial",
+        "sites",
+        "social-carrossel",
+        "youtube"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/psicologia-do-publico.md",
+      "comando_cli": "snowball install agent psicologia-do-publico"
+    },
+    {
+      "nome": "recuperador-de-projetos",
+      "arquetipo": "Engenharia & Sistemas",
+      "cor": "indigo",
+      "icone": "cpu",
+      "uso": "Diagnosticar projetos interrompidos, falhas de execução ou perda de contexto e montar um plano seguro de retomada sem reiniciar do zero.",
+      "ferramentas": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash"
+      ],
+      "pacotes": [
+        "descoberta",
+        "jogos-producao",
+        "lotes-e-contexto",
+        "projeto-geral"
+      ],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/recuperador-de-projetos.md",
+      "comando_cli": "snowball install agent recuperador-de-projetos"
+    }
+  ]
+}

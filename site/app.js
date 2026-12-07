@@ -3,241 +3,818 @@
 
   const REPO_API = "https://api.github.com/repos/Kanexxxxx/Kanex-Snowball";
   const REPO_WEB = "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/";
+
+  const NAV_ITEMS = [
+    ["index.html", "Início"],
+    ["instalar.html", "Instalar"],
+    ["skills.html", "Skills"],
+    ["agentes.html", "Especialistas"],
+    ["modelos.html", "Modelos IA"],
+    ["pacotes.html", "Pacotes"],
+    ["conhecimento.html", "Conhecimento"],
+    ["documentacao.html", "Docs"],
+    ["seguranca.html", "Segurança"],
+    ["atualizacoes.html", "Status"],
+    ["apoie.html", "Apoie"],
+  ];
+
+  const STOPWORDS = new Set(["de", "da", "do", "em", "no", "na", "um", "uma", "com", "para", "por", "que", "como", "quero", "meu", "minha", "seu", "sua"]);
   const SINONIMOS = {
-    voz: ["narracao", "tts", "audio", "kokoro", "elevenlabs", "qwen3"],
+    voz: ["narracao", "tts", "audio", "fala", "locucao", "kokoro", "elevenlabs", "qwen3"],
     legenda: ["legendas", "srt", "transcricao", "whisper", "sincronia"],
-    video: ["clipe", "montagem", "edicao", "ffmpeg", "shorts", "piloto"],
-    site: ["web", "frontend", "landing", "html", "vue", "interface", "ui"],
+    video: ["clipe", "montagem", "edicao", "ffmpeg", "shorts", "piloto", "cinema", "cinematografico"],
+    animacao: ["animar", "motion", "personagem", "3d", "blender", "rossark", "hyperframes"],
+    site: ["web", "frontend", "landing", "pagina", "html", "vue", "react", "interface", "ui", "ux", "design"],
+    jogo: ["jogos", "game", "godot", "roblox", "mecanica", "prototipo", "3d"],
     pagamento: ["checkout", "pix", "stripe", "asaas", "sandbox", "loja"],
-    jogo: ["jogos", "godot", "roblox", "mecanica", "blender", "3d"],
+    automacao: ["automatizar", "bot", "workflow", "webhook", "api", "script"],
+    orcamento: ["gratis", "gratuito", "zero", "custo", "hardware", "gpu", "vram", "local", "nuvem"],
     seguranca: ["licenca", "privacidade", "auditoria", "quarentena", "governanca"],
-    hardware: ["gpu", "vram", "ram", "local", "nuvem", "orcamento", "gratis"],
   };
 
-  let catalogo = [];
-  let filtroTipo = "todos";
-  let filtroMaturidade = "all";
-  let termoBusca = "";
+  function norm(s) {
+    return String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  }
 
-  function normalizar(str) {
-    return String(str || "")
-      .normalize("NFKD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase();
+  function tokenize(s) {
+    return [...new Set(norm(s).split(/[^a-z0-9]+/).filter((w) => w.length >= 2 && !STOPWORDS.has(w)))];
+  }
+
+  function expandWords(words) {
+    const out = new Set();
+    words.forEach((w) => {
+      if (SINONIMOS[w]) SINONIMOS[w].forEach((x) => out.add(x));
+      Object.entries(SINONIMOS).forEach(([k, arr]) => { if (arr.includes(w)) out.add(k); });
+    });
+    words.forEach((w) => out.delete(w));
+    return [...out];
   }
 
   function showToast(msg) {
-    const el = document.getElementById("toast");
-    if (!el) return;
+    let el = document.getElementById("toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "toast";
+      el.className = "toast";
+      el.setAttribute("role", "status");
+      el.setAttribute("aria-live", "polite");
+      document.body.appendChild(el);
+    }
     el.textContent = msg;
     el.classList.add("show");
     clearTimeout(showToast._t);
     showToast._t = setTimeout(() => el.classList.remove("show"), 2000);
   }
 
-  async function copyText(code) {
-    try {
-      await navigator.clipboard.writeText(code.textContent.trim());
-      showToast("Comando copiado!");
-    } catch {
-      const range = document.createRange();
-      range.selectNodeContents(code);
-      const selection = window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-      showToast("Texto selecionado. Use o atalho de copiar.");
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast("Copiado!")).catch(() => showToast("Selecione e copie manualmente."));
+    } else {
+      showToast("Selecione e copie manualmente.");
     }
   }
 
-  // Tema claro/escuro
-  const root = document.documentElement;
-  const themeBtn = document.getElementById("theme-toggle");
-  let savedTheme;
-  try { savedTheme = localStorage.getItem("snowball-theme"); } catch { /* Tema só na sessão. */ }
-  const preferredTheme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-  root.dataset.theme = ["light", "dark"].includes(savedTheme) ? savedTheme : preferredTheme;
-  function syncThemeLabel() {
-    if (!themeBtn) return;
-    themeBtn.textContent = root.getAttribute("data-theme") === "dark" ? "Tema claro" : "Tema escuro";
-    themeBtn.setAttribute("aria-label", "Ativar " + themeBtn.textContent.toLowerCase());
-  }
-  syncThemeLabel();
-  if (themeBtn) {
-    themeBtn.addEventListener("click", () => {
-      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      try { localStorage.setItem("snowball-theme", next); } catch { /* Tema só na sessão. */ }
-      syncThemeLabel();
-    });
+  function resolveSourceUrl(src) {
+    const s = String(src || "");
+    if (/^https?:\/\//i.test(s)) return s;
+    return REPO_WEB + s.replace(/^\/+/, "");
   }
 
-  // Botões de cópia estáticos
-  document.querySelectorAll("[data-copy]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const el = document.getElementById(btn.dataset.copy);
-      if (el) copyText(el);
-    });
-  });
+  /* 1. Shell compartilhado (Header + Footer + Tema + Menu Mobile) */
+  function mountShell() {
+    const page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+    const headerSlot = document.getElementById("site-header");
+    if (headerSlot) {
+      const header = document.createElement("header");
+      header.className = "topbar";
+      const wrap = document.createElement("div");
+      wrap.className = "container topbar-inner";
 
-  // Render seguro via DOM (sem innerHTML com dados externos)
-  function renderCatalogo() {
-    const grid = document.getElementById("catalog-grid");
-    const countEl = document.getElementById("results-count");
-    if (!grid || !countEl) return;
+      const brand = document.createElement("a");
+      brand.className = "brand";
+      brand.href = "index.html";
+      const crystal = document.createElement("span");
+      crystal.className = "brand-crystal";
+      crystal.setAttribute("aria-hidden", "true");
+      crystal.textContent = "❄";
+      const bText = document.createElement("span");
+      bText.textContent = "KANEX SNOWBALL";
+      brand.append(crystal, bText);
 
-    const palavras = normalizar(termoBusca).split(/\s+/).filter((w) => w.length >= 2);
-    const expandidas = new Set();
-    palavras.forEach((p) => {
-      if (Object.hasOwn(SINONIMOS, p)) SINONIMOS[p].forEach((s) => expandidas.add(s));
-      Object.entries(SINONIMOS).forEach(([k, arr]) => {
-        if (arr.includes(p)) expandidas.add(k);
+      const nav = document.createElement("nav");
+      nav.className = "nav";
+      nav.id = "main-nav";
+      nav.setAttribute("aria-label", "Navegação principal");
+      NAV_ITEMS.forEach(([href, label]) => {
+        const a = document.createElement("a");
+        a.href = href;
+        a.textContent = label;
+        if (page === href || (page === "" && href === "index.html")) a.className = "active";
+        nav.appendChild(a);
+      });
+
+      const actions = document.createElement("div");
+      actions.className = "topbar-actions";
+
+      const themeBtn = document.createElement("button");
+      themeBtn.id = "theme-toggle";
+      themeBtn.type = "button";
+      themeBtn.className = "btn btn-ghost btn-sm";
+
+      const menuBtn = document.createElement("button");
+      menuBtn.type = "button";
+      menuBtn.className = "btn btn-ghost btn-sm nav-toggle";
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.setAttribute("aria-controls", "main-nav");
+      menuBtn.textContent = "Menu";
+      menuBtn.addEventListener("click", () => {
+        const open = nav.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", String(open));
+      });
+
+      actions.append(themeBtn, menuBtn);
+      wrap.append(brand, nav, actions);
+      header.appendChild(wrap);
+      headerSlot.replaceWith(header);
+    }
+
+    const footerSlot = document.getElementById("site-footer");
+    if (footerSlot) {
+      const footer = document.createElement("footer");
+      footer.className = "footer";
+      const wrap = document.createElement("div");
+      wrap.className = "container footer-grid";
+
+      const left = document.createElement("div");
+      const strong = document.createElement("strong");
+      strong.textContent = "KANEX SNOWBALL";
+      const sub = document.createElement("p");
+      sub.className = "muted";
+      sub.style.margin = "0.2rem 0 0";
+      sub.textContent = "Criado por um. Aprimorado por muitos. Construído para todos.";
+      left.append(strong, sub);
+
+      const right = document.createElement("div");
+      right.className = "badge-row";
+      [
+        ["direcoes.html", "Direções visuais"],
+        ["ferramentas.html", "Ferramentas"],
+        ["licencas.html", "Licenças"],
+        ["comunidade.html", "Comunidade"],
+        ["https://github.com/Kanexxxxx/Kanex-Snowball", "GitHub"],
+      ].forEach(([href, label]) => {
+        const a = document.createElement("a");
+        a.href = href;
+        a.className = "btn btn-ghost btn-sm";
+        a.textContent = label;
+        if (href.startsWith("http")) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+        right.appendChild(a);
+      });
+      wrap.append(left, right);
+      footer.appendChild(wrap);
+      footerSlot.replaceWith(footer);
+    }
+
+    // Tema claro/escuro persistido
+    const root = document.documentElement;
+    const saved = localStorage.getItem("snowball-theme");
+    if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+    const tBtn = document.getElementById("theme-toggle");
+    const syncLabel = () => {
+      if (!tBtn) return;
+      const dark = root.getAttribute("data-theme") !== "light";
+      tBtn.textContent = dark ? "Claro" : "Escuro";
+      tBtn.setAttribute("aria-label", dark ? "Ativar tema claro" : "Ativar tema escuro");
+    };
+    syncLabel();
+    if (tBtn) {
+      tBtn.addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("snowball-theme", next);
+        syncLabel();
+      });
+    }
+  }
+
+  /* 2. Abas e botões copiar globais */
+  function bindInteractiveChrome() {
+    document.querySelectorAll(".tabs").forEach((group) => {
+      const buttons = group.querySelectorAll(".tab");
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          buttons.forEach((b) => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          const scope = group.parentElement || document;
+          scope.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+          const target = document.getElementById("panel-" + btn.dataset.tab);
+          if (target) target.classList.add("active");
+        });
       });
     });
 
-    const filtrados = catalogo
-      .map((item) => {
-        if (filtroTipo !== "todos" && item.tipo !== filtroTipo) return null;
-        if (filtroMaturidade !== "all" && Number(item.maturidade || 0) < Number(filtroMaturidade)) return null;
-        if (!palavras.length) return { score: 1 + Number(item.maturidade || 0) * 0.1, item };
-        const nNome = normalizar(item.nome);
-        const nCat = normalizar(item.categoria);
-        const nUso = normalizar(item.uso);
-        const tudo = nNome + " " + nCat + " " + nUso;
-        let score = 0;
-        palavras.forEach((w) => {
-          if (nNome.includes(w)) score += 5;
-          if (nCat.includes(w)) score += 3;
-          if (nUso.includes(w)) score += 2;
-        });
-        expandidas.forEach((s) => {
-          if (tudo.includes(s)) score += 1.2;
-        });
-        return score > 0 ? { score, item } : null;
-      })
-      .filter(Boolean)
-      .sort((a, b) => b.score - a.score || a.item.nome.localeCompare(b.item.nome));
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const el = document.getElementById(btn.dataset.copy);
+        if (el) copyText(el.textContent.trim());
+      });
+    });
+  }
 
-    countEl.textContent = `Mostrando ${Math.min(filtrados.length, 36)} de ${filtrados.length} resultados. Total no catálogo: ${catalogo.length}.`;
-    grid.textContent = "";
+  /* 3. Animação do Núcleo Snowball (princípios rossark-motion-skill: seeded(i), fora de fase, pausa fora da tela, reduced-motion = estático) */
+  function initNucleusCanvas() {
+    const canvas = document.getElementById("snowball-nucleus");
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext("2d");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const labels = ["Ideia", "Design", "Código", "Áudio", "3D", "QA", "Segurança", "Comunidade"];
 
-    const mostrar = filtrados.slice(0, 36);
-    if (!mostrar.length) {
-      const empty = document.createElement("p");
-      empty.className = "muted";
-      empty.textContent = "Nenhum recurso encontrado para esse filtro. Tente termos mais amplos ou consulte docs/22-pesquisar-ferramentas.md.";
-      grid.appendChild(empty);
-      return;
+    function seeded(i) {
+      const x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+      return x - Math.floor(x);
     }
 
-    mostrar.forEach(({ item }) => {
-      const card = document.createElement("article");
-      card.className = "res-card";
+    const nodes = labels.map((label, i) => ({
+      label,
+      ring: i === 0 ? 0 : 1 + (i % 2),
+      angle0: (i * Math.PI * 2) / Math.max(1, labels.length - 1) + seeded(i) * 0.4,
+      speed: (i % 2 === 0 ? 1 : -1) * (0.14 + seeded(i + 9) * 0.08),
+      phase: seeded(i + 23) * Math.PI * 2,
+      radius: i === 0 ? 22 : 6 + seeded(i + 4) * 3,
+    }));
 
-      const badges = document.createElement("div");
-      badges.className = "res-badges";
-      const b1 = document.createElement("span");
-      b1.className = "badge";
-      b1.textContent = item.categoria || item.tipo;
-      const b2 = document.createElement("span");
-      b2.className = "badge";
-      b2.textContent = "Maturidade N" + (item.maturidade ?? "-");
-      badges.append(b1, b2);
+    let visible = true;
+    let rafId = 0;
+    let start = performance.now();
 
-      const h3 = document.createElement("h3");
+    function draw(now) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = canvas.clientWidth || 380;
+      const h = canvas.clientHeight || 270;
+      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      const t = reduced ? 0 : (now - start) / 1000;
+      const cx = w / 2;
+      const cy = h / 2;
+      const r1 = Math.min(w, h) * 0.25;
+      const r2 = Math.min(w, h) * 0.4;
+
+      // Órbitas concêntricas
+      [r1, r2].forEach((r, idx) => {
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.strokeStyle = idx === 0 ? "rgba(56,189,248,0.24)" : "rgba(165,243,252,0.13)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      });
+
+      // Posições dos nós
+      const pts = nodes.map((n, idx) => {
+        if (idx === 0) {
+          const breath = reduced ? 0 : Math.sin(t * 1.4) * 1.6;
+          return { ...n, x: cx, y: cy, r: n.radius + breath };
+        }
+        const orbit = n.ring === 1 ? r1 : r2;
+        const a = n.angle0 + t * n.speed;
+        const bob = reduced ? 0 : Math.sin(t * 1.8 + n.phase) * 2.4;
+        return { ...n, x: cx + Math.cos(a) * orbit, y: cy + Math.sin(a) * orbit + bob, r: n.radius };
+      });
+
+      // Conexões do núcleo para especialistas
+      pts.slice(1).forEach((p) => {
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(p.x, p.y);
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.22)";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      });
+
+      // Núcleo central
+      const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, 42);
+      grad.addColorStop(0, "rgba(165, 243, 252, 0.95)");
+      grad.addColorStop(0.5, "rgba(56, 189, 248, 0.35)");
+      grad.addColorStop(1, "rgba(56, 189, 248, 0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 42, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, pts[0].r, 0, Math.PI * 2);
+      ctx.fillStyle = "#38bdf8";
+      ctx.fill();
+      ctx.fillStyle = "#04101c";
+      ctx.font = "700 11px Inter, system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("IDEIA", cx, cy);
+
+      // Especialistas orbitais
+      pts.slice(1).forEach((p) => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.ring === 1 ? "#a5f3fc" : "#34d399";
+        ctx.fill();
+        ctx.fillStyle = "#d9f2ff";
+        ctx.font = "600 11px Inter, system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(p.label, p.x, p.y - p.r - 8);
+      });
+
+      if (!reduced && visible && !document.hidden) {
+        rafId = requestAnimationFrame(draw);
+      }
+    }
+
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+        if (visible && !reduced && !rafId) rafId = requestAnimationFrame(draw);
+        if (!visible && rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      });
+      obs.observe(canvas);
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      else if (!document.hidden && visible && !reduced && !rafId) rafId = requestAnimationFrame(draw);
+    });
+    draw(performance.now());
+  }
+
+  /* 4. Carregadores dedicados por página */
+  function initSkillsPage() {
+    const grid = document.getElementById("skills-grid");
+    if (!grid) return;
+    const search = document.getElementById("skills-search");
+    const pillsWrap = document.getElementById("skills-categories");
+    const countEl = document.getElementById("skills-count");
+    const backdrop = document.getElementById("skill-drawer-backdrop");
+    const drawerBody = document.getElementById("skill-drawer-body");
+    const closeBtn = document.getElementById("skill-drawer-close");
+
+    let allSkills = [];
+    let activeCat = "Todas";
+
+    function openDetail(sk) {
+      if (!backdrop || !drawerBody) return;
+      drawerBody.textContent = "";
+      const h2 = document.createElement("h2");
+      h2.textContent = sk.nome;
+      const bRow = document.createElement("div");
+      bRow.className = "badge-row";
+      [sk.categoria_dominio, "Maturidade N" + sk.maturidade, "Licença: " + sk.licenca].forEach((t) => {
+        const b = document.createElement("span");
+        b.className = "badge";
+        b.textContent = t;
+        bRow.appendChild(b);
+      });
+      const desc = document.createElement("p");
+      desc.textContent = sk.uso;
+
+      const meta = document.createElement("dl");
+      meta.style.margin = "0";
+      [
+        ["Origem", sk.origem],
+        ["Compatibilidade", sk.compatibilidade],
+        ["Validação", sk.validacao],
+        ["Pacotes relacionados", (sk.pacotes || []).join(", ") || "Instalação avulsa"],
+      ].forEach(([k, v]) => {
+        const dt = document.createElement("dt");
+        dt.style.fontWeight = "700";
+        dt.style.marginTop = "0.6rem";
+        dt.textContent = k;
+        const dd = document.createElement("dd");
+        dd.className = "muted";
+        dd.style.margin = "0.15rem 0 0";
+        dd.textContent = v;
+        meta.append(dt, dd);
+      });
+
+      const cmd = document.createElement("div");
+      cmd.className = "cmd-strip";
+      const code = document.createElement("code");
+      code.textContent = sk.comando_cli;
+      const cp = document.createElement("button");
+      cp.type = "button";
+      cp.className = "btn btn-sm";
+      cp.textContent = "Copiar";
+      cp.addEventListener("click", () => copyText(sk.comando_cli));
+      cmd.append(code, cp);
+
       const link = document.createElement("a");
-      const src = String(item.fonte || "");
-      link.href = /^https?:\/\//i.test(src) ? src : REPO_WEB + src.replace(/^\/+/, "");
+      link.href = resolveSourceUrl(sk.fonte);
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      link.textContent = item.nome;
-      h3.appendChild(link);
+      link.className = "btn btn-primary";
+      link.textContent = "Abrir SKILL.md no GitHub";
 
-      const p = document.createElement("p");
-      p.className = "muted";
-      p.textContent = item.uso || "";
+      drawerBody.append(h2, bRow, desc, meta, cmd, link);
+      backdrop.classList.add("open");
+      if (closeBtn) closeBtn.focus();
+    }
 
-      const cmdBox = document.createElement("div");
-      cmdBox.className = "res-cmd";
-      const code = document.createElement("code");
-      code.textContent = item.comando || "";
-      const cBtn = document.createElement("button");
-      cBtn.type = "button";
-      cBtn.className = "btn";
-      cBtn.style.padding = "0.2rem 0.55rem";
-      cBtn.style.fontSize = "0.75rem";
-      cBtn.textContent = "Copiar";
-      cBtn.setAttribute("aria-label", `Copiar comando de ${item.nome}`);
-      cBtn.addEventListener("click", () => copyText(code));
-      card.append(badges, h3, p);
-      if (item.comando) {
-        cmdBox.append(code, cBtn);
-        card.appendChild(cmdBox);
-      }
-      grid.appendChild(card);
-    });
-  }
+    if (closeBtn && backdrop) {
+      closeBtn.addEventListener("click", () => backdrop.classList.remove("open"));
+      backdrop.addEventListener("click", (e) => { if (e.target === backdrop) backdrop.classList.remove("open"); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") backdrop.classList.remove("open"); });
+    }
 
-  // Carrega catálogo gerado do repositório
-  fetch("data/catalogo.json")
-    .then((r) => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status))))
-    .then((data) => {
-      catalogo = Array.isArray(data.itens) ? data.itens : [];
-      const meta = document.getElementById("catalog-meta");
-      if (meta && data.totais) {
-        const t = data.totais;
-        const atualizado = data.gerado_em ? new Date(data.gerado_em).toLocaleDateString("pt-BR") : "";
-        meta.textContent = `${t.skills} skills · ${t.agentes} especialistas · ${t.modelos} modelos IA · ${t.pacotes} pacotes`
-          + (atualizado ? ` · Gerado em ${atualizado}` : "")
-          + (data.revisao_git ? ` · Revisão ${data.revisao_git.slice(0, 7)}` : "");
-      }
-      renderCatalogo();
-    })
-    .catch(() => {
-      const meta = document.getElementById("catalog-meta");
-      if (meta) meta.textContent = "Catálogo indisponível neste modo (abra via servidor HTTP ou GitHub Pages).";
-    });
+    function render() {
+      const q = search ? search.value : "";
+      const base = tokenize(q);
+      const syns = expandWords(base);
+      const filtered = allSkills
+        .map((sk) => {
+          if (activeCat !== "Todas" && sk.categoria_dominio !== activeCat) return null;
+          if (!base.length) return { score: 1 + (sk.maturidade || 0) * 0.1, sk };
+          const nNome = norm(sk.nome);
+          const nCat = norm(sk.categoria_dominio);
+          const nUso = norm(sk.uso);
+          const all = `${nNome} ${nCat} ${nUso}`;
+          let sc = 0;
+          base.forEach((w) => {
+            if (nNome.includes(w)) sc += 5;
+            if (nCat.includes(w)) sc += 3;
+            if (nUso.includes(w)) sc += 2;
+          });
+          syns.forEach((s) => { if (all.includes(s)) sc += 1.2; });
+          return sc > 0 ? { score: sc, sk } : null;
+        })
+        .filter(Boolean)
+        .sort((a, b) => b.score - a.score || a.sk.nome.localeCompare(b.sk.nome));
 
-  // Listeners de busca e filtros
-  const searchInput = document.getElementById("search-input");
-  if (searchInput) {
-    searchInput.addEventListener("input", (e) => {
-      termoBusca = e.target.value;
-      renderCatalogo();
-    });
-  }
-  const matFilter = document.getElementById("maturity-filter");
-  if (matFilter) {
-    matFilter.addEventListener("change", (e) => {
-      filtroMaturidade = e.target.value;
-      renderCatalogo();
-    });
-  }
-  document.querySelectorAll(".pill").forEach((pill) => {
-    pill.addEventListener("click", () => {
-      document.querySelectorAll(".pill").forEach((p) => {
-        p.classList.toggle("active", p === pill);
-        p.setAttribute("aria-pressed", String(p === pill));
+      if (countEl) countEl.textContent = `${filtered.length} skill(s) encontradas de ${allSkills.length}. Clique em um card para abrir detalhes completos.`;
+      grid.textContent = "";
+      filtered.forEach(({ sk }) => {
+        const card = document.createElement("article");
+        card.className = "glass-card";
+        card.style.cursor = "pointer";
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-label", `Abrir detalhes da skill ${sk.nome}`);
+
+        const badges = document.createElement("div");
+        badges.className = "badge-row";
+        const b1 = document.createElement("span");
+        b1.className = "badge";
+        b1.textContent = sk.categoria_dominio;
+        const b2 = document.createElement("span");
+        b2.className = "badge badge-emerald";
+        b2.textContent = sk.licenca;
+        badges.append(b1, b2);
+
+        const h3 = document.createElement("h3");
+        h3.textContent = sk.nome;
+        const p = document.createElement("p");
+        p.className = "muted";
+        p.textContent = sk.uso.slice(0, 165) + (sk.uso.length > 165 ? "…" : "");
+
+        const cmd = document.createElement("div");
+        cmd.className = "cmd-strip";
+        const code = document.createElement("code");
+        code.textContent = sk.comando_cli;
+        const cp = document.createElement("button");
+        cp.type = "button";
+        cp.className = "btn btn-sm";
+        cp.textContent = "Copiar";
+        cp.addEventListener("click", (e) => { e.stopPropagation(); copyText(sk.comando_cli); });
+        cmd.append(code, cp);
+
+        card.addEventListener("click", () => openDetail(sk));
+        card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDetail(sk); } });
+        card.append(badges, h3, p, cmd);
+        grid.appendChild(card);
       });
-      filtroTipo = pill.dataset.type || "todos";
-      renderCatalogo();
-    });
-  });
+    }
 
-  // Indicadores públicos reais da API do GitHub com fallback honesto
-  fetch(REPO_API, { headers: { Accept: "application/vnd.github+json" } })
-    .then((r) => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status))))
-    .then((repo) => {
-      const set = (id, val) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = String(val);
-      };
-      set("m-stars", repo.stargazers_count ?? "—");
-      set("m-forks", repo.forks_count ?? "—");
-      set("m-issues", repo.open_issues_count ?? "—");
-      set("m-updated", `Dados consultados em ${new Date().toLocaleString("pt-BR")}`);
-    })
-    .catch(() => {
-      const el = document.getElementById("m-updated");
-      if (el) el.textContent = "Métricas indisponíveis. A biblioteca continua acessível.";
+    fetch("data/skills.json")
+      .then((r) => r.json())
+      .then((data) => {
+        allSkills = data.skills || [];
+        const cats = ["Todas", ...new Set(allSkills.map((s) => s.categoria_dominio))].sort((a, b) => a === "Todas" ? -1 : a.localeCompare(b));
+        if (pillsWrap) {
+          cats.forEach((c) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "pill" + (c === "Todas" ? " active" : "");
+            b.textContent = c;
+            b.addEventListener("click", () => {
+              pillsWrap.querySelectorAll(".pill").forEach((x) => x.classList.remove("active"));
+              b.classList.add("active");
+              activeCat = c;
+              render();
+            });
+            pillsWrap.appendChild(b);
+          });
+        }
+        render();
+      })
+      .catch(() => { if (countEl) countEl.textContent = "Não foi possível carregar data/skills.json."; });
+
+    if (search) search.addEventListener("input", render);
+  }
+
+  function initAgentsPage() {
+    const grid = document.getElementById("agents-grid");
+    if (!grid) return;
+    const pills = document.getElementById("agents-archetypes");
+    const countEl = document.getElementById("agents-count");
+    let all = [];
+    let active = "Todos";
+
+    function render() {
+      const list = active === "Todos" ? all : all.filter((a) => a.arquetipo === active);
+      if (countEl) countEl.textContent = `${list.length} especialista(s) exibidos de ${all.length}.`;
+      grid.textContent = "";
+      list.forEach((ag) => {
+        const card = document.createElement("article");
+        card.className = `glass-card arch-${ag.cor || "cyan"}`;
+        const bRow = document.createElement("div");
+        bRow.className = "badge-row";
+        const b = document.createElement("span");
+        b.className = "badge";
+        b.textContent = ag.arquetipo;
+        bRow.appendChild(b);
+
+        const h3 = document.createElement("h3");
+        const link = document.createElement("a");
+        link.href = resolveSourceUrl(ag.fonte);
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = ag.nome;
+        h3.appendChild(link);
+
+        const p = document.createElement("p");
+        p.className = "muted";
+        p.textContent = ag.uso;
+
+        const lim = document.createElement("p");
+        lim.className = "muted";
+        lim.style.fontSize = "0.82rem";
+        lim.textContent = `Pacotes: ${(ag.pacotes || []).join(", ") || "uso direto"} · Limite: papel orientador, não substitui validação humana.`;
+
+        const cmd = document.createElement("div");
+        cmd.className = "cmd-strip";
+        const code = document.createElement("code");
+        code.textContent = ag.comando_cli;
+        const cp = document.createElement("button");
+        cp.type = "button";
+        cp.className = "btn btn-sm";
+        cp.textContent = "Copiar";
+        cp.addEventListener("click", () => copyText(ag.comando_cli));
+        cmd.append(code, cp);
+
+        card.append(bRow, h3, p, lim, cmd);
+        grid.appendChild(card);
+      });
+    }
+
+    fetch("data/agentes.json")
+      .then((r) => r.json())
+      .then((d) => {
+        all = d.agentes || [];
+        const groups = ["Todos", ...new Set(all.map((a) => a.arquetipo))];
+        if (pills) {
+          groups.forEach((g) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "pill" + (g === "Todos" ? " active" : "");
+            b.textContent = g;
+            b.addEventListener("click", () => {
+              pills.querySelectorAll(".pill").forEach((x) => x.classList.remove("active"));
+              b.classList.add("active");
+              active = g;
+              render();
+            });
+            pills.appendChild(b);
+          });
+        }
+        render();
+      });
+  }
+
+  function initModelsPage() {
+    const grid = document.getElementById("models-grid");
+    if (!grid) return;
+    const vramSel = document.getElementById("filter-vram");
+    const ramSel = document.getElementById("filter-ram");
+    const budgetSel = document.getElementById("filter-budget");
+    const countEl = document.getElementById("models-count");
+    let all = [];
+
+    function render() {
+      const vram = Number(vramSel ? vramSel.value : 99);
+      const ram = Number(ramSel ? ramSel.value : 99);
+      const freeOnly = budgetSel && budgetSel.value === "zero";
+
+      const list = all.filter((m) => {
+        if (freeOnly && m.tipo_execucao === "api-paga") return false;
+        if (m.tipo_execucao === "local" && (Number(m.vram_min_gb || 0) > vram || Number(m.ram_min_gb || 0) > ram)) return false;
+        return true;
+      });
+      if (countEl) countEl.textContent = `${list.length} modelo(s) compatíveis com o perfil escolhido (de ${all.length} fichas técnicas).`;
+      grid.textContent = "";
+      list.forEach((m) => {
+        const card = document.createElement("article");
+        card.className = "glass-card";
+        const bRow = document.createElement("div");
+        bRow.className = "badge-row";
+        [m.categoria, m.tipo_execucao, `VRAM >= ${m.vram_min_gb} GB`, `RAM >= ${m.ram_min_gb} GB`].forEach((t, i) => {
+          const b = document.createElement("span");
+          b.className = i === 1 && m.tipo_execucao === "local" ? "badge badge-emerald" : "badge";
+          b.textContent = t;
+          bRow.appendChild(b);
+        });
+        const h3 = document.createElement("h3");
+        const a = document.createElement("a");
+        a.href = m.fonte_oficial;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = m.nome;
+        h3.appendChild(a);
+
+        const lic = document.createElement("p");
+        lic.className = "muted";
+        lic.textContent = `Código: ${m.licenca_codigo} | Pesos: ${m.licenca_pesos} | Uso comercial: ${m.uso_comercial_resultados}`;
+
+        const lim = document.createElement("p");
+        lim.className = "muted";
+        lim.textContent = `Limitações: ${m.limitacoes}`;
+
+        const cmd = document.createElement("div");
+        cmd.className = "cmd-strip";
+        const code = document.createElement("code");
+        code.textContent = m.comando_referencia || m.fonte_oficial;
+        cmd.appendChild(code);
+
+        card.append(bRow, h3, lic, lim, cmd);
+        grid.appendChild(card);
+      });
+    }
+
+    fetch("data/modelos.json")
+      .then((r) => r.json())
+      .then((d) => { all = d.modelos || []; render(); });
+    [vramSel, ramSel, budgetSel].forEach((el) => el && el.addEventListener("change", render));
+  }
+
+  function initPacksPage() {
+    const grid = document.getElementById("packs-grid");
+    if (!grid) return;
+    const search = document.getElementById("packs-search");
+    const countEl = document.getElementById("packs-count");
+    let all = [];
+
+    function render() {
+      const q = norm(search ? search.value : "");
+      const list = !q ? all : all.filter((p) => norm(`${p.id} ${p.objetivo} ${p.skills.join(" ")} ${p.agentes.join(" ")}`).includes(q));
+      if (countEl) countEl.textContent = `${list.length} pacote(s) orientados por objetivo humano.`;
+      grid.textContent = "";
+      list.forEach((p) => {
+        const card = document.createElement("article");
+        card.className = "glass-card";
+        const bRow = document.createElement("div");
+        bRow.className = "badge-row";
+        [`${p.total_skills} skills`, `${p.total_agentes} especialistas`].forEach((t) => {
+          const b = document.createElement("span");
+          b.className = "badge";
+          b.textContent = t;
+          bRow.appendChild(b);
+        });
+        const h3 = document.createElement("h3");
+        h3.textContent = p.id;
+        const obj = document.createElement("p");
+        obj.textContent = p.objetivo;
+        const inc = document.createElement("p");
+        inc.className = "muted";
+        inc.style.fontSize = "0.82rem";
+        inc.textContent = `Inclui: ${p.skills.slice(0, 6).join(", ")}${p.skills.length > 6 ? "…" : ""}`;
+
+        const cmd = document.createElement("div");
+        cmd.className = "cmd-strip";
+        const code = document.createElement("code");
+        code.textContent = p.comando_cli;
+        const cp = document.createElement("button");
+        cp.type = "button";
+        cp.className = "btn btn-sm";
+        cp.textContent = "Copiar";
+        cp.addEventListener("click", () => copyText(p.comando_cli));
+        cmd.append(code, cp);
+
+        card.append(bRow, h3, obj, inc, cmd);
+        grid.appendChild(card);
+      });
+    }
+
+    fetch("data/pacotes.json").then((r) => r.json()).then((d) => { all = d.pacotes || []; render(); });
+    if (search) search.addEventListener("input", render);
+  }
+
+  function initToolsPage() {
+    const grid = document.getElementById("tools-grid");
+    if (!grid) return;
+    fetch("data/ferramentas.json").then((r) => r.json()).then((d) => {
+      (d.ferramentas || []).forEach((t) => {
+        const card = document.createElement("article");
+        card.className = "glass-card";
+        const b = document.createElement("span");
+        b.className = "badge";
+        b.textContent = t.categoria;
+        const h3 = document.createElement("h3");
+        const a = document.createElement("a");
+        a.href = resolveSourceUrl(t.fonte);
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = t.nome;
+        h3.appendChild(a);
+        const p = document.createElement("p");
+        p.className = "muted";
+        p.textContent = t.uso;
+        card.append(b, h3, p);
+        grid.appendChild(card);
+      });
     });
+  }
+
+  function initKnowledgePage() {
+    const grid = document.getElementById("knowledge-grid");
+    if (!grid) return;
+    fetch("data/conhecimento.json").then((r) => r.json()).then((d) => {
+      (d.conhecimentos || []).forEach((k) => {
+        const card = document.createElement("article");
+        card.className = "glass-card";
+        const bRow = document.createElement("div");
+        bRow.className = "badge-row";
+        [`Camada ${k.camada}`, k.dominio, k.nivel_evidencia].forEach((txt) => {
+          const b = document.createElement("span");
+          b.className = "badge";
+          b.textContent = txt;
+          bRow.appendChild(b);
+        });
+        const h3 = document.createElement("h3");
+        h3.textContent = k.titulo;
+        const prob = document.createElement("p");
+        prob.className = "muted";
+        prob.textContent = `Problema: ${k.problema}`;
+        const res = document.createElement("p");
+        res.textContent = k.resumo;
+        const lim = document.createElement("p");
+        lim.className = "muted";
+        lim.style.fontSize = "0.84rem";
+        lim.textContent = `Limitações: ${k.limitacoes}`;
+        card.append(bRow, h3, prob, res, lim);
+        grid.appendChild(card);
+      });
+    });
+  }
+
+  /* 5. Métricas reais da API pública do GitHub + totais do catálogo */
+  function initLiveMetrics() {
+    if (document.querySelector("[data-total]")) {
+      fetch("data/catalogo.json")
+        .then((r) => r.json())
+        .then((d) => {
+          const t = d.totais || {};
+          document.querySelectorAll("[data-total]").forEach((el) => {
+            const k = el.dataset.total;
+            if (t[k] !== undefined) el.textContent = String(t[k]);
+          });
+        })
+        .catch(() => {});
+    }
+
+    if (document.getElementById("m-stars") || document.getElementById("m-updated")) {
+      fetch(REPO_API, { headers: { Accept: "application/vnd.github+json" } })
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status))))
+        .then((repo) => {
+          const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v); };
+          set("m-stars", repo.stargazers_count ?? "—");
+          set("m-forks", repo.forks_count ?? "—");
+          set("m-issues", repo.open_issues_count ?? "—");
+          if (repo.pushed_at) set("m-updated", `Último envio na main: ${new Date(repo.pushed_at).toLocaleDateString("pt-BR")}`);
+        })
+        .catch(() => {
+          const el = document.getElementById("m-updated");
+          if (el) el.textContent = "API do GitHub indisponível no momento (nenhum número fabricado).";
+        });
+    }
+  }
+
+  mountShell();
+  bindInteractiveChrome();
+  initNucleusCanvas();
+  initSkillsPage();
+  initAgentsPage();
+  initModelsPage();
+  initPacksPage();
+  initToolsPage();
+  initKnowledgePage();
+  initLiveMetrics();
 })();

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo de Skills — Kanex Snowball</title>
+  <meta name="description" content="Explore as 105 skills curadas do Kanex Snowball com busca por intenção, filtro por categoria, licença e detalhe completo em gaveta lateral.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
+  <div id="site-header"></div>
+
+  <main id="conteudo">
+    <section class="page-hero">
+      <div class="container">
+        <span class="badge">Catálogo Interativo · 105 Skills</span>
+        <h1>Skills do Kanex Snowball</h1>
+        <p class="lead">
+          Digite o que você quer fazer em português simples (ex.: <em>“quero animar personagem 3d”</em>, <em>“narração em voz grátis”</em>, <em>“site acessível”</em>).
+          Clique em qualquer card para abrir a ficha completa com licença, maturidade e comando CLI.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="controls-bar">
+          <label class="sr-only" for="skills-search">Buscar skill por intenção ou nome</label>
+          <input id="skills-search" type="search" placeholder="Ex.: animar 3d, voz gratuita, legendas, design web, roblox, pagamento..." autocomplete="off">
+        </div>
+        <div id="skills-categories" class="filter-pills" role="group" aria-label="Filtrar skills por categoria"></div>
+        <p id="skills-count" class="muted" aria-live="polite">Carregando catálogo real de skills...</p>
+        <div id="skills-grid" class="catalog-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="skill-drawer-backdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-label="Detalhes da skill">
+    <div class="drawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;">
+        <span class="badge">Ficha da Skill</span>
+        <button id="skill-drawer-close" type="button" class="btn btn-sm">Fechar (Esc)</button>
+      </div>
+      <div id="skill-drawer-body"></div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

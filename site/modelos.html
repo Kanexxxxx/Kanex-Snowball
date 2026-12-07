@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modelos de IA &amp; Compatibilidade de Hardware — Kanex Snowball</title>
+  <meta name="description" content="Compare 14 fichas técnicas de modelos de IA por VRAM, RAM, orçamento, licença de pesos e permissão de uso comercial.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
+  <div id="site-header"></div>
+
+  <main id="conteudo">
+    <section class="page-hero">
+      <div class="container">
+        <span class="badge badge-emerald">Comparador por Hardware · 14 Fichas Técnicas</span>
+        <h1>Modelos de IA sem chute de hardware</h1>
+        <p class="lead">
+          Informe quanto de GPU (VRAM), memória RAM e orçamento você tem hoje. O comparador filtra imediatamente
+          quais modelos cabem no seu computador ou exigem nuvem, mostrando licença de código, licença de pesos e limitações reais.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="matcher-box" role="region" aria-label="Filtro de hardware e orçamento">
+          <label>
+            VRAM disponível na GPU
+            <select id="filter-vram">
+              <option value="99">Qualquer GPU (mostrar todos)</option>
+              <option value="0">Sem GPU dedicada (0 GB / só CPU)</option>
+              <option value="4">4 GB de VRAM</option>
+              <option value="8">8 GB de VRAM</option>
+              <option value="12">12 GB de VRAM</option>
+              <option value="16">16 GB de VRAM</option>
+              <option value="24">24 GB+ de VRAM</option>
+            </select>
+          </label>
+          <label>
+            Memória RAM do PC
+            <select id="filter-ram">
+              <option value="99">Qualquer RAM</option>
+              <option value="8">8 GB RAM</option>
+              <option value="16">16 GB RAM</option>
+              <option value="32">32 GB RAM</option>
+              <option value="64">64 GB+ RAM</option>
+            </select>
+          </label>
+          <label>
+            Orçamento para APIs
+            <select id="filter-budget">
+              <option value="todos">Local + Nuvem (grátis ou pago)</option>
+              <option value="zero">Somente custo zero / execução local</option>
+            </select>
+          </label>
+        </div>
+
+        <p id="models-count" class="muted" aria-live="polite">Carregando fichas técnicas...</p>
+        <div id="models-grid" class="catalog-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
