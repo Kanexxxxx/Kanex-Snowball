@@ -39,7 +39,7 @@ def criar(destino, pacote=None, tipo="canal", motor="indefinido", ambiente="clau
     with tempfile.TemporaryDirectory(dir=destino.parent) as temp:
         projeto = Path(temp) / "projeto"
         projeto.mkdir()
-        for nome in ("AGENTE.md", "AGENTS.md", "ATIVAR.md", "LICENSE", "GOVERNANCA.md", ".gitignore", "core",
+        for nome in ("AGENTE.md", "AGENTS.md", "ATIVAR.md", "LICENSE", "GOVERNANCE.md", ".gitignore", "core",
                      "setup/biblioteca.py",
                      "setup/verificar-ambiente.ps1", "setup/preparar-dependencias.py", "ferramentas/ambiente.py",
                      "ferramentas/ativacao.py", "ferramentas/rodar_local.py"):
@@ -75,7 +75,7 @@ def criar(destino, pacote=None, tipo="canal", motor="indefinido", ambiente="clau
             for nome in modelos_por_pacote.get(pacote, ()):
                 copiar("modelos/projetos/"+nome, projeto)
             for guia in ("18-qualidade-e-gosto", "19-ia-editor-e-dispositivo", "21-contexto-e-rotina", "22-pesquisar-ferramentas",
-                         "28-diretor-universal", "29-compatibilidade"):
+                         "28-diretor-universal", "29-compatibilidade", "34-curadoria-comunitaria"):
                 copiar("docs/"+guia+".md", projeto)
         for nome in ("perfil-criativo.md", "orcamento-e-qa.md"):
             copiar("templates/"+nome,projeto,".agente-local/"+nome)

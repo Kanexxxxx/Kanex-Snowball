@@ -1,6 +1,6 @@
 # Da experiência ao procedimento
 
-Uma correção vale como aprendizado quando alguém consegue reconhecer o problema em outro projeto e testar a solução. Registre o pedido inicial, a interpretação, o artefato entregue, o retorno da pessoa, a alteração e o resultado conferido. As sessões e os documentos de origem ficam no ambiente autorizado. A [governança](../GOVERNANCA.md) descreve como preparar uma proposta pública voluntária.
+Uma correção vale como aprendizado quando alguém consegue reconhecer o problema em outro projeto e testar a solução. Registre o pedido inicial, a interpretação, o artefato entregue, o retorno da pessoa, a alteração e o resultado conferido. As sessões e os documentos de origem ficam no ambiente autorizado. O [procedimento de curadoria](34-curadoria-comunitaria.md) descreve como preparar uma proposta pública voluntária.
 
 ## Como cruzar uma conversa com o projeto
 

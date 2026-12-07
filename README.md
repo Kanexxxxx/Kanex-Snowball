@@ -52,7 +52,7 @@ Cada projeto tem um perfil, um orçamento e uma nota de passagem. O Agente pergu
 
 Kanex experimentou vídeo, animação, sites, jogos e automações. Vários projetos pararam quando a IA seguia com uma cena ou uma interface que parecia pronta, mas perdia a intenção do começo. O Kanex Snowball reúne o que ajudou a retomar esses projetos. Uma aprovação fica ligada à versão conferida. Uma referência vira decisões que você consegue questionar. Um erro corrigido pode virar um teste que outras pessoas reaproveitam.
 
-A missão é transformar experiências individuais em conhecimento coletivo para que qualquer pessoa consiga desenvolver a própria ideia. A contribuição é voluntária e Kanex é o fundador e responsável pela governança. [História dos moldes](docs/20-do-outro-lado-da-ideia.md) · [Diretor Universal](docs/28-diretor-universal.md) · [Governança](GOVERNANCA.md) · [Licenças](LICENCAS.md)
+A missão é transformar experiências individuais em conhecimento coletivo para que qualquer pessoa consiga desenvolver a própria ideia. A contribuição é voluntária e Kanex é o fundador e responsável pela governança. [História dos moldes](docs/20-do-outro-lado-da-ideia.md) · [Diretor Universal](docs/28-diretor-universal.md) · [Governança](GOVERNANCE.md) · [Identidade oficial](IDENTIDADE.md) · [Licenças](LICENCAS.md)
 
 ## Explore por necessidade
 

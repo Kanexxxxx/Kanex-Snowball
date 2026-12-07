@@ -9,15 +9,19 @@ def arquivo_do_projeto(raiz, nome):
     if not isinstance(nome, str) or not nome.strip():
         raise ValueError("Informe um caminho relativo do projeto.")
     relativo = Path(nome)
-    if relativo.anchor or ".." in relativo.parts or any(
-        parte.lower().startswith(".env") or parte.lower() in {".git", ".ssh", ".aws"}
-        for parte in relativo.parts
-    ):
+    if relativo.anchor or ".." in relativo.parts or caminho_protegido(relativo):
         raise ValueError("Use um artefato do projeto em caminho permitido.")
     caminho = (raiz / relativo).resolve(strict=True)
     if not caminho.is_relative_to(raiz) or not caminho.is_file() or not caminho.stat().st_size:
         raise ValueError(f"Arquivo ausente, vazio ou fora do projeto: {nome}")
+    if caminho_protegido(caminho.relative_to(raiz)):
+        raise ValueError("Use um artefato fora de diretórios protegidos.")
     return caminho
+
+
+def caminho_protegido(caminho):
+    return any(parte.lower().startswith(".env") or parte.lower() in {".git", ".ssh", ".aws"}
+               for parte in caminho.parts)
 
 
 def impressao(arquivo):

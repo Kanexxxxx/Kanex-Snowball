@@ -224,6 +224,28 @@ def main():
     args=p.parse_args()
     cache=args.cache.resolve()
     try:
+        if args.acao == "ativar" and args.projeto.exists():
+            destino=args.projeto.resolve()
+            perfil=destino/"projeto.json"
+            ativacao=destino/".agente-local/ativacao.json"
+            if not ativacao.resolve().is_relative_to(destino) or not perfil.resolve().is_relative_to(destino):
+                raise ValueError("Perfil e comprovante precisam ficar na pasta do projeto.")
+            if not (destino/".projeto-diretor").is_file() or not perfil.is_file():
+                raise ValueError("Use uma pasta nova para preservar o projeto existente.")
+            registro=json.loads(perfil.read_text(encoding="utf-8"))
+            if (registro.get("pacote"),registro.get("tipo"),registro.get("ambiente","claude")) != (args.pacote,args.tipo,args.ambiente):
+                raise ValueError("A pasta existente usa outro tipo, pacote ou ambiente. Confira projeto.json.")
+            if ativacao.is_file():
+                print(f"Projeto já ativado. Confira o registro local: {ativacao}")
+                if args.atualizar:
+                    print("Para consultar uma nova revisão, use --atualizar buscar.")
+                return
+            revisao=registro.get("revisao_biblioteca")
+            if not isinstance(revisao,str) or not REV.fullmatch(revisao):
+                raise ValueError("A pasta existente precisa registrar uma revisão Git válida.")
+            subprocess.run([sys.executable,str(destino/"ferramentas/ativacao.py"),str(destino),
+                            "--revisao",revisao,"--pacote",args.pacote],check=True)
+            return
         cache.mkdir(parents=True,exist_ok=True)
         dados=indice(cache,args.atualizar,args.offline)
         if args.acao == "buscar":
@@ -232,23 +254,6 @@ def main():
         if args.offline:
             raise ValueError("Instalação seletiva precisa de acesso ao GitHub.")
         destino=args.projeto.resolve()
-        if args.acao == "ativar" and destino.exists():
-            perfil=destino/"projeto.json"
-            ativacao=destino/".agente-local/ativacao.json"
-            if not (destino/".projeto-diretor").is_file() or not perfil.is_file():
-                raise ValueError("Use uma pasta nova para preservar o projeto existente.")
-            registro=json.loads(perfil.read_text(encoding="utf-8"))
-            if (registro.get("pacote"),registro.get("tipo"),registro.get("ambiente","claude")) != (args.pacote,args.tipo,args.ambiente):
-                raise ValueError("A pasta existente usa outro tipo, pacote ou ambiente. Confira projeto.json.")
-            if ativacao.is_file():
-                print(f"Projeto já ativado. Confira o registro: {ativacao}")
-                return
-            revisao=registro.get("revisao_biblioteca")
-            if not isinstance(revisao,str) or not REV.fullmatch(revisao):
-                raise ValueError("A pasta existente precisa registrar uma revisão Git válida.")
-            subprocess.run([sys.executable,str(destino/"ferramentas/ativacao.py"),str(destino),
-                            "--revisao",revisao,"--pacote",args.pacote],check=True)
-            return
         if args.acao in {"criar","ativar"} and destino.exists():
             raise ValueError("Use uma pasta nova para preservar o projeto existente.")
         if args.acao in {"instalar","reverter"} and not (destino/".projeto-diretor").is_file():

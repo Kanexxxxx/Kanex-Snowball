@@ -8,7 +8,7 @@ O núcleo guarda decisões e evidências locais por etapa. A IA propõe, pesquis
 2. Compare alternativas de viabilidade. Informe hardware observado, caminho manual e custo da rota automática. Explique como o teste pode falhar sem comprometer todo o trabalho.
 3. Registre planejamento, preparação e prova. Escolha recursos pela função, licença, ambiente e teste. Faça uma amostra antes de um lote maior.
 4. Produza, verifique pelo caminho normal e peça revisão pertinente. Mantenha a aprovação do criador separada da aprovação técnica e especializada.
-5. Entregue arquivos editáveis quando possível. Grave uma aprendizagem privada somente se a pessoa quiser. [Governança](../GOVERNANCA.md)
+5. Entregue arquivos editáveis quando possível. Grave uma aprendizagem privada somente se a pessoa quiser. [Governança](../GOVERNANCE.md)
 
 ## Comandos na pasta do projeto
 

@@ -1,6 +1,6 @@
 # Aceitação da reconstrução
 
-Base pública examinada `bc5d6ea`. Rode `python -m unittest discover -s tests -v` no checkout a validar. Testes audiovisuais usam FFmpeg e ffprobe. Uma falha assinalada como prévia é um resultado esperado quando falta a revisão de audição.
+As primeiras reproduções usaram a base pública `bc5d6ea`. A reconstrução preserva também a revisão `5ec0078`, com os documentos oficiais de licenças, segurança e governança. Rode `python -m unittest discover -s tests -v` no checkout a validar. Testes audiovisuais usam FFmpeg e ffprobe. `Prévia com pendência` é um resultado esperado quando falta a revisão de audição.
 
 | Perfil solicitado | Evidência nesta rodada |
 |---|---|
@@ -17,4 +17,4 @@ Base pública examinada `bc5d6ea`. Rode `python -m unittest discover -s tests -v
 | Computador usado ao mesmo tempo | Registro de RAM e VRAM disponíveis. Medição concorrente pendente |
 | Ideia vaga e pessoa iniciante | Modelos de conversa e de perfil. Sessão ao vivo com iniciante pendente |
 
-O Windows disponível tinha FFmpeg, Python 3.12, Claude Code, Codex e Antigravity. O Gemini CLI e o ambiente Linux via WSL não estavam disponíveis. Os modelos reais foram executados localmente sem chamada paga. Custos de energia, treinamento, preparação de dependências e experiência em planos comerciais não foram medidos.
+As 11 regressões passaram no Windows com Python 3.12 e 3.14. A [matriz de CI](../.github/workflows/validacao.yml) inclui Linux com Python 3.9, Windows e macOS. Os resultados remotos ficam pendentes enquanto a branch estiver local. Os modelos reais foram executados sem chamada paga. Energia, preparação de dependências e desempenho em planos comerciais continuam sem medição.

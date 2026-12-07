@@ -6,6 +6,8 @@ Qualquer pessoa pode contribuir voluntariamente, mesmo sem saber programar. Uma 
 
 ## Como enviar
 
+Se quiser preparar a proposta na pasta do seu projeto, use o [modelo de contribuição voluntária](templates/contribuicao-publica.json) e rode `python -m core.conhecimento proposta.json --preparar-rascunho`. O rascunho fica local em `.agente-local/contribuicoes-em-revisao/`. Envie só a versão que revisou e pode compartilhar. [Procedimento de curadoria](docs/34-curadoria-comunitaria.md)
+
 Abra uma issue para descrever uma experiência ou proposta. Para alterações em arquivos, utilize um fork e abra um pull request. Prefira uma melhoria por vez. Não envie vulnerabilidades ou segredos por canais públicos: consulte [SECURITY.md](SECURITY.md).
 
 Inclua:
