@@ -1,41 +1,72 @@
-# Referência do instalador
+# Referência da Instalação Universal
 
-Para a primeira sessão, use o [comando de entrada](../COMECE-AQUI.md#comece-pelo-terminal). Ele requer internet e Python 3.9+. O bootstrap publicado é um [arquivo revisável](../setup/snowball.py). O comando fixa o commit do bootstrap e confere SHA-256 antes de executá-lo.
+O Kanex Snowball abandonou o comando inline longo em Python como porta de entrada principal. Hoje existem **quatro caminhos limpos e auditáveis**, para funcionar tanto no celular (sem pasta) quanto em qualquer computador — com Node.js **ou** Python, com **ou** sem Git.
 
-O bootstrap pergunta onde criar o projeto e consulta a revisão atual da `main` oficial. Depois da confirmação, verifica a identidade Git de `setup/biblioteca.py` nessa revisão antes de chamá-lo. O transporte HTTPS recupera a base comum e os recursos do pacote selecionado, conferindo o tamanho e a identidade Git dos arquivos. A pasta final aparece depois que o comprovante está pronto.
+---
 
-## Simular ou escolher outro pacote
+## 1. Instaladores oficiais auditáveis (Windows, macOS e Linux)
 
-Partindo de um checkout ou de uma cópia revisada de [snowball.py](../setup/snowball.py), use as opções abaixo.
+Todos os pontos de entrada (`README.md`, `COMECE-AQUI.md`, `site/index.html` e `site/instalar.html`) usam os mesmos dois comandos oficiais, verificados pela suíte de testes:
+
+- **Windows (PowerShell, sem administrador):**
+  ```powershell
+  irm https://kanexxxxx.github.io/Kanex-Snowball/instalar.ps1 -OutFile instalar-snowball.ps1; powershell -ExecutionPolicy Bypass -File .\instalar-snowball.ps1
+  ```
+- **macOS / Linux (POSIX, sem `sudo`):**
+  ```sh
+  curl -fsSLO https://kanexxxxx.github.io/Kanex-Snowball/instalar.sh && sh ./instalar.sh
+  ```
+
+Os scripts originais vivem em [`setup/instalar.ps1`](../setup/instalar.ps1) e [`setup/instalar.sh`](../setup/instalar.sh) e são espelhados em `site/` durante a geração do portal (`ferramentas/gerar_site_dados.py`).
+
+### Garantias de segurança dos instaladores
+- Mostram o destino e o runtime detectado (Node.js 18+ ou Python 3.9+) e **pedem confirmação explícita** antes de baixar ou gravar arquivos.
+- Não exigem privilégios de administrador (instalam no perfil do usuário: `%LOCALAPPDATA%\KanexSnowball` no Windows ou `~/.local/bin/snowball` em macOS/Linux).
+- Não sobrescrevem projetos existentes sem `--existente`.
+
+---
+
+## 2. CLI Universal `snowball`
+
+| Runtime | Requisitos | Comando direto |
+| :--- | :--- | :--- |
+| **Node.js 18+** | Apenas Node (sem Python, sem Git, zero `npm install`) | `node cli/snowball.mjs <subcomando>` |
+| **Python 3.9+ / uvx** | Python 3.9+ ou `uv` | `python -m snowball_cli.cli <subcomando>` ou `uvx --from git+https://github.com/Kanexxxxx/Kanex-Snowball snowball <subcomando>` |
+| **Go nativo** | Nenhum runtime após compilação | Código em `cli/go/main.go` + CI de release em `.github/workflows/release-cli.yml` |
+
+### Subcomandos disponíveis
+- `snowball doctor` — diagnostica runtimes e ferramentas opcionais (Node, Python, Git, FFmpeg, Blender)
+- `snowball search "<intenção>"` — busca semântica com sinônimos PT-BR e filtro de stopwords
+- `snowball info <recurso>` — exibe ficha completa de uma skill, agente ou pacote
+- `snowball list [skills|agents|packs|models]` — lista recursos do catálogo
+- `snowball init "<ideia>" [--pasta DIR] [--existente]` — inicializa projeto novo ou integra pasta existente
+- `snowball status` / `snowball verify` / `snowball resume` / `snowball contribute` / `snowball update`
+
+---
+
+## 3. Modo Chat / Celular (Zero instalação)
+
+Para quem está no celular ou ainda não criou uma pasta no computador, basta usar o prompt padrão em [`COMECE-AQUI.md`](../COMECE-AQUI.md) ou enviar [`ATIVAR.md`](../ATIVAR.md) no chat. O assistente faz até 5 perguntas rápidas, recomenda o pacote ideal e só depois sugere criar a pasta.
+
+---
+
+## 4. Bootstrap Python legado (uso avançado / fallback offline)
+
+O script [`setup/snowball.py`](../setup/snowball.py) e o gerenciador [`setup/biblioteca.py`](../setup/biblioteca.py) continuam mantidos e testados como camada interna de materialização com verificação de identidade Git e suporte a simulação/reversão:
 
 ```sh
 python setup/snowball.py MeuProjeto --simular
-python setup/snowball.py MeuProjeto --sem-git --pacote descoberta --tipo geral
-```
-
-O modo de simulação é local. Git é opcional no transporte HTTPS. Em sistemas que chamam o executável de `python3`, você pode usar esse nome nos comandos da referência. O [catálogo de pacotes](../pacotes/README.md) apresenta as opções.
-
-## Pesquisar, ampliar e reverter
-
-Execute da raiz do projeto criado, que já inclui `setup/biblioteca.py`.
-
-```sh
-python setup/biblioteca.py --atualizar buscar "voz local"
+python setup/biblioteca.py buscar "voz local"
 python setup/biblioteca.py instalar . ia-local --simular
-python setup/biblioteca.py instalar . ia-local
 python setup/biblioteca.py reverter . RECIBO --simular
 ```
 
-O recibo registra os recursos materializados. A reversão preserva arquivos com alterações locais. Se a rede cair antes da criação, repita o comando de entrada com o mesmo destino. A criação recusa uma pasta existente. Abra o assistente na pasta criada e use o [guia de compatibilidade](29-compatibilidade.md) para verificar o carregamento efetivo dos recursos.
+---
 
-## Diagnóstico e dependências opcionais
+## 5. Dependências opcionais por domínio
 
-A detecção local informa sistema, arquitetura, RAM, CPUs lógicas, GPU quando disponível, espaço livre e executáveis. Se a GPU vier indeterminada, teste primeiro um trecho curto com CPU. Para o diagnóstico em um projeto existente, execute `python ferramentas/ambiente.py`.
+- **FFmpeg / ffprobe:** somente para projetos de áudio e vídeo.
+- **Blender 4.x / 5.x:** somente para projetos 3D (já inclui seu próprio Python).
+- **GPU (VRAM):** somente para modelos de IA pesados executados localmente. Consulte o [Comparador de Modelos](../site/modelos.html).
 
-FFmpeg e ffprobe entram nas tarefas que editam áudio e vídeo. A bancada de quadrinhos pode precisar de Pillow, NumPy e OpenCV em um ambiente virtual do projeto. Blender inclui seu próprio Python. Use `python setup/preparar-dependencias.py . clipes` em um projeto com o perfil correspondente para ver a prévia e `--instalar` quando decidir aplicar. [Ambiente audiovisual](25-piloto-audiovisual.md)
-
-No Windows, para manter uma cópia parcial do kit com Git, revise [obter-kit.ps1](../setup/obter-kit.ps1) e execute `./setup/obter-kit.ps1 -Destino ./Snowball-local -Pacotes canal-dark,qa-completo` a partir da raiz do checkout. Para o pacote de jogos, use `-Tipo jogo -Pacotes jogos`.
-
-## Manutenção do comando
-
-Os três pontos de entrada usam exatamente a mesma linha, verificada pela suíte. Para mudar o bootstrap, publique primeiro o commit do script em uma branch do repositório oficial, calcule SHA-256 sobre os bytes do blob publicados e atualize README, guia inicial e portal juntos. Mantenha o commit do bootstrap alcançável no histórico oficial ao integrar a mudança.
+Consulte também [`docs/ARQUITETURA-CLI.md`](ARQUITETURA-CLI.md) e [`docs/29-compatibilidade.md`](29-compatibilidade.md).

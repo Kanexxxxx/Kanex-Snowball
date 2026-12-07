@@ -1,0 +1,959 @@
+{
+  "gerado_em": "2026-12-07T18:43:14.951023+00:00",
+  "revisao_git": "b4ea7b540a3864ca78cd60465a5e08fcc4bd0b2f",
+  "totais": {
+    "skills": 105,
+    "agentes": 40,
+    "modelos": 14,
+    "ferramentas": 45,
+    "conhecimentos": 7,
+    "pacotes": 44
+  },
+  "pacotes": [
+    {
+      "id": "3d-blender",
+      "nome": "3D Blender",
+      "objetivo": "Criar cenas, câmera, iluminação e provas de movimento no Blender",
+      "skills": [
+        "blender-previs-local",
+        "scenario-blender-expert",
+        "scenario-blender-previs-storyboard",
+        "scenario-blender-animation",
+        "scenario-blender-lighting-rendering",
+        "scenario-blender-export"
+      ],
+      "agentes": [
+        "curador-visual",
+        "planejador-de-recursos"
+      ],
+      "total_skills": 6,
+      "total_agentes": 2,
+      "comando_cli": "snowball install pack 3d-blender",
+      "comando_init": "snowball init MeuProjeto --pack 3d-blender",
+      "fonte": "pacotes/3d-blender.txt"
+    },
+    {
+      "id": "apis",
+      "nome": "Apis",
+      "objetivo": "Desenvolver APIs, contratos REST e pagamentos em ambiente sandbox",
+      "skills": [
+        "contrato-de-api",
+        "pagamento-em-sandbox",
+        "qa-documento-e-idioma"
+      ],
+      "agentes": [
+        "revisor-de-documentos",
+        "arquiteto-de-api",
+        "especialista-de-checkout",
+        "auditor-de-dependencias"
+      ],
+      "total_skills": 3,
+      "total_agentes": 4,
+      "comando_cli": "snowball install pack apis",
+      "comando_init": "snowball init MeuProjeto --pack apis",
+      "fonte": "pacotes/apis.txt"
+    },
+    {
+      "id": "audio",
+      "nome": "Audio",
+      "objetivo": "Conjunto focado em audio",
+      "skills": [
+        "voz-do-criador",
+        "som-e-mixagem",
+        "transcricao-local",
+        "custo-por-episodio"
+      ],
+      "agentes": [
+        "revisor-de-sincronia",
+        "especialista-em-edicao"
+      ],
+      "total_skills": 4,
+      "total_agentes": 2,
+      "comando_cli": "snowball install pack audio",
+      "comando_init": "snowball init MeuProjeto --pack audio",
+      "fonte": "pacotes/audio.txt"
+    },
+    {
+      "id": "automacoes",
+      "nome": "Automacoes",
+      "objetivo": "Automatizar rotinas repetitivas com tratamento de erros e logs",
+      "skills": [
+        "automacao-de-e-mail",
+        "chatbot-de-atendimento",
+        "fila-com-retomada"
+      ],
+      "agentes": [
+        "designer-de-automacao",
+        "auditor-de-dependencias"
+      ],
+      "total_skills": 3,
+      "total_agentes": 2,
+      "comando_cli": "snowball install pack automacoes",
+      "comando_init": "snowball init MeuProjeto --pack automacoes",
+      "fonte": "pacotes/automacoes.txt"
+    },
+    {
+      "id": "blender-modelagem",
+      "nome": "Blender Modelagem",
+      "objetivo": "Conjunto focado em blender modelagem",
+      "skills": [
+        "scenario-blender-blockout",
+        "scenario-blender-hard-surface",
+        "scenario-blender-sculpting",
+        "scenario-blender-hair",
+        "scenario-blender-retopology",
+        "scenario-blender-uv-baking",
+        "scenario-blender-texturing-shading",
+        "scenario-blender-geometry-nodes",
+        "scenario-blender-grease-pencil"
+      ],
+      "agentes": [
+        "curador-visual",
+        "planejador-de-recursos"
+      ],
+      "total_skills": 9,
+      "total_agentes": 2,
+      "comando_cli": "snowball install pack blender-modelagem",
+      "comando_init": "snowball init MeuProjeto --pack blender-modelagem",
+      "fonte": "pacotes/blender-modelagem.txt"
+    },
+    {
+      "id": "canal-dark",
+      "nome": "Canal Dark",
+      "objetivo": "Criar um canal faceless original com piloto validado em 3 camadas",
+      "skills": [
+        "ideia-faceless",
+        "entrevista-de-gosto",
+        "mapa-de-referencias",
+        "pesquisa-de-nicho-economica",
+        "roteiro-com-voz-humana",
+        "direcao-com-consequencia",
+        "checagem-editorial-multiplataforma",
+        "licenca-por-insumo",
+        "qa-narracao-sync"
+      ],
+      "agentes": [
+        "entrevistador-de-gosto",
+        "editor-de-originalidade",
+        "analista-de-publico",
+        "psicologia-do-publico",
+        "analista-de-plataformas",
+        "estrategista-faceless",
+        "revisor-de-linguagem",
+        "revisor-de-sincronia",
+        "analista-de-canal",
+        "pesquisador-de-nicho",
+        "roteirista",
+        "produtor",
+        "revisor-de-video",
+        "seo-titulos",
+        "gestor-de-orcamento"
+      ],
+      "total_skills": 9,
+      "total_agentes": 15,
+      "comando_cli": "snowball install pack canal-dark",
+      "comando_init": "snowball init MeuProjeto --pack canal-dark",
+      "fonte": "pacotes/canal-dark.txt"
+    },
+    {
+      "id": "curadoria-comunitaria",
+      "nome": "Curadoria Comunitaria",
+      "objetivo": "Conjunto focado em curadoria comunitaria",
+      "skills": [
+        "registro-de-aprendizado",
+        "auditoria-de-fontes",
+        "pesquisa-de-ferramenta",
+        "ficha-de-documentacao"
+      ],
+      "agentes": [
+        "avaliador-de-contribuicoes",
+        "auditor-de-seguranca-comunitaria",
+        "curador-de-conhecimento-coletivo"
+      ],
+      "total_skills": 4,
+      "total_agentes": 3,
+      "comando_cli": "snowball install pack curadoria-comunitaria",
+      "comando_init": "snowball init MeuProjeto --pack curadoria-comunitaria",
+      "fonte": "pacotes/curadoria-comunitaria.txt"
+    },
+    {
+      "id": "dados-simulacao",
+      "nome": "Dados Simulacao",
+      "objetivo": "Conjunto focado em dados simulacao",
+      "skills": [
+        "simulacao-de-estrategia",
+        "auditoria-de-fontes",
+        "metricas-por-coorte"
+      ],
+      "agentes": [
+        "planejador-de-recursos",
+        "revisor-de-documentos"
+      ],
+      "total_skills": 3,
+      "total_agentes": 2,
+      "comando_cli": "snowball install pack dados-simulacao",
+      "comando_init": "snowball init MeuProjeto --pack dados-simulacao",
+      "fonte": "pacotes/dados-simulacao.txt"
+    },
+    {
+      "id": "descoberta",
+      "nome": "Descoberta",
+      "objetivo": "Explorar uma ideia vaga e definir a primeira prova verificável",
+      "skills": [
+        "ideia-em-uma-frase",
+        "entrevista-de-gosto",
+        "pesquisa-de-ferramenta",
+        "registro-de-aprendizado"
+      ],
+      "agentes": [
+        "orientador-de-ideias",
+        "entrevistador-de-gosto",
+        "psicologia-do-publico",
+        "gestor-de-orcamento",
+        "documentador-de-processos",
+        "pesquisador-de-ferramentas",
+        "recuperador-de-projetos"
+      ],
+      "total_skills": 4,
+      "total_agentes": 7,
+      "comando_cli": "snowball install pack descoberta",
+      "comando_init": "snowball init MeuProjeto --pack descoberta",
+      "fonte": "pacotes/descoberta.txt"
+    },
+    {
+      "id": "design-e-interface",
+      "nome": "Design E Interface",
+      "objetivo": "Conjunto focado em design e interface",
+      "skills": [
+        "frontend-design",
+        "critica-de-tipografia",
+        "ensaio-de-interface",
+        "webapp-testing",
+        "algorithmic-art"
+      ],
+      "agentes": [
+        "arquiteto-de-site",
+        "editor-de-originalidade",
+        "psicologia-do-publico"
+      ],
+      "total_skills": 5,
+      "total_agentes": 3,
+      "comando_cli": "snowball install pack design-e-interface",
+      "comando_init": "snowball init MeuProjeto --pack design-e-interface",
+      "fonte": "pacotes/design-e-interface.txt"
+    },
+    {
+      "id": "design-jogavel",
+      "nome": "Design Jogavel",
+      "objetivo": "Conjunto focado em design jogavel",
+      "skills": [
+        "nivel-com-identidade",
+        "prototipo-de-jogo",
+        "pipeline-de-assets-3d"
+      ],
+      "agentes": [
+        "designer-de-jogos"
+      ],
+      "total_skills": 3,
+      "total_agentes": 1,
+      "comando_cli": "snowball install pack design-jogavel",
+      "comando_init": "snowball init MeuProjeto --pack design-jogavel",
+      "fonte": "pacotes/design-jogavel.txt"
+    },
+    {
+      "id": "direcao-criativa",
+      "nome": "Direcao Criativa",
+      "objetivo": "Conjunto focado em direcao criativa",
+      "skills": [
+        "diagnostico-de-generico",
+        "briefing-para-arte-original",
+        "vocabulario-da-marca",
+        "critica-de-tipografia",
+        "frontend-design"
+      ],
+      "agentes": [
+        "entrevistador-de-gosto",
+        "editor-de-originalidade",
+        "psicologia-do-publico"
+      ],
+      "total_skills": 5,
+      "total_agentes": 3,
+      "comando_cli": "snowball install pack direcao-criativa",
+      "comando_init": "snowball init MeuProjeto --pack direcao-criativa",
+      "fonte": "pacotes/direcao-criativa.txt"
+    },
+    {
+      "id": "documentos-para-entrega",
+      "nome": "Documentos Para Entrega",
+      "objetivo": "Conjunto focado em documentos para entrega",
+      "skills": [
+        "ficha-de-documentacao",
+        "qualidade-de-planilha",
+        "qa-documento-e-idioma"
+      ],
+      "agentes": [
+        "revisor-de-documentos",
+        "documentador-de-processos"
+      ],
+      "total_skills": 3,
+      "total_agentes": 2,
+      "comando_cli": "snowball install pack documentos-para-entrega",
+      "comando_init": "snowball init MeuProjeto --pack documentos-para-entrega",
+      "fonte": "pacotes/documentos-para-entrega.txt"
+    },
+    {
+      "id": "edicao-hibrida",
+      "nome": "Edicao Hibrida",
+      "objetivo": "Conjunto focado em edicao hibrida",
+      "skills": [
+        "passagem-editor-manual",
+        "qa-narracao-sync",
+        "voz-do-criador",
+        "som-e-mixagem"
+      ],
+      "agentes": [
+        "revisor-de-sincronia",
+        "especialista-em-edicao"
+      ],
+      "total_skills": 4,
+      "total_agentes": 2,
+      "comando_cli": "snowball install pack edicao-hibrida",
+      "comando_init": "snowball init MeuProjeto --pack edicao-hibrida",
+      "fonte": "pacotes/edicao-hibrida.txt"
+    },
+    {
+      "id": "essencial",
+      "nome": "Essencial",
+      "objetivo": "Conjunto focado em essencial",
+      "skills": [
+        "briefing-do-canal",
+        "roteiro-por-cena",
+        "revisao-mobile"
+      ],
+      "agentes": [
+        "roteirista",
+        "produtor",
+        "revisor-de-video"
+      ],
+      "total_skills": 3,
+      "total_agentes": 3,
+      "comando_cli": "snowball install pack essencial",
+      "comando_init": "snowball init MeuProjeto --pack essencial",
+      "fonte": "pacotes/essencial.txt"
+    },
+    {
+      "id": "governanca-snowball",
+      "nome": "Governanca Snowball",
+      "objetivo": "Avaliar contribuições comunitárias, segurança e curadoria coletiva",
+      "skills": [
+        "licenca-por-insumo",
+        "auditoria-de-fontes",
+        "registro-de-aprendizado",
+        "verification-before-completion"
+      ],
+      "agentes": [
+        "avaliador-de-contribuicoes",
+        "auditor-de-seguranca-comunitaria",
+        "curador-de-conhecimento-coletivo",
+        "auditor-de-dependencias"
+      ],
+      "total_skills": 4,
+      "total_agentes": 4,
+      "comando_cli": "snowball install pack governanca-snowball",
+      "comando_init": "snowball init MeuProjeto --pack governanca-snowball",
+      "fonte": "pacotes/governanca-snowball.txt"
+    },
+    {
+      "id": "ia-local",
+      "nome": "Ia Local",
+      "objetivo": "Rodar modelos de IA localmente adaptados à RAM/VRAM do seu PC",
+      "skills": [
+        "ensaio-modelo-local",
+        "gpu-em-compartilhamento",
+        "licenca-por-insumo",
+        "pesquisa-de-ferramenta"
+      ],
+      "agentes": [
+        "curador-de-modelos",
+        "planejador-de-recursos",
+        "pesquisador-de-ferramentas",
+        "auditor-de-dependencias",
+        "gestor-de-orcamento"
+      ],
+      "total_skills": 4,
+      "total_agentes": 5,
+      "comando_cli": "snowball install pack ia-local",
+      "comando_init": "snowball init MeuProjeto --pack ia-local",
+      "fonte": "pacotes/ia-local.txt"
+    },
+    {
+      "id": "ia-na-nuvem",
+      "nome": "Ia Na Nuvem",
+      "objetivo": "Executar fluxos pesados em GPU remota sob teto rígido de gastos",
+      "skills": [
+        "nuvem-com-teto",
+        "ensaio-modelo-local",
+        "pesquisa-de-ferramenta"
+      ],
+      "agentes": [
+        "curador-de-modelos",
+        "pesquisador-de-ferramentas",
+        "gestor-de-orcamento",
+        "auditor-de-dependencias"
+      ],
+      "total_skills": 3,
+      "total_agentes": 4,
+      "comando_cli": "snowball install pack ia-na-nuvem",
+      "comando_init": "snowball init MeuProjeto --pack ia-na-nuvem",
+      "fonte": "pacotes/ia-na-nuvem.txt"
+    },
+    {
+      "id": "infantil-gratis",
+      "nome": "Infantil Gratis",
+      "objetivo": "Produzir animação infantil com orçamento zero e identidade visual própria",
+      "skills": [
+        "animacao-infantil",
+        "blender-previs-local",
+        "scenario-blender-blockout",
+        "scenario-blender-rigging",
+        "scenario-blender-animation",
+        "voz-do-criador",
+        "revisao-mobile"
+      ],
+      "agentes": [
+        "editor-de-originalidade",
+        "gestor-de-orcamento",
+        "revisor-de-video"
+      ],
+      "total_skills": 7,
+      "total_agentes": 3,
+      "comando_cli": "snowball install pack infantil-gratis",
+      "comando_init": "snowball init MeuProjeto --pack infantil-gratis",
+      "fonte": "pacotes/infantil-gratis.txt"
+    },
+    {
+      "id": "jogos-producao",
+      "nome": "Jogos Producao",
+      "objetivo": "Avançar produção solo de jogo mantendo escopo e progresso claros",
+      "skills": [
+        "prototipo-de-jogo",
+        "teste-de-mecanica",
+        "pipeline-de-assets-3d"
+      ],
+      "agentes": [
+        "designer-de-jogos",
+        "recuperador-de-projetos"
+      ],
+      "total_skills": 3,
+      "total_agentes": 2,
+      "comando_cli": "snowball install pack jogos-producao",
+      "comando_init": "snowball init MeuProjeto --pack jogos-producao",
+      "fonte": "pacotes/jogos-producao.txt"
+    },
+    {
+      "id": "jogos",
+      "nome": "Jogos",
+      "objetivo": "Prototipar um jogo com mecânica jogável, vitória, derrota e reinício",
+      "skills": [
+        "prototipo-de-jogo",
+        "verification-before-completion"
+      ],
+      "agentes": [
+        "designer-de-jogos",
+        "gestor-de-orcamento"
+      ],
+      "total_skills": 2,
+      "total_agentes": 2,
+      "comando_cli": "snowball install pack jogos",
+      "comando_init": "snowball init MeuProjeto --pack jogos",
+      "fonte": "pacotes/jogos.txt"
+    },
+    {
+      "id": "lotes-e-contexto",
+      "nome": "Lotes E Contexto",
+      "objetivo": "Conjunto focado em lotes e contexto",
+      "skills": [
+        "fila-com-retomada",
+        "contexto-por-entrega",
+        "registro-de-aprendizado"
+      ],
+      "agentes": [
+        "otimizador-de-contexto",
+        "documentador-de-processos",
+        "recuperador-de-projetos"
+      ],
+      "total_skills": 3,
+      "total_agentes": 3,
+      "comando_cli": "snowball install pack lotes-e-contexto",
+      "comando_init": "snowball init MeuProjeto --pack lotes-e-contexto",
+      "fonte": "pacotes/lotes-e-contexto.txt"
+    },
+    {
+      "id": "marketing",
+      "nome": "Marketing",
+      "objetivo": "Estruturar posicionamento, pesquisa de público e campanhas sem clichês",
+      "skills": [
+        "marketing-de-experimento",
+        "pesquisa-de-nicho-economica",
+        "repurpose-com-proposito"
+      ],
+      "agentes": [
+        "analista-de-publico",
+        "psicologia-do-publico",
+        "especialista-de-posts",
+        "estrategista-de-marketing"
+      ],
+      "total_skills": 3,
+      "total_agentes": 4,
+      "comando_cli": "snowball install pack marketing",
+      "comando_init": "snowball init MeuProjeto --pack marketing",
+      "fonte": "pacotes/marketing.txt"
+    },
+    {
+      "id": "modelos-e-plugins",
+      "nome": "Modelos E Plugins",
+      "objetivo": "Conjunto focado em modelos e plugins",
+      "skills": [
+        "ficha-de-modelo-e-peso",
+        "mapa-de-plugin",
+        "pesquisa-de-ferramenta",
+        "ensaio-modelo-local"
+      ],
+      "agentes": [
+        "pesquisador-de-ferramentas",
+        "curador-de-modelos",
+        "auditor-de-dependencias"
+      ],
+      "total_skills": 4,
+      "total_agentes": 3,
+      "comando_cli": "snowball install pack modelos-e-plugins",
+      "comando_init": "snowball init MeuProjeto --pack modelos-e-plugins",
+      "fonte": "pacotes/modelos-e-plugins.txt"
+    },
+    {
+      "id": "motion",
+      "nome": "Motion",
+      "objetivo": "Conjunto focado em motion",
+      "skills": [
+        "hyperframes-cli",
+        "hyperframes-registry",
+        "captions-overlay",
+        "seam-craft",
+        "rossark-motion-skill"
+      ],
+      "agentes": [
+        "especialista-em-edicao",
+        "revisor-de-continuidade"
+      ],
+      "total_skills": 5,
+      "total_agentes": 2,
+      "comando_cli": "snowball install pack motion",
+      "comando_init": "snowball init MeuProjeto --pack motion",
+      "fonte": "pacotes/motion.txt"
+    },
+    {
+      "id": "negocio-crm",
+      "nome": "Negocio Crm",
+      "objetivo": "Organizar atendimento, CRM, ofertas e validação comercial",
+      "skills": [
+        "ideia-em-uma-frase",
+        "crm-com-casos-reais",
+        "marketing-de-experimento"
+      ],
+      "agentes": [
+        "orientador-de-ideias",
+        "estrategista-de-marketing",
+        "gestor-de-orcamento"
+      ],
+      "total_skills": 3,
+      "total_agentes": 3,
+      "comando_cli": "snowball install pack negocio-crm",
+      "comando_init": "snowball init MeuProjeto --pack negocio-crm",
+      "fonte": "pacotes/negocio-crm.txt"
+    },
+    {
+      "id": "notas-e-planejamento",
+      "nome": "Notas E Planejamento",
+      "objetivo": "Conjunto focado em notas e planejamento",
+      "skills": [
+        "obsidian-markdown",
+        "obsidian-bases",
+        "obsidian-cli",
+        "writing-plans",
+        "verification-before-completion"
+      ],
+      "agentes": [
+        "documentador-de-processos",
+        "otimizador-de-contexto"
+      ],
+      "total_skills": 5,
+      "total_agentes": 2,
+      "comando_cli": "snowball install pack notas-e-planejamento",
+      "comando_init": "snowball init MeuProjeto --pack notas-e-planejamento",
+      "fonte": "pacotes/notas-e-planejamento.txt"
+    },
+    {
+      "id": "originalidade",
+      "nome": "Originalidade",
+      "objetivo": "Conjunto focado em originalidade",
+      "skills": [
+        "entrevista-de-gosto",
+        "roteiro-com-voz-humana",
+        "direcao-com-consequencia",
+        "registro-de-aprendizado"
+      ],
+      "agentes": [
+        "entrevistador-de-gosto",
+        "editor-de-originalidade",
+        "revisor-de-linguagem",
+        "documentador-de-processos"
+      ],
+      "total_skills": 4,
+      "total_agentes": 4,
+      "comando_cli": "snowball install pack originalidade",
+      "comando_init": "snowball init MeuProjeto --pack originalidade",
+      "fonte": "pacotes/originalidade.txt"
+    },
+    {
+      "id": "pesquisa-editorial",
+      "nome": "Pesquisa Editorial",
+      "objetivo": "Conjunto focado em pesquisa editorial",
+      "skills": [
+        "pesquisa-de-nicho-economica",
+        "auditoria-de-fontes",
+        "mapa-de-referencias",
+        "comentarios-para-pauta"
+      ],
+      "agentes": [
+        "analista-de-publico",
+        "psicologia-do-publico"
+      ],
+      "total_skills": 4,
+      "total_agentes": 2,
+      "comando_cli": "snowball install pack pesquisa-editorial",
+      "comando_init": "snowball init MeuProjeto --pack pesquisa-editorial",
+      "fonte": "pacotes/pesquisa-editorial.txt"
+    },
+    {
+      "id": "pesquisa-infantil",
+      "nome": "Pesquisa Infantil",
+      "objetivo": "Conjunto focado em pesquisa infantil",
+      "skills": [
+        "ficha-de-bichos",
+        "animacao-infantil",
+        "acao-com-reacao"
+      ],
+      "agentes": [
+        "pesquisador-de-nicho",
+        "editor-de-originalidade",
+        "gestor-de-orcamento"
+      ],
+      "total_skills": 3,
+      "total_agentes": 3,
+      "comando_cli": "snowball install pack pesquisa-infantil",
+      "comando_init": "snowball init MeuProjeto --pack pesquisa-infantil",
+      "fonte": "pacotes/pesquisa-infantil.txt"
+    },
+    {
+      "id": "pesquisa-metricas",
+      "nome": "Pesquisa Metricas",
+      "objetivo": "Conjunto focado em pesquisa metricas",
+      "skills": [
+        "ficha-de-referencia",
+        "defuddle",
+        "metricas-por-coorte",
+        "titulos-e-creditos"
+      ],
+      "agentes": [
+        "analista-de-metricas",
+        "analista-de-comentarios",
+        "seo-titulos"
+      ],
+      "total_skills": 4,
+      "total_agentes": 3,
+      "comando_cli": "snowball install pack pesquisa-metricas",
+      "comando_init": "snowball init MeuProjeto --pack pesquisa-metricas",
+      "fonte": "pacotes/pesquisa-metricas.txt"
+    },
+    {
+      "id": "pos-producao",
+      "nome": "Pos Producao",
+      "objetivo": "Conjunto focado em pos producao",
+      "skills": [
+        "acao-com-reacao",
+        "ritmo-com-impacto",
+        "cortes-sem-mudar-promessa",
+        "qa-narracao-sync",
+        "qa-cena-e-continuidade"
+      ],
+      "agentes": [
+        "especialista-em-edicao",
+        "revisor-de-sincronia",
+        "revisor-de-continuidade"
+      ],
+      "total_skills": 5,
+      "total_agentes": 3,
+      "comando_cli": "snowball install pack pos-producao",
+      "comando_init": "snowball init MeuProjeto --pack pos-producao",
+      "fonte": "pacotes/pos-producao.txt"
+    },
+    {
+      "id": "projeto-geral",
+      "nome": "Projeto Geral",
+      "objetivo": "Tirar qualquer ideia multidisciplinar do papel com clareza e método",
+      "skills": [
+        "briefing-de-projeto",
+        "ideia-em-uma-frase",
+        "entrevista-de-gosto",
+        "pesquisa-de-ferramenta",
+        "diagnostico-de-generico",
+        "registro-de-aprendizado",
+        "verification-before-completion"
+      ],
+      "agentes": [
+        "orientador-de-ideias",
+        "entrevistador-de-gosto",
+        "pesquisador-de-ferramentas",
+        "gestor-de-orcamento",
+        "recuperador-de-projetos"
+      ],
+      "total_skills": 7,
+      "total_agentes": 5,
+      "comando_cli": "snowball install pack projeto-geral",
+      "comando_init": "snowball init MeuProjeto --pack projeto-geral",
+      "fonte": "pacotes/projeto-geral.txt"
+    },
+    {
+      "id": "qa-completo",
+      "nome": "Qa Completo",
+      "objetivo": "Realizar revisão técnica, visual, sonora e de continuidade independente",
+      "skills": [
+        "qa-narracao-sync",
+        "qa-cena-e-continuidade",
+        "qa-documento-e-idioma"
+      ],
+      "agentes": [
+        "revisor-de-sincronia",
+        "revisor-de-continuidade",
+        "revisor-de-documentos"
+      ],
+      "total_skills": 3,
+      "total_agentes": 3,
+      "comando_cli": "snowball install pack qa-completo",
+      "comando_init": "snowball init MeuProjeto --pack qa-completo",
+      "fonte": "pacotes/qa-completo.txt"
+    },
+    {
+      "id": "quadrinhos-dublados",
+      "nome": "Quadrinhos Dublados",
+      "objetivo": "Adaptar quadrinhos com humor, limpeza visual, dublagem e QA 4K",
+      "skills": [
+        "curadoria-de-quadrinhos",
+        "timing-de-humor",
+        "voz-do-criador",
+        "som-e-mixagem",
+        "revisao-mobile"
+      ],
+      "agentes": [
+        "diretor-de-humor",
+        "curador-visual",
+        "roteirista",
+        "produtor",
+        "revisor-de-video"
+      ],
+      "total_skills": 5,
+      "total_agentes": 5,
+      "comando_cli": "snowball install pack quadrinhos-dublados",
+      "comando_init": "snowball init MeuProjeto --pack quadrinhos-dublados",
+      "fonte": "pacotes/quadrinhos-dublados.txt"
+    },
+    {
+      "id": "shorts-faceless",
+      "nome": "Shorts Faceless",
+      "objetivo": "Conjunto focado em shorts faceless",
+      "skills": [
+        "ficha-de-referencia",
+        "roteiro-por-cena",
+        "voz-do-criador",
+        "captions-overlay",
+        "som-e-mixagem",
+        "revisao-mobile"
+      ],
+      "agentes": [
+        "estrategista-faceless",
+        "revisor-de-video"
+      ],
+      "total_skills": 6,
+      "total_agentes": 2,
+      "comando_cli": "snowball install pack shorts-faceless",
+      "comando_init": "snowball init MeuProjeto --pack shorts-faceless",
+      "fonte": "pacotes/shorts-faceless.txt"
+    },
+    {
+      "id": "sites",
+      "nome": "Sites",
+      "objetivo": "Construir um site ou SaaS responsivo, acessível e testado em fluxo real",
+      "skills": [
+        "ideia-em-uma-frase",
+        "briefing-de-site",
+        "critica-de-interface"
+      ],
+      "agentes": [
+        "orientador-de-ideias",
+        "arquiteto-de-site",
+        "psicologia-do-publico",
+        "auditor-de-dependencias"
+      ],
+      "total_skills": 3,
+      "total_agentes": 4,
+      "comando_cli": "snowball install pack sites",
+      "comando_init": "snowball init MeuProjeto --pack sites",
+      "fonte": "pacotes/sites.txt"
+    },
+    {
+      "id": "social-carrossel",
+      "nome": "Social Carrossel",
+      "objetivo": "Conjunto focado em social carrossel",
+      "skills": [
+        "carrossel-visual",
+        "repurpose-com-proposito",
+        "licenca-por-insumo"
+      ],
+      "agentes": [
+        "especialista-de-posts",
+        "psicologia-do-publico"
+      ],
+      "total_skills": 3,
+      "total_agentes": 2,
+      "comando_cli": "snowball install pack social-carrossel",
+      "comando_init": "snowball init MeuProjeto --pack social-carrossel",
+      "fonte": "pacotes/social-carrossel.txt"
+    },
+    {
+      "id": "testes-e-documentacao-web",
+      "nome": "Testes E Documentacao Web",
+      "objetivo": "Conjunto focado em testes e documentacao web",
+      "skills": [
+        "vitest",
+        "vitepress",
+        "webapp-testing",
+        "ficha-de-documentacao",
+        "qa-documento-e-idioma"
+      ],
+      "agentes": [
+        "revisor-de-documentos",
+        "documentador-de-processos"
+      ],
+      "total_skills": 5,
+      "total_agentes": 2,
+      "comando_cli": "snowball install pack testes-e-documentacao-web",
+      "comando_init": "snowball init MeuProjeto --pack testes-e-documentacao-web",
+      "fonte": "pacotes/testes-e-documentacao-web.txt"
+    },
+    {
+      "id": "tiktok-reels",
+      "nome": "Tiktok Reels",
+      "objetivo": "Conjunto focado em tiktok reels",
+      "skills": [
+        "repurpose-com-proposito",
+        "thumbnail-e-primeiro-quadro",
+        "qa-cena-e-continuidade",
+        "checagem-editorial-multiplataforma"
+      ],
+      "agentes": [
+        "analista-de-plataformas",
+        "especialista-de-posts",
+        "revisor-de-continuidade"
+      ],
+      "total_skills": 4,
+      "total_agentes": 3,
+      "comando_cli": "snowball install pack tiktok-reels",
+      "comando_init": "snowball init MeuProjeto --pack tiktok-reels",
+      "fonte": "pacotes/tiktok-reels.txt"
+    },
+    {
+      "id": "vendas-e-planilhas",
+      "nome": "Vendas E Planilhas",
+      "objetivo": "Conjunto focado em vendas e planilhas",
+      "skills": [
+        "experimento-de-loja",
+        "qualidade-de-planilha",
+        "marketing-de-experimento"
+      ],
+      "agentes": [
+        "especialista-de-checkout",
+        "estrategista-de-marketing",
+        "gestor-de-orcamento"
+      ],
+      "total_skills": 3,
+      "total_agentes": 3,
+      "comando_cli": "snowball install pack vendas-e-planilhas",
+      "comando_init": "snowball init MeuProjeto --pack vendas-e-planilhas",
+      "fonte": "pacotes/vendas-e-planilhas.txt"
+    },
+    {
+      "id": "video-ia-gerado",
+      "nome": "Video Ia Gerado",
+      "objetivo": "Conjunto focado em video ia gerado",
+      "skills": [
+        "continuidade-de-elenco",
+        "prompt-de-clipe",
+        "custo-por-episodio",
+        "seam-craft",
+        "revisao-mobile"
+      ],
+      "agentes": [
+        "curador-de-modelos",
+        "revisor-de-continuidade",
+        "gestor-de-orcamento"
+      ],
+      "total_skills": 5,
+      "total_agentes": 3,
+      "comando_cli": "snowball install pack video-ia-gerado",
+      "comando_init": "snowball init MeuProjeto --pack video-ia-gerado",
+      "fonte": "pacotes/video-ia-gerado.txt"
+    },
+    {
+      "id": "vue-e-frontend",
+      "nome": "Vue E Frontend",
+      "objetivo": "Conjunto focado em vue e frontend",
+      "skills": [
+        "vue",
+        "pinia",
+        "nuxt",
+        "vite",
+        "pnpm",
+        "frontend-design"
+      ],
+      "agentes": [
+        "arquiteto-de-site"
+      ],
+      "total_skills": 6,
+      "total_agentes": 1,
+      "comando_cli": "snowball install pack vue-e-frontend",
+      "comando_init": "snowball init MeuProjeto --pack vue-e-frontend",
+      "fonte": "pacotes/vue-e-frontend.txt"
+    },
+    {
+      "id": "youtube",
+      "nome": "Youtube",
+      "objetivo": "Conjunto focado em youtube",
+      "skills": [
+        "ideia-faceless",
+        "thumbnail-e-primeiro-quadro",
+        "comentarios-para-pauta",
+        "checagem-editorial-multiplataforma"
+      ],
+      "agentes": [
+        "analista-de-plataformas",
+        "estrategista-faceless",
+        "psicologia-do-publico"
+      ],
+      "total_skills": 4,
+      "total_agentes": 3,
+      "comando_cli": "snowball install pack youtube",
+      "comando_init": "snowball init MeuProjeto --pack youtube",
+      "fonte": "pacotes/youtube.txt"
+    }
+  ]
+}

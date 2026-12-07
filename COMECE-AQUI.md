@@ -1,34 +1,78 @@
-<img src="assets/brand/guia.svg" width="100%" alt="">
+<img src="assets/brand/guia.svg" width="100%" alt="Guia de primeira sessão do Kanex Snowball">
 
-# Sua primeira sessão
+# 🚀 Sua Primeira Sessão com o Kanex Snowball
 
-## Comece pelo terminal
+Você não precisa saber programar, não precisa ter Python 3.9 instalado e nem precisa ter criado uma pasta antes. Escolha o caminho que faz sentido para você agora.
 
-Você precisa de internet e de **Python 3.9+** disponível como `python` no terminal (Windows, macOS ou Linux).
+---
 
-```sh
-python -I -c "import hashlib,sys,urllib.request; b=urllib.request.urlopen('https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/83d4f96d973526112da8826d3a3b49e16f790f44/setup/snowball.py',timeout=30).read(65537); hashlib.sha256(b).hexdigest()=='5bb3fd1432de080c8691936e8d1fd0006e892bfd3f8a0b438b7f6eb7fdaf93f8' or sys.exit('Falha de integridade do Snowball'); sys.argv[1:]=['--interativo','--sem-git']; exec(compile(b,'snowball.py','exec'),{'__name__':'__main__'})"
-```
+## 📱 Caminho 1 — Celular ou Chat de IA (Zero instalação, sem pasta)
 
-1. Informe uma pasta nova. Enter aceita `MeuProjeto` na pasta atual.
-2. Confira o destino, a revisão oficial e o pacote inicial `descoberta`. Digite `s` para autorizar o download e a execução do instalador.
-3. Abra a pasta criada no seu assistente. Confira `.agente-local/ativacao.json` para ver a revisão, o diagnóstico, as skills e os agentes instalados.
-4. Conte a ideia e defina a primeira entrega que alguém poderá testar. Use `AGENTE.md` como ponto de partida e registre decisões em `PASSAGEM.md`.
-
-Se a conexão cair antes de a pasta final aparecer, repita o comando. Em um terminal que oferece Python como `python3`, disponibilize-o com o nome `python` para colar a linha. A [referência do instalador](docs/INSTALACAO-UNIFICADA.md) cobre o modo avançado, o diagnóstico e a recuperação.
-
-## Celular ou IA no navegador
-
-Cole a mensagem abaixo no assistente e descreva sua ideia com suas palavras.
+Se você está no celular ou no chat (ChatGPT, Claude, Gemini, Codex, Antigravity), copie e cole esta mensagem:
 
 ```text
-ATIVAR SNOWBALL.
-Leia https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/ATIVAR.md
-e siga o protocolo oficial. Minha ideia é: [explique do seu jeito].
-Referências, se houver: [anexe, descreva ou informe o link].
-Prepare o que for possível e informe evidências e limites reais.
+Atue usando o ecossistema Kanex Snowball (https://github.com/Kanexxxxx/Kanex-Snowball).
+Ainda não criei uma pasta no computador (posso estar no celular ou chat local).
+Siga estas regras:
+1. Faça no máximo 5 perguntas objetivas para entender minha ideia, público e limite de custo/hardware.
+2. Indique qual pacote de skills e especialistas do Snowball faz sentido (sem carregar tudo de uma vez).
+3. Se estivermos num ambiente com arquivos, sugira criar uma nova pasta limpa para o projeto e confirme antes de gravar qualquer coisa.
+Minha ideia inicial: [descreva sua ideia com suas palavras]
 ```
 
-Se o chat não abrir links, forneça [ATIVAR.md](ATIVAR.md) e [AGENTE.md](AGENTE.md). Para um vídeo, diga se pretende gravar a voz, o que já tem de imagem e onde quer publicar. Para outro projeto, diga o que a primeira pessoa precisa conseguir fazer. Se você ainda estiver explorando a ideia, peça dois primeiros testes para escolher.
+> 💡 Se o chat não conseguir abrir links da internet, envie os arquivos [`ATIVAR.md`](ATIVAR.md) e [`AGENTE.md`](AGENTE.md).
 
-[Exemplos de primeira sessão](exemplos/tres-pessoas.md) · [Voltar ao README](README.md)
+---
+
+## 💻 Caminho 2 — Computador (Instalador Universal, qualquer pasta)
+
+O instalador detecta automaticamente **Node.js 18+** *ou* **Python 3.9+** (não precisa ter os dois e não precisa de Git), pede sua confirmação antes de baixar qualquer arquivo e disponibiliza o comando `snowball` em qualquer pasta.
+
+### Windows (PowerShell, sem administrador)
+
+```powershell
+irm https://kanexxxxx.github.io/Kanex-Snowball/instalar.ps1 -OutFile instalar-snowball.ps1; powershell -ExecutionPolicy Bypass -File .\instalar-snowball.ps1
+```
+
+### macOS / Linux (sem `sudo`)
+
+```sh
+curl -fsSLO https://kanexxxxx.github.io/Kanex-Snowball/instalar.sh && sh ./instalar.sh
+```
+
+### Depois de instalar (funciona em qualquer pasta)
+
+```sh
+snowball doctor
+snowball search "quero criar um site ou video"
+snowball init "minha ideia"
+```
+
+1. O `snowball doctor` mostra o que já existe no seu PC (Node, Python, Git, FFmpeg, Blender) sem exigir nada desnecessário.
+2. O `snowball init` cria a pasta do projeto (ou configura uma pasta já existente se você usar `--existente`) e instala apenas o pacote certo.
+3. Abra a pasta no seu assistente de IA e comece a trabalhar com `AGENTE.md` e `PASSAGEM.md`.
+
+---
+
+## 🔧 Caminho 3 — Rodar direto sem instalador remoto
+
+Se você já baixou ou clonou o repositório:
+
+```sh
+# Com Node.js 18+ (zero dependências, sem Python)
+node cli/snowball.mjs doctor
+node cli/snowball.mjs init "meu projeto"
+
+# Ou com Python 3.9+ / uvx
+python -m snowball_cli.cli doctor
+uvx --from git+https://github.com/Kanexxxxx/Kanex-Snowball snowball doctor
+```
+
+---
+
+## 🧭 Próximos links úteis
+
+- [Portal Oficial Interativo](https://kanexxxxx.github.io/Kanex-Snowball/) — explore 105 skills, 40 especialistas e comparador de hardware
+- [Referência da Instalação Universal](docs/INSTALACAO-UNIFICADA.md) — detalhes técnicos, segurança e recuperação
+- [Arquitetura da CLI Universal](docs/ARQUITETURA-CLI.md) — Node.js, Python e Go
+- [Exemplos de primeira sessão](exemplos/tres-pessoas.md) · [Voltar ao README](README.md)

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Especialistas de IA — Kanex Snowball</title>
+  <meta name="description" content="Conheça os 40 especialistas do Kanex Snowball separados por arquétipo visual, responsabilidade real e limites claros.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
+  <div id="site-header"></div>
+
+  <main id="conteudo">
+    <section class="page-hero">
+      <div class="container">
+        <span class="badge badge-indigo">Equipe sob Demanda · 40 Especialistas</span>
+        <h1>Especialistas e Papéis do Estúdio</h1>
+        <p class="lead">
+          Em vez de uma IA genérica tentando fazer tudo ao mesmo tempo, o Snowball separa direção, criação, engenharia,
+          mídia e auditoria independente. Cada arquétipo possui cor própria, responsabilidade definida e limites honestos.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div id="agents-archetypes" class="filter-pills" role="group" aria-label="Filtrar especialistas por arquétipo"></div>
+        <p id="agents-count" class="muted" aria-live="polite">Carregando especialistas...</p>
+        <div id="agents-grid" class="catalog-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="glass-card panel-warn">
+          <span class="badge badge-amber">Transparência de governança</span>
+          <h3>O que especialistas de IA fazem — e o que não fazem</h3>
+          <p class="muted">
+            Especialistas de IA estruturam decisões, escrevem código, auditam evidências e reduzem retrabalho.
+            Eles <strong>não substituem aprovação humana real</strong>: no núcleo do Snowball (<code>core/diretor.py</code>),
+            aprovações humanas exigem comprovante rastreável com hash SHA-256 do artefato e rejeitam assinaturas de bots ou agentes.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+name: Compilar e Verificar CLI Nativo (Go)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cli/go/**"
+      - ".github/workflows/release-cli.yml"
+  pull_request:
+    paths:
+      - "cli/go/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-matrix:
+    name: Build Go (${{ matrix.goos }}/${{ matrix.goarch }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { goos: windows, goarch: amd64, ext: ".exe" }
+          - { goos: windows, goarch: arm64, ext: ".exe" }
+          - { goos: linux, goarch: amd64, ext: "" }
+          - { goos: linux, goarch: arm64, ext: "" }
+          - { goos: darwin, goarch: amd64, ext: "" }
+          - { goos: darwin, goarch: arm64, ext: "" }
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5.5.0
+        with:
+          go-version: "1.23"
+      - name: Compilar binário independente sem CGO
+        working-directory: cli/go
+        env:
+          CGO_ENABLED: "0"
+          GOOS: ${{ matrix.goos }}
+          GOARCH: ${{ matrix.goarch }}
+        run: |
+          mkdir -p ../../dist-cli
+          go build -trimpath -ldflags="-s -w" -o "../../dist-cli/snowball-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.ext }}" .
+          sha256sum "../../dist-cli/snowball-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.ext }}"
+      - name: Smoke test nativo (Linux amd64)
+        if: matrix.goos == 'linux' && matrix.goarch == 'amd64'
+        run: |
+          ./dist-cli/snowball-linux-amd64 version
+          ./dist-cli/snowball-linux-amd64 doctor

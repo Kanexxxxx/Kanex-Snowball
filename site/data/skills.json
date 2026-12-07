@@ -1,0 +1,1777 @@
+{
+  "gerado_em": "2026-12-07T18:43:14.951023+00:00",
+  "revisao_git": "b4ea7b540a3864ca78cd60465a5e08fcc4bd0b2f",
+  "totais": {
+    "skills": 105,
+    "agentes": 40,
+    "modelos": 14,
+    "ferramentas": 45,
+    "conhecimentos": 7,
+    "pacotes": 44
+  },
+  "skills": [
+    {
+      "nome": "acao-com-reacao",
+      "categoria_dominio": "Produtividade & Métodos",
+      "uso": "Montar uma sequência com causa, consequência e reação.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 455,
+      "pacotes": [
+        "pesquisa-infantil",
+        "pos-producao"
+      ],
+      "fonte": "skills/acao-com-reacao/SKILL.md",
+      "comando_cli": "snowball install skill acao-com-reacao"
+    },
+    {
+      "nome": "algorithmic-art",
+      "categoria_dominio": "Animação & 3D",
+      "uso": "Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather than copying existing artists' work to avoid copyright violations.",
+      "origem": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/algorithmic-art",
+      "licenca": "Apache-2.0",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Procedência e pacote de arquivos conferidos. Exemplos do upstream sob revisão no ambiente do criador.",
+      "maturidade": 2,
+      "profundidade_bytes": 20175,
+      "pacotes": [
+        "design-e-interface"
+      ],
+      "fonte": "skills/algorithmic-art/SKILL.md",
+      "comando_cli": "snowball install skill algorithmic-art"
+    },
+    {
+      "nome": "animacao-infantil",
+      "categoria_dominio": "Animação & 3D",
+      "uso": "Transformar uma história infantil em poses legíveis.",
+      "origem": "Agente / Kanex",
+      "licenca": "Aviso permissivo próprio",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 585,
+      "pacotes": [
+        "infantil-gratis",
+        "pesquisa-infantil"
+      ],
+      "fonte": "skills/animacao-infantil/SKILL.md",
+      "comando_cli": "snowball install skill animacao-infantil"
+    },
+    {
+      "nome": "auditoria-de-fontes",
+      "categoria_dominio": "Segurança & Licenças",
+      "uso": "Verificar uma afirmação com fontes reproduzíveis.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 414,
+      "pacotes": [
+        "curadoria-comunitaria",
+        "dados-simulacao",
+        "governanca-snowball",
+        "pesquisa-editorial"
+      ],
+      "fonte": "skills/auditoria-de-fontes/SKILL.md",
+      "comando_cli": "snowball install skill auditoria-de-fontes"
+    },
+    {
+      "nome": "automacao-de-e-mail",
+      "categoria_dominio": "Design & UI/UX",
+      "uso": "Preparar fluxo de e-mail com simulação local.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 411,
+      "pacotes": [
+        "automacoes"
+      ],
+      "fonte": "skills/automacao-de-e-mail/SKILL.md",
+      "comando_cli": "snowball install skill automacao-de-e-mail"
+    },
+    {
+      "nome": "blender-previs-local",
+      "categoria_dominio": "Animação & 3D",
+      "uso": "Testar câmera e leitura da ação em Blender.",
+      "origem": "Agente / Kanex",
+      "licenca": "Aviso permissivo próprio",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 566,
+      "pacotes": [
+        "3d-blender",
+        "infantil-gratis"
+      ],
+      "fonte": "skills/blender-previs-local/SKILL.md",
+      "comando_cli": "snowball install skill blender-previs-local"
+    },
+    {
+      "nome": "briefing-de-projeto",
+      "categoria_dominio": "Segurança & Licenças",
+      "uso": "Converter uma ideia de qualquer domínio em uma entrega verificável.",
+      "origem": "Agente / Kanex",
+      "licenca": "Aviso permissivo próprio",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 546,
+      "pacotes": [
+        "projeto-geral"
+      ],
+      "fonte": "skills/briefing-de-projeto/SKILL.md",
+      "comando_cli": "snowball install skill briefing-de-projeto"
+    },
+    {
+      "nome": "briefing-de-site",
+      "categoria_dominio": "Desenvolvimento & Web",
+      "uso": "Definir a tarefa principal de um site.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 1504,
+      "pacotes": [
+        "sites"
+      ],
+      "fonte": "skills/briefing-de-site/SKILL.md",
+      "comando_cli": "snowball install skill briefing-de-site"
+    },
+    {
+      "nome": "briefing-do-canal",
+      "categoria_dominio": "Produtividade & Métodos",
+      "uso": "Conduzir a entrevista do primeiro canal.",
+      "origem": "Agente / Kanex",
+      "licenca": "Aviso permissivo próprio",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 637,
+      "pacotes": [
+        "essencial"
+      ],
+      "fonte": "skills/briefing-do-canal/SKILL.md",
+      "comando_cli": "snowball install skill briefing-do-canal"
+    },
+    {
+      "nome": "briefing-para-arte-original",
+      "categoria_dominio": "Animação & 3D",
+      "uso": "Converter referências em direção visual original.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 461,
+      "pacotes": [
+        "direcao-criativa"
+      ],
+      "fonte": "skills/briefing-para-arte-original/SKILL.md",
+      "comando_cli": "snowball install skill briefing-para-arte-original"
+    },
+    {
+      "nome": "captions-overlay",
+      "categoria_dominio": "Animação & 3D",
+      "uso": "Overlay doctrine for captions in HyperFrames videos — the caption MODEL (drop / rail / embed) and the rule that captions are an OVERLAY composited on top of the film, never a reserved bottom band you shift content up to avoid. Load when adding captions/subtitles to a talking-head or launch video, when deciding whether a phrase should be dropped, ride the verbatim rail, or be promoted to a scarce embedded climax, when laying out a composition that will carry captions (do NOT reserve a keep-out band), or when centering a composition on the true frame center under captions. Applies ON TOP of the `/hyperframes` skill's references/captions.md.",
+      "origem": "https://github.com/heygen-com/hyperframes/tree/c328763ae0f2a1eac694273d1e92cd7d3062bbe6/.claude/skills/captions-overlay",
+      "licenca": "Apache-2.0",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Distribuição com aviso preservado",
+      "maturidade": 2,
+      "profundidade_bytes": 5881,
+      "pacotes": [
+        "motion",
+        "shorts-faceless"
+      ],
+      "fonte": "skills/captions-overlay/SKILL.md",
+      "comando_cli": "snowball install skill captions-overlay"
+    },
+    {
+      "nome": "carrossel-visual",
+      "categoria_dominio": "Design & UI/UX",
+      "uso": "Estruturar um carrossel legível em celular.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 392,
+      "pacotes": [
+        "social-carrossel"
+      ],
+      "fonte": "skills/carrossel-visual/SKILL.md",
+      "comando_cli": "snowball install skill carrossel-visual"
+    },
+    {
+      "nome": "chatbot-de-atendimento",
+      "categoria_dominio": "Automação & IA",
+      "uso": "Montar bot com base e encaminhamento humano.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 407,
+      "pacotes": [
+        "automacoes"
+      ],
+      "fonte": "skills/chatbot-de-atendimento/SKILL.md",
+      "comando_cli": "snowball install skill chatbot-de-atendimento"
+    },
+    {
+      "nome": "checagem-editorial-multiplataforma",
+      "categoria_dominio": "Animação & 3D",
+      "uso": "Verificar origem, contexto e risco de publicação.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 453,
+      "pacotes": [
+        "canal-dark",
+        "tiktok-reels",
+        "youtube"
+      ],
+      "fonte": "skills/checagem-editorial-multiplataforma/SKILL.md",
+      "comando_cli": "snowball install skill checagem-editorial-multiplataforma"
+    },
+    {
+      "nome": "comentarios-para-pauta",
+      "categoria_dominio": "Marketing & Negócios",
+      "uso": "Extrair pautas de comentários com evidência.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 408,
+      "pacotes": [
+        "pesquisa-editorial",
+        "youtube"
+      ],
+      "fonte": "skills/comentarios-para-pauta/SKILL.md",
+      "comando_cli": "snowball install skill comentarios-para-pauta"
+    },
+    {
+      "nome": "contexto-por-entrega",
+      "categoria_dominio": "Automação & IA",
+      "uso": "Reduzir contexto mantendo critérios de qualidade.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 436,
+      "pacotes": [
+        "lotes-e-contexto"
+      ],
+      "fonte": "skills/contexto-por-entrega/SKILL.md",
+      "comando_cli": "snowball install skill contexto-por-entrega"
+    },
+    {
+      "nome": "continuidade-de-elenco",
+      "categoria_dominio": "Produção Audiovisual",
+      "uso": "Fixar detalhes visuais entre clipes gerados.",
+      "origem": "Agente / Kanex",
+      "licenca": "Aviso permissivo próprio",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 590,
+      "pacotes": [
+        "video-ia-gerado"
+      ],
+      "fonte": "skills/continuidade-de-elenco/SKILL.md",
+      "comando_cli": "snowball install skill continuidade-de-elenco"
+    },
+    {
+      "nome": "contrato-de-api",
+      "categoria_dominio": "Desenvolvimento & Web",
+      "uso": "Especificar API com exemplos e estados de erro.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 1250,
+      "pacotes": [
+        "apis"
+      ],
+      "fonte": "skills/contrato-de-api/SKILL.md",
+      "comando_cli": "snowball install skill contrato-de-api"
+    },
+    {
+      "nome": "cortes-sem-mudar-promessa",
+      "categoria_dominio": "Produção Audiovisual",
+      "uso": "Recortar vídeo para formato vertical com sentido.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 438,
+      "pacotes": [
+        "pos-producao"
+      ],
+      "fonte": "skills/cortes-sem-mudar-promessa/SKILL.md",
+      "comando_cli": "snowball install skill cortes-sem-mudar-promessa"
+    },
+    {
+      "nome": "critica-de-interface",
+      "categoria_dominio": "Design & UI/UX",
+      "uso": "Detectar sinais de interface genérica.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 387,
+      "pacotes": [
+        "sites"
+      ],
+      "fonte": "skills/critica-de-interface/SKILL.md",
+      "comando_cli": "snowball install skill critica-de-interface"
+    },
+    {
+      "nome": "critica-de-tipografia",
+      "categoria_dominio": "Design & UI/UX",
+      "uso": "Testar hierarquia e legibilidade em tamanho real.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 411,
+      "pacotes": [
+        "design-e-interface",
+        "direcao-criativa"
+      ],
+      "fonte": "skills/critica-de-tipografia/SKILL.md",
+      "comando_cli": "snowball install skill critica-de-tipografia"
+    },
+    {
+      "nome": "crm-com-casos-reais",
+      "categoria_dominio": "Design & UI/UX",
+      "uso": "Modelar um CRM ou fluxo de atendimento.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 408,
+      "pacotes": [
+        "negocio-crm"
+      ],
+      "fonte": "skills/crm-com-casos-reais/SKILL.md",
+      "comando_cli": "snowball install skill crm-com-casos-reais"
+    },
+    {
+      "nome": "curadoria-de-quadrinhos",
+      "categoria_dominio": "Produção Audiovisual",
+      "uso": "Escolher e preparar quadros para dublagem.",
+      "origem": "Agente / Kanex",
+      "licenca": "Aviso permissivo próprio",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 581,
+      "pacotes": [
+        "quadrinhos-dublados"
+      ],
+      "fonte": "skills/curadoria-de-quadrinhos/SKILL.md",
+      "comando_cli": "snowball install skill curadoria-de-quadrinhos"
+    },
+    {
+      "nome": "custo-por-episodio",
+      "categoria_dominio": "Desenvolvimento & Web",
+      "uso": "Planejar e acompanhar tentativas pagas.",
+      "origem": "Agente / Kanex",
+      "licenca": "Aviso permissivo próprio",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 548,
+      "pacotes": [
+        "audio",
+        "video-ia-gerado"
+      ],
+      "fonte": "skills/custo-por-episodio/SKILL.md",
+      "comando_cli": "snowball install skill custo-por-episodio"
+    },
+    {
+      "nome": "defuddle",
+      "categoria_dominio": "Produtividade & Métodos",
+      "uso": "Extract clean Markdown from HTML pages with Defuddle CLI.",
+      "origem": "https://github.com/obsidianmd/obsidian-skills/tree/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian/skills/defuddle",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Distribuição com aviso preservado",
+      "maturidade": 2,
+      "profundidade_bytes": 1146,
+      "pacotes": [
+        "pesquisa-metricas"
+      ],
+      "fonte": "skills/defuddle/SKILL.md",
+      "comando_cli": "snowball install skill defuddle"
+    },
+    {
+      "nome": "diagnostico-de-generico",
+      "categoria_dominio": "Design & UI/UX",
+      "uso": "Revisar uma entrega rejeitada por parecer genérica.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 1979,
+      "pacotes": [
+        "direcao-criativa",
+        "projeto-geral"
+      ],
+      "fonte": "skills/diagnostico-de-generico/SKILL.md",
+      "comando_cli": "snowball install skill diagnostico-de-generico"
+    },
+    {
+      "nome": "direcao-com-consequencia",
+      "categoria_dominio": "Design & UI/UX",
+      "uso": "Substituir enfeites por escolhas de direção.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 425,
+      "pacotes": [
+        "canal-dark",
+        "originalidade"
+      ],
+      "fonte": "skills/direcao-com-consequencia/SKILL.md",
+      "comando_cli": "snowball install skill direcao-com-consequencia"
+    },
+    {
+      "nome": "ensaio-de-interface",
+      "categoria_dominio": "Design & UI/UX",
+      "uso": "Verificar um site com uma tarefa real.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 403,
+      "pacotes": [
+        "design-e-interface"
+      ],
+      "fonte": "skills/ensaio-de-interface/SKILL.md",
+      "comando_cli": "snowball install skill ensaio-de-interface"
+    },
+    {
+      "nome": "ensaio-modelo-local",
+      "categoria_dominio": "Desenvolvimento & Web",
+      "uso": "Testar um modelo de IA antes de baixar vários.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 441,
+      "pacotes": [
+        "ia-local",
+        "ia-na-nuvem",
+        "modelos-e-plugins"
+      ],
+      "fonte": "skills/ensaio-modelo-local/SKILL.md",
+      "comando_cli": "snowball install skill ensaio-modelo-local"
+    },
+    {
+      "nome": "entrevista-de-gosto",
+      "categoria_dominio": "Design & UI/UX",
+      "uso": "Descobrir preferências por exemplos e feedback.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 1578,
+      "pacotes": [
+        "canal-dark",
+        "descoberta",
+        "originalidade",
+        "projeto-geral"
+      ],
+      "fonte": "skills/entrevista-de-gosto/SKILL.md",
+      "comando_cli": "snowball install skill entrevista-de-gosto"
+    },
+    {
+      "nome": "experimento-de-loja",
+      "categoria_dominio": "Marketing & Negócios",
+      "uso": "Verificar busca, filtro e intenção de compra.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 416,
+      "pacotes": [
+        "vendas-e-planilhas"
+      ],
+      "fonte": "skills/experimento-de-loja/SKILL.md",
+      "comando_cli": "snowball install skill experimento-de-loja"
+    },
+    {
+      "nome": "ficha-de-bichos",
+      "categoria_dominio": "Design & UI/UX",
+      "uso": "Pesquisar fatos para animação de animais.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 401,
+      "pacotes": [
+        "pesquisa-infantil"
+      ],
+      "fonte": "skills/ficha-de-bichos/SKILL.md",
+      "comando_cli": "snowball install skill ficha-de-bichos"
+    },
+    {
+      "nome": "ficha-de-documentacao",
+      "categoria_dominio": "Produtividade & Métodos",
+      "uso": "Escrever uma instrução que outra pessoa consegue executar.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 416,
+      "pacotes": [
+        "curadoria-comunitaria",
+        "documentos-para-entrega",
+        "testes-e-documentacao-web"
+      ],
+      "fonte": "skills/ficha-de-documentacao/SKILL.md",
+      "comando_cli": "snowball install skill ficha-de-documentacao"
+    },
+    {
+      "nome": "ficha-de-modelo-e-peso",
+      "categoria_dominio": "Animação & 3D",
+      "uso": "Registrar origem e licença de modelos locais de IA.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 460,
+      "pacotes": [
+        "modelos-e-plugins"
+      ],
+      "fonte": "skills/ficha-de-modelo-e-peso/SKILL.md",
+      "comando_cli": "snowball install skill ficha-de-modelo-e-peso"
+    },
+    {
+      "nome": "ficha-de-referencia",
+      "categoria_dominio": "Design & UI/UX",
+      "uso": "Analisar o ritmo de um vídeo autorizado.",
+      "origem": "Agente / Kanex",
+      "licenca": "Aviso permissivo próprio",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 562,
+      "pacotes": [
+        "pesquisa-metricas",
+        "shorts-faceless"
+      ],
+      "fonte": "skills/ficha-de-referencia/SKILL.md",
+      "comando_cli": "snowball install skill ficha-de-referencia"
+    },
+    {
+      "nome": "fila-com-retomada",
+      "categoria_dominio": "Automação & IA",
+      "uso": "Criar fila local retomável e versionada.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 378,
+      "pacotes": [
+        "automacoes",
+        "lotes-e-contexto"
+      ],
+      "fonte": "skills/fila-com-retomada/SKILL.md",
+      "comando_cli": "snowball install skill fila-com-retomada"
+    },
+    {
+      "nome": "frontend-design",
+      "categoria_dominio": "Design & UI/UX",
+      "uso": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.",
+      "origem": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design",
+      "licenca": "Apache-2.0",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Procedência e pacote de arquivos conferidos. Exemplos do upstream sob revisão no ambiente do criador.",
+      "maturidade": 2,
+      "profundidade_bytes": 9461,
+      "pacotes": [
+        "design-e-interface",
+        "direcao-criativa",
+        "vue-e-frontend"
+      ],
+      "fonte": "skills/frontend-design/SKILL.md",
+      "comando_cli": "snowball install skill frontend-design"
+    },
+    {
+      "nome": "gpu-em-compartilhamento",
+      "categoria_dominio": "Design & UI/UX",
+      "uso": "Planejar execução local sem bloquear o computador.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 419,
+      "pacotes": [
+        "ia-local"
+      ],
+      "fonte": "skills/gpu-em-compartilhamento/SKILL.md",
+      "comando_cli": "snowball install skill gpu-em-compartilhamento"
+    },
+    {
+      "nome": "hyperframes-cli",
+      "categoria_dominio": "Animação & 3D",
+      "uso": "HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project history; read JSON and recover from failures.",
+      "origem": "https://github.com/heygen-com/hyperframes/tree/c328763ae0f2a1eac694273d1e92cd7d3062bbe6/skills/hyperframes-cli",
+      "licenca": "Apache-2.0",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Distribuição com aviso preservado",
+      "maturidade": 2,
+      "profundidade_bytes": 8507,
+      "pacotes": [
+        "motion"
+      ],
+      "fonte": "skills/hyperframes-cli/SKILL.md",
+      "comando_cli": "snowball install skill hyperframes-cli"
+    },
+    {
+      "nome": "hyperframes-registry",
+      "categoria_dominio": "Animação & 3D",
+      "uso": "About 450 ready-made HyperFrames blocks and components installed as editable source - transitions, overlays, titles, kinetic type, captions, charts, map overlays, 3D, camera moves. Use it before hand-building any named visual (CRT scanlines, glitch, film grain, a chart); also for hyperframes add and catalog.",
+      "origem": "https://github.com/heygen-com/hyperframes/tree/c328763ae0f2a1eac694273d1e92cd7d3062bbe6/skills/hyperframes-registry",
+      "licenca": "Apache-2.0",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Distribuição com aviso preservado",
+      "maturidade": 2,
+      "profundidade_bytes": 4913,
+      "pacotes": [
+        "motion"
+      ],
+      "fonte": "skills/hyperframes-registry/SKILL.md",
+      "comando_cli": "snowball install skill hyperframes-registry"
+    },
+    {
+      "nome": "ideia-em-uma-frase",
+      "categoria_dominio": "Desenvolvimento & Web",
+      "uso": "Transformar uma ideia vaga em um primeiro teste.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 1619,
+      "pacotes": [
+        "descoberta",
+        "negocio-crm",
+        "projeto-geral",
+        "sites"
+      ],
+      "fonte": "skills/ideia-em-uma-frase/SKILL.md",
+      "comando_cli": "snowball install skill ideia-em-uma-frase"
+    },
+    {
+      "nome": "ideia-faceless",
+      "categoria_dominio": "Produção Audiovisual",
+      "uso": "Escolher um formato sem mostrar o rosto.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 1697,
+      "pacotes": [
+        "canal-dark",
+        "youtube"
+      ],
+      "fonte": "skills/ideia-faceless/SKILL.md",
+      "comando_cli": "snowball install skill ideia-faceless"
+    },
+    {
+      "nome": "licenca-por-insumo",
+      "categoria_dominio": "Produção Audiovisual",
+      "uso": "Registrar direitos de mídia, voz, fonte e pesos de IA.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 421,
+      "pacotes": [
+        "canal-dark",
+        "governanca-snowball",
+        "ia-local",
+        "social-carrossel"
+      ],
+      "fonte": "skills/licenca-por-insumo/SKILL.md",
+      "comando_cli": "snowball install skill licenca-por-insumo"
+    },
+    {
+      "nome": "mapa-de-plugin",
+      "categoria_dominio": "Desenvolvimento & Web",
+      "uso": "Mapear um plugin ou MCP por tarefa e escopo.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 407,
+      "pacotes": [
+        "modelos-e-plugins"
+      ],
+      "fonte": "skills/mapa-de-plugin/SKILL.md",
+      "comando_cli": "snowball install skill mapa-de-plugin"
+    },
+    {
+      "nome": "mapa-de-referencias",
+      "categoria_dominio": "Design & UI/UX",
+      "uso": "Analisar referências sem copiar a identidade.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 449,
+      "pacotes": [
+        "canal-dark",
+        "pesquisa-editorial"
+      ],
+      "fonte": "skills/mapa-de-referencias/SKILL.md",
+      "comando_cli": "snowball install skill mapa-de-referencias"
+    },
+    {
+      "nome": "marketing-de-experimento",
+      "categoria_dominio": "Desenvolvimento & Web",
+      "uso": "Testar mensagem e oferta com orçamento explícito.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 415,
+      "pacotes": [
+        "marketing",
+        "negocio-crm",
+        "vendas-e-planilhas"
+      ],
+      "fonte": "skills/marketing-de-experimento/SKILL.md",
+      "comando_cli": "snowball install skill marketing-de-experimento"
+    },
+    {
+      "nome": "metricas-por-coorte",
+      "categoria_dominio": "Design & UI/UX",
+      "uso": "Comparar vídeos a partir dos dados do Studio.",
+      "origem": "Agente / Kanex",
+      "licenca": "Aviso permissivo próprio",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 545,
+      "pacotes": [
+        "dados-simulacao",
+        "pesquisa-metricas"
+      ],
+      "fonte": "skills/metricas-por-coorte/SKILL.md",
+      "comando_cli": "snowball install skill metricas-por-coorte"
+    },
+    {
+      "nome": "nivel-com-identidade",
+      "categoria_dominio": "Jogos",
+      "uso": "Escolher terreno e materiais de jogo pela mecânica.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 433,
+      "pacotes": [
+        "design-jogavel"
+      ],
+      "fonte": "skills/nivel-com-identidade/SKILL.md",
+      "comando_cli": "snowball install skill nivel-com-identidade"
+    },
+    {
+      "nome": "nuvem-com-teto",
+      "categoria_dominio": "Animação & 3D",
+      "uso": "Estimar uma sessão de trabalho em nuvem.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 392,
+      "pacotes": [
+        "ia-na-nuvem"
+      ],
+      "fonte": "skills/nuvem-com-teto/SKILL.md",
+      "comando_cli": "snowball install skill nuvem-com-teto"
+    },
+    {
+      "nome": "nuxt",
+      "categoria_dominio": "Design & UI/UX",
+      "uso": "Nuxt full-stack Vue framework with SSR, auto-imports, and file-based routing. Use when working with Nuxt apps, server routes, useFetch, middleware, or hybrid rendering.",
+      "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/nuxt",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Procedência e pacote de arquivos conferidos. Exemplos do upstream sob revisão no ambiente do criador.",
+      "maturidade": 2,
+      "profundidade_bytes": 4654,
+      "pacotes": [
+        "vue-e-frontend"
+      ],
+      "fonte": "skills/nuxt/SKILL.md",
+      "comando_cli": "snowball install skill nuxt"
+    },
+    {
+      "nome": "obsidian-bases",
+      "categoria_dominio": "Automação & IA",
+      "uso": "Create and edit Obsidian Bases (.base files) with views, filters, formulas, and summaries. Use when working with .base files, creating database-like views of notes, or when the user mentions Bases, table views, card views, kanban boards, filters, or formulas in Obsidian.",
+      "origem": "https://github.com/obsidianmd/obsidian-skills/tree/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian/skills/obsidian-bases",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Distribuição com aviso preservado",
+      "maturidade": 2,
+      "profundidade_bytes": 17722,
+      "pacotes": [
+        "notas-e-planejamento"
+      ],
+      "fonte": "skills/obsidian-bases/SKILL.md",
+      "comando_cli": "snowball install skill obsidian-bases"
+    },
+    {
+      "nome": "obsidian-cli",
+      "categoria_dominio": "Design & UI/UX",
+      "uso": "Interact with Obsidian vaults using the Obsidian CLI to read, create, search, and manage notes, tasks, properties, and more. Also supports plugin and theme development with commands to reload plugins, run JavaScript, capture errors, take screenshots, and inspect the DOM. Use when the user asks to interact with their Obsidian vault, manage notes, search vault content, perform vault operations from the command line, or develop and debug Obsidian plugins and themes.",
+      "origem": "https://github.com/obsidianmd/obsidian-skills/tree/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian/skills/obsidian-cli",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Distribuição com aviso preservado",
+      "maturidade": 2,
+      "profundidade_bytes": 6553,
+      "pacotes": [
+        "notas-e-planejamento"
+      ],
+      "fonte": "skills/obsidian-cli/SKILL.md",
+      "comando_cli": "snowball install skill obsidian-cli"
+    },
+    {
+      "nome": "obsidian-markdown",
+      "categoria_dominio": "Automação & IA",
+      "uso": "Create and edit Obsidian Flavored Markdown with wikilinks, embeds, callouts, properties, and other Obsidian-specific syntax. Use when working with .md files in Obsidian, or when the user mentions wikilinks, callouts, frontmatter, tags, embeds, or Obsidian notes.",
+      "origem": "https://github.com/obsidianmd/obsidian-skills/tree/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian/skills/obsidian-markdown",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Distribuição com aviso preservado",
+      "maturidade": 2,
+      "profundidade_bytes": 6322,
+      "pacotes": [
+        "notas-e-planejamento"
+      ],
+      "fonte": "skills/obsidian-markdown/SKILL.md",
+      "comando_cli": "snowball install skill obsidian-markdown"
+    },
+    {
+      "nome": "pagamento-em-sandbox",
+      "categoria_dominio": "Jogos",
+      "uso": "Desenhar checkout com conciliação e idempotência.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 1486,
+      "pacotes": [
+        "apis"
+      ],
+      "fonte": "skills/pagamento-em-sandbox/SKILL.md",
+      "comando_cli": "snowball install skill pagamento-em-sandbox"
+    },
+    {
+      "nome": "passagem-editor-manual",
+      "categoria_dominio": "Produção Audiovisual",
+      "uso": "Entregar materiais para edição manual.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 410,
+      "pacotes": [
+        "edicao-hibrida"
+      ],
+      "fonte": "skills/passagem-editor-manual/SKILL.md",
+      "comando_cli": "snowball install skill passagem-editor-manual"
+    },
+    {
+      "nome": "pesquisa-de-ferramenta",
+      "categoria_dominio": "Design & UI/UX",
+      "uso": "Preencher uma lacuna pelo catálogo ou por fonte oficial.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 1627,
+      "pacotes": [
+        "curadoria-comunitaria",
+        "descoberta",
+        "ia-local",
+        "ia-na-nuvem",
+        "modelos-e-plugins",
+        "projeto-geral"
+      ],
+      "fonte": "skills/pesquisa-de-ferramenta/SKILL.md",
+      "comando_cli": "snowball install skill pesquisa-de-ferramenta"
+    },
+    {
+      "nome": "pesquisa-de-nicho-economica",
+      "categoria_dominio": "Design & UI/UX",
+      "uso": "Encontrar uma brecha de conteúdo com pesquisa pequena.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 449,
+      "pacotes": [
+        "canal-dark",
+        "marketing",
+        "pesquisa-editorial"
+      ],
+      "fonte": "skills/pesquisa-de-nicho-economica/SKILL.md",
+      "comando_cli": "snowball install skill pesquisa-de-nicho-economica"
+    },
+    {
+      "nome": "pinia",
+      "categoria_dominio": "Desenvolvimento & Web",
+      "uso": "Pinia official Vue state management library, type-safe and extensible. Use when defining stores, working with state/getters/actions, or implementing store patterns in Vue apps.",
+      "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/pinia",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Procedência e pacote de arquivos conferidos. Exemplos do upstream sob revisão no ambiente do criador.",
+      "maturidade": 2,
+      "profundidade_bytes": 2778,
+      "pacotes": [
+        "vue-e-frontend"
+      ],
+      "fonte": "skills/pinia/SKILL.md",
+      "comando_cli": "snowball install skill pinia"
+    },
+    {
+      "nome": "pipeline-de-assets-3d",
+      "categoria_dominio": "Animação & 3D",
+      "uso": "Passar um modelo 3D entre criação e motor.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 383,
+      "pacotes": [
+        "design-jogavel",
+        "jogos-producao"
+      ],
+      "fonte": "skills/pipeline-de-assets-3d/SKILL.md",
+      "comando_cli": "snowball install skill pipeline-de-assets-3d"
+    },
+    {
+      "nome": "pnpm",
+      "categoria_dominio": "Produtividade & Métodos",
+      "uso": "Node.js package manager with strict dependency resolution. Use when running pnpm specific commands, configuring workspaces via pnpm-workspace.yaml, or managing dependencies with catalogs, patches, overrides, config dependencies, or the global virtual store.",
+      "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/pnpm",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Procedência e pacote de arquivos conferidos. Exemplos do upstream sob revisão no ambiente do criador.",
+      "maturidade": 2,
+      "profundidade_bytes": 5248,
+      "pacotes": [
+        "vue-e-frontend"
+      ],
+      "fonte": "skills/pnpm/SKILL.md",
+      "comando_cli": "snowball install skill pnpm"
+    },
+    {
+      "nome": "prompt-de-clipe",
+      "categoria_dominio": "Produção Audiovisual",
+      "uso": "Transformar uma cena em instruções para um gerador.",
+      "origem": "Agente / Kanex",
+      "licenca": "Aviso permissivo próprio",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 598,
+      "pacotes": [
+        "video-ia-gerado"
+      ],
+      "fonte": "skills/prompt-de-clipe/SKILL.md",
+      "comando_cli": "snowball install skill prompt-de-clipe"
+    },
+    {
+      "nome": "prototipo-de-jogo",
+      "categoria_dominio": "Desenvolvimento & Web",
+      "uso": "Criar uma mecânica jogável e testá-la no motor escolhido pelo criador.",
+      "origem": "Agente / Kanex",
+      "licenca": "Aviso permissivo próprio",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 537,
+      "pacotes": [
+        "design-jogavel",
+        "jogos-producao",
+        "jogos"
+      ],
+      "fonte": "skills/prototipo-de-jogo/SKILL.md",
+      "comando_cli": "snowball install skill prototipo-de-jogo"
+    },
+    {
+      "nome": "qa-cena-e-continuidade",
+      "categoria_dominio": "Design & UI/UX",
+      "uso": "Inspecionar identidade, composição e continuidade.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 1782,
+      "pacotes": [
+        "pos-producao",
+        "qa-completo",
+        "tiktok-reels"
+      ],
+      "fonte": "skills/qa-cena-e-continuidade/SKILL.md",
+      "comando_cli": "snowball install skill qa-cena-e-continuidade"
+    },
+    {
+      "nome": "qa-documento-e-idioma",
+      "categoria_dominio": "Produtividade & Métodos",
+      "uso": "Revisar documento, alinhamento e linguística.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 444,
+      "pacotes": [
+        "apis",
+        "documentos-para-entrega",
+        "qa-completo",
+        "testes-e-documentacao-web"
+      ],
+      "fonte": "skills/qa-documento-e-idioma/SKILL.md",
+      "comando_cli": "snowball install skill qa-documento-e-idioma"
+    },
+    {
+      "nome": "qa-narracao-sync",
+      "categoria_dominio": "Produção Audiovisual",
+      "uso": "Conferir frase, legenda e durações de narração.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 1644,
+      "pacotes": [
+        "canal-dark",
+        "edicao-hibrida",
+        "pos-producao",
+        "qa-completo"
+      ],
+      "fonte": "skills/qa-narracao-sync/SKILL.md",
+      "comando_cli": "snowball install skill qa-narracao-sync"
+    },
+    {
+      "nome": "qualidade-de-planilha",
+      "categoria_dominio": "Desenvolvimento & Web",
+      "uso": "Revisar dados e fórmulas de uma planilha.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 391,
+      "pacotes": [
+        "documentos-para-entrega",
+        "vendas-e-planilhas"
+      ],
+      "fonte": "skills/qualidade-de-planilha/SKILL.md",
+      "comando_cli": "snowball install skill qualidade-de-planilha"
+    },
+    {
+      "nome": "registro-de-aprendizado",
+      "categoria_dominio": "Automação & IA",
+      "uso": "Transformar correção em regra reutilizável.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 1424,
+      "pacotes": [
+        "curadoria-comunitaria",
+        "descoberta",
+        "governanca-snowball",
+        "lotes-e-contexto",
+        "originalidade",
+        "projeto-geral"
+      ],
+      "fonte": "skills/registro-de-aprendizado/SKILL.md",
+      "comando_cli": "snowball install skill registro-de-aprendizado"
+    },
+    {
+      "nome": "repurpose-com-proposito",
+      "categoria_dominio": "Produtividade & Métodos",
+      "uso": "Adaptar uma peça para posts e vídeos curtos.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 456,
+      "pacotes": [
+        "marketing",
+        "social-carrossel",
+        "tiktok-reels"
+      ],
+      "fonte": "skills/repurpose-com-proposito/SKILL.md",
+      "comando_cli": "snowball install skill repurpose-com-proposito"
+    },
+    {
+      "nome": "revisao-mobile",
+      "categoria_dominio": "Design & UI/UX",
+      "uso": "Revisar um vídeo na tela do celular.",
+      "origem": "Agente / Kanex",
+      "licenca": "Aviso permissivo próprio",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 496,
+      "pacotes": [
+        "essencial",
+        "infantil-gratis",
+        "quadrinhos-dublados",
+        "shorts-faceless",
+        "video-ia-gerado"
+      ],
+      "fonte": "skills/revisao-mobile/SKILL.md",
+      "comando_cli": "snowball install skill revisao-mobile"
+    },
+    {
+      "nome": "ritmo-com-impacto",
+      "categoria_dominio": "Produtividade & Métodos",
+      "uso": "Sincronizar contato, ritmo e efeito sonoro.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 408,
+      "pacotes": [
+        "pos-producao"
+      ],
+      "fonte": "skills/ritmo-com-impacto/SKILL.md",
+      "comando_cli": "snowball install skill ritmo-com-impacto"
+    },
+    {
+      "nome": "rossark-motion-skill",
+      "categoria_dominio": "Animação & 3D",
+      "uso": "Bring anything drawn to life with calm, believable motion. It covers characters and creatures (gliding pupils, blinks, breathing, head tilts), full-body acting (landing, waving, leaning, levitating, kicking a ball), plants, fabric, fire, smoke, water, weather, lights, machines, vehicles, icons, logos, charts and whole scenes. Use it whenever someone asks to animate an illustration, an icon, a mascot or a scene, to make something \"feel alive\", to add idle motion, to turn a static drawing into a living one, or to recreate the motion of a reference video. Comes with a small motion engine and templates for React Native (react-native-svg + Reanimated) and SwiftUI (TimelineView + Canvas), tools that measure a reference video frame by frame, and offline rendering to video, in a phone frame too. The method also works on the web.",
+      "origem": "Acervo redistribuível Rossark",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Distribuição com aviso preservado",
+      "maturidade": 2,
+      "profundidade_bytes": 35934,
+      "pacotes": [
+        "motion"
+      ],
+      "fonte": "skills/rossark-motion-skill/SKILL.md",
+      "comando_cli": "snowball install skill rossark-motion-skill"
+    },
+    {
+      "nome": "roteiro-com-voz-humana",
+      "categoria_dominio": "Produção Audiovisual",
+      "uso": "Revisar falas para o dialeto e público.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 457,
+      "pacotes": [
+        "canal-dark",
+        "originalidade"
+      ],
+      "fonte": "skills/roteiro-com-voz-humana/SKILL.md",
+      "comando_cli": "snowball install skill roteiro-com-voz-humana"
+    },
+    {
+      "nome": "roteiro-por-cena",
+      "categoria_dominio": "Produtividade & Métodos",
+      "uso": "Escrever um roteiro filmável.",
+      "origem": "Agente / Kanex",
+      "licenca": "Aviso permissivo próprio",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 555,
+      "pacotes": [
+        "essencial",
+        "shorts-faceless"
+      ],
+      "fonte": "skills/roteiro-por-cena/SKILL.md",
+      "comando_cli": "snowball install skill roteiro-por-cena"
+    },
+    {
+      "nome": "scenario-blender-animation",
+      "categoria_dominio": "Animação & 3D",
+      "uso": "\"Use when animating characters or objects in Blender through Python, a bouncing ball, walk or run cycle, jump, acting shot, lip sync, eye darts or facial animation, blocking in stepped keys, splining, polish, timing and spacing, arcs, overlap, squash and stretch, graph editor handles, slotted actions or NLA layers, staging a playblast, or when animation looks floaty, stiff, slides, pops, chatters, the subject is too small in frame, or a knee pops and needs an expert review.\"",
+      "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-animation",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Distribuição com aviso preservado",
+      "maturidade": 2,
+      "profundidade_bytes": 21057,
+      "pacotes": [
+        "3d-blender",
+        "infantil-gratis"
+      ],
+      "fonte": "skills/scenario-blender-animation/SKILL.md",
+      "comando_cli": "snowball install skill scenario-blender-animation"
+    },
+    {
+      "nome": "scenario-blender-blockout",
+      "categoria_dominio": "Animação & 3D",
+      "uso": "\"Use when a text brief or a reference image must become a Blender blockout whose playblast guides a render-to-real video pass (a video model that takes a reference clip, such as Seedance, or the Render Video lane of the Scenario Blender Plugin): graybox or previs built for a video model, color-coded proxies at metric scale from rough to detailed, density levels from a simple shot to an expert scene with crowds, traffic and many cuts, character stand-ins chosen per video model (colored capsules, capsules with signature features, rigged gray mannequins), a camera locked to the timeline, rail or tracking camera rigs, lens per shot, framing and occlusion checks, a playblast, a hand-off sheet for the video prompt. Also when a render-to-real pass renders the proxies as boxes, reads one figure as two people, gives runners a stiff, lockstep or sliding gait, swaps a car's front and rear, drifts at the end, or the guide camera pops on a cut.\"",
+      "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-blockout",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Distribuição com aviso preservado",
+      "maturidade": 2,
+      "profundidade_bytes": 19242,
+      "pacotes": [
+        "blender-modelagem",
+        "infantil-gratis"
+      ],
+      "fonte": "skills/scenario-blender-blockout/SKILL.md",
+      "comando_cli": "snowball install skill scenario-blender-blockout"
+    },
+    {
+      "nome": "scenario-blender-expert",
+      "categoria_dominio": "Animação & 3D",
+      "uso": "\"Use when doing any 3D work in Blender through Python or an MCP bridge, headless or in a live session: modeling, sculpting a character or head, retopology, UV unwrapping, baking, texturing, rigging, animating, previs, geometry nodes, lighting and rendering, grease pencil, or finishing an AI-generated mesh into a production asset. Also before exporting or handing off an asset, to check it is ready for a game engine, a render or a 3D print (floating parts, z-fighting, inside-out normals, unapplied scale, missing UVs). Also when a bpy script fails on Blender 5.x API changes, a brush or sculpt operator fails or crashes headless, or a result has to be judged like a professional 3D artist would.\"",
+      "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-expert",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Distribuição com aviso preservado",
+      "maturidade": 2,
+      "profundidade_bytes": 19052,
+      "pacotes": [
+        "3d-blender"
+      ],
+      "fonte": "skills/scenario-blender-expert/SKILL.md",
+      "comando_cli": "snowball install skill scenario-blender-expert"
+    },
+    {
+      "nome": "scenario-blender-export",
+      "categoria_dominio": "Animação & 3D",
+      "uso": "\"Use when exporting a model, character or animation from Blender to a game engine, the web or a 3D printer: FBX, glTF/GLB, USD/USDZ or STL for Unity, Unreal Engine, Godot, Roblox, three.js or Apple AR Quick Look. Also when an export arrives at the wrong scale (100x, 0.01), rotated 90 degrees, facing backwards, with extra leaf bones, without its animation, blend shapes or textures; when an FBX loses its metallic or roughness map; when a generated model needs its real size and its pivot on the floor; when making LODs or collision meshes (UCX_, -colonly) for an engine; when converting a folder of models in batch; or when checking an exported file by re-importing it.\"",
+      "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-export",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Distribuição com aviso preservado",
+      "maturidade": 2,
+      "profundidade_bytes": 14031,
+      "pacotes": [
+        "3d-blender"
+      ],
+      "fonte": "skills/scenario-blender-export/SKILL.md",
+      "comando_cli": "snowball install skill scenario-blender-export"
+    },
+    {
+      "nome": "scenario-blender-geometry-nodes",
+      "categoria_dominio": "Animação & 3D",
+      "uso": "\"Use when building or debugging Geometry Nodes, headless or live: procedural modeling, scattering objects on a surface, arrays along a curve, repeat or for-each loops, simulation zones, 5.2 physics (cloth, colliders, forces, effectors), closures, bundles, matrices, node-group assets with gizmos. Also when a GN script links nothing, shows red links, ignores modifier inputs, loses instances in a bounding box, or a simulation resets or jumps.\"",
+      "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-geometry-nodes",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Distribuição com aviso preservado",
+      "maturidade": 2,
+      "profundidade_bytes": 16716,
+      "pacotes": [
+        "blender-modelagem"
+      ],
+      "fonte": "skills/scenario-blender-geometry-nodes/SKILL.md",
+      "comando_cli": "snowball install skill scenario-blender-geometry-nodes"
+    },
+    {
+      "nome": "scenario-blender-grease-pencil",
+      "categoria_dominio": "Animação & 3D",
+      "uso": "\"Use when drawing or animating with Grease Pencil in Blender 5.x from Python: 2D or 2.5D illustration, frame-by-frame animation, a cutout or part-based 2D character, strokes with pressure, filled shapes with holes, in-betweens and interpolation, onion skin, Line Art outlines, strokes on 3D meshes, NPR or hybrid motion graphics. Also when GP code fails (GPENCIL, frame.strokes, grease_pencil_modifiers), fills do not show, colors render dark, or draw brushes will not run from a script.\"",
+      "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-grease-pencil",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Distribuição com aviso preservado",
+      "maturidade": 2,
+      "profundidade_bytes": 18469,
+      "pacotes": [
+        "blender-modelagem"
+      ],
+      "fonte": "skills/scenario-blender-grease-pencil/SKILL.md",
+      "comando_cli": "snowball install skill scenario-blender-grease-pencil"
+    },
+    {
+      "nome": "scenario-blender-hair",
+      "categoria_dominio": "Animação & 3D",
+      "uso": "\"Use when grooming hair or fur in Blender with hair curves, such as a character hairstyle, animal fur, procedural fur in geometry nodes, or hair cards and mesh hair for games. Also covers the Essentials hair node assets (Interpolate, Clump, Curl, Frizz, Noise, Trim), density masks, bald spots, parting lines, strand shading in Cycles or EEVEE, and slow grooms. Use it too when a hair script misbehaves headless, for example stale modifier inputs or curve sculpt brushes that do nothing.\"",
+      "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-hair",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Distribuição com aviso preservado",
+      "maturidade": 2,
+      "profundidade_bytes": 19113,
+      "pacotes": [
+        "blender-modelagem"
+      ],
+      "fonte": "skills/scenario-blender-hair/SKILL.md",
+      "comando_cli": "snowball install skill scenario-blender-hair"
+    },
+    {
+      "nome": "scenario-blender-hard-surface",
+      "categoria_dominio": "Animação & 3D",
+      "uso": "\"Use when modeling hard-surface objects in Blender (sci-fi panels, props, weapons, vehicles, robots, machined or product parts) with booleans and cutters, bevel modifiers, weighted normals, or subdivision with support loops or creases. Also when shading is broken (smears on flat faces, stretching near a cut, pinching), a bevel shrinks or vanishes after a boolean, a boolean empties the mesh or leaves holes, choosing n-gons vs quads, or making a game-ready mid-poly.\"",
+      "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-hard-surface",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Distribuição com aviso preservado",
+      "maturidade": 2,
+      "profundidade_bytes": 18700,
+      "pacotes": [
+        "blender-modelagem"
+      ],
+      "fonte": "skills/scenario-blender-hard-surface/SKILL.md",
+      "comando_cli": "snowball install skill scenario-blender-hard-surface"
+    },
+    {
+      "nome": "scenario-blender-lighting-rendering",
+      "categoria_dominio": "Animação & 3D",
+      "uso": "\"Use when lighting, rendering or compositing in Blender: light a character, product or hero shot, interior at dusk or night, three-point or motivated lighting, sun and sky, HDRI, EEVEE vs Cycles settings, light leaks or noise, flat or muddy renders, subject not standing out, AgX/ACES color management, render passes, EXR, light groups, bloom and vignette in the 5.x compositor, rule of thirds and value checks, toon/NPR looks, or judging a render like a lighter.\"",
+      "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-lighting-rendering",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Distribuição com aviso preservado",
+      "maturidade": 2,
+      "profundidade_bytes": 20533,
+      "pacotes": [
+        "3d-blender"
+      ],
+      "fonte": "skills/scenario-blender-lighting-rendering/SKILL.md",
+      "comando_cli": "snowball install skill scenario-blender-lighting-rendering"
+    },
+    {
+      "nome": "scenario-blender-previs-storyboard",
+      "categoria_dominio": "Animação & 3D",
+      "uso": "\"Use when turning a script or story into previs, layout, storyboards or an animatic in Blender: beats to shot list, camera and lens per shot, staging, camera height, 180-degree rule, screen direction, shot sizes, when to cut, camera moves, timing stills in the Video Sequencer, markers bound to cameras, Story Tools, Grease Pencil or 2D/3D hybrid boards. Also when an animatic shows the wrong frame, blocking keys are not stepped, Rigify operators are missing, or viewport render fails headless.\"",
+      "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-previs-storyboard",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Distribuição com aviso preservado",
+      "maturidade": 2,
+      "profundidade_bytes": 20354,
+      "pacotes": [
+        "3d-blender"
+      ],
+      "fonte": "skills/scenario-blender-previs-storyboard/SKILL.md",
+      "comando_cli": "snowball install skill scenario-blender-previs-storyboard"
+    },
+    {
+      "nome": "scenario-blender-retopology",
+      "categoria_dominio": "Animação & 3D",
+      "uso": "\"Use when turning a dense sculpt, scan or AI-generated mesh into clean topology in Blender, for animation, subdivision or a game low poly with a triangle budget. Also when choosing between QuadriFlow or voxel remesh and manual retopo, placing loops around eyes, mouth and joints, deciding pole placement, setting up a Shrinkwrap cage, fixing volume loss after subdivision, preparing a low poly for baking, or auditing topology for spirals, 6-poles and triangles. Keywords: retopo, retopology, quad remesh, clean up an AI mesh, edge flow, low poly, bake prep.\"",
+      "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-retopology",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Distribuição com aviso preservado",
+      "maturidade": 2,
+      "profundidade_bytes": 22344,
+      "pacotes": [
+        "blender-modelagem"
+      ],
+      "fonte": "skills/scenario-blender-retopology/SKILL.md",
+      "comando_cli": "snowball install skill scenario-blender-retopology"
+    },
+    {
+      "nome": "scenario-blender-rigging",
+      "categoria_dominio": "Animação & 3D",
+      "uso": "'Use when rigging a character, creature or prop in Blender through Python: \"rig this character\", Rigify metarig fitting or generation errors, automatic weights or \"Bone Heat Weighting failed\", weight painting fixes, clothes that do not follow, IK/FK switch, foot roll, twist bones, drivers and custom properties, corrective shape keys, a stylized face rig, ARKit 52 blend shapes or viseme shape keys for face capture, lip sync or a game engine, a mechanical or hard-surface rig, or testing how a rig deforms.'",
+      "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-rigging",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Distribuição com aviso preservado",
+      "maturidade": 2,
+      "profundidade_bytes": 21041,
+      "pacotes": [
+        "infantil-gratis"
+      ],
+      "fonte": "skills/scenario-blender-rigging/SKILL.md",
+      "comando_cli": "snowball install skill scenario-blender-rigging"
+    },
+    {
+      "nome": "scenario-blender-sculpting",
+      "categoria_dominio": "Animação & 3D",
+      "uso": "\"Use when sculpting in Blender through Python: sculpt a head, face or bust, a stylized or cartoon character, a creature or a realistic portrait; block out from primitives; cut planes, a jaw or gonial angle, cheekbones; fix a jaw or face that looks like a ball or balloon; stylized hair clumps; eyelids; an expression or smirk; plan remesh or multires resolution; reproduce Clay Strips, Crease, Draw Sharp, Scrape, Grab or mask moves without a tablet; final clay renders; or when a sculpt operator crashes headless.\"",
+      "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-sculpting",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Distribuição com aviso preservado",
+      "maturidade": 2,
+      "profundidade_bytes": 21196,
+      "pacotes": [
+        "blender-modelagem"
+      ],
+      "fonte": "skills/scenario-blender-sculpting/SKILL.md",
+      "comando_cli": "snowball install skill scenario-blender-sculpting"
+    },
+    {
+      "nome": "scenario-blender-texturing-shading",
+      "categoria_dominio": "Animação & 3D",
+      "uso": "\"Use when texturing, shading or look-developing in Blender: building a PBR material from a texture set, displacement, procedural materials, edge wear, dirt, grime, color variation, decals, box or triplanar mapping on meshes without UVs, stylized character skin (subsurface, pores), eyes and cornea, hand-painted stylized textures, texture painting or painting masks headless. Also when a material looks plastic, CG, waxy or blown out, color spaces are wrong, or EEVEE and Cycles disagree.\"",
+      "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-texturing-shading",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Distribuição com aviso preservado",
+      "maturidade": 2,
+      "profundidade_bytes": 16098,
+      "pacotes": [
+        "blender-modelagem"
+      ],
+      "fonte": "skills/scenario-blender-texturing-shading/SKILL.md",
+      "comando_cli": "snowball install skill scenario-blender-texturing-shading"
+    },
+    {
+      "nome": "scenario-blender-uv-baking",
+      "categoria_dominio": "Animação & 3D",
+      "uso": "\"Use when UV unwrapping, placing seams, straightening or packing UVs, setting texel density, laying out UDIMs or mirrored UVs, or baking normal, AO, curvature, ID or displacement maps from a sculpt or high poly onto a low poly or retopo in Blender, including Multires bakes. Also when a bake has black or inverted patches, flat areas, cracks, seams, wavy lines or AO ghosts, bpy.ops.object.bake returns CANCELED, or uv.unwrap silently fails.\"",
+      "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-uv-baking",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Distribuição com aviso preservado",
+      "maturidade": 2,
+      "profundidade_bytes": 17470,
+      "pacotes": [
+        "blender-modelagem"
+      ],
+      "fonte": "skills/scenario-blender-uv-baking/SKILL.md",
+      "comando_cli": "snowball install skill scenario-blender-uv-baking"
+    },
+    {
+      "nome": "seam-craft",
+      "categoria_dominio": "Animação & 3D",
+      "uso": "Render-correctness doctrine for scene-to-scene seams in HyperFrames launch videos — the prerequisites that make transitions composite correctly on the master timeline. Load when assembling the master timeline / index.html, when a white flash appears at a cut or crossfade seam (especially on dark films), when reasoning about why a transition opacity dip shows through, or when verifying the render-side mechanics of how overlapping scene wrappers blend. Covers the opaque stage-ground (#root background) white-flash guard and how the injector overlaps wrappers, holds final frames, ping-pongs tracks, and stamps lint-clean template code onto the master timeline. Does NOT contain the per-transition catalog — see the transition registry for individual transition entries.",
+      "origem": "https://github.com/heygen-com/hyperframes/tree/c328763ae0f2a1eac694273d1e92cd7d3062bbe6/.claude/skills/seam-craft",
+      "licenca": "Apache-2.0",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Distribuição com aviso preservado",
+      "maturidade": 2,
+      "profundidade_bytes": 4935,
+      "pacotes": [
+        "motion",
+        "video-ia-gerado"
+      ],
+      "fonte": "skills/seam-craft/SKILL.md",
+      "comando_cli": "snowball install skill seam-craft"
+    },
+    {
+      "nome": "simulacao-de-estrategia",
+      "categoria_dominio": "Produção Audiovisual",
+      "uso": "Construir experimento financeiro somente simulado.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 413,
+      "pacotes": [
+        "dados-simulacao"
+      ],
+      "fonte": "skills/simulacao-de-estrategia/SKILL.md",
+      "comando_cli": "snowball install skill simulacao-de-estrategia"
+    },
+    {
+      "nome": "som-e-mixagem",
+      "categoria_dominio": "Produção Audiovisual",
+      "uso": "Misturar narração e efeito local.",
+      "origem": "Agente / Kanex",
+      "licenca": "Aviso permissivo próprio",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 511,
+      "pacotes": [
+        "audio",
+        "edicao-hibrida",
+        "quadrinhos-dublados",
+        "shorts-faceless"
+      ],
+      "fonte": "skills/som-e-mixagem/SKILL.md",
+      "comando_cli": "snowball install skill som-e-mixagem"
+    },
+    {
+      "nome": "teste-de-mecanica",
+      "categoria_dominio": "Design & UI/UX",
+      "uso": "Avaliar uma mecânica com partida curta.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 1400,
+      "pacotes": [
+        "jogos-producao"
+      ],
+      "fonte": "skills/teste-de-mecanica/SKILL.md",
+      "comando_cli": "snowball install skill teste-de-mecanica"
+    },
+    {
+      "nome": "thumbnail-e-primeiro-quadro",
+      "categoria_dominio": "Produção Audiovisual",
+      "uso": "Alinhar imagem de capa e abertura à promessa.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 426,
+      "pacotes": [
+        "tiktok-reels",
+        "youtube"
+      ],
+      "fonte": "skills/thumbnail-e-primeiro-quadro/SKILL.md",
+      "comando_cli": "snowball install skill thumbnail-e-primeiro-quadro"
+    },
+    {
+      "nome": "timing-de-humor",
+      "categoria_dominio": "Produtividade & Métodos",
+      "uso": "Revisar expectativa, pausa e desfecho.",
+      "origem": "Agente / Kanex",
+      "licenca": "Aviso permissivo próprio",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 497,
+      "pacotes": [
+        "quadrinhos-dublados"
+      ],
+      "fonte": "skills/timing-de-humor/SKILL.md",
+      "comando_cli": "snowball install skill timing-de-humor"
+    },
+    {
+      "nome": "titulos-e-creditos",
+      "categoria_dominio": "Produtividade & Métodos",
+      "uso": "Preparar título e descrição para revisão manual.",
+      "origem": "Agente / Kanex",
+      "licenca": "Aviso permissivo próprio",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 559,
+      "pacotes": [
+        "pesquisa-metricas"
+      ],
+      "fonte": "skills/titulos-e-creditos/SKILL.md",
+      "comando_cli": "snowball install skill titulos-e-creditos"
+    },
+    {
+      "nome": "transcricao-local",
+      "categoria_dominio": "Produção Audiovisual",
+      "uso": "Conferir fala com transcrição local.",
+      "origem": "Agente / Kanex",
+      "licenca": "Aviso permissivo próprio",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 623,
+      "pacotes": [
+        "audio"
+      ],
+      "fonte": "skills/transcricao-local/SKILL.md",
+      "comando_cli": "snowball install skill transcricao-local"
+    },
+    {
+      "nome": "verification-before-completion",
+      "categoria_dominio": "Design & UI/UX",
+      "uso": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always",
+      "origem": "https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Distribuição com aviso preservado",
+      "maturidade": 2,
+      "profundidade_bytes": 3766,
+      "pacotes": [
+        "governanca-snowball",
+        "jogos",
+        "notas-e-planejamento",
+        "projeto-geral"
+      ],
+      "fonte": "skills/verification-before-completion/SKILL.md",
+      "comando_cli": "snowball install skill verification-before-completion"
+    },
+    {
+      "nome": "vite",
+      "categoria_dominio": "Design & UI/UX",
+      "uso": "Vite build tool configuration, plugin API, SSR, and Vite 8 Rolldown migration. Use when working with Vite projects, vite.config.ts, Vite plugins, or building libraries/SSR apps with Vite.",
+      "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/vite",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Procedência e pacote de arquivos conferidos. Exemplos do upstream sob revisão no ambiente do criador.",
+      "maturidade": 2,
+      "profundidade_bytes": 2596,
+      "pacotes": [
+        "vue-e-frontend"
+      ],
+      "fonte": "skills/vite/SKILL.md",
+      "comando_cli": "snowball install skill vite"
+    },
+    {
+      "nome": "vitepress",
+      "categoria_dominio": "Design & UI/UX",
+      "uso": "VitePress static site generator powered by Vite and Vue. Use when building documentation sites, configuring themes, or writing Markdown with Vue components.",
+      "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/vitepress",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Procedência e pacote de arquivos conferidos. Exemplos do upstream sob revisão no ambiente do criador.",
+      "maturidade": 2,
+      "profundidade_bytes": 3753,
+      "pacotes": [
+        "testes-e-documentacao-web"
+      ],
+      "fonte": "skills/vitepress/SKILL.md",
+      "comando_cli": "snowball install skill vitepress"
+    },
+    {
+      "nome": "vitest",
+      "categoria_dominio": "Desenvolvimento & Web",
+      "uso": "Vitest fast unit testing framework powered by Vite with Jest-compatible API. Use when writing tests, mocking, configuring coverage, or working with test filtering and fixtures.",
+      "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/vitest",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Procedência e pacote de arquivos conferidos. Exemplos do upstream sob revisão no ambiente do criador.",
+      "maturidade": 2,
+      "profundidade_bytes": 3771,
+      "pacotes": [
+        "testes-e-documentacao-web"
+      ],
+      "fonte": "skills/vitest/SKILL.md",
+      "comando_cli": "snowball install skill vitest"
+    },
+    {
+      "nome": "vocabulario-da-marca",
+      "categoria_dominio": "Design & UI/UX",
+      "uso": "Definir um vocabulário que a pessoa reconhece.",
+      "origem": "Agente / Kanex",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 417,
+      "pacotes": [
+        "direcao-criativa"
+      ],
+      "fonte": "skills/vocabulario-da-marca/SKILL.md",
+      "comando_cli": "snowball install skill vocabulario-da-marca"
+    },
+    {
+      "nome": "voz-do-criador",
+      "categoria_dominio": "Produção Audiovisual",
+      "uso": "Preparar narração com voz própria ou sintetizada.",
+      "origem": "Agente / Kanex",
+      "licenca": "Aviso permissivo próprio",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Conteúdo original da biblioteca",
+      "maturidade": 2,
+      "profundidade_bytes": 617,
+      "pacotes": [
+        "audio",
+        "edicao-hibrida",
+        "infantil-gratis",
+        "quadrinhos-dublados",
+        "shorts-faceless"
+      ],
+      "fonte": "skills/voz-do-criador/SKILL.md",
+      "comando_cli": "snowball install skill voz-do-criador"
+    },
+    {
+      "nome": "vue",
+      "categoria_dominio": "Design & UI/UX",
+      "uso": "Vue 3 Composition API, script setup macros, reactivity system, and built-in components. Use when writing Vue SFCs, defineProps/defineEmits/defineModel, watchers, or using Transition/Teleport/Suspense/KeepAlive.",
+      "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/vue",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Procedência e pacote de arquivos conferidos. Exemplos do upstream sob revisão no ambiente do criador.",
+      "maturidade": 2,
+      "profundidade_bytes": 2557,
+      "pacotes": [
+        "vue-e-frontend"
+      ],
+      "fonte": "skills/vue/SKILL.md",
+      "comando_cli": "snowball install skill vue"
+    },
+    {
+      "nome": "webapp-testing",
+      "categoria_dominio": "Animação & 3D",
+      "uso": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.",
+      "origem": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing",
+      "licenca": "Apache-2.0",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Procedência e pacote de arquivos conferidos. Exemplos do upstream sob revisão no ambiente do criador.",
+      "maturidade": 2,
+      "profundidade_bytes": 4009,
+      "pacotes": [
+        "design-e-interface",
+        "testes-e-documentacao-web"
+      ],
+      "fonte": "skills/webapp-testing/SKILL.md",
+      "comando_cli": "snowball install skill webapp-testing"
+    },
+    {
+      "nome": "writing-plans",
+      "categoria_dominio": "Design & UI/UX",
+      "uso": "Use when you have a spec or requirements for a multi-step task, before touching code",
+      "origem": "https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-plans",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Distribuição com aviso preservado",
+      "maturidade": 2,
+      "profundidade_bytes": 10539,
+      "pacotes": [
+        "notas-e-planejamento"
+      ],
+      "fonte": "skills/writing-plans/SKILL.md",
+      "comando_cli": "snowball install skill writing-plans"
+    }
+  ]
+}

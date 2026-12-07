@@ -1,5 +1,13 @@
 # Histórico de versões — Kanex Snowball
 
+## Reconstrução crítica: Portal Multi-Página, CLI Universal, Cards Animados e Governança Real (2026-12-07)
+
+- **CLI Universal e Instalação Limpa:** substituição do comando inline longo em Python por CLI Node.js 18+ zero-dependências (`cli/snowball.mjs`), entry point Python/`uvx` (`snowball_cli/`, `pyproject.toml`), código-fonte Go + workflow de release multiplataforma (`cli/go/`, `.github/workflows/release-cli.yml`), instaladores auditáveis sem pipe (`setup/instalar.ps1`, `setup/instalar.sh`) e protocolo Chat/Celular sem pasta.
+- **Portal Oficial Multi-Página (15 páginas):** reconstrução completa em `site/` usando as próprias skills do Snowball (`frontend-design`, `rossark-motion-skill`, `webapp-testing`), com Núcleo Snowball animado, busca por intenção e gaveta lateral (`skills.html`), 5 arquétipos de especialistas (`agentes.html`), comparador de VRAM/RAM/orçamento (`modelos.html`) e 3 direções visuais distintas para decisão do fundador (`direcoes.html`).
+- **README Completo & Cards SVG Animados:** `README.md` e `COMECE-AQUI.md` reconstruídos com 11 cards/pills SVG glassmorphic animados (`assets/brand/`), sumário navegável e tabela clara de requisitos obrigatórios vs. opcionais.
+- **Fim da Autoaprovação, Avaliador 8D & Benchmark de Contexto:** `core/diretor.py` exige comprovante humano com hash SHA-256 (rejeita bots/agentes); `core/avaliacao.py` implementa avaliação em 8 dimensões com bloqueadores rígidos; `ferramentas/medir_contexto.py` mede redução empírica de 81,41% no contexto bruto.
+- **Validação Completa:** 50/50 testes automatizados aprovados, 0 achados críticos/altos no scanner de segurança, prova real em Blender 5.2.2 LTS e inspeção visual/interativa em navegador real (desktop e mobile).
+
 ## Conciliação do núcleo, governança e portal (2026-12-07)
 
 - Diário do Diretor com 11 etapas, pré-condições, evidências vinculadas por hash e retomada. Adaptadores por projeto em core/adaptadores.py.

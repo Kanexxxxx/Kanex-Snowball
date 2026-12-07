@@ -21,18 +21,23 @@ REV = "a" * 40
 
 class BootstrapTest(unittest.TestCase):
     def test_comando_publicado_e_unico_e_confere_com_bootstrap(self):
-        readme, guia, portal = [
-            (RAIZ / caminho).read_text(encoding="utf-8")
-            for caminho in ("README.md", "COMECE-AQUI.md", "site/index.html")
-        ]
-        padrao = r"^python -I -c .+$"
-        comandos = re.findall(padrao, readme, re.MULTILINE)
-        self.assertEqual(len(comandos), 1)
-        self.assertEqual(re.findall(padrao, guia, re.MULTILINE), comandos)
-        self.assertEqual(unescape(re.search(r'<code id="cmd-terminal">([^<]+)</code>', portal)[1]), comandos[0])
-        fonte = Path(snowball.__file__).read_text(encoding="utf-8").encode("utf-8")
-        self.assertIn(hashlib.sha256(fonte).hexdigest(), comandos[0])
-        self.assertRegex(comandos[0], r"Kanexxxxx/Kanex-Snowball/[0-9a-f]{40}/setup/snowball\.py")
+        cmd_win = "irm https://kanexxxxx.github.io/Kanex-Snowball/instalar.ps1 -OutFile instalar-snowball.ps1; powershell -ExecutionPolicy Bypass -File .\\instalar-snowball.ps1"
+        cmd_unix_md = "curl -fsSLO https://kanexxxxx.github.io/Kanex-Snowball/instalar.sh && sh ./instalar.sh"
+        cmd_unix_html = "curl -fsSLO https://kanexxxxx.github.io/Kanex-Snowball/instalar.sh &amp;&amp; sh ./instalar.sh"
+        for caminho in ("README.md", "COMECE-AQUI.md", "site/index.html", "site/instalar.html"):
+            texto = (RAIZ / caminho).read_text(encoding="utf-8")
+            self.assertIn(cmd_win, texto, f"Comando Windows ausente em {caminho}")
+            esperado_unix = cmd_unix_html if caminho.endswith(".html") else cmd_unix_md
+            self.assertIn(esperado_unix, texto, f"Comando macOS/Linux ausente em {caminho}")
+            self.assertNotIn("python -I -c \"import hashlib", texto, f"Comando inline legado ainda presente em {caminho}")
+            self.assertNotIn("| sh", texto, f"Remote pipe inseguro presente em {caminho}")
+            self.assertNotIn("| iex", texto, f"Remote pipe inseguro presente em {caminho}")
+        for script in ("instalar.ps1", "instalar.sh"):
+            self.assertEqual(
+                (RAIZ / "setup" / script).read_bytes(),
+                (RAIZ / "site" / script).read_bytes(),
+                f"site/{script} divergiu de setup/{script}",
+            )
 
     def test_simulacao_nao_acessa_rede(self):
         with tempfile.TemporaryDirectory() as pasta, patch.object(snowball.shutil, "which", return_value="git"), patch.object(snowball, "resolver_revisao") as resolver, patch.object(snowball, "baixar_biblioteca") as baixar:
