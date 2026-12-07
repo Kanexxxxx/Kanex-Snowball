@@ -1,25 +1,27 @@
-# Arquitetura do CLI Universal `snowball` e Matriz de Instalação
+# Arquitetura da CLI Universal `snowball` v2.1 (Paridade Go, Node.js e Python)
 
-## Por que abandonamos o comando gigante de Python como entrada principal
-Copiar uma linha longa com `python -I -c "import hashlib..."` transfere complexidade técnica para o usuário e falha para quem não tem Python 3.9+ ou prefere iniciar no celular/chat.
+## Decisão canônica
+O **binário nativo em Go (`cli/go/`)** é a implementação canônica independente de runtimes externos (zero Python, zero Node.js, zero Git). As implementações **Node.js 18+ (`cli/snowball.mjs`)** e **Python 3.9+ (`snowball_cli/`)** implementam o **mesmo contrato de comandos, formato de recibos SHA-256, adaptadores multi-IA e regras de integridade**, garantindo interoperabilidade real entre elas.
 
-## Comparação técnica de tecnologias para o CLI (§12)
+## Contrato unificado de comandos (100% presente em Go, Node.js e Python)
 
-| Tecnologia | Dependências no PC | Tamanho típico | Portabilidade | Papel no Kanex Snowball | Estado real de teste |
-|---|---|---|---|---|---|
-| **Go (`cli/go/`)** | **Zero** (binário estático único) | ~5–8 MB | Windows/Linux/macOS (x64 e ARM64) | Executável nativo independente (CI cross-compile em 6 alvos com SHA-256) | Workflow pronto em `.github/workflows/release-cli.yml` (Go não instalado na máquina local Windows) |
-| **Rust** | Zero | ~3–6 MB | Windows/Linux/macOS | Alternativa futura; descartada agora por tempo de compilação e curva maior para contribuidores | Avaliado documentalmente |
-| **Node.js ESM (`cli/snowball.mjs`)** | Node 18+ (zero `npm install`) | ~12 KB | Windows/Linux/macOS/WSL/Termux | **CLI universal imediato sem Python e sem Git**, funcionando hoje | **Testado localmente** em Node v24.20.0 |
-| **Python (`snowball_cli/`, `pyproject.toml`)** | Python 3.9+ (`uvx`/`pipx`/`pip`) | Leve | Windows/Linux/macOS | Paridade completa com scripts internos (`piloto_gate.py`, `ambiente.py`, `scanner.py`) | **Testado localmente e na CI** (Python 3.9–3.14) |
-| **Protocolo Chat (`ATIVAR.md`)** | **Zero** (só navegador/app) | Texto | Celular, tablet, qualquer SO | Início sem pasta e sem terminal | Testado em fluxo documental |
+| Comando | O que executa de verdade |
+| :--- | :--- |
+| `init [pasta] [--pack P] [--ambiente A] [--existente] [--fonte-local D] [--simular]` | Materializa documentos base, **todos os arquivos** das skills do pacote (incluindo `LICENSE`, `references/`, `scripts/`), especialistas adaptados (`claude`/`codex .toml`/`antigravity`/`gemini`/`portatil`), `projeto.json`, `ativacao.json` e recibo SHA-256 atômico. |
+| `install <skill\|agent\|pack> <nome> [--projeto D] [--simular]` | Materializa skill multi-arquivo completa (exigindo `SKILL.md` e `LICENSE`), especialista adaptado ou pacote completo com verificação Git blob SHA-1, limite de 2,5 MB/arquivo, bloqueio de symlinks/path traversal e recibo SHA-256. |
+| `remove <skill\|agent> <nome> [--projeto D] [--forcar] [--simular]` | Remove recurso conferindo SHA-256 contra o recibo; preserva recursos modificados localmente (código de saída 2) a menos que `--forcar` seja passado. |
+| `revert <recibo_32hex> [--projeto D] [--simular]` | Reverte atomicamente os recursos intactos de um recibo preservando arquivos alterados pelo usuário. |
+| `update [--projeto D] [--aplicar] [--simular]` | Atualiza índice em cache e compara cada recurso instalado com a origem; com `--aplicar`, atualiza recursos intactos e preserva modificações locais. |
+| `verify [pasta]` | Re-calcula o SHA-256 de **cada arquivo** listado em `.agente-local/instalacoes/*.json` e bloqueia links simbólicos ou caminhos fora dos diretórios permitidos. |
+| `search` / `info` / `list` / `status` / `resume` / `doctor` / `cache <status\|clear>` / `contribute` / `version` | Busca semântica PT-BR (stopwords + sinônimos), inspeção, diagnóstico e cache verificado por blob SHA-1 (`--offline` suportado). |
 
-## Matriz real de suporte por ambiente (§14)
+## Pipeline de Releases (`.github/workflows/release-cli.yml`)
+1. `test-go`: `go vet ./...` e `go test -v ./...` em Ubuntu e Windows.
+2. `build-and-package`: compilação estática (`CGO_ENABLED=0`) + empacotamento `.zip`/`.tar.gz` + `.sha256` para 6 alvos (`windows`/`linux`/`darwin` × `amd64`/`arm64`).
+3. `test-runtime-free`: executa o binário real em Linux, Windows e macOS com **`PATH` isolado sem `node`, `python`, `python3` nem `git`**.
+4. `publish-release`: publica a Release oficial + `SHA256SUMS.txt` **somente** por tag oficial (`v*.*.*`) ou `workflow_dispatch` autorizado exclusivamente para `@Kanexxxxx`.
 
-| Ambiente | Entrada recomendada | Precisa Git? | Precisa Python? | Precisa Admin/sudo? |
-|---|---|---|---|---|
-| **Celular / Chat sem terminal** | Protocolo `ATIVAR SNOWBALL` em linguagem natural | Não | Não | Não |
-| **Windows (x64 / ARM64)** | `irm https://kanexxxxx.github.io/Kanex-Snowball/instalar.ps1 -OutFile instalar-snowball.ps1; powershell -ExecutionPolicy Bypass -File .\instalar-snowball.ps1` | Não | Não (usa Node se houver; ou Python) | Não (`%LOCALAPPDATA%`) |
-| **macOS / Linux / WSL / Termux** | `curl -fsSLO https://kanexxxxx.github.io/Kanex-Snowball/instalar.sh && sh ./instalar.sh` | Não | Não (usa Node se houver; ou Python) | Não (`~/.local/bin`) |
-| **Com `uv` instalado** | `uvx --from git+https://github.com/Kanexxxxx/Kanex-Snowball snowball` | Sim (`uv`) | Gerenciado pelo `uv` | Não |
-| **Pasta existente** | `snowball init . --existente` (preserva arquivos existentes) | Não | Não | Não |
-| **Nuvem / Container** | `instalar.sh` ou `node cli/snowball.mjs` | Não | Não | Não |
+## Segurança dos instaladores (`setup/instalar.ps1` e `setup/instalar.sh`)
+- Preferem o binário nativo da Release oficial validado contra `SHA256SUMS.txt` quando publicado.
+- No modo script, validam versão mínima de runtime (`Node.js >= 18` ou `Python >= 3.9`), baixam em staging temporário com limpeza em `finally`/`trap`, limitam tamanho máximo, verificam **Git blob SHA-1 + SHA-256** (e `--sha256` opcional), rejeitam symlinks/path traversal e recusam sobrescrever um `snowball` que não contenha o marcador `KANEX-SNOWBALL-MANAGED` sem `--forcar`.
+- Declaram explicitamente que HTTPS + SHA Git não equivalem a assinatura PGP/SSH offline.

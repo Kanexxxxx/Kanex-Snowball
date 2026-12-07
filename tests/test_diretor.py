@@ -1,9 +1,14 @@
+import http.server
 import json
+import os
+import subprocess
 import tempfile
+import threading
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-from core import avaliacao, conhecimento, diretor
+from core import assinatura, avaliacao, conhecimento, diretor
 from core.evidencias import impressao
 from setup.biblioteca import busca_ordenada
 
@@ -16,13 +21,20 @@ class DiretorTest(unittest.TestCase):
         (self.raiz / ".projeto-diretor").touch()
         (self.raiz / "prova.md").write_text("Problema observado no ambiente de teste.", encoding="utf-8")
 
-    def registrar(self, etapa, estado="concluido", responsavel="diretor", comprovante_humano=None):
+    def registrar(self, etapa, estado="concluido", responsavel="diretor", **kwargs):
         return diretor.registrar(
-            self.raiz, etapa, estado, "Evidência local",
+            self.raiz,
+            etapa,
+            estado,
+            "Evidência local",
             ["prova.md"] if estado == "concluido" else [],
             responsavel,
-            comprovante_humano=comprovante_humano,
+            **kwargs,
         )
+
+    def _avancar_ate_revisao(self):
+        for etapa in list(diretor.ETAPAS)[:8]:
+            self.registrar(etapa, responsavel="revisor" if etapa == "revisao-especializada" else "diretor")
 
     def test_retomada_e_invalidacao_por_mudanca(self):
         with self.assertRaisesRegex(ValueError, "Pré-condição"):
@@ -37,36 +49,154 @@ class DiretorTest(unittest.TestCase):
         self.registrar("viabilidade")
         self.assertEqual(diretor.estado(self.raiz)["viabilidade"]["estado"], "concluido")
 
-    def test_decisao_humana_nao_aceita_flag_simulada_sem_comprovante(self):
-        for etapa in list(diretor.ETAPAS)[:8]:
-            self.registrar(etapa, responsavel="revisor" if etapa == "revisao-especializada" else "diretor")
-        # 1. Diretor não pode aprovar
+    def test_json_local_sem_verificacao_e_declarado_nao_autenticado_mesmo_com_campo_falso(self):
+        self._avancar_ate_revisao()
         with self.assertRaisesRegex(ValueError, "humana"):
             self.registrar("aprovacao-humana")
-        # 2. Apenas passar responsavel="humano" sem comprovante também deve falhar (§18)
         with self.assertRaisesRegex(ValueError, "comprovante-humano"):
             self.registrar("aprovacao-humana", responsavel="humano")
-        # 3. Comprovante com aprovador "bot" ou hash errado falha
+
         comp_path = self.raiz / ".agente-local/aprovacao-humana.json"
         comp_path.parent.mkdir(parents=True, exist_ok=True)
+        # Mesmo se um agente injetar "assinatura_externa": "falsa", NÃO pode ser aceita como autenticada!
         comp_path.write_text(json.dumps({
             "aprovador": "Kanex",
             "decisao": "aprovado",
-            "origem_interacao": "revisao-presencial",
-            "artefato_sha256": "0" * 64,
-        }), encoding="utf-8")
-        with self.assertRaisesRegex(ValueError, "SHA-256"):
-            self.registrar("aprovacao-humana", responsavel="humano", comprovante_humano=".agente-local/aprovacao-humana.json")
-        # 4. Comprovante válido vinculado ao hash real do artefato é aceito e rotulado honestamente
-        comp_path.write_text(json.dumps({
-            "aprovador": "Kanex",
-            "decisao": "aprovado",
-            "origem_interacao": "revisao-presencial",
+            "origem_interacao": "revisao-local",
             "artefato_sha256": impressao(self.raiz / "prova.md"),
+            "assinatura_externa": "texto-inventado-sem-criptografia",
         }), encoding="utf-8")
-        ev = self.registrar("aprovacao-humana", responsavel="humano", comprovante_humano=".agente-local/aprovacao-humana.json")
-        self.assertEqual(ev["nivel_verificacao"], "decisao_humana_documentada_sem_assinatura_criptografica")
-        self.assertEqual(diretor.estado(self.raiz)["aprovacao-humana"]["estado"], "concluido")
+
+        # Em modo estrito, deve ser bloqueada
+        with self.assertRaisesRegex(ValueError, "Modo estrito"):
+            self.registrar(
+                "aprovacao-humana",
+                responsavel="humano",
+                comprovante_humano=".agente-local/aprovacao-humana.json",
+                exigir_autenticacao=True,
+            )
+
+        # Em modo não-estrito, deve ser rotulada honestamente como declarada e não autenticada
+        ev = self.registrar(
+            "aprovacao-humana",
+            responsavel="humano",
+            comprovante_humano=".agente-local/aprovacao-humana.json",
+        )
+        self.assertEqual(ev["nivel_verificacao"], "aprovacao_declarada_nao_autenticada")
+        self.assertFalse(ev["comprovante_humano"]["autenticacao_criptografica"])
+        self.assertFalse(ev["comprovante_humano"]["autenticada_externamente"])
+        self.assertIn("NÃO comprova identidade humana", ev["comprovante_humano"]["aviso_seguranca"])
+
+    @unittest.skipUnless(assinatura.localizar_ssh_keygen(), "OpenSSH ssh-keygen indisponível")
+    def test_assinatura_criptografica_ssh_real_e_separacao_permissoes(self):
+        self._avancar_ate_revisao()
+        keygen = assinatura.localizar_ssh_keygen()
+        with tempfile.TemporaryDirectory() as ext_dir:
+            ext = Path(ext_dir)
+            priv = ext / "fundador_ed25519"
+            subprocess.run([keygen, "-t", "ed25519", "-N", "", "-f", str(priv)], check=True, capture_output=True)
+            pub_text = (ext / "fundador_ed25519.pub").read_text(encoding="utf-8").strip()
+            allowed = ext / "allowed_signers"
+            allowed.write_text(f"Kanex {pub_text}\n", encoding="utf-8")
+
+            comp_path = self.raiz / ".agente-local/aprovacao.json"
+            comp_path.parent.mkdir(parents=True, exist_ok=True)
+            comp_path.write_text(json.dumps({
+                "aprovador": "Kanex",
+                "decisao": "aprovado",
+                "origem_interacao": "chave-ssh-fundador",
+                "artefato_sha256": impressao(self.raiz / "prova.md"),
+            }, indent=2), encoding="utf-8")
+
+            subprocess.run(
+                [keygen, "-Y", "sign", "-f", str(priv), "-n", assinatura.NAMESPACE_PADRAO, str(comp_path)],
+                check=True,
+                capture_output=True,
+            )
+            sig_path = Path(str(comp_path) + ".sig")
+            self.assertTrue(sig_path.is_file())
+
+            # 1. Assinatura real com allowed_signers externo passa em modo estrito!
+            ev = self.registrar(
+                "aprovacao-humana",
+                responsavel="humano",
+                comprovante_humano=".agente-local/aprovacao.json",
+                assinatura_ssh=str(sig_path),
+                chaves_autorizadas=str(allowed),
+                exigir_autenticacao=True,
+            )
+            self.assertEqual(ev["nivel_verificacao"], "aprovacao_criptografica_verificada")
+            self.assertTrue(ev["comprovante_humano"]["autenticacao_criptografica"])
+            self.assertTrue(ev["comprovante_humano"]["autenticada_externamente"])
+            self.assertTrue(ev["comprovante_humano"]["verificacao_ssh"]["separacao_permissoes"])
+
+            # 2. Adulterar 1 byte no comprovante deve invalidar assinatura real
+            comp_path.write_text(comp_path.read_text(encoding="utf-8") + " ", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "rejeitada"):
+                self.registrar(
+                    "aprovacao-humana",
+                    responsavel="humano",
+                    comprovante_humano=".agente-local/aprovacao.json",
+                    assinatura_ssh=str(sig_path),
+                    chaves_autorizadas=str(allowed),
+                    exigir_autenticacao=True,
+                )
+
+    def test_confirmacao_externa_github_rejeita_bot_e_aceita_owner(self):
+        self._avancar_ate_revisao()
+        sha = impressao(self.raiz / "prova.md")
+        payload_reviews = []
+
+        class Handler(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                body = json.dumps(payload_reviews).encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(body)
+
+            def log_message(self, fmt, *args):
+                pass
+
+        srv = http.server.HTTPServer(("127.0.0.1", 0), Handler)
+        th = threading.Thread(target=srv.serve_forever, daemon=True)
+        th.start()
+        self.addCleanup(srv.server_close)
+        self.addCleanup(srv.shutdown)
+        api_url = f"http://127.0.0.1:{srv.server_port}"
+
+        # 1. Revisão de Bot deve ser rejeitada
+        payload_reviews[:] = [{
+            "id": 1, "state": "APPROVED", "author_association": "OWNER",
+            "user": {"login": "bot-falso", "type": "Bot"},
+            "body": f"Aprovado sha={sha}", "submitted_at": "2026-12-07T00:00:00Z",
+        }]
+        with patch.dict(os.environ, {"SNOWBALL_GITHUB_API": api_url}):
+            with self.assertRaisesRegex(ValueError, "Nenhuma revisão APPROVED"):
+                self.registrar(
+                    "aprovacao-humana",
+                    responsavel="humano",
+                    confirmacao_github="Kanexxxxx/Kanex-Snowball#9",
+                    exigir_autenticacao=True,
+                )
+
+        # 2. Revisão real de OWNER humano com SHA-256 exato é autenticada externamente
+        payload_reviews[:] = [{
+            "id": 2, "state": "APPROVED", "author_association": "OWNER",
+            "user": {"login": "Kanexxxxx", "type": "User"},
+            "body": f"Revisão visual e técnica aprovada para artefato {sha}.",
+            "submitted_at": "2026-12-07T19:00:00Z",
+        }]
+        with patch.dict(os.environ, {"SNOWBALL_GITHUB_API": api_url}):
+            ev = self.registrar(
+                "aprovacao-humana",
+                responsavel="humano",
+                confirmacao_github="Kanexxxxx/Kanex-Snowball#9",
+                exigir_autenticacao=True,
+            )
+        self.assertEqual(ev["nivel_verificacao"], "aprovacao_externa_github_verificada")
+        self.assertTrue(ev["comprovante_humano"]["autenticada_externamente"])
+        self.assertEqual(ev["comprovante_humano"]["aprovador"], "Kanexxxxx")
 
     def test_avaliacao_8_dimensoes_bloqueia_falhas_criticas(self):
         dims = {k: {"nota": 9.0, "evidencias": ["teste-real"]} for k in avaliacao.PESOS_DIMENSOES}

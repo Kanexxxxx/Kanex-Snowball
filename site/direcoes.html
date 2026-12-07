@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>3 Direções Visuais — Estudo de Identidade do Kanex Snowball</title>
-  <meta name="description" content="Compare 3 direções visuais genuinamente distintas criadas para a avaliação do fundador do Kanex Snowball.">
+  <title>3 Direções Visuais &amp; Demonstração Algorítmica — Kanex Snowball</title>
+  <meta name="description" content="Compare ao vivo 3 direções visuais distintas, o demonstrador generativo Crystallization Accretion e o slot reservado para a logo oficial do fundador.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -14,23 +14,87 @@
   <main id="conteudo">
     <section class="page-hero">
       <div class="container">
-        <span class="badge badge-indigo">Avaliação do Fundador · §4</span>
-        <h1>3 Direções Visuais para o Kanex Snowball</h1>
+        <div class="badge-row" style="margin-bottom:0.75rem;">
+          <span class="badge badge-amber">Status visual: aguardando avaliação expressa do fundador</span>
+          <span class="badge badge-indigo">Skills aplicadas: frontend-design · rossark-motion-skill · algorithmic-art</span>
+        </div>
+        <h1>3 Direções Visuais &amp; Arte Generativa Original</h1>
         <p class="lead">
-          Em vez de impor uma única estética sem debate, construímos três direções visuais realmente distintas
-          com base nas skills <code>frontend-design</code> e <code>rossark-motion-skill</code>.
-          O portal atual usa a <strong>Direção A (Aurora Glacial)</strong> como padrão ativo, mas qualquer uma das três pode ser promovida como tema oficial pelo fundador.
+          Nenhuma direção visual é considerada aprovada sem decisão expressa do fundador (<code>@Kanexxxxx</code>).
+          Teste abaixo as <strong>3 propostas distintas</strong> ao vivo, explore o demonstrador algorítmico <em>Crystallization Accretion</em>
+          e veja o slot preparado para incorporar a <strong>logo oficial do fundador</strong> assim que estiver disponível.
         </p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Demonstrador Algorítmico ao Vivo — <em>Crystallization Accretion</em></h2>
+            <p class="muted">
+              Baseado no manifesto <code>docs/FILOSOFIA-ALGORITMICA-SNOWBALL.md</code> (<code>algorithmic-art</code> + <code>rossark-motion-skill</code>):
+              partículas determinísticas com semente fixa se agregam ao núcleo conforme o lema do ecossistema.
+              Mude a direção visual, a semente ou a densidade em tempo real.
+            </p>
+          </div>
+          <div class="badge-row">
+            <img src="logo-fundador-slot.svg" width="52" height="52" alt="Slot reservado para a logo oficial do fundador" style="border-radius:12px;">
+            <div>
+              <strong style="display:block;font-size:0.86rem;">Slot da Logo Oficial</strong>
+              <span class="muted" style="font-size:0.78rem;">Substituição 1-por-1 em <code>assets/brand/logo-fundador-slot.svg</code></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="matcher-box" role="region" aria-label="Controles do demonstrador visual">
+          <label>
+            Direção visual ativa no demonstrador
+            <select id="demo-direction">
+              <option value="aurora">Direção A — Aurora Glacial (Estúdio Vivo)</option>
+              <option value="blueprint">Direção B — Blueprint Técnico Polar</option>
+              <option value="editorial">Direção C — Papel Ártico Editorial</option>
+            </select>
+          </label>
+          <label>
+            Semente determinística (<span id="demo-seed-val">42</span>)
+            <input id="demo-seed" type="range" min="1" max="999" value="42">
+          </label>
+          <label>
+            Densidade de partículas (<span id="demo-density-val">48</span>)
+            <input id="demo-density" type="range" min="18" max="96" value="48">
+          </label>
+        </div>
+
+        <div id="demo-stage" class="dir-preview dir-a" style="padding:1.4rem;">
+          <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,420px);gap:1.4rem;align-items:center;">
+            <div>
+              <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.8rem;">
+                <img src="logo-fundador-slot.svg" width="44" height="44" alt="Slot de logo" style="border-radius:10px;">
+                <div>
+                  <strong id="demo-title" style="font-family:var(--font-display);font-size:1.25rem;display:block;">Direção A — Aurora Glacial</strong>
+                  <span id="demo-subtitle" style="font-size:0.84rem;opacity:0.84;">Estúdio criativo escuro com vidro especular e movimento calmo</span>
+                </div>
+              </div>
+              <p id="demo-desc" style="font-size:0.92rem;opacity:0.9;margin:0 0 0.9rem;">
+                Alinhada aos cards animados glassmorphic do README. Equilibra impacto autoral no hero com alternância imediata para modo claro.
+              </p>
+              <div class="cmd-strip" style="max-width:440px;"><code>snowball init "meu projeto" --pack sites</code></div>
+            </div>
+            <canvas id="accretion-canvas" width="420" height="230" style="width:100%;height:230px;border-radius:14px;display:block;" aria-label="Demonstração generativa Crystallization Accretion"></canvas>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <div class="card-grid-3">
+        <h2>As 3 propostas preservadas lado a lado</h2>
+        <div class="card-grid-3" style="margin-top:1rem;">
           <article class="glass-card">
-            <span class="badge badge-emerald">Ativa no Portal · Direção A</span>
+            <span class="badge badge-emerald">Proposta A · Padrão de prévia</span>
             <h3>Aurora Glacial (Estúdio Vivo)</h3>
-            <p class="muted">Vidro escuro profundo com reflexo ártico sutil, brilho especular diagonal e acentos em ciano-gelo + esmeralda. Alinhada ao estilo dos cards do perfil <code>Kanexxxxx</code>.</p>
+            <p class="muted">Vidro escuro profundo com reflexo ártico sutil, brilho especular diagonal e acentos em ciano-gelo + esmeralda.</p>
             <div class="dir-preview dir-a">
               <strong style="font-family:var(--font-display);font-size:1.05rem;">❄ Núcleo Snowball</strong>
               <p style="font-size:0.86rem;opacity:0.88;margin:0.4rem 0 0.7rem;">Atmosfera autoral, sensação de estúdio criativo moderno, movimento calmo em órbita.</p>
@@ -39,9 +103,9 @@
           </article>
 
           <article class="glass-card">
-            <span class="badge">Direção B</span>
+            <span class="badge">Proposta B</span>
             <h3>Blueprint Técnico Polar</h3>
-            <p class="muted">Grade milimetrada de engenharia, linhas finas de precisão, tipografia monoespaçada em destaque e foco em arquitetura, CLI e auditoria.</p>
+            <p class="muted">Grade milimetrada de engenharia, linhas finas de precisão, tipografia monoespaçada em destaque e foco em CLI/arquitetura.</p>
             <div class="dir-preview dir-b">
               <strong style="font-family:var(--font-mono);font-size:0.98rem;">[SYS::SNOWBALL_CORE]</strong>
               <p style="font-size:0.84rem;opacity:0.86;margin:0.4rem 0 0.7rem;">Leitura ultra-objetiva para engenheiros, DevOps e times técnicos que preferem densidade de dados.</p>
@@ -50,9 +114,9 @@
           </article>
 
           <article class="glass-card">
-            <span class="badge badge-amber">Direção C</span>
+            <span class="badge badge-amber">Proposta C</span>
             <h3>Papel Ártico Editorial</h3>
-            <p class="muted">Fundo claro luminoso, alto contraste de revista técnica contemporânea, espaço negativo generoso e acolhimento imediato para iniciantes não técnicos.</p>
+            <p class="muted">Fundo claro luminoso, alto contraste de revista técnica contemporânea, espaço negativo generoso e acolhimento imediato.</p>
             <div class="dir-preview dir-c">
               <strong style="font-family:var(--font-display);font-size:1.05rem;color:#0a1f33;">Kanex Snowball Editorial</strong>
               <p style="font-size:0.86rem;color:#334155;margin:0.4rem 0 0.7rem;">Foco total em clareza de leitura, guias passo a passo e conforto visual diurno.</p>
@@ -65,13 +129,13 @@
 
     <section class="section section-alt">
       <div class="container">
-        <h2>Comparativo direto para decisão do fundador</h2>
+        <h2>Comparativo direto para decisão expressa do fundador</h2>
         <div style="overflow-x:auto;margin-top:1rem;">
           <table class="data-table">
             <thead>
               <tr>
                 <th>Critério</th>
-                <th>A · Aurora Glacial (Padrão atual)</th>
+                <th>A · Aurora Glacial</th>
                 <th>B · Blueprint Polar</th>
                 <th>C · Papel Ártico Editorial</th>
               </tr>
@@ -90,10 +154,10 @@
                 <td>Excelente no primeiro contato diurno.</td>
               </tr>
               <tr>
-                <td><strong>Alinhamento com o README</strong></td>
-                <td>100% sincronizado com os cards SVG animados do README.</td>
-                <td>Exigiria versão blueprint dos SVGs.</td>
-                <td>Harmoniza bem no modo claro do GitHub.</td>
+                <td><strong>Integração com a logo oficial</strong></td>
+                <td>Pronta via <code>assets/brand/logo-fundador-slot.svg</code> (fundo escuro/transparente).</td>
+                <td>Pronta via versão monocromática/ciano do slot.</td>
+                <td>Pronta via versão escura/azul sobre fundo claro.</td>
               </tr>
             </tbody>
           </table>

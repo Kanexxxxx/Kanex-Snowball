@@ -1,423 +1,981 @@
 #!/usr/bin/env node
 /**
- * Kanex Snowball CLI universal (Node.js 18+, zero dependências externas, funciona sem Python e sem Git).
- * Uso: snowball <comando> [opções]
+ * Kanex Snowball — CLI Universal em Node.js 18+ (zero dependências externas).
+ * Paridade canônica com cli/go/ e snowball_cli/:
+ * init, install, remove, revert, update, verify, search, info, list, status, resume, doctor, cache, contribute, version, help.
  */
-import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { arch, cpus, freemem, platform, totalmem } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { createHash, randomBytes } from "node:crypto";
+import {
+  existsSync,
+  lstatSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
+import { arch, cpus, homedir, platform, totalmem } from "node:os";
+import { dirname, isAbsolute, join, posix, relative, resolve, sep } from "node:path";
 import { spawnSync } from "node:child_process";
-import { createInterface } from "node:readline/promises";
 import { fileURLToPath } from "node:url";
 
-const REPO_API = "https://api.github.com/repos/Kanexxxxx/Kanex-Snowball";
-const RAW_BASE = "https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball";
-const VERSION = "2.0.0";
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const LOCAL_KIT = resolve(__dirname, "..");
+const VERSION = "2.1.0";
+const MAX_FILE_BYTES = 2_500_000;
+const MAX_TREE_BYTES = 6_000_000;
+const CACHE_TTL_MS = 24 * 3600 * 1000;
+const RE_SHA40 = /^[0-9a-f]{40}$/;
+const RE_HEX32 = /^[0-9a-f]{32}$/;
+const RE_NOME = /^[a-z0-9][a-z0-9-]{0,79}$/;
 
-const SINONIMOS = {
-  voz: ["narracao", "tts", "audio", "fala", "locucao", "kokoro", "elevenlabs", "qwen3"],
-  legenda: ["legendas", "srt", "transcricao", "whisper", "sincronia", "stt"],
-  video: ["clipe", "montagem", "edicao", "ffmpeg", "shorts", "reels", "piloto", "cinema", "cinematografico"],
-  animacao: ["animar", "motion", "personagem", "3d", "blender", "rossark", "hyperframes"],
-  site: ["web", "frontend", "landing", "pagina", "html", "vue", "react", "interface", "ui", "ux", "design"],
-  jogo: ["jogos", "game", "godot", "roblox", "mecanica", "prototipo", "3d"],
-  pagamento: ["checkout", "pix", "stripe", "asaas", "sandbox", "loja", "ecommerce"],
-  automacao: ["automatizar", "bot", "workflow", "webhook", "api", "cron", "script"],
-  orcamento: ["gratis", "gratuito", "zero", "custo", "hardware", "gpu", "vram", "local", "nuvem"],
-  seguranca: ["licenca", "privacidade", "auditoria", "quarentena", "governanca", "scanner"],
+const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
+const AUTO_KIT = resolve(SCRIPT_DIR, "..");
+
+const ENV_TARGETS = {
+  claude: { skillsDir: ".claude/skills", agentsDir: ".claude/agents", entryFile: "CLAUDE.md", agentExt: ".md" },
+  codex: { skillsDir: ".agents/skills", agentsDir: ".codex/agents", entryFile: "AGENTS.md", agentExt: ".toml" },
+  antigravity: { skillsDir: ".agents/skills", agentsDir: ".agents/agents", entryFile: "AGENTS.md", agentExt: ".md" },
+  gemini: { skillsDir: ".agents/skills", agentsDir: ".gemini/agents", entryFile: "GEMINI.md", agentExt: ".md" },
+  portatil: { skillsDir: "capacidades/skills", agentsDir: "capacidades/agentes", entryFile: "AGENTE.md", agentExt: ".md" },
 };
 
-function norm(s) {
-  return String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-}
+const STOPWORDS = new Set([
+  "de", "da", "do", "em", "no", "na", "um", "uma", "com", "para", "por", "que",
+  "como", "quero", "preciso", "meu", "minha", "o", "a", "os", "as", "e", "ou",
+]);
 
-const STOPWORDS = new Set(["de", "da", "do", "das", "dos", "em", "no", "na", "um", "uma", "uns", "umas", "com", "para", "por", "que", "como", "quero", "meu", "minha", "seu", "sua", "esse", "esta", "isso", "the", "and", "for", "with"]);
+const SINONIMOS = {
+  voz: ["narracao", "tts", "audio", "fala", "locucao", "kokoro", "elevenlabs"],
+  legenda: ["legendas", "srt", "transcricao", "whisper", "sincronia"],
+  video: ["clipe", "montagem", "edicao", "ffmpeg", "shorts", "piloto"],
+  animacao: ["animar", "motion", "personagem", "3d", "blender", "rossark", "hyperframes"],
+  site: ["web", "frontend", "landing", "pagina", "html", "interface", "ui", "ux", "design"],
+  jogo: ["jogos", "game", "godot", "roblox", "mecanica", "prototipo", "3d"],
+  pagamento: ["checkout", "pix", "stripe", "asaas", "sandbox", "cobranca"],
+  seguranca: ["licenca", "privacidade", "auditoria", "quarentena", "governanca"],
+};
 
-function tokens(s) {
-  return [...new Set(norm(s).split(/[^a-z0-9]+/).filter((w) => w.length >= 2 && !STOPWORDS.has(w)))];
-}
-
-function expand(words) {
-  const out = new Set();
-  for (const w of words) {
-    if (SINONIMOS[w]) SINONIMOS[w].forEach((x) => out.add(x));
-    for (const [k, list] of Object.entries(SINONIMOS)) {
-      if (list.includes(w)) out.add(k);
-    }
+function defaultCacheDir() {
+  if (process.env.SNOWBALL_CACHE) return resolve(process.env.SNOWBALL_CACHE);
+  if (platform() === "win32" && process.env.LOCALAPPDATA) {
+    return join(process.env.LOCALAPPDATA, "KanexSnowball", "cache");
   }
-  words.forEach((w) => out.delete(w));
-  return [...out];
-}
-
-function hasCmd(name) {
-  const probe = platform() === "win32" ? "where" : "which";
-  const r = spawnSync(probe, [name], { stdio: "ignore" });
-  return r.status === 0;
+  return join(homedir(), ".cache", "kanex-snowball");
 }
 
 function sha256(buf) {
   return createHash("sha256").update(buf).digest("hex");
 }
 
-function hasLocalKit() {
-  return existsSync(join(LOCAL_KIT, "recursos", "indice.json"));
+function gitBlobSha1(buf) {
+  const header = Buffer.from(`blob ${buf.length}\0`, "ascii");
+  return createHash("sha1").update(header).update(buf).digest("hex");
 }
 
-async function fetchJson(url) {
-  const res = await fetch(url, { headers: { "User-Agent": `Kanex-Snowball-CLI/${VERSION}` } });
-  if (!res.ok) throw new Error(`HTTP ${res.status} ao consultar ${url}`);
-  return res.json();
+function foldASCII(s) {
+  return String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 }
 
-async function loadCatalog() {
-  if (hasLocalKit()) {
-    const indice = JSON.parse(readFileSync(join(LOCAL_KIT, "recursos", "indice.json"), "utf8"));
-    const modelsPath = join(LOCAL_KIT, "models", "catalogo.json");
-    const modelos = existsSync(modelsPath) ? JSON.parse(readFileSync(modelsPath, "utf8")).modelos || [] : [];
-    const packsDir = join(LOCAL_KIT, "pacotes");
-    const pacotes = existsSync(packsDir)
-      ? readdirSync(packsDir).filter((f) => f.endsWith(".txt")).map((f) => f.replace(/\.txt$/, "")).sort()
-      : [];
-    return { origem: "local", indice, modelos, pacotes };
+function tokenize(s) {
+  return [...new Set(foldASCII(s).split(/[^a-z0-9]+/).filter((w) => w.length >= 2 && !STOPWORDS.has(w)))];
+}
+
+function expandSynonyms(words) {
+  const base = new Set(words);
+  const extra = new Set();
+  for (const w of words) {
+    if (SINONIMOS[w]) SINONIMOS[w].forEach((x) => { if (!base.has(x)) extra.add(x); });
+    for (const [k, arr] of Object.entries(SINONIMOS)) {
+      if (arr.includes(w) && !base.has(k)) extra.add(k);
+    }
   }
-  const ref = await fetchJson(`${REPO_API}/git/ref/heads/main`);
-  const rev = ref.object.sha;
-  const indice = await fetchJson(`${RAW_BASE}/${rev}/recursos/indice.json`);
-  let modelos = [];
+  return [...extra];
+}
+
+function validateRelPosix(rel) {
+  if (!rel || rel.startsWith("/") || rel.includes("\\") || rel.includes(":")) {
+    throw new Error(`Caminho inválido na distribuição: ${rel}`);
+  }
+  for (const part of rel.split("/")) {
+    if (!part || part === "." || part === ".." || part === ".git") {
+      throw new Error(`Segmento proibido no caminho: ${rel}`);
+    }
+  }
+}
+
+function ensureInside(root, target) {
+  const absRoot = resolve(root);
+  const absTarget = resolve(target);
+  const rel = relative(absRoot, absTarget);
+  if (rel === ".." || rel.startsWith(".." + sep) || isAbsolute(rel)) {
+    throw new Error(`Caminho escapa da raiz permitida: ${target}`);
+  }
+}
+
+function rejectSymlinkChain(root, target) {
+  ensureInside(root, target);
+  const absRoot = resolve(root);
+  const absTarget = resolve(target);
+  if (existsSync(absRoot) && lstatSync(absRoot).isSymbolicLink()) {
+    throw new Error(`Link simbólico não permitido na raiz: ${absRoot}`);
+  }
+  const rel = relative(absRoot, absTarget);
+  if (!rel) return;
+  let cur = absRoot;
+  for (const part of rel.split(sep)) {
+    cur = join(cur, part);
+    if (!existsSync(cur)) break;
+    if (lstatSync(cur).isSymbolicLink()) {
+      throw new Error(`Link simbólico não permitido: ${cur}`);
+    }
+  }
+}
+
+function writeFileAtomic(target, data) {
+  const dir = dirname(target);
+  mkdirSync(dir, { recursive: true });
+  const tmp = join(dir, `.snowball-tmp-${randomBytes(6).toString("hex")}`);
   try {
-    const m = await fetchJson(`${RAW_BASE}/${rev}/models/catalogo.json`);
-    modelos = m.modelos || [];
-  } catch { /* opcional */ }
-  return { origem: `github:${rev.slice(0, 12)}`, revisao: rev, indice, modelos, pacotes: [] };
+    writeFileSync(tmp, data);
+    renameSync(tmp, target);
+  } catch (err) {
+    try { rmSync(tmp, { force: true }); } catch {}
+    throw err;
+  }
 }
 
-function searchCatalog(cat, query, limit = 10) {
-  const base = tokens(query);
-  if (!base.length) throw new Error("Informe uma frase ou tarefa para pesquisar.");
-  const syns = expand(base);
-  const scored = [];
-  for (const item of cat.indice) {
-    const nNome = norm(item.nome);
-    const nCat = norm(item.categoria);
-    const nUso = norm(item.uso);
-    const tudo = `${nNome} ${nCat} ${nUso}`;
-    let score = 0;
-    for (const w of base) {
-      if (nNome.includes(w)) score += 5;
-      if (nCat.includes(w)) score += 3;
-      if (nUso.includes(w)) score += 2;
-    }
-    for (const s of syns) {
-      if (tudo.includes(s)) score += 1.2;
-    }
-    if (score > 0) {
-      score += Number(item.nivel_maturidade || 0) * 0.25;
-      scored.push({ score, item });
-    }
-  }
-  for (const m of cat.modelos || []) {
-    const tudo = norm(`${m.nome} ${m.categoria} ${m.tipo_execucao} ${m.limitacoes} ${(m.idiomas || []).join(" ")}`);
-    let score = 0;
-    for (const w of base) if (tudo.includes(w)) score += 3;
-    for (const s of syns) if (tudo.includes(s)) score += 1;
-    if (score > 0) {
-      scored.push({
-        score,
-        item: {
-          nome: m.nome,
-          categoria: `modelo IA · ${m.categoria}`,
-          uso: `${m.tipo_execucao} | VRAM min ${m.vram_min_gb}GB | Pesos: ${m.licenca_pesos}`,
-          fonte: m.fonte_oficial,
-          nivel_maturidade: m.nivel_maturidade || 1,
-        },
-      });
-    }
-  }
-  scored.sort((a, b) => b.score - a.score || a.item.nome.localeCompare(b.item.nome));
-  return scored.slice(0, limit);
+function isAllowedAdapterDir(rel) {
+  const parts = rel.replace(/\\/g, "/").split("/");
+  if (parts.length < 3) return false;
+  const pref = `${parts[0]}/${parts[1]}`;
+  return Object.values(ENV_TARGETS).some((t) => pref === t.skillsDir || pref === t.agentsDir);
 }
 
-function runDoctor() {
-  const ferramentas = ["node", "python", "py", "git", "uv", "ffmpeg", "ffprobe", "blender", "ollama", "claude", "codex", "antigravity", "gemini", "gh"];
-  const detectadas = Object.fromEntries(ferramentas.map((f) => [f, hasCmd(f)]));
-  const ramTotal = +(totalmem() / 1024 ** 3).toFixed(1);
-  const ramLivre = +(freemem() / 1024 ** 3).toFixed(1);
-  const out = {
-    cli: `snowball (Node.js ${process.version})`,
-    versao: VERSION,
-    sistema: platform(),
-    arquitetura: arch(),
-    cpu_logicas: cpus().length,
-    ram_total_GiB: ramTotal,
-    ram_livre_GiB: ramLivre,
-    ferramentas: detectadas,
-    capacidades_imediatas: {
-      buscar_catalogo_e_modelos: true,
-      iniciar_projeto_sem_python_e_sem_git: true,
-      validacao_video_ffmpeg: detectadas.ffmpeg && detectadas.ffprobe,
-      render_3d_blender: detectadas.blender,
-      scripts_python_avancados: detectadas.python || detectadas.py,
-    },
-    aviso: "Detecção de executáveis no PATH não comprova integração nativa de cada assistente.",
-  };
-  console.log(JSON.stringify(out, null, 2));
-}
-
-async function initProject(args) {
-  const pastaIdx = args.indexOf("--pasta");
-  const packIdx = args.indexOf("--pack");
-  const pack = packIdx >= 0 ? args[packIdx + 1] : "descoberta";
-  const tipoIdx = args.indexOf("--tipo");
-  const tipo = tipoIdx >= 0 ? args[tipoIdx + 1] : "geral";
-  const existente = args.includes("--existente");
-  const skipIdx = new Set([pastaIdx, pastaIdx + 1, packIdx, packIdx + 1, tipoIdx, tipoIdx + 1].filter((i) => i >= 0));
-  let destinoArg = pastaIdx >= 0 ? args[pastaIdx + 1] : args.find((a, idx) => !a.startsWith("--") && !skipIdx.has(idx));
-
-  if (!destinoArg) {
-    if (process.stdin.isTTY) {
-      const rl = createInterface({ input: process.stdin, output: process.stdout });
-      const ans = (await rl.question("Pasta do projeto [MeuProjeto]: ")).trim();
-      rl.close();
-      destinoArg = ans || "MeuProjeto";
-    } else {
-      destinoArg = "MeuProjeto";
-    }
+class Source {
+  constructor({ localRoot = "", cacheDir = "", revision = "", offline = false } = {}) {
+    this.localRoot = localRoot ? resolve(localRoot) : "";
+    this.cacheDir = cacheDir ? resolve(cacheDir) : defaultCacheDir();
+    this.revision = revision || "";
+    this.offline = Boolean(offline);
+    this.repoApi = (process.env.SNOWBALL_API_BASE || "https://api.github.com/repos/Kanexxxxx/Kanex-Snowball").replace(/\/+$/, "");
+    this.rawBase = (process.env.SNOWBALL_RAW_BASE || "https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball").replace(/\/+$/, "");
+    this._tree = null;
   }
 
-  const destino = resolve(destinoArg);
-  if (existsSync(destino) && !existente) {
-    throw new Error(`A pasta '${destino}' já existe. Escolha uma pasta nova ou passe --existente para integrar sem sobrescrever arquivos.`);
-  }
-
-  // Se existir kit local com Python disponível, reutiliza novo_projeto.py para paridade completa
-  const pyCmd = hasCmd("python") ? "python" : hasCmd("py") ? "py" : null;
-  if (hasLocalKit() && pyCmd && !existente) {
-    const r = spawnSync(pyCmd, [join(LOCAL_KIT, "ferramentas", "novo_projeto.py"), destino, "--tipo", tipo, "--pacote", pack], {
-      stdio: "inherit",
-      env: { ...process.env, PYTHONUTF8: "1" },
-    });
-    if (r.status === 0) {
-      console.log(`\n✅ Projeto inicializado com adaptadores multi-IA em: ${destino}`);
-      return;
-    }
-  }
-
-  // Modo 100% independente de Python e Git (funciona em qualquer máquina com Node.js!)
-  mkdirSync(join(destino, ".agente-local"), { recursive: true });
-  mkdirSync(join(destino, ".agents", "skills"), { recursive: true });
-  mkdirSync(join(destino, ".agents", "agents"), { recursive: true });
-  mkdirSync(join(destino, ".claude", "skills"), { recursive: true });
-  mkdirSync(join(destino, ".claude", "agents"), { recursive: true });
-
-  let revisao = "local";
-  if (!hasLocalKit()) {
+  async httpGetLimited(url, limit) {
+    if (this.offline) throw new Error(`Modo --offline ativo: acesso bloqueado a ${url}`);
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 25_000);
     try {
-      const ref = await fetchJson(`${REPO_API}/git/ref/heads/main`);
-      revisao = ref.object.sha;
-    } catch { revisao = "offline"; }
+      const resp = await fetch(url, {
+        headers: { "User-Agent": `Kanex-Snowball-CLI/${VERSION}` },
+        signal: ctrl.signal,
+      });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status} ao consultar ${url}`);
+      const buf = Buffer.from(await resp.arrayBuffer());
+      if (buf.length > limit) throw new Error(`Download excedeu limite de ${limit} bytes: ${url}`);
+      return buf;
+    } finally {
+      clearTimeout(timer);
+    }
   }
 
-  const files = {
-    ".projeto-diretor": "",
-    "AGENTS.md": `# Kanex Snowball — Instruções Universais\n\nProjeto inicializado via CLI universal \`snowball\` (modo sem dependência de Python/Git).\n- Pacote: \`${pack}\` | Tipo: \`${tipo}\`\n- Consulte \`PASSAGEM.md\` e \`.agente-local/ativacao.json\` ao retomar.\n- Catálogo oficial: https://kanexxxxx.github.io/Kanex-Snowball/\n`,
-    "GEMINI.md": `# Kanex Snowball — Antigravity / Gemini\n\nLeia \`AGENTS.md\` e \`PASSAGEM.md\`. Skills instaladas em \`.agents/skills/\` e especialistas em \`.agents/agents/\`.\n`,
-    "CLAUDE.md": `# Kanex Snowball — Claude Code\n\nLeia \`AGENTS.md\` e \`PASSAGEM.md\`. Skills instaladas em \`.claude/skills/\` e especialistas em \`.claude/agents/\`.\n`,
-    "PASSAGEM.md": `# Passagem\n\n- Criado via: snowball CLI ${VERSION} (Node.js)\n- Tipo: ${tipo} | Pacote: ${pack}\n- Próxima ação: descrever a ideia e definir a primeira prova verificável.\n`,
-  };
-  for (const [rel, content] of Object.entries(files)) {
-    const fp = join(destino, rel);
-    if (!existsSync(fp)) writeFileSync(fp, content, "utf8");
+  async resolveRevision() {
+    if (this.localRoot) return this.revision || "copia-local";
+    if (this.revision) {
+      if (!RE_SHA40.test(this.revision)) throw new Error(`Revisão inválida (esperado SHA de 40 hex): ${this.revision}`);
+      return this.revision;
+    }
+    const headFile = join(this.cacheDir, "head.json");
+    if (existsSync(headFile)) {
+      try {
+        const cached = JSON.parse(readFileSync(headFile, "utf8"));
+        if (RE_SHA40.test(cached.sha) && (this.offline || (Date.now() - cached.ts) < CACHE_TTL_MS)) {
+          this.revision = cached.sha;
+          return cached.sha;
+        }
+      } catch {}
+    }
+    if (this.offline) {
+      throw new Error("Modo --offline sem revisão em cache; conecte-se uma vez ou use --fonte-local.");
+    }
+    const raw = await this.httpGetLimited(`${this.repoApi}/git/ref/heads/main`, 256 * 1024);
+    const sha = JSON.parse(raw.toString("utf8"))?.object?.sha || "";
+    if (!RE_SHA40.test(sha)) throw new Error(`Revisão inválida retornada pelo GitHub: ${sha}`);
+    this.revision = sha;
+    writeFileAtomic(headFile, JSON.stringify({ sha, ts: Date.now() }));
+    return sha;
   }
-  const ativacao = {
-    protocolo: 2,
-    ecossistema: "Kanex Snowball",
-    cli_runtime: `node ${process.version}`,
-    revisao,
-    pacote_inicial: pack,
-    tipo,
+
+  async loadTree() {
+    if (this._tree) return this._tree;
+    if (this.localRoot) {
+      const entries = new Map();
+      const walk = (dir) => {
+        for (const ent of readdirSync(dir, { withFileTypes: true })) {
+          const full = join(dir, ent.name);
+          if (ent.isSymbolicLink()) throw new Error(`Link simbólico encontrado na fonte local: ${full}`);
+          if (ent.isDirectory()) {
+            if ([".git", "__pycache__", "node_modules", ".vscode"].includes(ent.name)) continue;
+            walk(full);
+          } else if (ent.isFile()) {
+            const relPosix = relative(this.localRoot, full).split(sep).join("/");
+            const st = statSync(full);
+            entries.set(relPosix, { path: relPosix, mode: "100644", type: "blob", size: st.size, sha: "" });
+          }
+        }
+      };
+      walk(this.localRoot);
+      this._tree = entries;
+      return entries;
+    }
+
+    const rev = await this.resolveRevision();
+    const treeFile = join(this.cacheDir, "trees", `${rev}.json`);
+    let raw;
+    if (existsSync(treeFile)) {
+      raw = readFileSync(treeFile);
+    } else {
+      raw = await this.httpGetLimited(`${this.repoApi}/git/trees/${rev}?recursive=1`, MAX_TREE_BYTES);
+      writeFileAtomic(treeFile, raw);
+    }
+    const doc = JSON.parse(raw.toString("utf8"));
+    if (doc.truncated !== false) {
+      throw new Error("O GitHub retornou uma árvore incompleta (truncated=true); operação abortada por segurança.");
+    }
+    const entries = new Map();
+    for (const item of doc.tree || []) {
+      if (item.type === "blob") entries.set(item.path, item);
+    }
+    this._tree = entries;
+    return entries;
+  }
+
+  async listPrefix(prefix) {
+    const tree = await this.loadTree();
+    return [...tree.keys()].filter((p) => p.startsWith(prefix)).sort();
+  }
+
+  async hasFile(rel) {
+    const tree = await this.loadTree();
+    return tree.has(rel);
+  }
+
+  async readFile(rel) {
+    validateRelPosix(rel);
+    const tree = await this.loadTree();
+    const entry = tree.get(rel);
+    if (!entry) throw new Error(`Arquivo não encontrado na origem: ${rel}`);
+    if (!["100644", "100755"].includes(entry.mode)) {
+      throw new Error(`Modo de arquivo proibido (${entry.mode}) para ${rel}`);
+    }
+    if (entry.size < 0 || entry.size > MAX_FILE_BYTES) {
+      throw new Error(`Arquivo fora do limite permitido (${entry.size} bytes): ${rel}`);
+    }
+    if (this.localRoot) {
+      const full = join(this.localRoot, ...rel.split("/"));
+      rejectSymlinkChain(this.localRoot, full);
+      const buf = readFileSync(full);
+      if (buf.length > MAX_FILE_BYTES) throw new Error(`Arquivo local excedeu limite: ${rel}`);
+      return buf;
+    }
+    if (!RE_SHA40.test(entry.sha)) throw new Error(`Blob SHA inválido no manifesto para ${rel}`);
+    const blobCache = join(this.cacheDir, "blobs", entry.sha);
+    if (existsSync(blobCache)) {
+      const cached = readFileSync(blobCache);
+      if (cached.length === entry.size && gitBlobSha1(cached) === entry.sha) return cached;
+    }
+    const rev = await this.resolveRevision();
+    const encoded = rel.split("/").map(encodeURIComponent).join("/");
+    const buf = await this.httpGetLimited(`${this.rawBase}/${rev}/${encoded}`, entry.size);
+    if (buf.length !== entry.size || gitBlobSha1(buf) !== entry.sha) {
+      throw new Error(`Falha de integridade (blob SHA-1/tamanho divergente) em ${rel}`);
+    }
+    writeFileAtomic(blobCache, buf);
+    return buf;
+  }
+}
+
+function adaptAgent(rawBuf, ambiente, filename) {
+  const text = rawBuf.toString("utf8").replace(/^\uFEFF/, "");
+  if (ambiente === "claude" || ambiente === "portatil") return Buffer.from(text, "utf8");
+  const idx1 = text.indexOf("---");
+  const idx2 = idx1 >= 0 ? text.indexOf("---", idx1 + 3) : -1;
+  if (idx1 < 0 || idx2 < 0 || text.slice(0, idx1).trim() !== "") {
+    throw new Error(`Frontmatter inválido no especialista ${filename}`);
+  }
+  const meta = {};
+  for (const line of text.slice(idx1 + 3, idx2).trim().split(/\r?\n/)) {
+    const pos = line.indexOf(": ");
+    if (pos > 0) meta[line.slice(0, pos).trim()] = line.slice(pos + 2).trim();
+  }
+  const nome = meta.name || filename.replace(/\.md$/, "");
+  const desc = meta.description || "";
+  const nota = "\nDevolva relatório no chat quando escrever arquivos não estiver autorizado. O ambiente anfitrião decide ferramentas disponíveis, novas permissões e delegação.";
+  const body = text.slice(idx2 + 3).trim() + nota;
+  if (ambiente === "codex") {
+    return Buffer.from(`name = ${JSON.stringify(nome)}\ndescription = ${JSON.stringify(desc)}\ndeveloper_instructions = ${JSON.stringify(body)}\n`, "utf8");
+  }
+  if (ambiente === "gemini") {
+    return Buffer.from(`---\nname: ${nome}\ndescription: ${JSON.stringify(desc)}\nkind: local\ntools: [read_file, grep_search, glob]\n---\n\n${body}\n`, "utf8");
+  }
+  return Buffer.from(`---\nname: ${nome}\ndescription: ${JSON.stringify(desc)}\nmainAgent: false\nsubagent: true\ncommandExecutionPolicy: off\ntools: [read_file]\n---\n\n${body}\n`, "utf8");
+}
+
+function readProjectEnv(projectDir) {
+  if (!existsSync(join(projectDir, ".projeto-diretor"))) {
+    throw new Error(`'${projectDir}' não é um projeto Kanex Snowball (ausência de .projeto-diretor).`);
+  }
+  const manifest = join(projectDir, "projeto.json");
+  if (existsSync(manifest)) {
+    const m = JSON.parse(readFileSync(manifest, "utf8"));
+    if (m.ambiente) {
+      if (!ENV_TARGETS[m.ambiente]) throw new Error(`Ambiente não reconhecido em projeto.json: ${m.ambiente}`);
+      return m.ambiente;
+    }
+  }
+  return "claude";
+}
+
+async function resolvePackMembers(src, pack) {
+  if (!RE_NOME.test(pack)) throw new Error(`Nome de pacote inválido: ${pack}`);
+  const rawTxt = (await src.readFile(`pacotes/${pack}.txt`)).toString("utf8").replace(/^\uFEFF/, "");
+  const skills = rawTxt.split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
+  for (const s of skills) {
+    if (!RE_NOME.test(s)) throw new Error(`Nome de skill inválido no pacote ${pack}: ${s}`);
+  }
+  let agents = [];
+  if (await src.hasFile("pacotes/agentes.json")) {
+    const mapa = JSON.parse((await src.readFile("pacotes/agentes.json")).toString("utf8"));
+    agents = mapa[pack] || [];
+    for (const a of agents) {
+      if (!RE_NOME.test(a)) throw new Error(`Nome de especialista inválido no pacote ${pack}: ${a}`);
+    }
+  }
+  return { skills, agents };
+}
+
+async function collectSkillFiles(src, name) {
+  if (!RE_NOME.test(name)) throw new Error(`Nome de skill inválido: ${name}`);
+  const prefix = `skills/${name}/`;
+  const paths = await src.listPrefix(prefix);
+  if (!paths.length) throw new Error(`Skill não encontrada: ${name}`);
+  let hasSkill = false;
+  let hasLicense = false;
+  const files = {};
+  for (const p of paths) {
+    const rel = p.slice(prefix.length);
+    if (rel === "SKILL.md") hasSkill = true;
+    if (["LICENSE", "LICENSE.txt", "LICENSE.md"].includes(rel)) hasLicense = true;
+    files[rel] = await src.readFile(p);
+  }
+  if (!hasSkill || !hasLicense) throw new Error(`Skill incompleta (${name}): exige SKILL.md e LICENSE`);
+  return files;
+}
+
+async function collectAgentFile(src, name, ambiente) {
+  if (!RE_NOME.test(name)) throw new Error(`Nome de especialista inválido: ${name}`);
+  const raw = await src.readFile(`recursos/agentes/${name}.md`);
+  const adapted = adaptAgent(raw, ambiente, `${name}.md`);
+  const t = ENV_TARGETS[ambiente];
+  return { body: adapted, relDest: `${t.agentsDir}/${name}${t.agentExt}` };
+}
+
+function hashTargetTree(root, relResource) {
+  const full = join(root, ...relResource.split("/"));
+  rejectSymlinkChain(root, full);
+  const st = lstatSync(full);
+  const out = {};
+  if (!st.isDirectory()) {
+    out["."] = sha256(readFileSync(full));
+    return out;
+  }
+  const walk = (dir) => {
+    for (const ent of readdirSync(dir, { withFileTypes: true })) {
+      const p = join(dir, ent.name);
+      if (ent.isSymbolicLink()) throw new Error(`Link simbólico detectado em ${p}`);
+      if (ent.isDirectory()) walk(p);
+      else if (ent.isFile()) {
+        const rel = relative(full, p).split(sep).join("/");
+        out[rel] = sha256(readFileSync(p));
+      }
+    }
+  };
+  walk(full);
+  return out;
+}
+
+function equalHashMaps(a, b) {
+  const ka = Object.keys(a);
+  const kb = Object.keys(b);
+  if (ka.length !== kb.length) return false;
+  return ka.every((k) => a[k] === b[k]);
+}
+
+function loadAllReceipts(projectDir) {
+  const recDir = join(projectDir, ".agente-local", "instalacoes");
+  if (!existsSync(recDir)) return [];
+  const out = [];
+  for (const name of readdirSync(recDir).filter((n) => n.endsWith(".json")).sort()) {
+    const data = JSON.parse(readFileSync(join(recDir, name), "utf8"));
+    if (!data.id) data.id = name.replace(/\.json$/, "");
+    out.push(data);
+  }
+  out.sort((a, b) => String(a.criado_em || "").localeCompare(String(b.criado_em || "")));
+  return out;
+}
+
+async function materializeResources(src, projectDir, ambiente, kind, name, { simular = false, forceOverwrite = false } = {}) {
+  const t = ENV_TARGETS[ambiente];
+  if (!t) throw new Error(`Ambiente inválido: ${ambiente}`);
+  let skills = [];
+  let agents = [];
+  if (kind === "skill") skills = [name];
+  else if (kind === "agent") agents = [name];
+  else if (kind === "pack") ({ skills, agents } = await resolvePackMembers(src, name));
+  else throw new Error(`Tipo inválido (use skill, agent ou pack): ${kind}`);
+
+  const rev = await src.resolveRevision();
+  const plan = [];
+  for (const sk of skills) {
+    plan.push({ relKey: `${t.skillsDir}/${sk}`, isDir: true, files: await collectSkillFiles(src, sk) });
+  }
+  for (const ag of agents) {
+    const { body, relDest } = await collectAgentFile(src, ag, ambiente);
+    plan.push({ relKey: relDest, isDir: false, files: { ".": body } });
+  }
+
+  const rec = {
+    id: randomBytes(16).toString("hex"),
+    recurso: name,
+    tipo: kind,
+    revisao: rev,
+    ambiente,
     criado_em: new Date().toISOString(),
-    diagnostico: { sistema: platform(), arquitetura: arch(), cpu_logicas: cpus().length, ram_GiB: +(totalmem() / 1024 ** 3).toFixed(1) },
-    aviso_verificacao: "Arquivos preparados localmente. A presença de arquivos não comprova leitura automática por modelos externos.",
+    arquivos: {},
   };
-  writeFileSync(join(destino, ".agente-local", "ativacao.json"), JSON.stringify(ativacao, null, 2) + "\n", "utf8");
-  console.log(`✅ Projeto Kanex Snowball pronto em: ${destino}`);
-  console.log(`📄 Comprovante: ${join(destino, ".agente-local", "ativacao.json")}`);
+
+  let installedCount = 0;
+  for (const item of plan) {
+    const target = join(projectDir, ...item.relKey.split("/"));
+    rejectSymlinkChain(projectDir, target);
+    const exists = existsSync(target);
+    if (simular || (exists && !forceOverwrite)) {
+      console.log(`${exists ? "Existente" : "Planejado"}: ${item.relKey} (${Object.keys(item.files).length} arquivo(s))`);
+      continue;
+    }
+    mkdirSync(dirname(target), { recursive: true });
+    const hashes = {};
+    if (item.isDir) {
+      const stageDir = mkdtempSync(join(dirname(target), ".snowball-stage-"));
+      try {
+        for (const [relFile, data] of Object.entries(item.files)) {
+          validateRelPosix(relFile);
+          const destFile = join(stageDir, ...relFile.split("/"));
+          ensureInside(stageDir, destFile);
+          mkdirSync(dirname(destFile), { recursive: true });
+          writeFileSync(destFile, data);
+          hashes[relFile] = sha256(data);
+        }
+        if (exists && forceOverwrite) rmSync(target, { recursive: true, force: true });
+        renameSync(stageDir, target);
+      } catch (err) {
+        try { rmSync(stageDir, { recursive: true, force: true }); } catch {}
+        throw err;
+      }
+    } else {
+      const data = item.files["."];
+      writeFileAtomic(target, data);
+      hashes["."] = sha256(data);
+    }
+    rec.arquivos[item.relKey] = hashes;
+    installedCount++;
+    console.log(`Instalado: ${item.relKey} (${Object.keys(hashes).length} arquivo(s))`);
+  }
+
+  if (!simular && installedCount > 0) {
+    const recPath = join(projectDir, ".agente-local", "instalacoes", `${rec.id}.json`);
+    writeFileAtomic(recPath, JSON.stringify(rec, null, 2) + "\n");
+  }
+  return { rec, installedCount };
 }
 
-async function installResource(args) {
-  const kind = args[0];
-  const name = args[1];
-  if (!["skill", "agent", "pack"].includes(kind) || !name) {
-    throw new Error("Uso: snowball install <skill|agent|pack> <nome> [--projeto <pasta>] [--simular]");
-  }
-  const projIdx = args.indexOf("--projeto");
-  const projeto = resolve(projIdx >= 0 ? args[projIdx + 1] : ".");
-  const simular = args.includes("--simular");
-  if (!existsSync(join(projeto, ".projeto-diretor"))) {
-    throw new Error(`'${projeto}' não é um projeto Kanex Snowball. Rode 'snowball init ${projeto}' primeiro.`);
-  }
-  const pyCmd = hasCmd("python") ? "python" : hasCmd("py") ? "py" : null;
-  if (hasLocalKit() && pyCmd) {
-    const cmdArgs = [join(LOCAL_KIT, "ferramentas", "recursos.py"), "instalar", projeto, name];
-    if (simular) cmdArgs.push("--simular");
-    if (kind === "skill") cmdArgs.push("--tipo", "skill");
-    if (kind === "agent") cmdArgs.push("--tipo", "agente");
-    const r = spawnSync(pyCmd, cmdArgs, { stdio: "inherit", env: { ...process.env, PYTHONUTF8: "1" } });
-    if (r.status !== 0) process.exit(r.status || 1);
-    return;
-  }
-  // Instalação direta por HTTPS sem Python e sem Git (para skill ou agent)
-  const ref = await fetchJson(`${REPO_API}/git/ref/heads/main`);
-  const rev = ref.object.sha;
-  if (kind === "agent") {
-    const url = `${RAW_BASE}/${rev}/recursos/agentes/${name}.md`;
-    const resp = await fetch(url);
-    if (!resp.ok) throw new Error(`Agente não encontrado: ${name}`);
-    const body = Buffer.from(await resp.arrayBuffer());
-    const relPaths = [`.agents/agents/${name}.md`, `.claude/agents/${name}.md`];
-    if (simular) {
-      relPaths.forEach((p) => console.log(`Planejado: ${p}`));
-      return;
+function parseArgs(args) {
+  const valueFlags = new Set(["pasta", "pack", "pacote", "tipo", "ambiente", "projeto", "limite", "cache", "revisao", "fonte-local"]);
+  const positional = [];
+  const values = {};
+  const bools = {};
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    if (a.startsWith("--")) {
+      const key = a.slice(2);
+      const eq = key.indexOf("=");
+      if (eq > 0) {
+        values[key.slice(0, eq)] = key.slice(eq + 1);
+      } else if (valueFlags.has(key) && i + 1 < args.length) {
+        values[key] = args[++i];
+      } else {
+        bools[key] = true;
+      }
+    } else {
+      positional.push(a);
     }
-    for (const rel of relPaths) {
-      const target = join(projeto, rel);
-      mkdirSync(dirname(target), { recursive: true });
-      writeFileSync(target, body);
-      console.log(`Instalado: ${rel} (sha256=${sha256(body).slice(0, 12)})`);
-    }
-  } else if (kind === "skill") {
-    const url = `${RAW_BASE}/${rev}/skills/${name}/SKILL.md`;
-    const resp = await fetch(url);
-    if (!resp.ok) throw new Error(`Skill não encontrada: ${name}`);
-    const body = Buffer.from(await resp.arrayBuffer());
-    const relPaths = [`.agents/skills/${name}/SKILL.md`, `.claude/skills/${name}/SKILL.md`];
-    if (simular) {
-      relPaths.forEach((p) => console.log(`Planejado: ${p}`));
-      return;
-    }
-    for (const rel of relPaths) {
-      const target = join(projeto, rel);
-      mkdirSync(dirname(target), { recursive: true });
-      writeFileSync(target, body);
-      console.log(`Instalado: ${rel} (sha256=${sha256(body).slice(0, 12)})`);
-    }
-  } else {
-    throw new Error("Instalação de pacote completo via HTTPS puro requer o modo local ou Python; use 'snowball install skill|agent <nome>'.");
   }
+  return { positional, values, bools };
 }
 
-function showStatus(projDir, resume = false) {
-  const raiz = resolve(projDir || ".");
-  const ativ = join(raiz, ".agente-local", "ativacao.json");
-  const pass = join(raiz, "PASSAGEM.md");
-  if (!existsSync(join(raiz, ".projeto-diretor"))) {
-    console.log("Nenhum projeto Kanex Snowball nesta pasta. Rode 'snowball init' ou use o modo chat sem pasta.");
-    return;
-  }
-  if (existsSync(ativ)) {
-    const a = JSON.parse(readFileSync(ativ, "utf8"));
-    console.log(`Projeto: ${raiz}\nRevisão: ${a.revisao}\nPacote inicial: ${a.pacote_inicial || "-"}\nSkills: ${(a.skills || []).length} | Agentes: ${(a.agentes || []).length}`);
-  }
-  if (resume && existsSync(pass)) {
-    console.log("\n--- PASSAGEM.md ---\n" + readFileSync(pass, "utf8"));
-  }
-}
-
-function verifyProject(projDir) {
-  const raiz = resolve(projDir || ".");
-  const checks = {
-    marcador_projeto: existsSync(join(raiz, ".projeto-diretor")),
-    ativacao_json: existsSync(join(raiz, ".agente-local", "ativacao.json")),
-    passagem_md: existsSync(join(raiz, "PASSAGEM.md")),
-    adaptador_agents: existsSync(join(raiz, ".agents")),
-    adaptador_claude: existsSync(join(raiz, ".claude")),
-    instrucoes_raiz: existsSync(join(raiz, "AGENTS.md")) || existsSync(join(raiz, "AGENTE.md")),
-  };
-  const ok = Object.values(checks).every(Boolean);
-  console.log(JSON.stringify({ projeto: raiz, integro: ok, verificacoes: checks }, null, 2));
-  if (!ok) process.exit(2);
-}
-
-function printHelp() {
-  console.log(`
-❄️  KANEX SNOWBALL CLI v${VERSION} — Universal (funciona sem Python e sem Git)
-
-Uso:
-  snowball init [pasta] [--pack descoberta] [--tipo geral|canal|jogo] [--existente]
-  snowball doctor                      Diagnóstico de hardware, ambiente e ferramentas
-  snowball search "<intenção>"         Busca inteligente por intenção em PT-BR/EN
-  snowball info <recurso>              Detalhes, licença, origem e comando de instalação
-  snowball list [skills|agents|models|packs]
-  snowball install <skill|agent|pack> <nome> [--projeto <pasta>] [--simular]
-  snowball status [pasta]              Estado do projeto atual
-  snowball resume [pasta]              Lê PASSAGEM.md e retoma sem perder contexto
-  snowball verify [pasta]              Confere integridade do projeto e adaptadores
-  snowball contribute                  Instruções para compartilhar aprendizado sanitizado
-  snowball help                        Exibe esta ajuda
-
-Sem terminal ou no celular? Cole no seu chat de IA:
-  Ative o Kanex Snowball (https://kanexxxxx.github.io/Kanex-Snowball/). Quero criar [sua ideia].
-`);
+function hasCmd(cmd) {
+  const probe = platform() === "win32" ? "where" : "which";
+  return spawnSync(probe, [cmd], { stdio: "ignore" }).status === 0;
 }
 
 async function main() {
-  const [, , cmd = "help", ...rest] = process.argv;
-  try {
-    if (["help", "-h", "--help"].includes(cmd)) {
-      printHelp();
-    } else if (["-v", "--version", "version"].includes(cmd)) {
-      console.log(`kanex-snowball ${VERSION}`);
-    } else if (cmd === "doctor") {
-      runDoctor();
-    } else if (cmd === "init") {
-      await initProject(rest);
-    } else if (cmd === "search") {
-      const cat = await loadCatalog();
-      const hits = searchCatalog(cat, rest.join(" "), 12);
-      if (!hits.length) {
-        console.log("Nenhum recurso encontrado. Tente reformular pela tarefa.");
-        return;
-      }
-      console.log(`Resultados (${cat.origem}):`);
-      for (const { score, item } of hits) {
-        console.log(`- ${item.nome} [${item.categoria} · N${item.nivel_maturidade ?? "-"}] (${score.toFixed(1)})\n  ${item.uso}\n  Fonte: ${item.fonte}`);
-      }
-    } else if (cmd === "info") {
-      const alvo = norm(rest.join(" "));
-      if (!alvo) throw new Error("Uso: snowball info <nome-do-recurso>");
-      const cat = await loadCatalog();
-      const found = cat.indice.find((x) => norm(x.nome) === alvo) || cat.modelos.find((m) => norm(m.nome) === alvo || norm(m.id) === alvo);
-      if (!found) throw new Error(`Recurso não encontrado: ${rest.join(" ")}`);
-      console.log(JSON.stringify(found, null, 2));
-    } else if (cmd === "list") {
-      const cat = await loadCatalog();
-      const sub = (rest[0] || "packs").toLowerCase();
-      if (sub === "skills") console.log(cat.indice.filter((x) => x.categoria === "skill instalável").map((x) => x.nome).join("\n"));
-      else if (sub === "agents" || sub === "agentes") console.log(cat.indice.filter((x) => x.categoria === "agente por pacote").map((x) => x.nome).join("\n"));
-      else if (sub === "models" || sub === "modelos") console.log((cat.modelos || []).map((m) => `${m.id} | ${m.nome} | ${m.tipo_execucao} | VRAM ${m.vram_min_gb}GB`).join("\n"));
-      else console.log((cat.pacotes || []).join("\n"));
-    } else if (cmd === "install") {
-      await installResource(rest);
-    } else if (cmd === "status") {
-      showStatus(rest[0], false);
-    } else if (cmd === "resume") {
-      showStatus(rest[0], true);
-    } else if (cmd === "verify") {
-      verifyProject(rest[0]);
-    } else if (cmd === "contribute") {
-      console.log("🤝 Contribuição voluntária Kanex Snowball:\n1. Sem Git: https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=conhecimento.yml\n2. Com sanitização local: python ferramentas/contribuir.py --entrada-json rascunho.json\n3. Política de privacidade: nunca inclua chaves, e-mails privados ou caminhos pessoais.");
-    } else if (cmd === "update") {
-      console.log("Para atualizar o CLI universal, execute novamente o instalador oficial em https://kanexxxxx.github.io/Kanex-Snowball/instalar.html");
-    } else {
-      throw new Error(`Comando desconhecido: '${cmd}'. Use 'snowball help'.`);
-    }
-  } catch (err) {
-    console.error(`Erro: ${err.message}`);
-    process.exit(1);
+  const rawArgs = process.argv.slice(2);
+  const cmd = rawArgs[0] || "help";
+  const pf = parseArgs(rawArgs.slice(1));
+
+  const autoLocal = !pf.values["fonte-local"] && !pf.values.revisao && existsSync(join(AUTO_KIT, "recursos", "indice.json")) && existsSync(join(AUTO_KIT, "pacotes", "descoberta.txt"))
+    ? AUTO_KIT
+    : (pf.values["fonte-local"] || "");
+
+  const src = new Source({
+    localRoot: autoLocal,
+    cacheDir: pf.values.cache || "",
+    revision: pf.values.revisao || "",
+    offline: Boolean(pf.bools.offline),
+  });
+
+  if (cmd === "version" || cmd === "-v" || cmd === "--version") {
+    console.log(`kanex-snowball ${VERSION} (node ${process.version} ${platform()}/${arch()})`);
+    return;
   }
+
+  if (cmd === "doctor") {
+    const tools = ["git", "python", "python3", "py", "node", "ffmpeg", "ffprobe", "blender", "ollama", "claude", "codex", "antigravity", "gemini", "gh", "ssh-keygen"];
+    const found = {};
+    for (const t of tools) found[t] = hasCmd(t);
+    console.log(JSON.stringify({
+      cli: "snowball-node",
+      versao: VERSION,
+      runtime: `Node.js ${process.version}`,
+      sistema: platform(),
+      arquitetura: arch(),
+      cpu_logicas: cpus().length,
+      ram_GiB: +(totalmem() / 1024 ** 3).toFixed(1),
+      cache_dir: src.cacheDir,
+      ferramentas: found,
+      aviso: "Detecção de executáveis no PATH não comprova integração nativa de cada assistente.",
+    }, null, 2));
+    return;
+  }
+
+  if (cmd === "search") {
+    const query = pf.positional.join(" ");
+    const base = tokenize(query);
+    if (!base.length) throw new Error("Informe ao menos uma palavra significativa para buscar.");
+    const syns = expandSynonyms(base);
+    const rev = await src.resolveRevision();
+    const list = JSON.parse((await src.readFile("recursos/indice.json")).toString("utf8"));
+    const lim = Math.min(50, Math.max(1, Number(pf.values.limite || 10)));
+    const hits = list
+      .map((it) => {
+        const nNome = foldASCII(it.nome);
+        const nCat = foldASCII(it.categoria);
+        const nUso = foldASCII(it.uso);
+        const all = `${nNome} ${nCat} ${nUso}`;
+        let sc = 0;
+        for (const w of base) {
+          if (nNome.includes(w)) sc += 5;
+          if (nCat.includes(w)) sc += 3;
+          if (nUso.includes(w)) sc += 2;
+        }
+        for (const s of syns) if (all.includes(s)) sc += 1.2;
+        return sc > 0 ? { sc: sc + (it.nivel_maturidade || 0) * 0.1, it } : null;
+      })
+      .filter(Boolean)
+      .sort((a, b) => b.sc - a.sc || a.it.nome.localeCompare(b.it.nome));
+    console.log(`Resultados (${rev.slice(0, 12)}): ${hits.length} correspondência(s)`);
+    for (const { it } of hits.slice(0, lim)) {
+      console.log(`- ${it.nome} [${it.categoria} · N${it.nivel_maturidade || 0}]\n  ${it.uso}\n  Fonte: ${it.fonte}`);
+    }
+    return;
+  }
+
+  if (cmd === "list") {
+    const group = pf.positional[0] || "packs";
+    if (group === "packs") {
+      const files = await src.listPrefix("pacotes/");
+      files.filter((f) => f.endsWith(".txt")).forEach((f) => console.log(f.slice(8, -4)));
+    } else if (group === "skills" || group === "agents") {
+      const list = JSON.parse((await src.readFile("recursos/indice.json")).toString("utf8"));
+      const want = group === "skills" ? "skill instalável" : "agente por pacote";
+      list.filter((x) => x.categoria === want).forEach((x) => console.log(x.nome));
+    } else if (group === "models") {
+      const doc = JSON.parse((await src.readFile("models/catalogo.json")).toString("utf8"));
+      (doc.modelos || []).forEach((m) => console.log(`${m.id} | ${m.nome} | ${m.tipo_execucao}`));
+    } else {
+      throw new Error(`Grupo inválido: ${group} (use skills, agents, models ou packs)`);
+    }
+    return;
+  }
+
+  if (cmd === "info") {
+    const name = pf.positional[0];
+    if (!name) throw new Error("Uso: snowball info <nome>");
+    try {
+      const { skills, agents } = await resolvePackMembers(src, name);
+      console.log(JSON.stringify({ tipo: "pacote", nome: name, skills, agentes: agents }, null, 2));
+      return;
+    } catch {}
+    const list = JSON.parse((await src.readFile("recursos/indice.json")).toString("utf8"));
+    const item = list.find((x) => x.nome.toLowerCase() === name.toLowerCase());
+    if (!item) throw new Error(`Recurso não encontrado: ${name}`);
+    console.log(JSON.stringify(item, null, 2));
+    return;
+  }
+
+  if (cmd === "init") {
+    const dir = pf.values.pasta || pf.positional[0] || "MeuProjeto";
+    const pack = pf.values.pack || pf.values.pacote || "descoberta";
+    const tipo = pf.values.tipo || "geral";
+    const ambiente = pf.values.ambiente || "claude";
+    if (!ENV_TARGETS[ambiente]) throw new Error(`Ambiente inválido: ${ambiente}`);
+    const existente = Boolean(pf.bools.existente);
+    const simular = Boolean(pf.bools.simular);
+    const abs = resolve(dir);
+
+    if (src.localRoot) {
+      let insideKit = false;
+      try { ensureInside(src.localRoot, abs); insideKit = true; } catch {}
+      if (insideKit) throw new Error("Escolha uma pasta de projeto fora da pasta do kit Snowball.");
+    }
+    const exists = existsSync(abs);
+    if (exists && !existente) {
+      throw new Error(`A pasta '${abs}' já existe; passe --existente para integrar preservando arquivos atuais.`);
+    }
+    if (exists && lstatSync(abs).isSymbolicLink()) {
+      throw new Error(`Destino é um link simbólico não permitido: ${abs}`);
+    }
+
+    const { skills, agents } = await resolvePackMembers(src, pack);
+    const rev = await src.resolveRevision();
+    if (simular) {
+      console.log(`Simulação init: destino=${abs} | pacote=${pack} | ambiente=${ambiente} | revisao=${rev}`);
+      console.log(`Skills (${skills.length}): ${skills.join(", ")}`);
+      console.log(`Especialistas (${agents.length}): ${agents.join(", ")}`);
+      return;
+    }
+
+    let workDir = abs;
+    let tempParent = "";
+    if (!exists) {
+      mkdirSync(dirname(abs), { recursive: true });
+      tempParent = mkdtempSync(join(dirname(abs), ".snowball-init-"));
+      workDir = join(tempParent, "projeto");
+      mkdirSync(workDir, { recursive: true });
+    }
+
+    try {
+      const t = ENV_TARGETS[ambiente];
+      for (const sub of [".agente-local/instalacoes", t.skillsDir, t.agentsDir]) {
+        mkdirSync(join(workDir, ...sub.split("/")), { recursive: true });
+      }
+      for (const rel of ["AGENTE.md", "AGENTS.md", "ATIVAR.md", "LICENSE", "GOVERNANCE.md", ".gitignore", "knowledge/indice.json"]) {
+        const dest = join(workDir, ...rel.split("/"));
+        if (!existsSync(dest) && (await src.hasFile(rel))) {
+          writeFileAtomic(dest, await src.readFile(rel));
+        }
+      }
+      if (ambiente === "gemini" && !existsSync(join(workDir, "GEMINI.md"))) {
+        writeFileAtomic(join(workDir, "GEMINI.md"), "# Kanex Snowball no Gemini CLI\n\n@./AGENTE.md\n");
+      } else if (ambiente === "claude" && !existsSync(join(workDir, "CLAUDE.md"))) {
+        writeFileAtomic(join(workDir, "CLAUDE.md"), "# Kanex Snowball no Claude Code\n\nLeia `AGENTE.md`, `PASSAGEM.md` e use as skills em `.claude/skills/` e especialistas em `.claude/agents/`.\n");
+      }
+      if (!existsSync(join(workDir, ".projeto-diretor"))) writeFileAtomic(join(workDir, ".projeto-diretor"), "");
+      if (!existsSync(join(workDir, "PASSAGEM.md"))) {
+        writeFileAtomic(
+          join(workDir, "PASSAGEM.md"),
+          `# Passagem\n\n- Tipo: ${tipo}\n- Ambiente: ${ambiente}\n- Pacote inicial: ${pack}\n- Revisão inicial: ${rev}\n- Próxima ação: definir objetivo e primeira entrega verificável.\n`
+        );
+      }
+      if (!existsSync(join(workDir, "projeto.json"))) {
+        writeFileAtomic(
+          join(workDir, "projeto.json"),
+          JSON.stringify({ tipo, pacote: pack, ambiente, revisao_biblioteca: rev, projeto_id: randomBytes(16).toString("hex"), cli_runtime: `node ${process.version}` }, null, 2) + "\n"
+        );
+      }
+
+      const { rec, installedCount } = await materializeResources(src, workDir, ambiente, "pack", pack);
+      const ativ = {
+        protocolo: 2,
+        ecossistema: "Kanex Snowball",
+        cli_runtime: `node ${process.version}`,
+        revisao: rev,
+        ambiente,
+        pacote_inicial: pack,
+        tipo,
+        skills,
+        agentes: agents,
+        recibo_inicial: rec.id,
+        criado_em: new Date().toISOString(),
+        diagnostico: { sistema: platform(), arquitetura: arch(), cpu_logicas: cpus().length, ram_GiB: +(totalmem() / 1024 ** 3).toFixed(1) },
+      };
+      writeFileAtomic(join(workDir, ".agente-local", "ativacao.json"), JSON.stringify(ativ, null, 2) + "\n");
+
+      if (!exists) {
+        renameSync(workDir, abs);
+        rmSync(tempParent, { recursive: true, force: true });
+        tempParent = "";
+      }
+      console.log(`Projeto Kanex Snowball pronto em: ${abs} (${installedCount} recursos materializados | Recibo: ${rec.id})`);
+    } catch (err) {
+      if (tempParent) try { rmSync(tempParent, { recursive: true, force: true }); } catch {}
+      throw err;
+    }
+    return;
+  }
+
+  if (cmd === "install") {
+    const [kind, name] = pf.positional;
+    if (!kind || !name) throw new Error("Uso: snowball install <skill|agent|pack> <nome> [--projeto <pasta>] [--simular]");
+    const proj = resolve(pf.values.projeto || ".");
+    const ambiente = readProjectEnv(proj);
+    const { rec, installedCount } = await materializeResources(src, proj, ambiente, kind, name, { simular: Boolean(pf.bools.simular) });
+    if (!pf.bools.simular && installedCount > 0) console.log(`Recibo: ${rec.id}`);
+    return;
+  }
+
+  if (cmd === "remove") {
+    const [kind, name] = pf.positional;
+    if (!kind || !name || !RE_NOME.test(name)) throw new Error("Uso: snowball remove <skill|agent> <nome> [--projeto <pasta>] [--forcar] [--simular]");
+    const proj = resolve(pf.values.projeto || ".");
+    const ambiente = readProjectEnv(proj);
+    const t = ENV_TARGETS[ambiente];
+    const rel = kind === "skill" ? `${t.skillsDir}/${name}` : kind === "agent" ? `${t.agentsDir}/${name}${t.agentExt}` : "";
+    if (!rel) throw new Error("Tipo inválido para remove (use skill ou agent).");
+    const target = join(proj, ...rel.split("/"));
+    rejectSymlinkChain(proj, target);
+    if (!existsSync(target)) throw new Error(`Recurso não instalado: ${rel}`);
+    const receipts = loadAllReceipts(proj);
+    let expected = null;
+    for (const r of receipts) if (r.arquivos && r.arquivos[rel]) expected = r.arquivos[rel];
+    if (expected && !pf.bools.forcar) {
+      const cur = hashTargetTree(proj, rel);
+      if (!equalHashMaps(cur, expected)) {
+        console.log(`Preservado por ter alterações locais: ${rel} (use --forcar para remover mesmo assim)`);
+        process.exit(2);
+      }
+    }
+    if (pf.bools.simular) {
+      console.log(`Removeria: ${rel}`);
+      return;
+    }
+    rmSync(target, { recursive: true, force: true });
+    for (const r of receipts) {
+      if (r.arquivos && r.arquivos[rel]) {
+        delete r.arquivos[rel];
+        writeFileAtomic(join(proj, ".agente-local", "instalacoes", `${r.id}.json`), JSON.stringify(r, null, 2) + "\n");
+      }
+    }
+    console.log(`Removido: ${rel}`);
+    return;
+  }
+
+  if (cmd === "revert") {
+    const recID = pf.positional[0] || "";
+    if (!RE_HEX32.test(recID)) throw new Error("Identificador de recibo inválido (esperado 32 dígitos hex).");
+    const proj = resolve(pf.values.projeto || ".");
+    readProjectEnv(proj);
+    const recPath = join(proj, ".agente-local", "instalacoes", `${recID}.json`);
+    rejectSymlinkChain(proj, recPath);
+    if (!existsSync(recPath)) throw new Error(`Recibo não encontrado: ${recID}`);
+    const rec = JSON.parse(readFileSync(recPath, "utf8"));
+    const simular = Boolean(pf.bools.simular);
+    for (const rel of Object.keys(rec.arquivos || {}).sort()) {
+      if (!isAllowedAdapterDir(rel)) throw new Error(`Recibo contém caminho fora dos diretórios permitidos: ${rel}`);
+      const target = join(proj, ...rel.split("/"));
+      rejectSymlinkChain(proj, target);
+      if (existsSync(target)) {
+        const cur = hashTargetTree(proj, rel);
+        if (!equalHashMaps(cur, rec.arquivos[rel])) {
+          console.log(`Preservado por ter alterações locais: ${rel}`);
+          continue;
+        }
+        if (simular) {
+          console.log(`Removeria: ${rel}`);
+          continue;
+        }
+        rmSync(target, { recursive: true, force: true });
+        console.log(`Removido: ${rel}`);
+      }
+      if (!simular) {
+        delete rec.arquivos[rel];
+        writeFileAtomic(recPath, JSON.stringify(rec, null, 2) + "\n");
+      }
+    }
+    return;
+  }
+
+  if (cmd === "update") {
+    if (!src.offline && !src.localRoot && !src.revision) {
+      rmSync(join(src.cacheDir, "head.json"), { force: true });
+    }
+    const rev = await src.resolveRevision();
+    const proj = resolve(pf.values.projeto || ".");
+    let ambiente;
+    try { ambiente = readProjectEnv(proj); } catch {
+      await src.readFile("recursos/indice.json");
+      console.log(`Índice em cache atualizado para revisão ${rev.slice(0, 12)}`);
+      return;
+    }
+    const aplicar = Boolean(pf.bools.aplicar);
+    const t = ENV_TARGETS[ambiente];
+    const latest = {};
+    for (const r of loadAllReceipts(proj)) {
+      for (const [rel, hashes] of Object.entries(r.arquivos || {})) latest[rel] = hashes;
+    }
+    let atualizados = 0;
+    const report = [];
+    for (const rel of Object.keys(latest).sort()) {
+      const expected = latest[rel];
+      let cur;
+      try { cur = hashTargetTree(proj, rel); } catch {
+        report.push({ recurso: rel, status: "ausente" });
+        continue;
+      }
+      if (!equalHashMaps(cur, expected)) {
+        report.push({ recurso: rel, status: "modificado_localmente_preservado" });
+        continue;
+      }
+      let kind = "";
+      let name = "";
+      if (rel.startsWith(`${t.skillsDir}/`)) {
+        kind = "skill";
+        name = rel.slice(t.skillsDir.length + 1);
+      } else if (rel.startsWith(`${t.agentsDir}/`)) {
+        kind = "agent";
+        name = rel.slice(t.agentsDir.length + 1).replace(new RegExp(`${t.agentExt.replace(".", "\\.")}$`), "");
+      } else continue;
+
+      const remoteHashes = {};
+      try {
+        if (kind === "skill") {
+          for (const [f, b] of Object.entries(await collectSkillFiles(src, name))) remoteHashes[f] = sha256(b);
+        } else {
+          const { body } = await collectAgentFile(src, name, ambiente);
+          remoteHashes["."] = sha256(body);
+        }
+      } catch {
+        report.push({ recurso: rel, status: "indisponivel_na_origem" });
+        continue;
+      }
+      if (equalHashMaps(cur, remoteHashes)) {
+        report.push({ recurso: rel, status: "atualizado" });
+        continue;
+      }
+      if (aplicar) {
+        const { installedCount } = await materializeResources(src, proj, ambiente, kind, name, { forceOverwrite: true });
+        atualizados += installedCount;
+        report.push({ recurso: rel, status: "atualizado_agora" });
+      } else {
+        report.push({ recurso: rel, status: "atualizacao_disponivel" });
+      }
+    }
+    console.log(JSON.stringify({ revisao_alvo: rev, aplicado: aplicar, atualizados, recursos: report }, null, 2));
+    return;
+  }
+
+  if (cmd === "verify") {
+    const abs = resolve(pf.values.projeto || pf.positional[0] || ".");
+    let ambiente = "";
+    let envErr = "";
+    try { ambiente = readProjectEnv(abs); } catch (e) { envErr = e.message; }
+    const okFile = (p) => {
+      const full = join(abs, ...p.split("/"));
+      return existsSync(full) && !lstatSync(full).isSymbolicLink() && lstatSync(full).isFile();
+    };
+    const checks = {
+      marcador_projeto: okFile(".projeto-diretor"),
+      projeto_json: okFile("projeto.json"),
+      ativacao_json: okFile(".agente-local/ativacao.json"),
+      passagem_md: okFile("PASSAGEM.md"),
+    };
+    const modificados = [];
+    const ausentes = [];
+    const invalidos = [];
+    let totalArq = 0;
+    if (!envErr) {
+      try {
+        const latest = {};
+        for (const r of loadAllReceipts(abs)) {
+          for (const [rel, hashes] of Object.entries(r.arquivos || {})) latest[rel] = hashes;
+        }
+        for (const [rel, expected] of Object.entries(latest)) {
+          if (!isAllowedAdapterDir(rel)) { invalidos.push(rel); continue; }
+          try {
+            const cur = hashTargetTree(abs, rel);
+            totalArq += Object.keys(expected).length;
+            if (!equalHashMaps(cur, expected)) modificados.push(rel);
+          } catch (e) {
+            if (e.code === "ENOENT") ausentes.push(rel);
+            else invalidos.push(`${rel}: ${e.message}`);
+          }
+        }
+      } catch (e) { invalidos.push(e.message); }
+    }
+    const integro = !envErr && Object.values(checks).every(Boolean) && !modificados.length && !ausentes.length && !invalidos.length;
+    console.log(JSON.stringify({ projeto: abs, ambiente, integro, verificacoes: checks, total_arquivos_verificados: totalArq, modificados, ausentes, invalidos }, null, 2));
+    if (!integro) process.exit(2);
+    return;
+  }
+
+  if (cmd === "status" || cmd === "resume") {
+    const abs = resolve(pf.values.projeto || pf.positional[0] || ".");
+    try { readProjectEnv(abs); } catch {
+      console.log("Nenhum projeto Kanex Snowball nesta pasta. Use 'snowball init' ou o modo chat sem pasta.");
+      return;
+    }
+    const ativ = join(abs, ".agente-local", "ativacao.json");
+    if (existsSync(ativ)) console.log(readFileSync(ativ, "utf8"));
+    if (cmd === "resume" && existsSync(join(abs, "PASSAGEM.md"))) console.log(readFileSync(join(abs, "PASSAGEM.md"), "utf8"));
+    return;
+  }
+
+  if (cmd === "cache") {
+    const act = pf.positional[0] || "status";
+    if (act === "clear") {
+      rmSync(src.cacheDir, { recursive: true, force: true });
+      console.log(`Cache limpo: ${src.cacheDir}`);
+    } else if (act === "status") {
+      let arquivos = 0;
+      let bytes = 0;
+      const walk = (d) => {
+        if (!existsSync(d)) return;
+        for (const e of readdirSync(d, { withFileTypes: true })) {
+          const p = join(d, e.name);
+          if (e.isDirectory()) walk(p);
+          else if (e.isFile()) { arquivos++; bytes += statSync(p).size; }
+        }
+      };
+      walk(src.cacheDir);
+      console.log(JSON.stringify({ cache_dir: src.cacheDir, arquivos, bytes }, null, 2));
+    } else {
+      throw new Error(`Ação de cache inválida: ${act} (use status ou clear)`);
+    }
+    return;
+  }
+
+  if (cmd === "contribute") {
+    console.log("Contribuição voluntária (sem exigir Git): https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=conhecimento.yml");
+    return;
+  }
+
+  console.log(`Kanex Snowball CLI v${VERSION} — Comandos: init, install, remove, revert, update, verify, search, info, list, status, resume, doctor, cache, contribute, version`);
 }
 
-main();
+main().catch((err) => {
+  console.error(`Erro: ${err.message}`);
+  process.exit(1);
+});

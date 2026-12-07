@@ -807,9 +807,152 @@
     }
   }
 
+  /* 6. Demonstrador Generativo Crystallization Accretion + Seletor Vivo das 3 Direções (direcoes.html) */
+  function initDirectionsDemo() {
+    const canvas = document.getElementById("accretion-canvas");
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext("2d");
+    const dirSel = document.getElementById("demo-direction");
+    const seedInput = document.getElementById("demo-seed");
+    const densInput = document.getElementById("demo-density");
+    const seedVal = document.getElementById("demo-seed-val");
+    const densVal = document.getElementById("demo-density-val");
+    const stage = document.getElementById("demo-stage");
+    const titleEl = document.getElementById("demo-title");
+    const subEl = document.getElementById("demo-subtitle");
+    const descEl = document.getElementById("demo-desc");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const META = {
+      aurora: {
+        cls: "dir-preview dir-a",
+        title: "Direção A — Aurora Glacial",
+        sub: "Estúdio criativo escuro com vidro especular e movimento calmo",
+        desc: "Alinhada aos cards animados glassmorphic do README. Equilibra impacto autoral no hero com alternância imediata para modo claro.",
+        bg: "#071424", ring: "rgba(56,189,248,0.22)", link: "rgba(165,243,252,0.18)", core: "#38bdf8", p1: "#a5f3fc", p2: "#34d399",
+      },
+      blueprint: {
+        cls: "dir-preview dir-b",
+        title: "Direção B — Blueprint Técnico Polar",
+        sub: "Grade milimetrada, linhas técnicas precisas e foco em engenharia",
+        desc: "Prioriza densidade informacional, comandos CLI e contraste de planta técnica para engenheiros e times de automação.",
+        bg: "#08111e", ring: "rgba(96,165,250,0.34)", link: "rgba(96,165,250,0.28)", core: "#60a5fa", p1: "#93c5fd", p2: "#38bdf8",
+      },
+      editorial: {
+        cls: "dir-preview dir-c",
+        title: "Direção C — Papel Ártico Editorial",
+        sub: "Fundo claro luminoso com contraste de revista técnica",
+        desc: "Maximiza legibilidade diurna, espaço negativo e acolhimento imediato para criadores e iniciantes fora do terminal.",
+        bg: "#f1f5f9", ring: "rgba(3,105,161,0.24)", link: "rgba(3,105,161,0.18)", core: "#0369a1", p1: "#0284c7", p2: "#047857",
+      },
+    };
+
+    function prng(seed, i) {
+      const x = Math.sin((seed * 19.17) + (i * 127.1) + 311.7) * 43758.5453;
+      return x - Math.floor(x);
+    }
+
+    let raf = 0;
+    let visible = true;
+    const t0 = performance.now();
+
+    function syncMeta() {
+      const mode = dirSel ? dirSel.value : "aurora";
+      const m = META[mode] || META.aurora;
+      if (stage) stage.className = m.cls;
+      if (titleEl) titleEl.textContent = m.title;
+      if (subEl) subEl.textContent = m.sub;
+      if (descEl) descEl.textContent = m.desc;
+      if (seedVal && seedInput) seedVal.textContent = seedInput.value;
+      if (densVal && densInput) densVal.textContent = densInput.value;
+    }
+
+    function draw(now) {
+      const mode = dirSel ? dirSel.value : "aurora";
+      const m = META[mode] || META.aurora;
+      const seed = Number(seedInput ? seedInput.value : 42);
+      const count = Number(densInput ? densInput.value : 48);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = canvas.clientWidth || 420;
+      const h = canvas.clientHeight || 230;
+      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = m.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const t = reduced ? 0 : (now - t0) / 1000;
+      const cx = w / 2;
+      const cy = h / 2;
+      const maxR = Math.min(w, h) * 0.42;
+
+      for (let r = 1; r <= 3; r++) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, (maxR * r) / 3, 0, Math.PI * 2);
+        ctx.strokeStyle = m.ring;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      const pts = [];
+      for (let i = 0; i < count; i++) {
+        const ringFrac = 0.22 + prng(seed, i * 3 + 1) * 0.78;
+        const a0 = prng(seed, i * 3 + 2) * Math.PI * 2;
+        const speed = (i % 2 === 0 ? 1 : -1) * (0.08 + prng(seed, i * 3 + 3) * 0.14);
+        const angle = a0 + t * speed;
+        const r = maxR * ringFrac + (reduced ? 0 : Math.sin(t * 1.1 + i) * 2.5);
+        pts.push({ x: cx + Math.cos(angle) * r, y: cy + Math.sin(angle) * r, rad: 2 + prng(seed, i * 5) * 2.5, c: i % 3 === 0 ? m.p2 : m.p1 });
+      }
+
+      ctx.strokeStyle = m.link;
+      ctx.lineWidth = 0.9;
+      for (let i = 0; i < pts.length; i++) {
+        for (let j = i + 1; j < pts.length; j++) {
+          const dx = pts[i].x - pts[j].x;
+          const dy = pts[i].y - pts[j].y;
+          if (dx * dx + dy * dy < 2300) {
+            ctx.beginPath();
+            ctx.moveTo(pts[i].x, pts[i].y);
+            ctx.lineTo(pts[j].x, pts[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+      pts.forEach((p) => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.rad, 0, Math.PI * 2);
+        ctx.fillStyle = p.c;
+        ctx.fill();
+      });
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, 13, 0, Math.PI * 2);
+      ctx.fillStyle = m.core;
+      ctx.fill();
+
+      if (!reduced && visible && !document.hidden) raf = requestAnimationFrame(draw);
+    }
+
+    [dirSel, seedInput, densInput].forEach((el) => el && el.addEventListener("input", () => { syncMeta(); draw(performance.now()); }));
+    [dirSel].forEach((el) => el && el.addEventListener("change", () => { syncMeta(); draw(performance.now()); }));
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+        if (visible && !reduced && !raf) raf = requestAnimationFrame(draw);
+        if (!visible && raf) { cancelAnimationFrame(raf); raf = 0; }
+      });
+      obs.observe(canvas);
+    }
+    syncMeta();
+    draw(performance.now());
+  }
+
   mountShell();
   bindInteractiveChrome();
   initNucleusCanvas();
+  initDirectionsDemo();
   initSkillsPage();
   initAgentsPage();
   initModelsPage();
