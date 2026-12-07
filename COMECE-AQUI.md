@@ -1,10 +1,28 @@
-# Sua primeira sessão com o Agente
+<div align="center">
+
+<img src="assets/brand/guia.svg" width="100%" alt="🚀 Sua primeira sessão com o Kanex Snowball">
+
+[🏠 Início](README.md) · [🧩 Biblioteca](recursos/README.md) · [🛡️ Segurança](SECURITY.md)
+
+</div>
+
+# 🚀 Sua primeira sessão com o Kanex Snowball
+
+> Comece pela ideia. Instale somente o necessário.
+
+| Ambiente | Primeiro passo |
+|---|---|
+| Chat ou celular | Orientação e planejamento; sem alegar execução local |
+| Computador com terminal | Diagnóstico e instalação seletiva |
+| Máquina remota | Confirme o hardware real do ambiente que executará o projeto |
+
+As instruções a seguir descrevem a revisão publicada. O comando de ativação legado é preservado até a validação do novo protocolo.
 
 ## Celular ou IA no navegador
 
 Copie esta mensagem para o ChatGPT, Claude, Gemini ou outro assistente que você já use.
 
-> ATIVAR AGENTE. Leia https://raw.githubusercontent.com/Kanexxxxx/Agente/main/ATIVAR.md. Confira primeiro se tem ambiente para preparar o projeto e siga esse protocolo. Minha ideia é ____. Minha referência é ____. Se estiver só no navegador, diga quais passos consigo fazer daqui.
+> ATIVAR AGENTE. Leia https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/ATIVAR.md. Confira primeiro se tem ambiente para preparar o projeto e siga esse protocolo. Minha ideia é ____. Minha referência é ____. Se estiver só no navegador, diga quais passos consigo fazer daqui.
 
 Se a IA não acessar a página, copie o conteúdo de [AGENTE.md](AGENTE.md). Para um vídeo, diga se pretende gravar a voz, quais imagens já tem e onde quer publicar. Para outro projeto, diga o que a primeira pessoa precisa conseguir fazer. Anote orçamento e tempo quando isso mudar o plano. O primeiro resultado pode ser um briefing, roteiro ou lista de cortes que você consegue usar no aparelho atual.
 
@@ -25,6 +43,6 @@ Se `python` estiver ausente no macOS/Linux, use `python3`. Se o GitHub estiver o
 
 ## Antes de rodar o primeiro vídeo
 
-Diga ao Agente se quer edição manual ou automatizada. Para edição manual, peça a lista de cortes, a voz separada e as legendas. Para montagem local, confira FFmpeg e ffprobe e teste `python ferramentas/piloto_local.py fila/teste-tecnico` na pasta do canal. O teste usa imagens coloridas sintéticas e um tom para confirmar exportação. Antes do primeiro vídeo real, confira licença, rótulo de IA, política da plataforma e o quanto pode gastar. [Guia de vídeo](docs/10-pipeline-de-video-curto.md) · [Plataformas e riscos](docs/17-plataformas-e-riscos.md)
+Diga ao Snowball se quer edição manual ou automatizada. Para edição manual, peça a lista de cortes, a voz separada e as legendas. Para montagem local, confira FFmpeg e ffprobe e teste `python ferramentas/piloto_local.py fila/teste-tecnico` na pasta do canal. O teste usa imagens coloridas sintéticas e um tom para confirmar exportação. Antes do primeiro vídeo real, confira licença, rótulo de IA, política da plataforma e o quanto pode gastar. [Guia de vídeo](docs/10-pipeline-de-video-curto.md) · [Plataformas e riscos](docs/17-plataformas-e-riscos.md)
 
 Para um piloto editorial, siga [o protocolo de análise, prova e revisão](docs/25-piloto-audiovisual.md). Na retomada, abra a passagem e releia o perfil criativo. Volte à biblioteca se a nova etapa precisar de outra ferramenta.
