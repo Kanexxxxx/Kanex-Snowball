@@ -17,7 +17,7 @@ on:
         default: false
         type: boolean
       tag:
-        description: "Tag da release oficial (ex.: v2.2.0)"
+        description: "Tag da release oficial (ex.: v2.1.0)"
         required: false
         default: ""
         type: string
@@ -27,12 +27,12 @@ on:
         default: true
         type: boolean
 
+permissions:
+  contents: read
+
 concurrency:
   group: release-cli-${{ github.ref }}
   cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') && github.ref != 'refs/heads/main' }}
-
-permissions:
-  contents: read
 
 jobs:
   test-go:
@@ -91,7 +91,7 @@ jobs:
           INPUT_TAG: ${{ inputs.tag }}
         run: |
           set -euo pipefail
-          VER="2.2.0"
+          VER="2.1.0"
           if [ -n "$INPUT_TAG" ]; then
             VER="${INPUT_TAG#v}"
           elif [[ "$REF_NAME" == v* ]]; then
@@ -127,9 +127,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { label: "Linux amd64", os: ubuntu-24.04, artifact: "snowball-linux-amd64" }
-          - { label: "Windows amd64", os: windows-latest, artifact: "snowball-windows-amd64" }
-          - { label: "macOS arm64", os: macos-latest, artifact: "snowball-darwin-arm64" }
+          - { label: "Linux amd64", os: ubuntu-24.04, artifact: "snowball-linux-amd64", goos: linux, goarch: amd64 }
+          - { label: "Windows amd64", os: windows-latest, artifact: "snowball-windows-amd64", goos: windows, goarch: amd64 }
+          - { label: "macOS arm64", os: macos-latest, artifact: "snowball-darwin-arm64", goos: darwin, goarch: arm64 }
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
@@ -140,9 +140,9 @@ jobs:
           path: downloaded
       - name: Executar binário em ambiente isolado sem Node, Python ou Git (Unix)
         if: runner.os != 'Windows'
-        shell: sh
+        shell: bash
         run: |
-          set -eu
+          set -euo pipefail
           PKG="downloaded/${{ matrix.artifact }}.tar.gz"
           if command -v sha256sum >/dev/null 2>&1; then
             (cd downloaded && sha256sum -c "${{ matrix.artifact }}.tar.gz.sha256")
@@ -152,9 +152,19 @@ jobs:
           mkdir -p bin-test
           tar -xzf "$PKG" -C bin-test
           BIN="$(pwd)/bin-test/snowball"
+          KIT="$(pwd)"
           WORK="$(mktemp -d)"
+          PROJ="$WORK/Projeto Teste Áudio"
+
+          # PATH vazio comprova ausência total de node, python, python3 e git!
           env -i HOME="$WORK" PATH="/nonexistent" "$BIN" version
           env -i HOME="$WORK" PATH="/nonexistent" "$BIN" doctor
+          env -i HOME="$WORK" PATH="/nonexistent" "$BIN" init --pasta "$PROJ" --pack motion --ambiente codex --fonte-local "$KIT"
+          env -i HOME="$WORK" PATH="/nonexistent" "$BIN" verify "$PROJ"
+          env -i HOME="$WORK" PATH="/nonexistent" "$BIN" install skill algorithmic-art --projeto "$PROJ" --fonte-local "$KIT"
+          env -i HOME="$WORK" PATH="/nonexistent" "$BIN" verify "$PROJ"
+          env -i HOME="$WORK" PATH="/nonexistent" "$BIN" remove skill algorithmic-art --projeto "$PROJ"
+          env -i HOME="$WORK" PATH="/nonexistent" "$BIN" update --projeto "$PROJ" --fonte-local "$KIT"
       - name: Executar binário em ambiente isolado sem Node, Python ou Git (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
@@ -166,12 +176,24 @@ jobs:
           if ($actual -ne $expected) { throw "SHA-256 divergente: $actual != $expected" }
           Expand-Archive -Path $pkg -DestinationPath "bin-test" -Force
           $bin = Join-Path (Get-Location) "bin-test\snowball.exe"
+          $kit = (Get-Location).Path
+          $work = Join-Path ([System.IO.Path]::GetTempPath()) ("sb-rtfree-" + [guid]::NewGuid().ToString("N"))
+          $proj = Join-Path $work "Projeto Teste Áudio"
+          New-Item -ItemType Directory -Force -Path $work | Out-Null
+
+          # Remove Node, Python e Git do PATH para provar independência real de runtimes
           $env:PATH = "$env:SystemRoot\System32"
           foreach ($cmd in @("node", "python", "python3", "git")) {
             if (Get-Command $cmd -ErrorAction SilentlyContinue) { throw "$cmd ainda está no PATH isolado" }
           }
           & $bin version; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           & $bin doctor; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $bin init --pasta $proj --pack motion --ambiente codex --fonte-local $kit; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $bin verify $proj; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $bin install skill algorithmic-art --projeto $proj --fonte-local $kit; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $bin verify $proj; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $bin remove skill algorithmic-art --projeto $proj; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $bin update --projeto $proj --fonte-local $kit; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
   publish-release:
     name: Publicar Release Oficial (Autorização do Fundador)
@@ -218,5 +240,5 @@ jobs:
           fi
           gh release create "$TAG" release-files/* \
             --title "Kanex Snowball CLI ${TAG}" \
-            --notes "Release oficial do CLI nativo Kanex Snowball (${TAG}). Confira SHA256SUMS.txt antes de executar." \
+            --notes "Release oficial do CLI nativo independente Kanex Snowball (${TAG}). Verifique a integridade com SHA256SUMS.txt antes da execução." \
             "${EXTRA_ARGS[@]}"

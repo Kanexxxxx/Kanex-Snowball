@@ -1,5 +1,14 @@
 # Histórico de versões — Kanex Snowball
 
+## Correções obrigatórias da auditoria pós-PR #9 (2026-12-07)
+
+- **CLI Universal Canônica (v2.1.0):** unificação completa de Go (`cli/go/`), Node.js (`cli/snowball.mjs`) e Python (`snowball_cli/motor.py`, `cli.py`) com materialização real multi-arquivo (`SKILL.md`, `LICENSE`, `references/`, `scripts/`), adaptadores por ambiente, cache verificado por Git blob SHA-1, `remove`, `revert`, `update` e `verify` por SHA-256 de recibos.
+- **Pipeline de Releases (`.github/workflows/release-cli.yml`):** `go vet` + `go test`, empacotamento `.zip`/`.tar.gz` + `.sha256` em 6 alvos, testes reais dos binários em Linux/Windows/macOS sem Node/Python/Git no `PATH`, e publicação de Release + `SHA256SUMS.txt` estritamente bloqueada à autorização do fundador.
+- **Segurança dos Instaladores (`setup/instalar.ps1` e `setup/instalar.sh`):** validação de versões mínimas (`Node >= 18`, `Python >= 3.9`), preferência por Release oficial com `SHA256SUMS.txt`, limite de tamanho, verificação Git blob SHA-1 + SHA-256, staging atômico, proteção contra symlinks/path traversal e recusa de sobrescrita não gerenciada.
+- **Aprovação Humana Real (`core/assinatura.py`, `core/diretor.py`):** verificação criptográfica real via OpenSSH `ssh-keygen -Y verify` e confirmação externa por revisão `APPROVED` em Pull Request do GitHub; classificação honesta `aprovacao_declarada_nao_autenticada` para JSON local (ignorando campos falsos de assinatura) e bloqueio via `--exigir-autenticacao`.
+- **Orquestrador Operacional Fechado (`core/orquestrador.py`):** ciclo completo planejamento → materialização → execução → diagnóstico e recuperação limitada de falhas → validação independente → parada antes de `aprovacao-humana`.
+- **Compatibilidade Multi-IA Real, Arte Algorítmica & Suítes Categorizadas:** testes ao vivo em Antigravity e Claude Code documentados honestamente (`docs/38-compatibilidade-multi-ia-real.md`), manifesto `Crystallization Accretion` + demonstrador ao vivo e slot da logo oficial em `site/direcoes.html`, e executor categorizado `ferramentas/executar_suites.py` + `docs/39-checklist-aceitacao-humana.md`.
+
 ## Reconstrução crítica: Portal Multi-Página, CLI Universal, Cards Animados e Governança Real (2026-12-07)
 
 - **CLI Universal e Instalação Limpa:** substituição do comando inline longo em Python por CLI Node.js 18+ zero-dependências (`cli/snowball.mjs`), entry point Python/`uvx` (`snowball_cli/`, `pyproject.toml`), código-fonte Go + workflow de release multiplataforma (`cli/go/`, `.github/workflows/release-cli.yml`), instaladores auditáveis sem pipe (`setup/instalar.ps1`, `setup/instalar.sh`) e protocolo Chat/Celular sem pasta.

@@ -242,8 +242,11 @@ def gerar() -> dict:
     (data_dir / "ferramentas.json").write_text(json.dumps({**meta, "ferramentas": ferramentas_out}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (data_dir / "conhecimento.json").write_text(json.dumps({**meta, "conhecimentos": conhecimento}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    # Nota: instaladores são distribuídos exclusivamente via GitHub oficial / Releases,
-    # nunca pelo GitHub Pages (evita 404 por defasagem de deploy do portal).
+    # Espelha slot da logo oficial na raiz de site/ para GitHub Pages.
+    # Instaladores são distribuídos exclusivamente via GitHub / Releases (independentes do Pages).
+    logo_slot = KIT / "assets" / "brand" / "logo-fundador-slot.svg"
+    if logo_slot.is_file():
+        shutil.copy2(logo_slot, KIT / "site" / "logo-fundador-slot.svg")
 
     return totais
 

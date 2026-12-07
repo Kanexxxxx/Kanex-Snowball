@@ -257,9 +257,83 @@ def capability_card(
 </svg>"""
 
 
+def section_banner(kicker: str, title: str, subtitle: str, accent: str) -> str:
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="196" viewBox="0 0 1120 196" role="img" aria-label="{escape(title)}">
+  <title>{escape(title)} — Kanex Snowball</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071324"/>
+      <stop offset="60%" stop-color="#0d2138"/>
+      <stop offset="100%" stop-color="#06101c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="86%" cy="35%" r="44%">
+      <stop offset="0%" stop-color="{accent}" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="{accent}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sh" x1="0" y1="0" x2="1" y2="0.3">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="{accent}" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="dt" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#93c5fd" fill-opacity="0.14"/>
+    </pattern>
+    <clipPath id="cp"><rect width="1120" height="196" rx="22"/></clipPath>
+  </defs>
+  <style>
+    .sw {{ animation: sw 8s cubic-bezier(0.23,1,0.32,1) infinite; }}
+    @keyframes sw {{ 0% {{ transform: translateX(-320px); }} 55%, 100% {{ transform: translateX(1320px); }} }}
+    @media (prefers-reduced-motion: reduce) {{ .sw {{ animation: none !important; }} }}
+  </style>
+  <g clip-path="url(#cp)">
+    <rect width="1120" height="196" fill="url(#bg)"/>
+    <rect width="1120" height="196" fill="url(#dt)"/>
+    <rect width="1120" height="196" fill="url(#glow)"/>
+    <rect class="sw" x="-220" y="0" width="220" height="220" fill="url(#sh)" transform="skewX(-18)"/>
+    <g aria-hidden="true" opacity="0.72">
+      <circle cx="965" cy="98" r="68" fill="none" stroke="{accent}" stroke-opacity="0.28" stroke-width="1.2"/>
+      <circle cx="965" cy="98" r="42" fill="none" stroke="{accent}" stroke-opacity="0.42" stroke-width="1.2" stroke-dasharray="4 6"/>
+      <circle cx="965" cy="98" r="14" fill="{accent}"/>
+      <circle cx="1007" cy="98" r="4.5" fill="#eaf6ff"/>
+      <circle cx="935" cy="54" r="4.5" fill="#a5f3fc"/>
+      <circle cx="935" cy="142" r="4.5" fill="#34d399"/>
+    </g>
+    <g font-family="Segoe UI, Inter, system-ui, sans-serif">
+      <circle cx="52" cy="48" r="4.5" fill="{accent}"/>
+      <text x="66" y="52" fill="{accent}" font-size="12" font-weight="800" letter-spacing="1.8">{escape(kicker)}</text>
+      <text x="46" y="110" fill="#f0f9ff" font-size="44" font-weight="800" letter-spacing="-1">{escape(title)}</text>
+      <text x="48" y="148" fill="#b4d2e8" font-size="16.5">{escape(subtitle)}</text>
+    </g>
+  </g>
+  <rect x="0.8" y="0.8" width="1118.4" height="194.4" rx="21.2" fill="none" stroke="{accent}" stroke-opacity="0.38" stroke-width="1.4"/>
+</svg>"""
+
+
+def founder_logo_slot() -> str:
+    return """<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="Slot reservado para a logo oficial aprovada pelo fundador do Kanex Snowball">
+  <title>Kanex Snowball — Slot Oficial da Logo do Fundador</title>
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1f36"/>
+      <stop offset="100%" stop-color="#071324"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="92" height="92" rx="22" fill="url(#lg)" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="2"/>
+  <circle cx="48" cy="48" r="28" fill="none" stroke="#a5f3fc" stroke-opacity="0.38" stroke-width="1.4" stroke-dasharray="4 5"/>
+  <path d="M48 22 V74 M25.5 35 L70.5 61 M70.5 35 L25.5 61" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="48" cy="48" r="9.5" fill="#38bdf8"/>
+  <circle cx="48" cy="48" r="4.5" fill="#04101c"/>
+</svg>"""
+
+
 def main() -> None:
     write_svg("hero.svg", hero_desktop())
     write_svg("hero-mobile.svg", hero_mobile())
+    write_svg("logo-fundador-slot.svg", founder_logo_slot())
+    write_svg("guia.svg", section_banner("PRIMEIRA SESSÃO", "Guia de Início Rápido", "Comece no celular, no chat ou pela CLI universal sem depender de Python.", "#38bdf8"))
+    write_svg("seguranca.svg", section_banner("DEFESA EM CAMADAS", "Segurança e Governança Real", "Verificação por hash, assinaturas SSH, scanner estático e quarentena de contribuições.", "#fbbf24"))
+    write_svg("licencas.svg", section_banner("TRANSPARÊNCIA LEGAL", "Licenças e Atribuições", "Licença MIT vigente separada com clareza de termos de terceiros e rascunhos futuros.", "#34d399"))
+    write_svg("comunidade.svg", section_banner("ECOSSISTEMA ABERTO", "Comunidade e Contribuições", "Aberto para criadores e desenvolvedores com revisão transparente e zero paywall.", "#818cf8"))
 
     write_svg("nav-comecar.svg", nav_pill("Começar Agora", "#38bdf8", "0s"))
     write_svg("nav-biblioteca.svg", nav_pill("105 Skills & IA", "#34d399", "0.9s"))
