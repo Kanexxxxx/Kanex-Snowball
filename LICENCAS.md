@@ -42,3 +42,7 @@ Qualquer proposta de alteração deve identificar titulares, componentes afetado
 ## Referências
 
 [Licença principal](LICENSE) · [Procedência](skills/ORIGENS.md) · [Atribuições por skill](recursos/atribuicoes-skills.json) · [MIT (OSI)](https://opensource.org/license/mit) · [Licenciamento no GitHub](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)
+
+## Direção futura: proteção contra revenda
+
+O fundador deseja permitir projetos lucrativos independentes e restringir a comercialização do próprio ecossistema, inclusive cópias renomeadas e serviços de IA que vendam acesso à biblioteca coberta. A [minuta de licença](PROPOSTA-LICENCA.md) explica essa distinção e os passos para eventual adoção. Ela **não está em vigor** e não altera os direitos da MIT atual. Nenhuma pessoa deve interpretar a proposta como proibição retroativa. A proteção da identidade oficial é tratada separadamente em [IDENTIDADE.md](IDENTIDADE.md).

@@ -1,0 +1,36 @@
+name: "Relatar problema ou sugerir melhoria"
+description: "Descreva uma falha comum ou uma melhoria. Não use para vulnerabilidades."
+title: "[Melhoria] "
+body:
+  - type: markdown
+    attributes:
+      value: "Não publique dados privados, credenciais ou detalhes de vulnerabilidades. Consulte SECURITY.md para comunicação privada."
+  - type: textarea
+    id: problema
+    attributes:
+      label: "Problema ou melhoria"
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: "Resultado esperado e resultado observado"
+    validations:
+      required: true
+  - type: textarea
+    id: reproducao
+    attributes:
+      label: "Passos de reprodução, versão e ambiente"
+    validations:
+      required: true
+  - type: textarea
+    id: evidencias
+    attributes:
+      label: "Evidências sanitizadas e limitações"
+  - type: checkboxes
+    id: privacidade
+    attributes:
+      label: "Confirmação"
+      options:
+        - label: "Não incluí informações confidenciais nem detalhes exploráveis de vulnerabilidade."
+          required: true

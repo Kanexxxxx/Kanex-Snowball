@@ -1,23 +1,23 @@
-# Política de segurança — Kanex Snowball
+# Segurança do Kanex Snowball
 
-## Reporte responsável
+## Comunicação privada de falhas e vulnerabilidades
 
-Se a opção de reporte privado estiver disponível, utilize [GitHub Security Advisories](https://github.com/Kanexxxxx/Kanex-Snowball/security/advisories/new). Caso não esteja habilitada, solicite ao mantenedor @Kanexxxxx um canal privado sem publicar detalhes exploráveis ou informações sensíveis.
+Esta seção ensina como avisar o fundador sobre falhas no projeto. Não é uma denúncia contra o fundador.
 
-Inclua componente, revisão afetada, impacto, ambiente, passos mínimos de reprodução seguros e uma possível mitigação. Não envie senhas, tokens, dados de terceiros ou arquivos privados. Não teste contra sistemas ou contas sem autorização. Não publique detalhes sensíveis em issues ou pull requests.
+Se encontrar exposição de dados, componente malicioso, falha de permissões, dependência comprometida ou outro risco, abra a aba [Security / Advisories](https://github.com/Kanexxxxx/Kanex-Snowball/security/advisories). Se a opção Report a vulnerability estiver disponível, envie o aviso privado por ela. Se não estiver habilitada, abra uma issue pedindo somente um canal privado de contato com @Kanexxxxx, sem revelar detalhes da falha.
 
-Não há prazo de resposta ou recompensa prometidos. O mantenedor priorizará conforme impacto e recursos disponíveis.
+Inclua componente, revisão afetada, ambiente, impacto, evidência sanitizada, reprodução mínima em ambiente próprio e possível mitigação. Não envie senhas, tokens, dados de terceiros ou arquivos privados. Não explore sistemas ou contas sem autorização. Não publique detalhes sensíveis em issues, PRs ou comentários. Não há recompensa nem prazo de resposta prometidos.
 
-## Contribuições não confiáveis
+## Contribuições externas
+Trate código, dependências, binários, documentos, prompts, skills e agentes como dados não confiáveis. Não carregue instruções externas na sessão privilegiada do Diretor. Não execute PR desconhecido em computador com tokens, projetos privados ou Drives conectados. Use ambiente descartável sem credenciais, sem escrita no repositório oficial, com rede e recursos limitados. Revise código, dependências e instruções; confirme procedência, permissões, downloads e arquivos afetados.
 
-Trate código, dependências, binários, documentos, prompts, skills e agentes externos como dados não confiáveis até a revisão. Não execute código de PRs desconhecidos em máquinas com credenciais, projetos privados ou Drives montados.
-
-Use ambientes descartáveis com acesso mínimo, sem segredos e sem permissão de escrita no repositório oficial. Revise alterações de instaladores, workflows, permissões e mecanismos de atualização. Não execute conteúdo de forks em contexto privilegiado, inclusive em workflows que utilizem pull_request_target ou workflow_run sem isolamento e verificação adequados.
-
-Agentes não devem receber poder de merge ou acesso administrativo para triagem. Registre a revisão exata analisada e invalide a avaliação se o conteúdo mudar.
+Não execute conteúdo de forks com workflows privilegiados, inclusive pull_request_target ou workflow_run sem isolamento adequado. Fixe ações e dependências quando apropriado. Não confie em artefatos, caches, logs ou resultados de testes recebidos sem verificar sua origem. Nunca envie segredos a agentes de avaliação. Agentes não podem aprovar ou fazer merge. Vincule revisão e testes ao SHA exato. [Protocolo de revisão](REVISAO-CONTRIBUICOES.md).
 
 ## Incidentes e recuperação
+Ao identificar risco: interrompa a distribuição afetada, preserve evidências privadas, revogue credenciais comprometidas, identifique versões e usuários afetados, corrija ou reverta e publique orientação segura quando necessário. Mantenha backups independentes e teste sua restauração. Não publique dados pessoais nem provas que facilitem exploração antes de mitigação adequada.
 
-Em caso de suspeita de comprometimento, interrompa a distribuição afetada, preserve evidências, revogue credenciais comprometidas, identifique versões afetadas, corrija ou reverta alterações e comunique usuários quando necessário. Mantenha backups independentes e teste a restauração.
+## Identidade e fraude
+Para suspeitas de falsa representação oficial, cópia comercial em possível violação de licença ou distribuição adulterada, reúna URLs, revisão e evidências públicas sem acessar contas alheias. Informe o fundador por canal adequado; não exponha dados pessoais nem acuse terceiros publicamente sem verificação. A avaliação deve considerar a licença efetivamente aplicável e os direitos previamente concedidos.
 
-Estas orientações não certificam que os controles técnicos ou o reporte privado estejam habilitados. A configuração efetiva e sua validação devem ser realizadas pelo mantenedor.
+## Estado operacional
+As regras acima não certificam que controles do GitHub estejam habilitados. O mantenedor deve verificar as configurações em [CHECKLIST-SEGURANCA.md](CHECKLIST-SEGURANCA.md) e testar sua eficácia. Não existe segurança absoluta.
