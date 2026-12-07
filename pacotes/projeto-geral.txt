@@ -1,2 +1,7 @@
 briefing-de-projeto
+ideia-em-uma-frase
+entrevista-de-gosto
+pesquisa-de-ferramenta
+diagnostico-de-generico
+registro-de-aprendizado
 verification-before-completion

@@ -1,0 +1,1940 @@
+{
+  "gerado_em": "2026-12-07T16:17:48.980382+00:00",
+  "revisao_git": "ad12d447eb08907901e7cde016cab52992bce0b8",
+  "totais": {
+    "skills": 105,
+    "agentes": 40,
+    "modelos": 14,
+    "ferramentas": 43,
+    "conhecimentos": 7,
+    "pacotes": 43
+  },
+  "pacotes": [
+    "3d-blender",
+    "apis",
+    "audio",
+    "automacoes",
+    "blender-modelagem",
+    "canal-dark",
+    "dados-simulacao",
+    "descoberta",
+    "design-e-interface",
+    "design-jogavel",
+    "direcao-criativa",
+    "documentos-para-entrega",
+    "edicao-hibrida",
+    "essencial",
+    "governanca-snowball",
+    "ia-local",
+    "ia-na-nuvem",
+    "infantil-gratis",
+    "jogos",
+    "jogos-producao",
+    "lotes-e-contexto",
+    "marketing",
+    "modelos-e-plugins",
+    "motion",
+    "negocio-crm",
+    "notas-e-planejamento",
+    "originalidade",
+    "pesquisa-editorial",
+    "pesquisa-infantil",
+    "pesquisa-metricas",
+    "pos-producao",
+    "projeto-geral",
+    "qa-completo",
+    "quadrinhos-dublados",
+    "shorts-faceless",
+    "sites",
+    "social-carrossel",
+    "testes-e-documentacao-web",
+    "tiktok-reels",
+    "vendas-e-planilhas",
+    "video-ia-gerado",
+    "vue-e-frontend",
+    "youtube"
+  ],
+  "itens": [
+    {
+      "nome": "Kokoro-82M",
+      "tipo": "ferramenta",
+      "categoria": "modelo voz local",
+      "uso": "Narração leve. Verifique variante, voz PT-BR e pronúncia em uma frase própria.",
+      "fonte": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"Kokoro-82M\""
+    },
+    {
+      "nome": "Qwen3-TTS",
+      "tipo": "ferramenta",
+      "categoria": "modelo voz local",
+      "uso": "Compare idiomas disponíveis, variante e capacidade da GPU antes de instalar.",
+      "fonte": "https://github.com/QwenLM/Qwen3-TTS",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"Qwen3-TTS\""
+    },
+    {
+      "nome": "Chatterbox",
+      "tipo": "ferramenta",
+      "categoria": "modelo voz local",
+      "uso": "Narração e clonagem autorizada. Confira checkpoints, língua e consentimento.",
+      "fonte": "https://github.com/resemble-ai/chatterbox",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"Chatterbox\""
+    },
+    {
+      "nome": "Whisper",
+      "tipo": "ferramenta",
+      "categoria": "modelo transcrição local",
+      "uso": "Transcreva trechos e compare legenda com a fala aprovada. Escolha tamanho conforme RAM e GPU.",
+      "fonte": "https://github.com/openai/whisper",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"Whisper\""
+    },
+    {
+      "nome": "whisper.cpp",
+      "tipo": "ferramenta",
+      "categoria": "programa transcrição local",
+      "uso": "Transcrição com executável local e pesos compatíveis. Faça teste em CPU.",
+      "fonte": "https://github.com/ggml-org/whisper.cpp",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"whisper.cpp\""
+    },
+    {
+      "nome": "Ollama",
+      "tipo": "ferramenta",
+      "categoria": "programa texto local",
+      "uso": "Execute modelos de texto etiquetados. Compare licença, tamanho e saída do modelo específico.",
+      "fonte": "https://ollama.com/library",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"Ollama\""
+    },
+    {
+      "nome": "ComfyUI",
+      "tipo": "ferramenta",
+      "categoria": "programa imagem vídeo local",
+      "uso": "Pipeline visual por nós. Revise licença de cada checkpoint e código dos nós adicionais.",
+      "fonte": "https://github.com/Comfy-Org/ComfyUI",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"ComfyUI\""
+    },
+    {
+      "nome": "WanGP",
+      "tipo": "ferramenta",
+      "categoria": "programa vídeo GPU",
+      "uso": "Gerenciador de modelos de vídeo. Compare VRAM, espaço e termos de Wan ou LTX conforme a variante.",
+      "fonte": "https://github.com/deepbeepmeep/WanGP",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"WanGP\""
+    },
+    {
+      "nome": "Wan 2.1",
+      "tipo": "ferramenta",
+      "categoria": "modelo vídeo local",
+      "uso": "Geração de vídeo por variante. Comece com um teste curto e inspecione licença dos pesos.",
+      "fonte": "https://github.com/Wan-Video/Wan2.1",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"Wan 2.1\""
+    },
+    {
+      "nome": "LTX-Video",
+      "tipo": "ferramenta",
+      "categoria": "modelo vídeo local",
+      "uso": "Geração de clipes por variante. Compare resolução, movimento e licença antes de produção.",
+      "fonte": "https://github.com/Lightricks/LTX-Video",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"LTX-Video\""
+    },
+    {
+      "nome": "ACE-Step",
+      "tipo": "ferramenta",
+      "categoria": "modelo música local",
+      "uso": "Música a partir de instruções. Confirme variante, licença e uso dos resultados na rede.",
+      "fonte": "https://github.com/ACE-Music/ACE-Step",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"ACE-Step\""
+    },
+    {
+      "nome": "Demucs",
+      "tipo": "ferramenta",
+      "categoria": "modelo áudio local",
+      "uso": "Separação de fontes. Trabalhe com áudio autorizado e compare ruído residual.",
+      "fonte": "https://github.com/facebookresearch/demucs",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"Demucs\""
+    },
+    {
+      "nome": "Rhubarb Lip Sync",
+      "tipo": "ferramenta",
+      "categoria": "programa animação local",
+      "uso": "Gere marcas de boca para animação 2D. Compare consonantes e pausas no trecho de teste.",
+      "fonte": "https://github.com/DanielSWolf/rhubarb-lip-sync",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"Rhubarb Lip Sync\""
+    },
+    {
+      "nome": "ElevenLabs",
+      "tipo": "ferramenta",
+      "categoria": "serviço voz transcrição áudio",
+      "uso": "API opcional. Confirme créditos, consentimento e direitos comerciais do plano.",
+      "fonte": "https://elevenlabs.io/pricing",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"ElevenLabs\""
+    },
+    {
+      "nome": "Midjourney",
+      "tipo": "ferramenta",
+      "categoria": "serviço imagem",
+      "uso": "Direção visual e quadros de referência. Confira termos, privacidade e uso da saída.",
+      "fonte": "https://docs.midjourney.com/",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"Midjourney\""
+    },
+    {
+      "nome": "GitHub Codespaces",
+      "tipo": "ferramenta",
+      "categoria": "ambiente remoto",
+      "uso": "Terminal para protótipos e scripts leves. Verifique limites e elegibilidade antes de criar ambiente.",
+      "fonte": "https://docs.github.com/en/codespaces",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"GitHub Codespaces\""
+    },
+    {
+      "nome": "RunPod",
+      "tipo": "ferramenta",
+      "categoria": "ambiente remoto GPU",
+      "uso": "VM com GPU. Estime computação, armazenamento e cópia de resultados separadamente.",
+      "fonte": "https://docs.runpod.io/",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"RunPod\""
+    },
+    {
+      "nome": "Blender",
+      "tipo": "ferramenta",
+      "categoria": "programa 3D local",
+      "uso": "Modele, anime e renderize. Meça custo por quadro primeiro.",
+      "fonte": "https://www.blender.org/",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"Blender\""
+    },
+    {
+      "nome": "Audacity",
+      "tipo": "ferramenta",
+      "categoria": "programa edição áudio",
+      "uso": "Grave narração e inspecione ruído, pausas e volume.",
+      "fonte": "https://www.audacityteam.org/",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"Audacity\""
+    },
+    {
+      "nome": "FFmpeg",
+      "tipo": "ferramenta",
+      "categoria": "programa edição vídeo",
+      "uso": "Renderize, transcodifique e faça QA local sem enviar o arquivo.",
+      "fonte": "https://ffmpeg.org/",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"FFmpeg\""
+    },
+    {
+      "nome": "OBS Studio",
+      "tipo": "ferramenta",
+      "categoria": "programa captura",
+      "uso": "Grave demonstração e gameplay com resolução compatível com a máquina.",
+      "fonte": "https://obsproject.com/",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"OBS Studio\""
+    },
+    {
+      "nome": "CapCut",
+      "tipo": "ferramenta",
+      "categoria": "programa edição manual",
+      "uso": "Monte pela lista de cortes. Valide disponibilidade dos recursos no aparelho e no plano.",
+      "fonte": "https://www.capcut.com/",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"CapCut\""
+    },
+    {
+      "nome": "Premiere",
+      "tipo": "ferramenta",
+      "categoria": "programa edição manual",
+      "uso": "Importe áudio, mídia e SRT. Confirme licença e recursos no plano.",
+      "fonte": "https://www.adobe.com/products/premiere.html",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"Premiere\""
+    },
+    {
+      "nome": "DaVinci Resolve",
+      "tipo": "ferramenta",
+      "categoria": "programa edição manual",
+      "uso": "Monte e confira exportação, áudio e cor. Compare recursos da versão escolhida.",
+      "fonte": "https://www.blackmagicdesign.com/products/davinciresolve",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"DaVinci Resolve\""
+    },
+    {
+      "nome": "Krita",
+      "tipo": "ferramenta",
+      "categoria": "programa imagem",
+      "uso": "Faça storyboard, ilustração e retoque de material próprio.",
+      "fonte": "https://krita.org/",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"Krita\""
+    },
+    {
+      "nome": "HyperFrames",
+      "tipo": "ferramenta",
+      "categoria": "programa motion",
+      "uso": "Renderize composições em HTML. Revise as dependências e os serviços opcionais.",
+      "fonte": "https://github.com/heygen-com/hyperframes",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"HyperFrames\""
+    },
+    {
+      "nome": "Obsidian",
+      "tipo": "ferramenta",
+      "categoria": "programa documentação",
+      "uso": "Busque notas sem abrir o projeto inteiro. Sua CLI é opcional.",
+      "fonte": "https://obsidian.md/help/cli",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"Obsidian\""
+    },
+    {
+      "nome": "Drive API",
+      "tipo": "ferramenta",
+      "categoria": "conector arquivos",
+      "uso": "Leia a pasta de insumos autorizada. Use somente o escopo necessário.",
+      "fonte": "https://developers.google.com/workspace/drive/api/guides/about-sdk",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"Drive API\""
+    },
+    {
+      "nome": "Blender MCP",
+      "tipo": "ferramenta",
+      "categoria": "conector 3D",
+      "uso": "Explore operação de cenas pelo agente. Teste numa cena nova e confira a porta, os efeitos e a licença.",
+      "fonte": "https://github.com/ahujasid/blender-mcp",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"Blender MCP\""
+    },
+    {
+      "nome": "Roblox Studio",
+      "tipo": "ferramenta",
+      "categoria": "programa jogos",
+      "uso": "Teste a mecânica em lugar privado com scripts próprios e modelo de objetivo.",
+      "fonte": "https://create.roblox.com/docs/studio",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"Roblox Studio\""
+    },
+    {
+      "nome": "Godot",
+      "tipo": "ferramenta",
+      "categoria": "programa jogos",
+      "uso": "Prototipe objetivos, sinais e rotas num projeto local.",
+      "fonte": "https://godotengine.org/",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"Godot\""
+    },
+    {
+      "nome": "Stripe",
+      "tipo": "ferramenta",
+      "categoria": "serviço gateway pagamento",
+      "uso": "Implemente e teste eventos de pagamento sem transação real.",
+      "fonte": "https://docs.stripe.com/webhooks",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"Stripe\""
+    },
+    {
+      "nome": "Mercado Pago",
+      "tipo": "ferramenta",
+      "categoria": "serviço gateway pagamento",
+      "uso": "Compare Checkout Pro e integração própria. Use credenciais de teste isoladas.",
+      "fonte": "https://www.mercadopago.com.br/developers/pt",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"Mercado Pago\""
+    },
+    {
+      "nome": "OpenAPI",
+      "tipo": "ferramenta",
+      "categoria": "especificação API",
+      "uso": "Documente recursos, entradas, respostas e erros por operação.",
+      "fonte": "https://spec.openapis.org/oas/latest.html",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"OpenAPI\""
+    },
+    {
+      "nome": "n8n",
+      "tipo": "ferramenta",
+      "categoria": "programa automação",
+      "uso": "Simule lotes e roteamento de tarefas com dados fictícios. Verifique licença e termos de hospedagem.",
+      "fonte": "https://docs.n8n.io/",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"n8n\""
+    },
+    {
+      "nome": "Google AI Studio",
+      "tipo": "ferramenta",
+      "categoria": "serviço IA multimodal",
+      "uso": "Compare modalidades suportadas no endpoint e no plano. Use amostras autorizadas.",
+      "fonte": "https://aistudio.google.com/docs",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"Google AI Studio\""
+    },
+    {
+      "nome": "OpenAI Platform",
+      "tipo": "ferramenta",
+      "categoria": "serviço IA multimodal",
+      "uso": "Compare API de texto, voz, transcrição e imagem conforme o caso e o orçamento.",
+      "fonte": "https://platform.openai.com/docs/",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"OpenAI Platform\""
+    },
+    {
+      "nome": "Claude Code",
+      "tipo": "ferramenta",
+      "categoria": "agente terminal",
+      "uso": "Carregue skills e agentes isolados por projeto. Confira assinatura ou API e permissões.",
+      "fonte": "https://code.claude.com/docs/en/quickstart",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"Claude Code\""
+    },
+    {
+      "nome": "Codex",
+      "tipo": "ferramenta",
+      "categoria": "agente terminal",
+      "uso": "Use instruções AGENTS.md e consulte skills por tarefa. Confira ferramentas e escopo do projeto.",
+      "fonte": "https://developers.openai.com/codex",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"Codex\""
+    },
+    {
+      "nome": "Playwright",
+      "tipo": "ferramenta",
+      "categoria": "programa revisão web",
+      "uso": "Teste tarefas reais num site seu com dados fictícios e tela estreita.",
+      "fonte": "https://playwright.dev/",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"Playwright\""
+    },
+    {
+      "nome": "GitHub Actions",
+      "tipo": "ferramenta",
+      "categoria": "serviço validação",
+      "uso": "Rode verificações reproduzíveis no projeto. Confira consumo, permissões e arquivos do fluxo.",
+      "fonte": "https://docs.github.com/en/actions",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"GitHub Actions\""
+    },
+    {
+      "nome": "Defuddle",
+      "tipo": "ferramenta",
+      "categoria": "programa pesquisa",
+      "uso": "Extraia texto de página autorizada para analisar trechos com menos contexto.",
+      "fonte": "https://github.com/obsidianmd/defuddle",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"Defuddle\""
+    },
+    {
+      "nome": "TokenTab",
+      "tipo": "ferramenta",
+      "categoria": "referência medição",
+      "uso": "Meça uso reportado pelas ferramentas que você utiliza. Compare com dados do provedor.",
+      "fonte": "docs/21-contexto-e-rotina.md",
+      "maturidade": 1,
+      "comando": "python setup/biblioteca.py buscar \"TokenTab\""
+    },
+    {
+      "nome": "acao-com-reacao",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Montar uma sequência com causa, consequência e reação.",
+      "fonte": "skills/acao-com-reacao/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto acao-com-reacao --recurso skill"
+    },
+    {
+      "nome": "algorithmic-art",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather than copying existing artists' work to avoid copyright violations.",
+      "fonte": "skills/algorithmic-art/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto algorithmic-art --recurso skill"
+    },
+    {
+      "nome": "animacao-infantil",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Transformar uma história infantil em poses legíveis.",
+      "fonte": "skills/animacao-infantil/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto animacao-infantil --recurso skill"
+    },
+    {
+      "nome": "auditoria-de-fontes",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Verificar uma afirmação com fontes reproduzíveis.",
+      "fonte": "skills/auditoria-de-fontes/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto auditoria-de-fontes --recurso skill"
+    },
+    {
+      "nome": "automacao-de-e-mail",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Preparar fluxo de e-mail com simulação local.",
+      "fonte": "skills/automacao-de-e-mail/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto automacao-de-e-mail --recurso skill"
+    },
+    {
+      "nome": "blender-previs-local",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Testar câmera e leitura da ação em Blender.",
+      "fonte": "skills/blender-previs-local/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto blender-previs-local --recurso skill"
+    },
+    {
+      "nome": "briefing-de-projeto",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Converter uma ideia de qualquer domínio em uma entrega verificável.",
+      "fonte": "skills/briefing-de-projeto/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto briefing-de-projeto --recurso skill"
+    },
+    {
+      "nome": "briefing-de-site",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Planejar e validar sites, landing pages, lojas ou SaaS com foco em tarefa real do usuário, mobile, acessibilidade, estados de erro e segurança.",
+      "fonte": "skills/briefing-de-site/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto briefing-de-site --recurso skill"
+    },
+    {
+      "nome": "briefing-do-canal",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Conduzir a entrevista do primeiro canal.",
+      "fonte": "skills/briefing-do-canal/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto briefing-do-canal --recurso skill"
+    },
+    {
+      "nome": "briefing-para-arte-original",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Converter referências em direção visual original.",
+      "fonte": "skills/briefing-para-arte-original/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto briefing-para-arte-original --recurso skill"
+    },
+    {
+      "nome": "captions-overlay",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Overlay doctrine for captions in HyperFrames videos — the caption MODEL (drop / rail / embed) and the rule that captions are an OVERLAY composited on top of the film, never a reserved bottom band you shift content up to avoid. Load when adding captions/subtitles to a talking-head or launch video, when deciding whether a phrase should be dropped, ride the verbatim rail, or be promoted to a scarce embedded climax, when laying out a composition that will carry captions (do NOT reserve a keep-out band), or when centering a composition on the true frame center under captions. Applies ON TOP of the `/hyperframes` skill's references/captions.md.",
+      "fonte": "skills/captions-overlay/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto captions-overlay --recurso skill"
+    },
+    {
+      "nome": "carrossel-visual",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Estruturar um carrossel legível em celular.",
+      "fonte": "skills/carrossel-visual/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto carrossel-visual --recurso skill"
+    },
+    {
+      "nome": "chatbot-de-atendimento",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Montar bot com base e encaminhamento humano.",
+      "fonte": "skills/chatbot-de-atendimento/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto chatbot-de-atendimento --recurso skill"
+    },
+    {
+      "nome": "checagem-editorial-multiplataforma",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Verificar origem, contexto e risco de publicação.",
+      "fonte": "skills/checagem-editorial-multiplataforma/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto checagem-editorial-multiplataforma --recurso skill"
+    },
+    {
+      "nome": "comentarios-para-pauta",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Extrair pautas de comentários com evidência.",
+      "fonte": "skills/comentarios-para-pauta/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto comentarios-para-pauta --recurso skill"
+    },
+    {
+      "nome": "contexto-por-entrega",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Reduzir contexto mantendo critérios de qualidade.",
+      "fonte": "skills/contexto-por-entrega/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto contexto-por-entrega --recurso skill"
+    },
+    {
+      "nome": "continuidade-de-elenco",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Fixar detalhes visuais entre clipes gerados.",
+      "fonte": "skills/continuidade-de-elenco/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto continuidade-de-elenco --recurso skill"
+    },
+    {
+      "nome": "contrato-de-api",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Definir e testar contratos de API (rotas, schemas, autenticação, limites, idempotência e erros) antes de acoplar clientes ou integrações.",
+      "fonte": "skills/contrato-de-api/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto contrato-de-api --recurso skill"
+    },
+    {
+      "nome": "cortes-sem-mudar-promessa",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Recortar vídeo para formato vertical com sentido.",
+      "fonte": "skills/cortes-sem-mudar-promessa/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto cortes-sem-mudar-promessa --recurso skill"
+    },
+    {
+      "nome": "critica-de-interface",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Detectar sinais de interface genérica.",
+      "fonte": "skills/critica-de-interface/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto critica-de-interface --recurso skill"
+    },
+    {
+      "nome": "critica-de-tipografia",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Testar hierarquia e legibilidade em tamanho real.",
+      "fonte": "skills/critica-de-tipografia/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto critica-de-tipografia --recurso skill"
+    },
+    {
+      "nome": "crm-com-casos-reais",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Modelar um CRM ou fluxo de atendimento.",
+      "fonte": "skills/crm-com-casos-reais/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto crm-com-casos-reais --recurso skill"
+    },
+    {
+      "nome": "curadoria-de-quadrinhos",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Escolher e preparar quadros para dublagem.",
+      "fonte": "skills/curadoria-de-quadrinhos/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto curadoria-de-quadrinhos --recurso skill"
+    },
+    {
+      "nome": "custo-por-episodio",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Planejar e acompanhar tentativas pagas.",
+      "fonte": "skills/custo-por-episodio/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto custo-por-episodio --recurso skill"
+    },
+    {
+      "nome": "defuddle",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Extract clean Markdown from HTML pages with Defuddle CLI.",
+      "fonte": "skills/defuddle/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto defuddle --recurso skill"
+    },
+    {
+      "nome": "diagnostico-de-generico",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Detectar sinais de entrega genérica ou com \"cara de IA\" e substituir clichês por decisões específicas de identidade, público e propósito.",
+      "fonte": "skills/diagnostico-de-generico/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto diagnostico-de-generico --recurso skill"
+    },
+    {
+      "nome": "direcao-com-consequencia",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Substituir enfeites por escolhas de direção.",
+      "fonte": "skills/direcao-com-consequencia/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto direcao-com-consequencia --recurso skill"
+    },
+    {
+      "nome": "ensaio-de-interface",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Verificar um site com uma tarefa real.",
+      "fonte": "skills/ensaio-de-interface/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto ensaio-de-interface --recurso skill"
+    },
+    {
+      "nome": "ensaio-modelo-local",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Testar um modelo de IA antes de baixar vários.",
+      "fonte": "skills/ensaio-modelo-local/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto ensaio-modelo-local --recurso skill"
+    },
+    {
+      "nome": "entrevista-de-gosto",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Compreender intenções, gostos, referências positivas e negativas, restrições e autonomia desejada sem transformar a conversa em interrogatório.",
+      "fonte": "skills/entrevista-de-gosto/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto entrevista-de-gosto --recurso skill"
+    },
+    {
+      "nome": "experimento-de-loja",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Verificar busca, filtro e intenção de compra.",
+      "fonte": "skills/experimento-de-loja/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto experimento-de-loja --recurso skill"
+    },
+    {
+      "nome": "ficha-de-bichos",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Pesquisar fatos para animação de animais.",
+      "fonte": "skills/ficha-de-bichos/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto ficha-de-bichos --recurso skill"
+    },
+    {
+      "nome": "ficha-de-documentacao",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Escrever uma instrução que outra pessoa consegue executar.",
+      "fonte": "skills/ficha-de-documentacao/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto ficha-de-documentacao --recurso skill"
+    },
+    {
+      "nome": "ficha-de-modelo-e-peso",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Registrar origem e licença de modelos locais de IA.",
+      "fonte": "skills/ficha-de-modelo-e-peso/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto ficha-de-modelo-e-peso --recurso skill"
+    },
+    {
+      "nome": "ficha-de-referencia",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Analisar o ritmo de um vídeo autorizado.",
+      "fonte": "skills/ficha-de-referencia/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto ficha-de-referencia --recurso skill"
+    },
+    {
+      "nome": "fila-com-retomada",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Criar fila local retomável e versionada.",
+      "fonte": "skills/fila-com-retomada/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto fila-com-retomada --recurso skill"
+    },
+    {
+      "nome": "frontend-design",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.",
+      "fonte": "skills/frontend-design/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto frontend-design --recurso skill"
+    },
+    {
+      "nome": "gpu-em-compartilhamento",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Planejar execução local sem bloquear o computador.",
+      "fonte": "skills/gpu-em-compartilhamento/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto gpu-em-compartilhamento --recurso skill"
+    },
+    {
+      "nome": "hyperframes-cli",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project history; read JSON and recover from failures.",
+      "fonte": "skills/hyperframes-cli/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto hyperframes-cli --recurso skill"
+    },
+    {
+      "nome": "hyperframes-registry",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "About 450 ready-made HyperFrames blocks and components installed as editable source - transitions, overlays, titles, kinetic type, captions, charts, map overlays, 3D, camera moves. Use it before hand-building any named visual (CRT scanlines, glitch, film grain, a chart); also for hyperframes add and catalog.",
+      "fonte": "skills/hyperframes-registry/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto hyperframes-registry --recurso skill"
+    },
+    {
+      "nome": "ideia-em-uma-frase",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Transformar uma ideia inicial (mesmo vaga) em tese verificável de problema, público, diferencial e primeira prova concreta.",
+      "fonte": "skills/ideia-em-uma-frase/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto ideia-em-uma-frase --recurso skill"
+    },
+    {
+      "nome": "ideia-faceless",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Estruturar um canal faceless original com diferenciação real, regras de plataforma, viabilidade de produção e teste de piloto antes de escalar.",
+      "fonte": "skills/ideia-faceless/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto ideia-faceless --recurso skill"
+    },
+    {
+      "nome": "licenca-por-insumo",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Registrar direitos de mídia, voz, fonte e pesos de IA.",
+      "fonte": "skills/licenca-por-insumo/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto licenca-por-insumo --recurso skill"
+    },
+    {
+      "nome": "mapa-de-plugin",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Mapear um plugin ou MCP por tarefa e escopo.",
+      "fonte": "skills/mapa-de-plugin/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto mapa-de-plugin --recurso skill"
+    },
+    {
+      "nome": "mapa-de-referencias",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Analisar referências sem copiar a identidade.",
+      "fonte": "skills/mapa-de-referencias/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto mapa-de-referencias --recurso skill"
+    },
+    {
+      "nome": "marketing-de-experimento",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Testar mensagem e oferta com orçamento explícito.",
+      "fonte": "skills/marketing-de-experimento/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto marketing-de-experimento --recurso skill"
+    },
+    {
+      "nome": "metricas-por-coorte",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Comparar vídeos a partir dos dados do Studio.",
+      "fonte": "skills/metricas-por-coorte/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto metricas-por-coorte --recurso skill"
+    },
+    {
+      "nome": "nivel-com-identidade",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Escolher terreno e materiais de jogo pela mecânica.",
+      "fonte": "skills/nivel-com-identidade/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto nivel-com-identidade --recurso skill"
+    },
+    {
+      "nome": "nuvem-com-teto",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Estimar uma sessão de trabalho em nuvem.",
+      "fonte": "skills/nuvem-com-teto/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto nuvem-com-teto --recurso skill"
+    },
+    {
+      "nome": "nuxt",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Nuxt full-stack Vue framework with SSR, auto-imports, and file-based routing. Use when working with Nuxt apps, server routes, useFetch, middleware, or hybrid rendering.",
+      "fonte": "skills/nuxt/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto nuxt --recurso skill"
+    },
+    {
+      "nome": "obsidian-bases",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Create and edit Obsidian Bases (.base files) with views, filters, formulas, and summaries. Use when working with .base files, creating database-like views of notes, or when the user mentions Bases, table views, card views, kanban boards, filters, or formulas in Obsidian.",
+      "fonte": "skills/obsidian-bases/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto obsidian-bases --recurso skill"
+    },
+    {
+      "nome": "obsidian-cli",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Interact with Obsidian vaults using the Obsidian CLI to read, create, search, and manage notes, tasks, properties, and more. Also supports plugin and theme development with commands to reload plugins, run JavaScript, capture errors, take screenshots, and inspect the DOM. Use when the user asks to interact with their Obsidian vault, manage notes, search vault content, perform vault operations from the command line, or develop and debug Obsidian plugins and themes.",
+      "fonte": "skills/obsidian-cli/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto obsidian-cli --recurso skill"
+    },
+    {
+      "nome": "obsidian-markdown",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Create and edit Obsidian Flavored Markdown with wikilinks, embeds, callouts, properties, and other Obsidian-specific syntax. Use when working with .md files in Obsidian, or when the user mentions wikilinks, callouts, frontmatter, tags, embeds, or Obsidian notes.",
+      "fonte": "skills/obsidian-markdown/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto obsidian-markdown --recurso skill"
+    },
+    {
+      "nome": "pagamento-em-sandbox",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Implementar e validar fluxos de pagamento, PIX, checkout e assinaturas estritamente em ambiente sandbox antes de qualquer ativação em produção.",
+      "fonte": "skills/pagamento-em-sandbox/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto pagamento-em-sandbox --recurso skill"
+    },
+    {
+      "nome": "passagem-editor-manual",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Entregar materiais para edição manual.",
+      "fonte": "skills/passagem-editor-manual/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto passagem-editor-manual --recurso skill"
+    },
+    {
+      "nome": "pesquisa-de-ferramenta",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Comparar e validar ferramentas, bibliotecas, modelos de IA e soluções manuais com base em tarefa, hardware, licença, custo, privacidade e teste real.",
+      "fonte": "skills/pesquisa-de-ferramenta/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto pesquisa-de-ferramenta --recurso skill"
+    },
+    {
+      "nome": "pesquisa-de-nicho-economica",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Encontrar uma brecha de conteúdo com pesquisa pequena.",
+      "fonte": "skills/pesquisa-de-nicho-economica/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto pesquisa-de-nicho-economica --recurso skill"
+    },
+    {
+      "nome": "pinia",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Pinia official Vue state management library, type-safe and extensible. Use when defining stores, working with state/getters/actions, or implementing store patterns in Vue apps.",
+      "fonte": "skills/pinia/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto pinia --recurso skill"
+    },
+    {
+      "nome": "pipeline-de-assets-3d",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Passar um modelo 3D entre criação e motor.",
+      "fonte": "skills/pipeline-de-assets-3d/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto pipeline-de-assets-3d --recurso skill"
+    },
+    {
+      "nome": "pnpm",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Node.js package manager with strict dependency resolution. Use when running pnpm specific commands, configuring workspaces via pnpm-workspace.yaml, or managing dependencies with catalogs, patches, overrides, config dependencies, or the global virtual store.",
+      "fonte": "skills/pnpm/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto pnpm --recurso skill"
+    },
+    {
+      "nome": "prompt-de-clipe",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Transformar uma cena em instruções para um gerador.",
+      "fonte": "skills/prompt-de-clipe/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto prompt-de-clipe --recurso skill"
+    },
+    {
+      "nome": "prototipo-de-jogo",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Criar uma mecânica jogável e testá-la no motor escolhido pelo criador.",
+      "fonte": "skills/prototipo-de-jogo/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto prototipo-de-jogo --recurso skill"
+    },
+    {
+      "nome": "qa-cena-e-continuidade",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Inspecionar identidade visual, composição, anatomia, causa-e-consequência e continuidade em amostras e masters audiovisuais.",
+      "fonte": "skills/qa-cena-e-continuidade/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto qa-cena-e-continuidade --recurso skill"
+    },
+    {
+      "nome": "qa-documento-e-idioma",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Revisar documento, alinhamento e linguística.",
+      "fonte": "skills/qa-documento-e-idioma/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto qa-documento-e-idioma --recurso skill"
+    },
+    {
+      "nome": "qa-narracao-sync",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Validar naturalidade da narração, pronúncia no idioma alvo, mixagem/loudness e sincronia real de legendas com evidência auditiva.",
+      "fonte": "skills/qa-narracao-sync/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto qa-narracao-sync --recurso skill"
+    },
+    {
+      "nome": "qualidade-de-planilha",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Revisar dados e fórmulas de uma planilha.",
+      "fonte": "skills/qualidade-de-planilha/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto qualidade-de-planilha --recurso skill"
+    },
+    {
+      "nome": "registro-de-aprendizado",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Transformar problemas resolvidos, erros corrigidos e experimentos em conhecimento estruturado, sanitizado e reutilizável para futuras sessões ou contribuição Snowball.",
+      "fonte": "skills/registro-de-aprendizado/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto registro-de-aprendizado --recurso skill"
+    },
+    {
+      "nome": "repurpose-com-proposito",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Adaptar uma peça para posts e vídeos curtos.",
+      "fonte": "skills/repurpose-com-proposito/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto repurpose-com-proposito --recurso skill"
+    },
+    {
+      "nome": "revisao-mobile",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Revisar um vídeo na tela do celular.",
+      "fonte": "skills/revisao-mobile/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto revisao-mobile --recurso skill"
+    },
+    {
+      "nome": "ritmo-com-impacto",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Sincronizar contato, ritmo e efeito sonoro.",
+      "fonte": "skills/ritmo-com-impacto/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto ritmo-com-impacto --recurso skill"
+    },
+    {
+      "nome": "rossark-motion-skill",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Bring anything drawn to life with calm, believable motion. It covers characters and creatures (gliding pupils, blinks, breathing, head tilts), full-body acting (landing, waving, leaning, levitating, kicking a ball), plants, fabric, fire, smoke, water, weather, lights, machines, vehicles, icons, logos, charts and whole scenes. Use it whenever someone asks to animate an illustration, an icon, a mascot or a scene, to make something \"feel alive\", to add idle motion, to turn a static drawing into a living one, or to recreate the motion of a reference video. Comes with a small motion engine and templates for React Native (react-native-svg + Reanimated) and SwiftUI (TimelineView + Canvas), tools that measure a reference video frame by frame, and offline rendering to video, in a phone frame too. The method also works on the web.",
+      "fonte": "skills/rossark-motion-skill/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto rossark-motion-skill --recurso skill"
+    },
+    {
+      "nome": "roteiro-com-voz-humana",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Revisar falas para o dialeto e público.",
+      "fonte": "skills/roteiro-com-voz-humana/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto roteiro-com-voz-humana --recurso skill"
+    },
+    {
+      "nome": "roteiro-por-cena",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Escrever um roteiro filmável.",
+      "fonte": "skills/roteiro-por-cena/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto roteiro-por-cena --recurso skill"
+    },
+    {
+      "nome": "scenario-blender-animation",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Use when animating characters or objects in Blender through Python, a bouncing ball, walk or run cycle, jump, acting shot, lip sync, eye darts or facial animation, blocking in stepped keys, splining, polish, timing and spacing, arcs, overlap, squash and stretch, graph editor handles, slotted actions or NLA layers, staging a playblast, or when animation looks floaty, stiff, slides, pops, chatters, the subject is too small in frame, or a knee pops and needs an expert review.",
+      "fonte": "skills/scenario-blender-animation/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto scenario-blender-animation --recurso skill"
+    },
+    {
+      "nome": "scenario-blender-blockout",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Use when a text brief or a reference image must become a Blender blockout whose playblast guides a render-to-real video pass (a video model that takes a reference clip, such as Seedance, or the Render Video lane of the Scenario Blender Plugin): graybox or previs built for a video model, color-coded proxies at metric scale from rough to detailed, density levels from a simple shot to an expert scene with crowds, traffic and many cuts, character stand-ins chosen per video model (colored capsules, capsules with signature features, rigged gray mannequins), a camera locked to the timeline, rail or tracking camera rigs, lens per shot, framing and occlusion checks, a playblast, a hand-off sheet for the video prompt. Also when a render-to-real pass renders the proxies as boxes, reads one figure as two people, gives runners a stiff, lockstep or sliding gait, swaps a car's front and rear, drifts at the end, or the guide camera pops on a cut.",
+      "fonte": "skills/scenario-blender-blockout/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto scenario-blender-blockout --recurso skill"
+    },
+    {
+      "nome": "scenario-blender-expert",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Use when doing any 3D work in Blender through Python or an MCP bridge, headless or in a live session: modeling, sculpting a character or head, retopology, UV unwrapping, baking, texturing, rigging, animating, previs, geometry nodes, lighting and rendering, grease pencil, or finishing an AI-generated mesh into a production asset. Also before exporting or handing off an asset, to check it is ready for a game engine, a render or a 3D print (floating parts, z-fighting, inside-out normals, unapplied scale, missing UVs). Also when a bpy script fails on Blender 5.x API changes, a brush or sculpt operator fails or crashes headless, or a result has to be judged like a professional 3D artist would.",
+      "fonte": "skills/scenario-blender-expert/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto scenario-blender-expert --recurso skill"
+    },
+    {
+      "nome": "scenario-blender-export",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Use when exporting a model, character or animation from Blender to a game engine, the web or a 3D printer: FBX, glTF/GLB, USD/USDZ or STL for Unity, Unreal Engine, Godot, Roblox, three.js or Apple AR Quick Look. Also when an export arrives at the wrong scale (100x, 0.01), rotated 90 degrees, facing backwards, with extra leaf bones, without its animation, blend shapes or textures; when an FBX loses its metallic or roughness map; when a generated model needs its real size and its pivot on the floor; when making LODs or collision meshes (UCX_, -colonly) for an engine; when converting a folder of models in batch; or when checking an exported file by re-importing it.",
+      "fonte": "skills/scenario-blender-export/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto scenario-blender-export --recurso skill"
+    },
+    {
+      "nome": "scenario-blender-geometry-nodes",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Use when building or debugging Geometry Nodes, headless or live: procedural modeling, scattering objects on a surface, arrays along a curve, repeat or for-each loops, simulation zones, 5.2 physics (cloth, colliders, forces, effectors), closures, bundles, matrices, node-group assets with gizmos. Also when a GN script links nothing, shows red links, ignores modifier inputs, loses instances in a bounding box, or a simulation resets or jumps.",
+      "fonte": "skills/scenario-blender-geometry-nodes/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto scenario-blender-geometry-nodes --recurso skill"
+    },
+    {
+      "nome": "scenario-blender-grease-pencil",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Use when drawing or animating with Grease Pencil in Blender 5.x from Python: 2D or 2.5D illustration, frame-by-frame animation, a cutout or part-based 2D character, strokes with pressure, filled shapes with holes, in-betweens and interpolation, onion skin, Line Art outlines, strokes on 3D meshes, NPR or hybrid motion graphics. Also when GP code fails (GPENCIL, frame.strokes, grease_pencil_modifiers), fills do not show, colors render dark, or draw brushes will not run from a script.",
+      "fonte": "skills/scenario-blender-grease-pencil/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto scenario-blender-grease-pencil --recurso skill"
+    },
+    {
+      "nome": "scenario-blender-hair",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Use when grooming hair or fur in Blender with hair curves, such as a character hairstyle, animal fur, procedural fur in geometry nodes, or hair cards and mesh hair for games. Also covers the Essentials hair node assets (Interpolate, Clump, Curl, Frizz, Noise, Trim), density masks, bald spots, parting lines, strand shading in Cycles or EEVEE, and slow grooms. Use it too when a hair script misbehaves headless, for example stale modifier inputs or curve sculpt brushes that do nothing.",
+      "fonte": "skills/scenario-blender-hair/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto scenario-blender-hair --recurso skill"
+    },
+    {
+      "nome": "scenario-blender-hard-surface",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Use when modeling hard-surface objects in Blender (sci-fi panels, props, weapons, vehicles, robots, machined or product parts) with booleans and cutters, bevel modifiers, weighted normals, or subdivision with support loops or creases. Also when shading is broken (smears on flat faces, stretching near a cut, pinching), a bevel shrinks or vanishes after a boolean, a boolean empties the mesh or leaves holes, choosing n-gons vs quads, or making a game-ready mid-poly.",
+      "fonte": "skills/scenario-blender-hard-surface/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto scenario-blender-hard-surface --recurso skill"
+    },
+    {
+      "nome": "scenario-blender-lighting-rendering",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Use when lighting, rendering or compositing in Blender: light a character, product or hero shot, interior at dusk or night, three-point or motivated lighting, sun and sky, HDRI, EEVEE vs Cycles settings, light leaks or noise, flat or muddy renders, subject not standing out, AgX/ACES color management, render passes, EXR, light groups, bloom and vignette in the 5.x compositor, rule of thirds and value checks, toon/NPR looks, or judging a render like a lighter.",
+      "fonte": "skills/scenario-blender-lighting-rendering/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto scenario-blender-lighting-rendering --recurso skill"
+    },
+    {
+      "nome": "scenario-blender-previs-storyboard",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Use when turning a script or story into previs, layout, storyboards or an animatic in Blender: beats to shot list, camera and lens per shot, staging, camera height, 180-degree rule, screen direction, shot sizes, when to cut, camera moves, timing stills in the Video Sequencer, markers bound to cameras, Story Tools, Grease Pencil or 2D/3D hybrid boards. Also when an animatic shows the wrong frame, blocking keys are not stepped, Rigify operators are missing, or viewport render fails headless.",
+      "fonte": "skills/scenario-blender-previs-storyboard/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto scenario-blender-previs-storyboard --recurso skill"
+    },
+    {
+      "nome": "scenario-blender-retopology",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Use when turning a dense sculpt, scan or AI-generated mesh into clean topology in Blender, for animation, subdivision or a game low poly with a triangle budget. Also when choosing between QuadriFlow or voxel remesh and manual retopo, placing loops around eyes, mouth and joints, deciding pole placement, setting up a Shrinkwrap cage, fixing volume loss after subdivision, preparing a low poly for baking, or auditing topology for spirals, 6-poles and triangles. Keywords: retopo, retopology, quad remesh, clean up an AI mesh, edge flow, low poly, bake prep.",
+      "fonte": "skills/scenario-blender-retopology/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto scenario-blender-retopology --recurso skill"
+    },
+    {
+      "nome": "scenario-blender-rigging",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Use when rigging a character, creature or prop in Blender through Python: \"rig this character\", Rigify metarig fitting or generation errors, automatic weights or \"Bone Heat Weighting failed\", weight painting fixes, clothes that do not follow, IK/FK switch, foot roll, twist bones, drivers and custom properties, corrective shape keys, a stylized face rig, ARKit 52 blend shapes or viseme shape keys for face capture, lip sync or a game engine, a mechanical or hard-surface rig, or testing how a rig deforms.",
+      "fonte": "skills/scenario-blender-rigging/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto scenario-blender-rigging --recurso skill"
+    },
+    {
+      "nome": "scenario-blender-sculpting",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Use when sculpting in Blender through Python: sculpt a head, face or bust, a stylized or cartoon character, a creature or a realistic portrait; block out from primitives; cut planes, a jaw or gonial angle, cheekbones; fix a jaw or face that looks like a ball or balloon; stylized hair clumps; eyelids; an expression or smirk; plan remesh or multires resolution; reproduce Clay Strips, Crease, Draw Sharp, Scrape, Grab or mask moves without a tablet; final clay renders; or when a sculpt operator crashes headless.",
+      "fonte": "skills/scenario-blender-sculpting/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto scenario-blender-sculpting --recurso skill"
+    },
+    {
+      "nome": "scenario-blender-texturing-shading",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Use when texturing, shading or look-developing in Blender: building a PBR material from a texture set, displacement, procedural materials, edge wear, dirt, grime, color variation, decals, box or triplanar mapping on meshes without UVs, stylized character skin (subsurface, pores), eyes and cornea, hand-painted stylized textures, texture painting or painting masks headless. Also when a material looks plastic, CG, waxy or blown out, color spaces are wrong, or EEVEE and Cycles disagree.",
+      "fonte": "skills/scenario-blender-texturing-shading/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto scenario-blender-texturing-shading --recurso skill"
+    },
+    {
+      "nome": "scenario-blender-uv-baking",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Use when UV unwrapping, placing seams, straightening or packing UVs, setting texel density, laying out UDIMs or mirrored UVs, or baking normal, AO, curvature, ID or displacement maps from a sculpt or high poly onto a low poly or retopo in Blender, including Multires bakes. Also when a bake has black or inverted patches, flat areas, cracks, seams, wavy lines or AO ghosts, bpy.ops.object.bake returns CANCELED, or uv.unwrap silently fails.",
+      "fonte": "skills/scenario-blender-uv-baking/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto scenario-blender-uv-baking --recurso skill"
+    },
+    {
+      "nome": "seam-craft",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Render-correctness doctrine for scene-to-scene seams in HyperFrames launch videos — the prerequisites that make transitions composite correctly on the master timeline. Load when assembling the master timeline / index.html, when a white flash appears at a cut or crossfade seam (especially on dark films), when reasoning about why a transition opacity dip shows through, or when verifying the render-side mechanics of how overlapping scene wrappers blend. Covers the opaque stage-ground (#root background) white-flash guard and how the injector overlaps wrappers, holds final frames, ping-pongs tracks, and stamps lint-clean template code onto the master timeline. Does NOT contain the per-transition catalog — see the transition registry for individual transition entries.",
+      "fonte": "skills/seam-craft/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto seam-craft --recurso skill"
+    },
+    {
+      "nome": "simulacao-de-estrategia",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Construir experimento financeiro somente simulado.",
+      "fonte": "skills/simulacao-de-estrategia/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto simulacao-de-estrategia --recurso skill"
+    },
+    {
+      "nome": "som-e-mixagem",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Misturar narração e efeito local.",
+      "fonte": "skills/som-e-mixagem/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto som-e-mixagem --recurso skill"
+    },
+    {
+      "nome": "teste-de-mecanica",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Validar o núcleo jogável de um jogo (objetivo, controles, feedback, vitória, derrota e reinício) antes de investir em arte extensa ou compras.",
+      "fonte": "skills/teste-de-mecanica/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto teste-de-mecanica --recurso skill"
+    },
+    {
+      "nome": "thumbnail-e-primeiro-quadro",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Alinhar imagem de capa e abertura à promessa.",
+      "fonte": "skills/thumbnail-e-primeiro-quadro/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto thumbnail-e-primeiro-quadro --recurso skill"
+    },
+    {
+      "nome": "timing-de-humor",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Revisar expectativa, pausa e desfecho.",
+      "fonte": "skills/timing-de-humor/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto timing-de-humor --recurso skill"
+    },
+    {
+      "nome": "titulos-e-creditos",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Preparar título e descrição para revisão manual.",
+      "fonte": "skills/titulos-e-creditos/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto titulos-e-creditos --recurso skill"
+    },
+    {
+      "nome": "transcricao-local",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Conferir fala com transcrição local.",
+      "fonte": "skills/transcricao-local/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto transcricao-local --recurso skill"
+    },
+    {
+      "nome": "verification-before-completion",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always",
+      "fonte": "skills/verification-before-completion/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto verification-before-completion --recurso skill"
+    },
+    {
+      "nome": "vite",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Vite build tool configuration, plugin API, SSR, and Vite 8 Rolldown migration. Use when working with Vite projects, vite.config.ts, Vite plugins, or building libraries/SSR apps with Vite.",
+      "fonte": "skills/vite/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto vite --recurso skill"
+    },
+    {
+      "nome": "vitepress",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "VitePress static site generator powered by Vite and Vue. Use when building documentation sites, configuring themes, or writing Markdown with Vue components.",
+      "fonte": "skills/vitepress/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto vitepress --recurso skill"
+    },
+    {
+      "nome": "vitest",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Vitest fast unit testing framework powered by Vite with Jest-compatible API. Use when writing tests, mocking, configuring coverage, or working with test filtering and fixtures.",
+      "fonte": "skills/vitest/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto vitest --recurso skill"
+    },
+    {
+      "nome": "vocabulario-da-marca",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Definir um vocabulário que a pessoa reconhece.",
+      "fonte": "skills/vocabulario-da-marca/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto vocabulario-da-marca --recurso skill"
+    },
+    {
+      "nome": "voz-do-criador",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Preparar narração com voz própria ou sintetizada.",
+      "fonte": "skills/voz-do-criador/SKILL.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto voz-do-criador --recurso skill"
+    },
+    {
+      "nome": "vue",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Vue 3 Composition API, script setup macros, reactivity system, and built-in components. Use when writing Vue SFCs, defineProps/defineEmits/defineModel, watchers, or using Transition/Teleport/Suspense/KeepAlive.",
+      "fonte": "skills/vue/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto vue --recurso skill"
+    },
+    {
+      "nome": "webapp-testing",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.",
+      "fonte": "skills/webapp-testing/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto webapp-testing --recurso skill"
+    },
+    {
+      "nome": "writing-plans",
+      "tipo": "skill",
+      "categoria": "skill instalável",
+      "uso": "Use when you have a spec or requirements for a multi-step task, before touching code",
+      "fonte": "skills/writing-plans/SKILL.md",
+      "maturidade": 3,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto writing-plans --recurso skill"
+    },
+    {
+      "nome": "analista-de-canal",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Decompor a referência por tempo e evidência.",
+      "fonte": "recursos/agentes/analista-de-canal.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto analista-de-canal --recurso agente"
+    },
+    {
+      "nome": "analista-de-comentarios",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Extrair pedidos e críticas de comentários.",
+      "fonte": "recursos/agentes/analista-de-comentarios.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto analista-de-comentarios --recurso agente"
+    },
+    {
+      "nome": "analista-de-metricas",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Comparar exportações do Studio.",
+      "fonte": "recursos/agentes/analista-de-metricas.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto analista-de-metricas --recurso agente"
+    },
+    {
+      "nome": "analista-de-plataformas",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Verificar origem, contexto e risco de publicação.",
+      "fonte": "recursos/agentes/analista-de-plataformas.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto analista-de-plataformas --recurso agente"
+    },
+    {
+      "nome": "analista-de-publico",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Encontrar uma brecha de conteúdo com pesquisa pequena.",
+      "fonte": "recursos/agentes/analista-de-publico.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto analista-de-publico --recurso agente"
+    },
+    {
+      "nome": "arquiteto-de-api",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Especificar API com exemplos e estados de erro.",
+      "fonte": "recursos/agentes/arquiteto-de-api.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto arquiteto-de-api --recurso agente"
+    },
+    {
+      "nome": "arquiteto-de-site",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Definir a tarefa principal de um site.",
+      "fonte": "recursos/agentes/arquiteto-de-site.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto arquiteto-de-site --recurso agente"
+    },
+    {
+      "nome": "auditor-de-dependencias",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Inspecionar procedência, licença, manutenção, segurança e custo de ferramentas, pacotes, plugins e modelos externos antes de recomendar instalação.",
+      "fonte": "recursos/agentes/auditor-de-dependencias.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto auditor-de-dependencias --recurso agente"
+    },
+    {
+      "nome": "auditor-de-seguranca-comunitaria",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Investigar riscos de segurança, código malicioso, prompt injection, segredos vazados e alterações críticas em contribuições externas.",
+      "fonte": "recursos/agentes/auditor-de-seguranca-comunitaria.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto auditor-de-seguranca-comunitaria --recurso agente"
+    },
+    {
+      "nome": "avaliador-de-contribuicoes",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Avaliar utilidade, evidências, duplicação, qualidade, licenças e impacto de contribuições comunitárias sem autorizar merge.",
+      "fonte": "recursos/agentes/avaliador-de-contribuicoes.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto avaliador-de-contribuicoes --recurso agente"
+    },
+    {
+      "nome": "curador-de-conhecimento-coletivo",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Organizar, deduplicar, classificar, generalizar e versionar conhecimentos comunitários aprovados sem inflar contexto.",
+      "fonte": "recursos/agentes/curador-de-conhecimento-coletivo.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto curador-de-conhecimento-coletivo --recurso agente"
+    },
+    {
+      "nome": "curador-de-modelos",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Testar um modelo de IA antes de baixar vários.",
+      "fonte": "recursos/agentes/curador-de-modelos.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto curador-de-modelos --recurso agente"
+    },
+    {
+      "nome": "curador-visual",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Escolher imagens legíveis com origem rastreável.",
+      "fonte": "recursos/agentes/curador-visual.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto curador-visual --recurso agente"
+    },
+    {
+      "nome": "designer-de-automacao",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Montar bot com base e encaminhamento humano.",
+      "fonte": "recursos/agentes/designer-de-automacao.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto designer-de-automacao --recurso agente"
+    },
+    {
+      "nome": "designer-de-jogos",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Avaliar uma mecânica com partida curta.",
+      "fonte": "recursos/agentes/designer-de-jogos.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto designer-de-jogos --recurso agente"
+    },
+    {
+      "nome": "diretor-de-humor",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Revisar a piada conforme o perfil do canal.",
+      "fonte": "recursos/agentes/diretor-de-humor.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto diretor-de-humor --recurso agente"
+    },
+    {
+      "nome": "documentador-de-processos",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Transformar correção em regra reutilizável.",
+      "fonte": "recursos/agentes/documentador-de-processos.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto documentador-de-processos --recurso agente"
+    },
+    {
+      "nome": "editor-de-originalidade",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Substituir enfeites por escolhas de direção.",
+      "fonte": "recursos/agentes/editor-de-originalidade.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto editor-de-originalidade --recurso agente"
+    },
+    {
+      "nome": "entrevistador-de-gosto",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Descobrir preferências por exemplos e feedback.",
+      "fonte": "recursos/agentes/entrevistador-de-gosto.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto entrevistador-de-gosto --recurso agente"
+    },
+    {
+      "nome": "especialista-de-checkout",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Desenhar checkout com conciliação e idempotência.",
+      "fonte": "recursos/agentes/especialista-de-checkout.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto especialista-de-checkout --recurso agente"
+    },
+    {
+      "nome": "especialista-de-posts",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Adaptar uma peça para posts e vídeos curtos.",
+      "fonte": "recursos/agentes/especialista-de-posts.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto especialista-de-posts --recurso agente"
+    },
+    {
+      "nome": "especialista-em-edicao",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Entregar materiais para edição manual.",
+      "fonte": "recursos/agentes/especialista-em-edicao.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto especialista-em-edicao --recurso agente"
+    },
+    {
+      "nome": "estrategista-de-marketing",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Testar mensagem e oferta com orçamento explícito.",
+      "fonte": "recursos/agentes/estrategista-de-marketing.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto estrategista-de-marketing --recurso agente"
+    },
+    {
+      "nome": "estrategista-faceless",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Escolher um formato sem mostrar o rosto.",
+      "fonte": "recursos/agentes/estrategista-faceless.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto estrategista-faceless --recurso agente"
+    },
+    {
+      "nome": "gestor-de-orcamento",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Estimar custos iniciais e recorrentes, proteger teto financeiro e propor alternativas acessíveis ou gratuitas com transparência de limitações.",
+      "fonte": "recursos/agentes/gestor-de-orcamento.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto gestor-de-orcamento --recurso agente"
+    },
+    {
+      "nome": "orientador-de-ideias",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Transformar uma ideia vaga em um primeiro teste.",
+      "fonte": "recursos/agentes/orientador-de-ideias.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto orientador-de-ideias --recurso agente"
+    },
+    {
+      "nome": "otimizador-de-contexto",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Reduzir contexto mantendo critérios de qualidade.",
+      "fonte": "recursos/agentes/otimizador-de-contexto.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto otimizador-de-contexto --recurso agente"
+    },
+    {
+      "nome": "pesquisador-de-ferramentas",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Avaliar ferramentas para uma etapa específica.",
+      "fonte": "recursos/agentes/pesquisador-de-ferramentas.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto pesquisador-de-ferramentas --recurso agente"
+    },
+    {
+      "nome": "pesquisador-de-nicho",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Pesquisar audiência, referências e direitos.",
+      "fonte": "recursos/agentes/pesquisador-de-nicho.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto pesquisador-de-nicho --recurso agente"
+    },
+    {
+      "nome": "planejador-de-recursos",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Planejar execução local sem bloquear o computador.",
+      "fonte": "recursos/agentes/planejador-de-recursos.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto planejador-de-recursos --recurso agente"
+    },
+    {
+      "nome": "produtor",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Montar o piloto aprovado e gerar prévia.",
+      "fonte": "recursos/agentes/produtor.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto produtor --recurso agente"
+    },
+    {
+      "nome": "psicologia-do-publico",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Analisar motivações, percepção, clareza de comunicação e expectativas do público de forma ética e fundamentada, sem manipulação nem diagnósticos clínicos.",
+      "fonte": "recursos/agentes/psicologia-do-publico.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto psicologia-do-publico --recurso agente"
+    },
+    {
+      "nome": "recuperador-de-projetos",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Diagnosticar projetos interrompidos, falhas de execução ou perda de contexto e montar um plano seguro de retomada sem reiniciar do zero.",
+      "fonte": "recursos/agentes/recuperador-de-projetos.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto recuperador-de-projetos --recurso agente"
+    },
+    {
+      "nome": "revisor-de-continuidade",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Inspecionar identidade, composição e continuidade.",
+      "fonte": "recursos/agentes/revisor-de-continuidade.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto revisor-de-continuidade --recurso agente"
+    },
+    {
+      "nome": "revisor-de-documentos",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Revisar documento, alinhamento e linguística.",
+      "fonte": "recursos/agentes/revisor-de-documentos.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto revisor-de-documentos --recurso agente"
+    },
+    {
+      "nome": "revisor-de-linguagem",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Revisar falas para o dialeto e público.",
+      "fonte": "recursos/agentes/revisor-de-linguagem.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto revisor-de-linguagem --recurso agente"
+    },
+    {
+      "nome": "revisor-de-sincronia",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Conferir frase, legenda e durações de narração.",
+      "fonte": "recursos/agentes/revisor-de-sincronia.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto revisor-de-sincronia --recurso agente"
+    },
+    {
+      "nome": "revisor-de-video",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Executar QA independente do master.",
+      "fonte": "recursos/agentes/revisor-de-video.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto revisor-de-video --recurso agente"
+    },
+    {
+      "nome": "roteirista",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Escrever falas e ações por cena.",
+      "fonte": "recursos/agentes/roteirista.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto roteirista --recurso agente"
+    },
+    {
+      "nome": "seo-titulos",
+      "tipo": "agente",
+      "categoria": "agente por pacote",
+      "uso": "Preparar título, descrição, créditos e hashtags.",
+      "fonte": "recursos/agentes/seo-titulos.md",
+      "maturidade": 2,
+      "comando": "python setup/biblioteca.py instalar MeuProjeto seo-titulos --recurso agente"
+    },
+    {
+      "nome": "Qwen 2.5 7B Instruct (via Ollama)",
+      "tipo": "modelo",
+      "categoria": "modelo IA · linguagem",
+      "uso": "local | VRAM min: 6 GB | Licença pesos: Apache-2.0 (verifique variante exata na origem). Raciocínio complexo inferior a modelos frontier; usar Q4_K_M em GPUs de 6-8 GB.",
+      "fonte": "https://ollama.com/library/qwen2.5",
+      "maturidade": 1,
+      "comando": "ollama run qwen2.5:7b"
+    },
+    {
+      "nome": "Kokoro-82M",
+      "tipo": "modelo",
+      "categoria": "modelo IA · narracao-tts",
+      "uso": "local | VRAM min: 2 GB | Licença pesos: Apache-2.0. Naturalidade e sotaque PT-BR exigem teste de 10s em frase real antes de produzir vídeo longo.",
+      "fonte": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "maturidade": 1,
+      "comando": "Consulte a página oficial no Hugging Face para a revisão atual"
+    },
+    {
+      "nome": "Qwen3-TTS",
+      "tipo": "modelo",
+      "categoria": "modelo IA · sintese-voz",
+      "uso": "local | VRAM min: 6 GB | Licença pesos: Verificar termos da variante no Hugging Face. Exige GPU NVIDIA para velocidade confortável.",
+      "fonte": "https://huggingface.co/Qwen",
+      "maturidade": 1,
+      "comando": "Seguir instruções oficiais do repositório Qwen"
+    },
+    {
+      "nome": "ElevenLabs Speech & SFX API",
+      "tipo": "modelo",
+      "categoria": "modelo IA · narracao-tts",
+      "uso": "api-paga | VRAM min: 0 GB | Licença pesos: Proprietário (nuvem). Consome créditos em cada tentativa; nunca chamar sem autorização explícita e estimativa de custo.",
+      "fonte": "https://elevenlabs.io/docs",
+      "maturidade": 2,
+      "comando": "ferramentas/eleven.py (somente com autorização)"
+    },
+    {
+      "nome": "Faster-Whisper (CTranslate2)",
+      "tipo": "modelo",
+      "categoria": "modelo IA · transcricao",
+      "uso": "local | VRAM min: 4 GB | Licença pesos: MIT (modelos Whisper OpenAI). Nomes próprios e gírias exigem revisão manual da legenda após alinhamento por palavra.",
+      "fonte": "https://github.com/SYSTRAN/faster-whisper",
+      "maturidade": 2,
+      "comando": "pip install faster-whisper (em venv do projeto)"
+    },
+    {
+      "nome": "FLUX.1-schnell (via ComfyUI)",
+      "tipo": "modelo",
+      "categoria": "modelo IA · imagem",
+      "uso": "local | VRAM min: 8 GB | Licença pesos: Apache-2.0. Versões quantizadas (GGUF/FP8) necessárias para GPUs de 8-12 GB.",
+      "fonte": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+      "maturidade": 1,
+      "comando": "Usar workflow validado no ComfyUI"
+    },
+    {
+      "nome": "Wan 2.1 / Wan2GP",
+      "tipo": "modelo",
+      "categoria": "modelo IA · video",
+      "uso": "local | VRAM min: 12 GB | Licença pesos: Apache-2.0 (conferir variante exata). Lento em GPUs intermediárias; exige prova curta de 1 clipe antes de lotes longos e verificação de continuidade.",
+      "fonte": "https://github.com/Wan-Video/Wan2.1",
+      "maturidade": 1,
+      "comando": "Consultar documentação oficial Wan2.1 / Wan2GP"
+    },
+    {
+      "nome": "ACE-Step",
+      "tipo": "modelo",
+      "categoria": "modelo IA · musica",
+      "uso": "local | VRAM min: 8 GB | Licença pesos: Conferir termos na origem oficial. Qualidade vocal varia em português; sempre revisar com escuta real e medir loudness.",
+      "fonte": "https://github.com/ace-step/ACE-Step",
+      "maturidade": 1,
+      "comando": "Seguir guia oficial do repositório ACE-Step"
+    },
+    {
+      "nome": "AudioGen / SFX Local e Bibliotecas CC0",
+      "tipo": "modelo",
+      "categoria": "modelo IA · efeitos-sonoros",
+      "uso": "local | VRAM min: 8 GB | Licença pesos: CC-BY-NC 4.0 (ATENÇÃO: não comercial nos pesos padrão!). Exemplo clássico de por que código MIT NÃO significa pesos comerciais livres.",
+      "fonte": "https://github.com/facebookresearch/audiocraft",
+      "maturidade": 2,
+      "comando": "ferramentas/sfx.py"
+    },
+    {
+      "nome": "Demucs (Separação de Áudio)",
+      "tipo": "modelo",
+      "categoria": "modelo IA · separacao-audio",
+      "uso": "local | VRAM min: 4 GB | Licença pesos: MIT. Não autoriza remover vozes de músicas protegidas para redistribuição sem licença.",
+      "fonte": "https://github.com/adefossez/demucs",
+      "maturidade": 1,
+      "comando": "python -m demucs --two-stems=vocals arquivo.wav"
+    },
+    {
+      "nome": "Tesseract OCR / PaddleOCR",
+      "tipo": "modelo",
+      "categoria": "modelo IA · visao-ocr",
+      "uso": "local | VRAM min: 0 GB | Licença pesos: Apache-2.0. Fontes estilizadas de quadrinhos ou baixo contraste exigem pré-processamento e revisão humana.",
+      "fonte": "https://github.com/tesseract-ocr/tesseract",
+      "maturidade": 1,
+      "comando": "tesseract imagem.png saida -l por"
+    },
+    {
+      "nome": "BGE-M3 / Nomic-Embed-Text (via Ollama)",
+      "tipo": "modelo",
+      "categoria": "modelo IA · embeddings",
+      "uso": "local | VRAM min: 2 GB | Licença pesos: MIT. Usar apenas quando busca híbrida leve (palavras + sinônimos) não for suficiente.",
+      "fonte": "https://huggingface.co/BAAI/bge-m3",
+      "maturidade": 1,
+      "comando": "ollama pull bge-m3"
+    },
+    {
+      "nome": "Blender (EEVEE Next + Cycles) — Animação e 3D",
+      "tipo": "modelo",
+      "categoria": "modelo IA · animacao-3d",
+      "uso": "local | VRAM min: 4 GB | Licença pesos: Não aplicável (motor 3D determinístico). Exige direção de arte, rigs limpos e iluminação consistente para evitar aspecto genérico.",
+      "fonte": "https://www.blender.org/",
+      "maturidade": 3,
+      "comando": "blender --background cena.blend --render-frame 1"
+    },
+    {
+      "nome": "TripoSR / Meshy (Geração 3D assistida)",
+      "tipo": "modelo",
+      "categoria": "modelo IA · geracao-3d",
+      "uso": "local | VRAM min: 6 GB | Licença pesos: MIT (TripoSR); serviços web como Tripo3D/Meshy possuem termos próprios. Malhas geradas quase sempre exigem retopologia, limpeza UV e rigging no Blender antes de entrar em jogo ou animação.",
+      "fonte": "https://github.com/VAST-AI-Research/TripoSR",
+      "maturidade": 1,
+      "comando": "Pipeline recomendado: conceito -> TripoSR -> retopologia no Blender"
+    },
+    {
+      "nome": "Continuidade entre sessões: só o que está escrito no repositório sobrevive",
+      "tipo": "conhecimento",
+      "categoria": "conhecimento · orquestracao-ia",
+      "uso": "Manter PASSAGEM.md curto, registro de decisões (decisoes.md) e estado estruturado (.agente-local/estado-projeto.json) permite retomar qualquer projeto entre Claude, Codex, Antigravity e chats sem reexplicar o histórico.",
+      "fonte": "knowledge/generation-1/padroes-fundacao.md#1-continuidade-entre-sessoes",
+      "maturidade": 4,
+      "comando": "# Camada E · gen1-continuidade-repositorio"
+    },
+    {
+      "nome": "Segurança por arquitetura: modo simulação, sandbox e bloqueio de produção por padrão",
+      "tipo": "conhecimento",
+      "categoria": "conhecimento · seguranca-sistemas",
+      "uso": "Impor sandbox/paper-only no próprio código (bloqueio explícito de vendas locais, ausência de rotas de escrita real em laboratórios de simulação, endpoint /health verificado em sandbox antes de produção).",
+      "fonte": "knowledge/generation-1/padroes-fundacao.md#2-seguranca-por-arquitetura-sandbox-e-paper-only",
+      "maturidade": 4,
+      "comando": "# Camada E · gen1-guardrails-sandbox-arquitetura"
+    },
+    {
+      "nome": "Explicabilidade como diferencial: mostrar o motivo da conclusão, não apenas um veredito",
+      "tipo": "conhecimento",
+      "categoria": "conhecimento · produto-ux",
+      "uso": "Apresentar evidências observadas, limitações do que não foi possível verificar e o porquê de cada recomendação em linguagem acessível ao público final.",
+      "fonte": "knowledge/generation-1/padroes-fundacao.md#3-explicabilidade-e-qualidade-sem-genericidade",
+      "maturidade": 4,
+      "comando": "# Camada E · gen1-explicabilidade-produtos-ia"
+    },
+    {
+      "nome": "Produção audiovisual e 3D com orçamento zero, prova curta e QA em 3 camadas",
+      "tipo": "conhecimento",
+      "categoria": "conhecimento · audiovisual",
+      "uso": "Substituir APIs pagas por ferramentas locais (Blender EEVEE Next, voz local ou gravação própria) quando o orçamento for R$ 0; validar assinatura binária e hash dos artefatos (Camada 1), revisão independente visual/sonora (Camada 2) e aprovação humana (Camada 3).",
+      "fonte": "knowledge/generation-1/padroes-fundacao.md#4-audiovisual-e-3d-com-orcamento-zero-e-qa-em-3-camadas",
+      "maturidade": 4,
+      "comando": "# Camada E · gen1-audiovisual-orcamento-zero-qa3"
+    },
+    {
+      "nome": "Divisão de sistemas web, CRM, agendamento e afiliados em etapas verificáveis",
+      "tipo": "conhecimento",
+      "categoria": "conhecimento · sites-sistemas",
+      "uso": "Separar o produto em etapas independentes (ex.: canal de entrada, automação, segurança, painel, catálogo/feed), incluir script de preparação de ambiente, testar contraste claro/escuro, contratos de API (ex.: DELETE sem corpo) e estados de erro reais.",
+      "fonte": "knowledge/generation-1/padroes-fundacao.md#5-sites-sistemas-e-arquitetura-por-etapas",
+      "maturidade": 4,
+      "comando": "# Camada E · gen1-arquitetura-web-etapas-isoladas"
+    },
+    {
+      "nome": "Desenvolvimento solo de jogos orientado a estado verificável e registro de decisões",
+      "tipo": "conhecimento",
+      "categoria": "conhecimento · jogos",
+      "uso": "Manter um mapa de estado em percentual por sistema, registrar decisões de corte de escopo e orçamento ('sem compras' até provar a mecânica) e validar loop completo (objetivo, vitória, derrota e reinício) antes de expandir conteúdo.",
+      "fonte": "knowledge/generation-1/padroes-fundacao.md#6-desenvolvimento-solo-de-jogos",
+      "maturidade": 4,
+      "comando": "# Camada E · gen1-jogos-solo-progresso-e-decisoes"
+    },
+    {
+      "nome": "Anti-padrões recorrentes de IAs em projetos reais e mecanismos preventivos",
+      "tipo": "conhecimento",
+      "categoria": "conhecimento · interacao-humano-ia",
+      "uso": "Impor provas pequenas antes de produção longa, diferenciar arquivo existente de funcionalidade testada, separar preferências declaradas de hipóteses inferidas e exigir testes negativos nos validadores.",
+      "fonte": "knowledge/generation-1/padroes-fundacao.md#7-antipadroes-recorrentes-das-ias",
+      "maturidade": 4,
+      "comando": "# Camada E · gen1-antipadroes-colaboracao-humano-ia"
+    }
+  ]
+}

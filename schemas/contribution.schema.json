@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Kanexxxxx/Kanex-Snowball/schemas/contribution.schema.json",
+  "title": "Contribuicao Comunitaria Kanex Snowball",
+  "description": "Formato estruturado para conhecimento coletivo, experiencias, pesquisas, ferramentas ou melhorias submetidas ao Kanex Snowball.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "titulo",
+    "autor",
+    "categoria",
+    "camada",
+    "estado_validacao",
+    "nivel_evidencia",
+    "contexto",
+    "problema",
+    "objetivo",
+    "solucao",
+    "resultado_observado",
+    "evidencias",
+    "limitacoes",
+    "licenca",
+    "declaracoes",
+    "data_criacao"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{3,79}$",
+      "description": "Identificador unico em kebab-case."
+    },
+    "titulo": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 140
+    },
+    "autor": {
+      "type": "object",
+      "required": ["identificacao", "autoriza_credito"],
+      "properties": {
+        "identificacao": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "autoriza_credito": { "type": "boolean" }
+      }
+    },
+    "categoria": {
+      "type": "string",
+      "enum": [
+        "conhecimento-tecnico",
+        "experiencia-humana",
+        "pesquisa",
+        "metodo-trabalho",
+        "ferramenta",
+        "modelo-ia",
+        "script",
+        "skill",
+        "agente",
+        "workflow",
+        "marketing",
+        "site-sistema",
+        "audiovisual",
+        "jogos",
+        "negocios",
+        "design-ux",
+        "acessibilidade",
+        "otimizacao-custo",
+        "seguranca",
+        "correcao-erro",
+        "documentacao",
+        "traducao",
+        "teste-benchmark",
+        "estudo-caso-falha"
+      ]
+    },
+    "camada": {
+      "type": "string",
+      "enum": ["C", "D"],
+      "description": "C = proposta em quarentena; D = validada e aprovada pelo fundador."
+    },
+    "estado_validacao": {
+      "type": "string",
+      "enum": [
+        "recebida",
+        "aguardando_triagem",
+        "em_investigacao",
+        "em_quarentena",
+        "aguardando_evidencias",
+        "em_teste",
+        "aguardando_correcoes",
+        "recomendada_aprovacao",
+        "recomendada_rejeicao",
+        "aguardando_decisao_fundador",
+        "aprovada_fundador",
+        "recusada_fundador",
+        "incorporada",
+        "revogada",
+        "obsoleta"
+      ]
+    },
+    "nivel_evidencia": {
+      "type": "string",
+      "enum": [
+        "experiencia_pessoal",
+        "opiniao",
+        "observacao",
+        "hipotese",
+        "experimento",
+        "pesquisa_publicada",
+        "evidencia_replicada",
+        "conhecimento_consolidado"
+      ]
+    },
+    "classificacao": {
+      "type": "string",
+      "enum": ["universal", "dominio_especifico", "estudo_de_caso", "hipotese", "experimento_falho"]
+    },
+    "contexto": { "type": "string", "minLength": 20 },
+    "problema": { "type": "string", "minLength": 15 },
+    "objetivo": { "type": "string", "minLength": 10 },
+    "solucao": { "type": "string", "minLength": 20 },
+    "ferramentas_envolvidas": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "alternativas_consideradas": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "resultado_observado": { "type": "string", "minLength": 15 },
+    "erros_encontrados": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "correcoes_realizadas": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "evidencias": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 8 }
+    },
+    "limitacoes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 8 }
+    },
+    "contraindicacoes": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "ambiente_tecnico": { "type": "string" },
+    "custos": { "type": "string" },
+    "licenca": { "type": "string", "minLength": 2 },
+    "dependencias": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "aplicabilidade": { "type": "string" },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "declaracoes": {
+      "type": "object",
+      "required": [
+        "dados_privados_removidos",
+        "possui_autorizacao_compartilhar",
+        "compreende_decisao_fundador",
+        "sem_remuneracao_ou_poder_administrativo"
+      ],
+      "properties": {
+        "dados_privados_removidos": { "const": true },
+        "possui_autorizacao_compartilhar": { "const": true },
+        "compreende_decisao_fundador": { "const": true },
+        "sem_remuneracao_ou_poder_administrativo": { "const": true },
+        "dco_assinado": { "type": "boolean" }
+      }
+    },
+    "data_criacao": { "type": "string" },
+    "data_revisao": { "type": ["string", "null"] },
+    "sha_avaliado": { "type": ["string", "null"] }
+  }
+}

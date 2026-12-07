@@ -19,7 +19,7 @@
 
 Não é uma coleção de prompts. Não é um modelo de IA independente. É uma biblioteca de métodos, conhecimento, especialistas e ferramentas que orienta a IA que você já usa — da ideia vaga à entrega verificável.
 
-[Primeiros passos](COMECE-AQUI.md) · [Arquitetura](docs/23-arquitetura-da-biblioteca.md) · [Segurança](SECURITY.md) · [Licenças](LICENCAS.md) · [Apoiar](APOIE.md)
+[Primeiros passos](COMECE-AQUI.md) · [Arquitetura](docs/23-arquitetura-da-biblioteca.md) · [Compatibilidade IA](docs/COMPATIBILIDADE-IAS.md) · [Modelos IA](models/README.md) · [Conhecimento](knowledge/README.md) · [Segurança](SECURITY.md) · [Licenças](LICENCAS.md) · [Apoiar](APOIE.md)
 
 </div>
 
@@ -115,7 +115,8 @@ O resultado precisa ter uma razão para existir. Não basta trocar o nome de um 
 | Compartilhe | Construa | Proteja |
 | :--- | :--- | :--- |
 | [Experiências e aprendizados](CONTRIBUINDO.md) | [Sugestões e correções](https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=problema.yml) | [Segurança e vulnerabilidades](SECURITY.md) |
-| [Governança](GOVERNANCE.md) | [Revisão de contribuições](REVISAO-CONTRIBUICOES.md) | [Direitos e autoria](LICENCAS.md) |
+| [Governança](GOVERNANCE.md) · [Mantenedor](MAINTAINERS.md) | [Revisão de contribuições](REVISAO-CONTRIBUICOES.md) · [Código de conduta](CODE_OF_CONDUCT.md) | [Privacidade](PRIVACY.md) · [Direitos e autoria](LICENCAS.md) |
+| [Reconhecimento](ACKNOWLEDGMENTS.md) | [Conciliação de auditorias](docs/AUDITORIA-CONCILIACAO.md) | [Portal estático (`site/`)](docs/SITE-OFICIAL.md) |
 
 Toda contribuição é voluntária, revisada e depende da decisão final do fundador. A distribuição oficial é gratuita; o [apoio financeiro](APOIE.md) é voluntário e não compra funcionalidades, privilégios ou aceitação.
 

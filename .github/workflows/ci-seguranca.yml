@@ -1,0 +1,45 @@
+name: CI e Segurança — Kanex Snowball
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Permissões estritamente mínimas (somente leitura) — nunca usa pull_request_target nem segredos
+permissions:
+  contents: read
+
+jobs:
+  testes-e-seguranca:
+    name: Testes e Scanner (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: Checkout seguro
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Executar suíte completa de testes (núcleo, QA, adaptadores, governança e aceitação)
+        env:
+          PYTHONUTF8: "1"
+        run: python -m unittest discover -s tests -v
+
+      - name: Verificar integridade do catálogo de skills e pacotes
+        env:
+          PYTHONUTF8: "1"
+        run: python ferramentas/gerar_catalogo.py
+
+      - name: Scanner estático de segredos e prompt injection em knowledge/ e models/
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          python security/scanner.py knowledge
+          python security/scanner.py models
