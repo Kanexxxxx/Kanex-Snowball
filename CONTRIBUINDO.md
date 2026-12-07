@@ -6,6 +6,8 @@
 
 </div>
 
+> **Nota canônica:** O guia oficial de contribuição reconhecido pelo GitHub é [`CONTRIBUTING.md`](CONTRIBUTING.md). Esta página em português permanece como referência complementar de boas-vindas e fluxo comunitário.
+
 # 🤝 Como contribuir para o Kanex Snowball
 
 > Uma experiência individual, quando compreendida, validada e compartilhada, pode se transformar em uma oportunidade coletiva.
