@@ -21,23 +21,23 @@ REV = "a" * 40
 
 class BootstrapTest(unittest.TestCase):
     def test_comando_publicado_e_unico_e_confere_com_bootstrap(self):
-        cmd_win = "irm https://kanexxxxx.github.io/Kanex-Snowball/instalar.ps1 -OutFile instalar-snowball.ps1; powershell -ExecutionPolicy Bypass -File .\\instalar-snowball.ps1"
-        cmd_unix_md = "curl -fsSLO https://kanexxxxx.github.io/Kanex-Snowball/instalar.sh && sh ./instalar.sh"
-        cmd_unix_html = "curl -fsSLO https://kanexxxxx.github.io/Kanex-Snowball/instalar.sh &amp;&amp; sh ./instalar.sh"
+        cmd_win_safe = "$ErrorActionPreference='Stop'; $f=Join-Path $env:TEMP 'snowball-instalar.ps1'; Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/setup/instalar.ps1' -OutFile $f; & $f"
+        cmd_win_safe_html = cmd_win_safe.replace("&", "&amp;")
+        cmd_unix_safe = "f=$(mktemp \"${TMPDIR:-/tmp}/snowball-instalar.XXXXXX.sh\") && curl -fsSL 'https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/setup/instalar.sh' -o \"$f\" && sh \"$f\""
+        cmd_unix_safe_html = cmd_unix_safe.replace("&&", "&amp;&amp;")
+        # README.md e site/index.html devem usar obrigatoriamente os comandos seguros desacoplados do Pages
+        for caminho in ("README.md", "site/index.html"):
+            texto = (RAIZ / caminho).read_text(encoding="utf-8")
+            esp_win = cmd_win_safe_html if caminho.endswith(".html") else cmd_win_safe
+            esp_unix = cmd_unix_safe_html if caminho.endswith(".html") else cmd_unix_safe
+            self.assertIn(esp_win, texto, f"Comando Windows seguro ausente em {caminho}")
+            self.assertIn(esp_unix, texto, f"Comando macOS/Linux seguro ausente em {caminho}")
+            self.assertNotIn("kanexxxxx.github.io/Kanex-Snowball/instalar.", texto, f"Dependencia do Pages ainda presente em {caminho}")
         for caminho in ("README.md", "COMECE-AQUI.md", "site/index.html", "site/instalar.html"):
             texto = (RAIZ / caminho).read_text(encoding="utf-8")
-            self.assertIn(cmd_win, texto, f"Comando Windows ausente em {caminho}")
-            esperado_unix = cmd_unix_html if caminho.endswith(".html") else cmd_unix_md
-            self.assertIn(esperado_unix, texto, f"Comando macOS/Linux ausente em {caminho}")
             self.assertNotIn("python -I -c \"import hashlib", texto, f"Comando inline legado ainda presente em {caminho}")
             self.assertNotIn("| sh", texto, f"Remote pipe inseguro presente em {caminho}")
             self.assertNotIn("| iex", texto, f"Remote pipe inseguro presente em {caminho}")
-        for script in ("instalar.ps1", "instalar.sh"):
-            self.assertEqual(
-                (RAIZ / "setup" / script).read_bytes(),
-                (RAIZ / "site" / script).read_bytes(),
-                f"site/{script} divergiu de setup/{script}",
-            )
 
     def test_simulacao_nao_acessa_rede(self):
         with tempfile.TemporaryDirectory() as pasta, patch.object(snowball.shutil, "which", return_value="git"), patch.object(snowball, "resolver_revisao") as resolver, patch.object(snowball, "baixar_biblioteca") as baixar:

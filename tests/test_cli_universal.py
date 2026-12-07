@@ -164,14 +164,36 @@ class PortalESvgTest(unittest.TestCase):
             dados = json.loads((site_dir / "data" / j).read_text(encoding="utf-8"))
             self.assertIsInstance(dados, dict)
 
-    def test_svgs_referenciados_no_readme_sao_xml_validos(self):
+    def test_identidade_visual_real_e_midia_portal(self):
         readme = (RAIZ / "README.md").read_text(encoding="utf-8")
-        svgs = set(re.findall(r'assets/brand/[a-zA-Z0-9_-]+\.svg', readme))
-        self.assertGreaterEqual(len(svgs), 10)
-        for rel in sorted(svgs):
+        # README deve ser conciso e usar mídia real 3D em vez de cards SVG genéricos
+        self.assertLessEqual(len(readme.splitlines()), 160, "README voltou a ficar excessivamente longo")
+        for rel in (
+            "assets/brand/hero-snowball.gif",
+            "assets/brand/hero-snowball-poster.png",
+            "assets/brand/cena-mundo-3d.png",
+            "assets/brand/cena-interface.png",
+            "assets/brand/cena-convergencia.png",
+        ):
+            self.assertIn(rel, readme, f"Midia visual ausente no README: {rel}")
             path = RAIZ / rel
-            self.assertTrue(path.exists(), f"SVG referenciado no README nao existe: {rel}")
-            ET.parse(path)
+            self.assertTrue(path.exists() and path.stat().st_size > 10_000, f"Midia invalida ou ausente: {rel}")
+
+        # Portal deve ter vídeo real (WebM + MP4) + pôster + 3 cenas 3D e 5 itens no menu principal
+        for rel in (
+            "site/media/hero-snowball.mp4",
+            "site/media/hero-snowball.webm",
+            "site/media/hero-snowball-poster.png",
+            "site/media/cena-mundo-3d.png",
+            "site/media/cena-interface.png",
+            "site/media/cena-convergencia.png",
+        ):
+            path = RAIZ / rel
+            self.assertTrue(path.exists() and path.stat().st_size > 10_000, f"Midia do portal ausente: {rel}")
+
+        # SVGs remanescentes em assets/brand/ continuam sendo XML válidos
+        for svg in sorted((RAIZ / "assets/brand").glob("*.svg")):
+            ET.parse(svg)
 
 
 if __name__ == "__main__":
