@@ -1,5 +1,6 @@
 """Entrada única do Kanex Snowball. Requer Python 3.9+ e Git."""
 import argparse
+import json
 import re
 import shutil
 import subprocess
@@ -48,8 +49,6 @@ def main(argv=None):
         parser.error("Nome de pacote inválido.")
     if destino.exists():
         parser.error("Escolha uma pasta nova; nenhum projeto existente será sobrescrito.")
-    if not shutil.which("git"):
-        parser.error("Git não encontrado. Instale pela fonte oficial e tente novamente.")
     print("KANEX SNOWBALL | preparação local")
     print(f"Destino: {destino}\nPacote: {args.pacote} | tipo: {args.tipo}")
     for nome in ("codex", "claude", "antigravity", "gemini"):
@@ -59,6 +58,8 @@ def main(argv=None):
     if args.simular:
         print("Simulação: nenhuma consulta remota ou alteração executada.")
         return 0
+    if not shutil.which("git"):
+        parser.error("Git não encontrado. Instale pela fonte oficial e tente novamente.")
     try:
         revisao = resolver_revisao()
         print(f"Origem: {REPO}\nRevisão a utilizar: {revisao}")
@@ -79,6 +80,11 @@ def main(argv=None):
         registro = destino / ".agente-local" / "ativacao.json"
         if not registro.is_file():
             raise ValueError("A execução não produziu o registro de ativação esperado.")
+        prova = json.loads(registro.read_text(encoding="utf-8"))
+        if (prova.get("revisao") != revisao or prova.get("pacote_inicial") != args.pacote
+                or not prova.get("skills") or not prova.get("agentes")
+                or not isinstance(prova.get("diagnostico"), dict)):
+            raise ValueError("Registro de ativação incompleto ou de outra revisão.")
         print(f"Confira o registro de ativação: {registro}")
         return 0
     except (OSError, ValueError, subprocess.SubprocessError) as erro:
