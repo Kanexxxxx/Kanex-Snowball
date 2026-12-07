@@ -1,4 +1,17 @@
-# Licenças e atribuições — Kanex Snowball
+<div align="center">
+
+<img src="assets/brand/licencas.svg" width="100%" alt="⚖️ Licenças e atribuições — Kanex Snowball">
+
+[🏠 Início](README.md) · [📜 MIT vigente](LICENSE) · [🧾 Atribuições](recursos/atribuicoes-skills.json) · [🔍 Licenciamento múltiplo](docs/LICENCIAMENTO-MULTIPLO.md)
+
+</div>
+
+# ⚖️ Licenças e atribuições — Kanex Snowball
+
+> O conhecimento que compartilhamos gratuitamente deve servir para construir oportunidades, não para transformar a generosidade coletiva em propriedade comercial de terceiros.
+
+> [!IMPORTANT]
+> A proposta anti-revenda não está em vigor. As licenças individuais e os direitos anteriores continuam válidos.
 
 O projeto oficial é disponibilizado gratuitamente por Kanex. O código, os modelos de scripts, exemplos sintéticos e instruções originais abrangidos pela licença principal permanecem sob a [MIT](LICENSE). Este guia explica essa licença e a coexistência de componentes de terceiros; não modifica nem restringe os direitos concedidos pelo texto da licença.
 
@@ -46,3 +59,7 @@ Qualquer proposta de alteração deve identificar titulares, componentes afetado
 ## Direção futura: proteção contra revenda
 
 O fundador deseja permitir projetos lucrativos independentes e restringir a comercialização do próprio ecossistema, inclusive cópias renomeadas e serviços de IA que vendam acesso à biblioteca coberta. A [minuta de licença](PROPOSTA-LICENCA.md) explica essa distinção e os passos para eventual adoção. Ela **não está em vigor** e não altera os direitos da MIT atual. Nenhuma pessoa deve interpretar a proposta como proibição retroativa. A proteção da identidade oficial é tratada separadamente em [IDENTIDADE.md](IDENTIDADE.md).
+
+## 🧩 Licenças por componente
+
+Cada skill nova deve chegar com sua própria informação de licença, autoria, origem, versão e avisos aplicáveis. Não aplicar a licença do Snowball a material de terceiros sem autorização. Consulte o [plano de auditoria](docs/LICENCIAMENTO-MULTIPLO.md). Apoio financeiro espontâneo sem acesso condicionado é tratado em [APOIE.md](APOIE.md); a minuta futura deverá esclarecer sua compatibilidade.
