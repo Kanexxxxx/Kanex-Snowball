@@ -1,6 +1,6 @@
 # Reutilizar uma mecânica em jogos diferentes
 
-Abra index.html no navegador para jogar o exemplo de memória offline. estado.js separa a regra de progresso da apresentação. Uma partida tem metas e cada evento conta uma única vez. No jogo de memória um par é um evento. Numa corrida, use identificadores dos checkpoints. Numa missão de exploração, use os lugares visitados.
+Abra index.html no navegador para jogar **Arquivo da maré** offline. Encontre três pares em seis tentativas para acender o farol. Se a maré cobrir as pistas, use Recomeçar para embaralhar o tabuleiro e recuperar as seis tentativas. estado.js separa a regra de progresso da apresentação. Uma partida tem metas e cada evento conta uma única vez. No jogo de memória um par é um evento. Numa corrida, use identificadores dos checkpoints. Numa missão de exploração, use os lugares visitados.
 
 **Godot 4:** anexe objetivo.gd a um Node da fase, escolha alvo no Inspector e chame registrar com o identificador estável de cada item coletado. Conecte o sinal concluido à mudança de fase.
 

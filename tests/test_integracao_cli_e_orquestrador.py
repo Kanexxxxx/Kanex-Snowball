@@ -34,7 +34,7 @@ class IntegracaoCliUnificadaTest(unittest.TestCase):
             cwd=str(RAIZ),
             env=full_env,
             capture_output=True,
-            text=True,
+            encoding="utf-8",
         )
 
     def _run_node(self, *args, env=None):
@@ -44,7 +44,7 @@ class IntegracaoCliUnificadaTest(unittest.TestCase):
             cwd=str(RAIZ),
             env=full_env,
             capture_output=True,
-            text=True,
+            encoding="utf-8",
         )
 
     @unittest.skipUnless(NODE, "Node.js ausente")
@@ -212,6 +212,18 @@ class IntegracaoCliUnificadaTest(unittest.TestCase):
 
 
 class IntegracaoOrquestradorAutonomoTest(unittest.TestCase):
+    def test_escolha_da_anfitria_conecta_objetivo_catalogo_e_memoria(self):
+        objetivo = "Comparar o custo de produção de legendas para um site"
+        plano = orquestrador.planejar(objetivo, pacote_anfitria="automacoes",
+                                      justificativa="O site recebe o resultado de uma conferência em lote.")
+        self.assertEqual(plano["pacote_selecionado"], "automacoes")
+        self.assertEqual(plano["origem_selecao"], "anfitria")
+        self.assertIn("fila-com-retomada", plano["skills_pacote"])
+        self.assertTrue(any(item["id"] == "gen1-audiovisual-orcamento-zero-qa3"
+                            for item in plano["conhecimentos_sugeridos"]))
+        with self.assertRaisesRegex(ValueError, "interpretação"):
+            orquestrador.planejar(objetivo, pacote_anfitria="automacoes")
+
     def test_entrega_real_com_injecao_de_erro_recuperacao_e_parada_antes_de_humano(self):
         with tempfile.TemporaryDirectory() as tmp:
             dest = Path(tmp) / "Entrega Web Real"
@@ -222,7 +234,8 @@ class IntegracaoOrquestradorAutonomoTest(unittest.TestCase):
                 ambiente="antigravity",
             )
             self.assertTrue(res["validacao_independente_aprovada"])
-            self.assertEqual(res["estado_orquestracao"], "aguardando_aprovacao_humana")
+            self.assertEqual(res["estado_orquestracao"], "aguardando_revisao_especializada")
+            self.assertEqual(res["estado_diretor"]["revisao-especializada"]["estado"], "aguardando")
             self.assertEqual(res["estado_diretor"]["aprovacao-humana"]["estado"], "aguardando")
             rel = json.loads((dest / "relatorio-validacao-independente.json").read_text(encoding="utf-8"))
             tentativas_js = rel["historico_execucao"][1]["tentativas"]

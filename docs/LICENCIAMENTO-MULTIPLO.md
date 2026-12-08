@@ -6,6 +6,12 @@
 
 Na revisão `2afbc2ffea2bb2a8feb3a797965443089efad8d6`, o [manifesto](../recursos/atribuicoes-skills.json) registra 105 skills: 80 MIT, 7 Apache-2.0 e 18 com aviso permissivo próprio. As origens declaradas são 69 Kanex, 15 Scenario Labs, 7 antfu, 4 Obsidian, 4 HyperFrames, 3 Anthropic, 2 Superpowers e 1 Rossark. São metadados, não uma certificação de titularidade ou auditoria individual. A árvore Git consultada nessa revisão não estava truncada: 692 arquivos; os 105 caminhos de aviso de licença declarados no manifesto estavam presentes (105/105). Este teste comprova presença, não validade, conteúdo ou autorização de cada aviso. Recalcular após a reconstrução.
 
+## Conferência em 8 de dezembro de 2026
+
+Na base `40d34ae`, conferimos que os 105 manifestos e avisos apontados no catálogo existiam. Os avisos das 35 skills com URL e revisão fixada coincidiram com o texto na origem, desconsiderando diferenças de espaços e quebras de linha. A conferência cobre o aviso. A procedência dos arquivos auxiliares, imagens e dependências precisa de evidência própria.
+
+O aviso da skill Rossark identifica `rossark0`. A revisão de origem ainda precisa ser vinculada ao acervo local. A coletânea Finn × Blender MCP continua como referência de estudo. Sua licença geral e a dos ativos anexados seguem sem confirmação. Consulte a [prova de Blender](35-prova-blender.md).
+
 ## Arquitetura recomendada
 
 | Material | Tratamento |

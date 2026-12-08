@@ -40,6 +40,13 @@ jobs:
           for f in index.html skills.html agentes.html modelos.html pacotes.html instalar.html documentacao.html direcoes.html data/catalogo.json; do
             test -s "site/$f" || { echo "Artefato ausente ou vazio: site/$f" >&2; exit 1; }
           done
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          for media in site/media/*.mp4 site/media/*.webm; do
+            ffmpeg -v error -xerror -i "$media" -f null -
+          done
 
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5

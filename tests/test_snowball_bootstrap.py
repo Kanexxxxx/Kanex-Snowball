@@ -4,12 +4,10 @@ import hashlib
 import importlib.util
 import io
 import json
-import re
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
-from html import unescape
 from unittest.mock import patch
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -20,17 +18,17 @@ REV = "a" * 40
 
 
 class BootstrapTest(unittest.TestCase):
-    def test_comando_publicado_e_unico_e_confere_com_bootstrap(self):
-        cmd_win_md = "$ErrorActionPreference='Stop'; $f=Join-Path $env:TEMP 'snowball-instalar.ps1'; Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/setup/instalar.ps1' -OutFile $f; & $f"
-        cmd_win_html = "$ErrorActionPreference='Stop'; $f=Join-Path $env:TEMP 'snowball-instalar.ps1'; Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/setup/instalar.ps1' -OutFile $f; &amp; $f"
-        cmd_unix_md = 'f="$(mktemp "${TMPDIR:-/tmp}/snowball-instalar.XXXXXX")" && curl -fsSL "https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/setup/instalar.sh" -o "$f" && sh "$f"; rm -f "$f"'
-        cmd_unix_html = 'f="$(mktemp "${TMPDIR:-/tmp}/snowball-instalar.XXXXXX")" &amp;&amp; curl -fsSL "https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/setup/instalar.sh" -o "$f" &amp;&amp; sh "$f"; rm -f "$f"'
+    def test_entrada_publica_breve_e_distribuicao_verificavel(self):
+        guia = (RAIZ / "docs/INSTALACAO-UNIFICADA.md").read_text(encoding="utf-8")
+        for plataforma in ("windows", "linux"):
+            for arquitetura in ("amd64", "arm64"):
+                self.assertIn(f"snowball-{plataforma}-{arquitetura}", guia)
+        self.assertIn("Get-FileHash", guia)
+        self.assertIn("sha256sum -c", guia)
         for caminho in ("README.md", "COMECE-AQUI.md", "site/index.html", "site/instalar.html"):
             texto = (RAIZ / caminho).read_text(encoding="utf-8")
-            esperado_win = cmd_win_html if caminho.endswith(".html") else cmd_win_md
-            esperado_unix = cmd_unix_html if caminho.endswith(".html") else cmd_unix_md
-            self.assertIn(esperado_win, texto, f"Comando Windows ausente em {caminho}")
-            self.assertIn(esperado_unix, texto, f"Comando macOS/Linux ausente em {caminho}")
+            self.assertNotIn("Invoke-WebRequest -UseBasicParsing", texto)
+            self.assertNotIn("mktemp ", texto)
             self.assertNotIn("kanexxxxx.github.io/Kanex-Snowball/instalar.ps1", texto, f"Dependência indevida do Pages em {caminho}")
             self.assertNotIn("kanexxxxx.github.io/Kanex-Snowball/instalar.sh", texto, f"Dependência indevida do Pages em {caminho}")
             self.assertNotIn("python -I -c \"import hashlib", texto, f"Comando inline legado ainda presente em {caminho}")

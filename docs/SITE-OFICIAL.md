@@ -23,4 +23,4 @@ O site usa o mesmo comando de início do README e do guia inicial. Os guias e fo
 
 Em Settings → Pages, a fonte é **GitHub Actions**. O [workflow](../.github/workflows/pages-portal.yml) empacota `site/` em um job e publica no ambiente `github-pages` em outro. O fundador pode gerar o artefato em uma branch de revisão. Só a `main` publica. Em caso de falha transitória no deploy, reexecute o job de publicação para reutilizar o artefato do build.
 
-Após executar o workflow na revisão aprovada, abra a URL sem login e confira CSS, JavaScript, catálogo, busca, comando e os links de guias e apoio. O [canal oficial de apoio](../APOIE.md) é voluntário e tem valor livre.
+Após executar o workflow na revisão aprovada, abra a URL sem login e confira CSS, JavaScript, catálogo, busca, comando e os links dos guias e da comunidade.

@@ -9,7 +9,7 @@
     ["instalar.html", "Instalação", ["instalar.html"]],
     ["documentacao.html", "Documentação", ["documentacao.html"]],
     ["comunidade.html", "Comunidade", ["comunidade.html"]],
-    ["atualizacoes.html", "Sobre", ["atualizacoes.html", "seguranca.html", "licencas.html", "direcoes.html", "apoie.html"]],
+    ["atualizacoes.html", "Sobre", ["atualizacoes.html", "seguranca.html", "licencas.html", "direcoes.html"]],
   ];
 
   const SUBNAV_GROUPS = {
@@ -26,7 +26,6 @@
       ["seguranca.html", "Segurança"],
       ["licencas.html", "Licenças"],
       ["direcoes.html", "Direções Visuais"],
-      ["apoie.html", "Apoio Voluntário"],
     ],
   };
 
@@ -108,7 +107,7 @@
       const crystal = document.createElement("span");
       crystal.className = "brand-crystal";
       crystal.setAttribute("aria-hidden", "true");
-      crystal.textContent = "❄";
+
       const bText = document.createElement("span");
       bText.textContent = "KANEX SNOWBALL";
       brand.append(crystal, bText);
@@ -195,7 +194,6 @@
         ["direcoes.html", "Direções visuais"],
         ["seguranca.html", "Segurança"],
         ["licencas.html", "Licenças"],
-        ["apoie.html", "Apoie"],
         ["https://github.com/Kanexxxxx/Kanex-Snowball", "GitHub"],
       ].forEach(([href, label]) => {
         const a = document.createElement("a");
@@ -261,31 +259,23 @@
   function initHeroVideo() {
     const video = document.getElementById("hero-sculpture-video");
     if (!video) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      video.pause();
-      video.removeAttribute("autoplay");
-      return;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    function sync() {
+      if (document.hidden || preference.matches || !visible) video.pause();
+      else video.play().catch(() => {});
     }
-    video.muted = true;
-    video.defaultMuted = true;
-    const safePlay = () => {
-      video.muted = true;
-      const p = video.play();
-      if (p && typeof p.catch === "function") p.catch(() => {});
-    };
-    safePlay();
     if ("IntersectionObserver" in window) {
-      const obs = new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting && !document.hidden) safePlay();
-        else video.pause();
-      });
-      obs.observe(video);
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        sync();
+      }).observe(video);
+    } else {
+      visible = true;
+      sync();
     }
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) video.pause();
-      else safePlay();
-    });
+    preference.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
   }
 
   /* 3b. Animação do Núcleo Snowball (princípios rossark-motion-skill: seeded(i), fora de fase, pausa fora da tela, reduced-motion = estático) */
@@ -428,7 +418,9 @@
     let allSkills = [];
     let activeCat = "Todas";
 
+    let previousFocus;
     function openDetail(sk) {
+      previousFocus = document.activeElement;
       if (!backdrop || !drawerBody) return;
       drawerBody.textContent = "";
       const h2 = document.createElement("h2");
@@ -487,9 +479,22 @@
     }
 
     if (closeBtn && backdrop) {
-      closeBtn.addEventListener("click", () => backdrop.classList.remove("open"));
-      backdrop.addEventListener("click", (e) => { if (e.target === backdrop) backdrop.classList.remove("open"); });
-      document.addEventListener("keydown", (e) => { if (e.key === "Escape") backdrop.classList.remove("open"); });
+      function close() {
+        backdrop.classList.remove("open");
+        previousFocus?.focus();
+      }
+      closeBtn.addEventListener("click", close);
+      backdrop.addEventListener("click", e => { if (e.target === backdrop) close(); });
+      backdrop.addEventListener("keydown", e => {
+        if (e.key === "Escape") close();
+        if (e.key !== "Tab") return;
+        const links = [...backdrop.querySelectorAll("button, a[href]")];
+        const edge = e.shiftKey ? links[0] : links[links.length - 1];
+        if (document.activeElement === edge) {
+          e.preventDefault();
+          (e.shiftKey ? links[links.length - 1] : links[0]).focus();
+        }
+      });
     }
 
     function render() {
@@ -554,7 +559,7 @@
         cmd.append(code, cp);
 
         card.addEventListener("click", () => openDetail(sk));
-        card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDetail(sk); } });
+        card.addEventListener("keydown", (e) => { if (e.target === card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openDetail(sk); } });
         card.append(badges, h3, p, cmd);
         grid.appendChild(card);
       });
@@ -1015,6 +1020,23 @@
     draw(performance.now());
   }
 
+  const docsSearch = document.getElementById("docs-search");
+  if (docsSearch) {
+    docsSearch.addEventListener("input", () => {
+      const words = tokenize(docsSearch.value);
+      let total = 0;
+      document.querySelectorAll("#docs-guides article").forEach(card => {
+        let visible = false;
+        card.querySelectorAll("li").forEach(row => {
+          const subject = norm(card.querySelector("h3").textContent + " " + row.textContent);
+          row.hidden = !words.every(word => subject.includes(word));
+          if (!row.hidden) { total++; visible = true; }
+        });
+        card.hidden = !visible;
+      });
+      document.getElementById("docs-count").textContent = total ? total + " guias encontrados." : "Nenhum guia encontrado. Tente outra palavra.";
+    });
+  }
   mountShell();
   bindInteractiveChrome();
   initHeroVideo();

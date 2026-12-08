@@ -156,11 +156,11 @@ elif [ "$NODE_OK" -eq 1 ]; then
   TARGET_REL="cli/snowball.mjs"
 elif [ "$PY_OK" -eq 1 ]; then
   MODO="python"
-  TARGET_REL="setup/snowball.py"
+  TARGET_REL="setup/snowball.pyz"
 else
   printf '\n  Nenhuma Release binária publicada e nenhum runtime suportado (Node.js >= 18 ou Python >= 3.9) encontrado.\n'
   printf '  1) Modo Chat/Celular (zero instalação): https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/COMECE-AQUI.md\n'
-  printf '  2) Instale Node.js 18+ ou Python 3.9+ e execute este instalador novamente.\n'
+  printf '  2) Baixe o executavel portatil: https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/docs/INSTALACAO-UNIFICADA.md\n'
   exit 1
 fi
 
@@ -251,10 +251,16 @@ else
     DEST_FILE="$INSTALL_ROOT/snowball.mjs"
     EXEC_LINE="exec node \"$DEST_FILE\" \"\$@\""
   else
-    DEST_FILE="$INSTALL_ROOT/snowball.py"
+    DEST_FILE="$INSTALL_ROOT/snowball.pyz"
     EXEC_LINE="exec \"$PY_CMD\" -I \"$DEST_FILE\" \"\$@\""
   fi
   check_no_symlink "$DEST_FILE"
+  if [ -e "$DEST_FILE" ] && [ "$FORCAR" -eq 0 ]; then
+    existing_hash="$(sha256_file "$DEST_FILE")"
+    if ! grep -Fq "KANEX-SNOWBALL-MANAGED sha256=$existing_hash " "$BIN_DIR/snowball" 2>/dev/null; then
+      fail "Arquivo de destino já existe e foi preservado: $DEST_FILE"
+    fi
+  fi
   mv "$STAGE_DIR/cli-payload" "$DEST_FILE"
   cat > "$STAGE_DIR/snowball" <<EOF
 #!/bin/sh

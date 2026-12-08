@@ -3,7 +3,7 @@
 Separação de responsabilidades:
 - Nunca confia em campos textuais arbitrários em JSON local como autenticação criptográfica.
 - Verifica assinaturas SSH reais (Ed25519/RSA/ECDSA) usando OpenSSH nativo (`ssh-keygen -Y verify`).
-- Verifica revisões/aprovações externas no GitHub (usuário humano com papel OWNER/MEMBER/COLLABORATOR).
+- Verifica revisões/aprovações externas no GitHub (usuário humano com papel OWNER).
 """
 from __future__ import annotations
 
@@ -17,6 +17,9 @@ import urllib.request
 from pathlib import Path
 
 NAMESPACE_PADRAO = "kanex-snowball-aprovacao"
+# Provisione a política com permissões administrativas, fora do processo do agente.
+POLITICA_CHAVES = None if os.name == "nt" else Path("/etc/kanex-snowball/allowed_signers")
+REPOSITORIO_OFICIAL = "Kanexxxxx/Kanex-Snowball"
 RE_REPO_PR = re.compile(r"^([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)#([0-9]+)$")
 
 
@@ -80,13 +83,12 @@ def verificar_assinatura_ssh(
             f"Assinatura criptográfica SSH rejeitada para '{principal}': {stderr or stdout or 'falha na verificação'}"
         )
 
-    separacao_permissoes = True
-    if projeto_raiz is not None:
-        try:
-            allowed_signers_path.resolve().relative_to(projeto_raiz.resolve())
-            separacao_permissoes = False
-        except ValueError:
-            separacao_permissoes = True
+    signers = allowed_signers_path.resolve()
+    separacao_permissoes = (
+        signers == POLITICA_CHAVES and not os.access(signers, os.W_OK)
+        and not os.access(signers.parent, os.W_OK)
+        and (projeto_raiz is None or projeto_raiz.resolve() not in signers.parents)
+    )
 
     return {
         "verificada": True,
@@ -110,29 +112,43 @@ def verificar_confirmacao_github(
     if not m:
         raise ValueError("Referência GitHub inválida. Use o formato 'owner/repo#numero'.")
     repo, pr_num = m.group(1), m.group(2)
-    base = (api_base or os.environ.get("SNOWBALL_GITHUB_API", "https://api.github.com")).rstrip("/")
+    base = "https://api.github.com"
+    if api_base and api_base.rstrip("/") != base:
+        raise ValueError("A confirmação oficial exige a API pública do GitHub.")
+    if repo.casefold() != REPOSITORIO_OFICIAL.casefold():
+        raise ValueError("A revisão deve pertencer ao repositório oficial do Snowball.")
     sha_alvo = artefato_sha256.strip().lower()
     if not re.fullmatch(r"[0-9a-f]{64}", sha_alvo):
         raise ValueError("SHA-256 do artefato inválido para confirmação externa.")
 
     headers = {"User-Agent": "Kanex-Snowball-Diretor/2.1", "Accept": "application/vnd.github+json"}
-    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-    if token:
-        headers["Authorization"] = f"Bearer {token}"
+    def consultar(rota):
+        req = urllib.request.Request(f"{base}/repos/{repo}/pulls/{pr_num}{rota}", headers=headers)
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            data = resp.read(2_000_001)
+        if len(data) > 2_000_000:
+            raise ValueError("Resposta do GitHub excedeu o limite seguro.")
+        return json.loads(data.decode("utf-8"))
 
-    url = f"{base}/repos/{repo}/pulls/{pr_num}/reviews"
-    req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        data = resp.read(2_000_001)
-    if len(data) > 2_000_000:
-        raise ValueError("Resposta de revisões do GitHub excedeu o limite seguro.")
-    reviews = json.loads(data.decode("utf-8"))
-    if not isinstance(reviews, list):
-        raise ValueError("Resposta inesperada da API de revisões do GitHub.")
-
-    papeis_confiaveis = {"OWNER", "MEMBER", "COLLABORATOR"}
-    for rev in reversed(reviews):
-        if str(rev.get("state", "")).upper() != "APPROVED":
+    head = consultar("")["head"]["sha"]
+    if not re.fullmatch(r"[0-9a-f]{40}", head):
+        raise ValueError("Revisão do PR inválida.")
+    decisoes = {}
+    for pagina in range(1, 101):
+        reviews = consultar(f"/reviews?per_page=100&page={pagina}")
+        if not isinstance(reviews, list):
+            raise ValueError("Resposta inesperada da API de revisões do GitHub.")
+        for rev in reviews:
+            if rev.get("state") in {"APPROVED", "CHANGES_REQUESTED", "DISMISSED"}:
+                login = (rev.get("user") or {}).get("login", "").casefold()
+                decisoes[login] = rev
+        if len(reviews) < 100:
+            break
+    else:
+        raise ValueError("Quantidade de revisões excedeu o limite da verificação.")
+    papeis_confiaveis = {"OWNER"}
+    for rev in decisoes.values():
+        if rev.get("state") != "APPROVED" or rev.get("commit_id") != head:
             continue
         user = rev.get("user") or {}
         login = str(user.get("login", "")).strip()
@@ -143,13 +159,14 @@ def verificar_confirmacao_github(
             continue
         if aprovador_esperado and login.lower() != aprovador_esperado.strip().lower():
             continue
-        if sha_alvo not in body:
+        if not re.search(rf"(?<![0-9a-f]){sha_alvo}(?![0-9a-f])", body):
             continue
         return {
             "verificada": True,
             "plataforma": "github-pr-review",
             "repositorio": repo,
             "pr": int(pr_num),
+            "commit_id": head,
             "review_id": rev.get("id"),
             "aprovador_github": login,
             "papel_repositorio": assoc,

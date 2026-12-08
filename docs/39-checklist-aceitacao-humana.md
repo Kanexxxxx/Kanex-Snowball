@@ -28,6 +28,8 @@ python -m core.diretor --projeto . registrar aprovacao-humana concluido \
   --responsavel humano \
   --comprovante-humano .agente-local/aprovacao.json \
   --assinatura-ssh .agente-local/aprovacao.json.sig \
-  --chaves-autorizadas /caminho/externo/allowed_signers \
+  --chaves-autorizadas /etc/kanex-snowball/allowed_signers \
   --exigir-autenticacao
 ```
+
+No Linux e no macOS, um administrador provisiona a lista de chaves em `/etc/kanex-snowball/allowed_signers`. O verificador precisa de acesso somente de leitura ao arquivo e ao diretório. No Windows, use a verificação do GitHub para o modo estrito. Ela confere o proprietário, a revisão atual do PR oficial e o hash do artefato.

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Documentação por Trilha — Kanex Snowball</title>
   <meta name="description" content="Trilhas de documentação do Kanex Snowball para iniciantes, criadores audiovisuais e desenvolvedores.">
+  <link rel="icon" href="assets/dobra.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -25,7 +26,10 @@
 
     <section class="section">
       <div class="container">
-        <div class="card-grid-3">
+        <label for="docs-search">Pesquisar nos guias</label>
+        <div class="controls-bar"><input id="docs-search" type="search" placeholder="Instalação, vídeo, segurança…"></div>
+        <p id="docs-count" class="muted" aria-live="polite"></p>
+        <div class="card-grid-3" id="docs-guides">
           <article class="glass-card arch-emerald">
             <span class="badge badge-emerald">Trilha 1 · Iniciante</span>
             <h3>Nunca usei terminal nem código</h3>

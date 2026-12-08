@@ -17,9 +17,11 @@ O **binário nativo em Go (`cli/go/`)** é a implementação canônica independe
 
 ## Pipeline de Releases (`.github/workflows/release-cli.yml`)
 1. `test-go`: `go vet ./...` e `go test -v ./...` em Ubuntu e Windows.
-2. `build-and-package`: compilação estática (`CGO_ENABLED=0`) + empacotamento `.zip`/`.tar.gz` + `.sha256` para 6 alvos (`windows`/`linux`/`darwin` × `amd64`/`arm64`).
-3. `test-runtime-free`: executa o binário real em Linux, Windows e macOS com **`PATH` isolado sem `node`, `python`, `python3` nem `git`**.
-4. `publish-release`: publica a Release oficial + `SHA256SUMS.txt` **somente** por tag oficial (`v*.*.*`) ou `workflow_dispatch` autorizado exclusivamente para `@Kanexxxxx`.
+2. `build-and-package`: compilação estática (`CGO_ENABLED=0`) + empacotamento `.zip`/`.tar.gz` + `.sha256` para Windows e Linux em amd64 e arm64.
+3. `test-runtime-free`: executa o binário real em Linux e Windows amd64 com **`PATH` isolado sem `node`, `python`, `python3` nem `git`**.
+O teste de compatibilidade futura do macOS continua disponível por execução manual.
+
+4. `publish-release`: publica a Release oficial + `SHA256SUMS.txt` **somente** para o fundador, por tag oficial (`v*.*.*`) ou execução manual na main. A tag aponta para a revisão compilada.
 
 ## Segurança dos instaladores (`setup/instalar.ps1` e `setup/instalar.sh`)
 - Preferem o binário nativo da Release oficial validado contra `SHA256SUMS.txt` quando publicado.

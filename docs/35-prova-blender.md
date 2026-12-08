@@ -1,5 +1,25 @@
 # Prova de movimento no Blender
 
+## Cena do Snowball pelo MCP
+
+Em 8 de dezembro de 2026, o Codex criou e salvou a cena **O que cada um deixa na neve** no Blender 5.2.2 LTS pelo MCP. A bola facetada ganha um aro a cada passagem. A câmera fixa permite ver se os aros ficam no chão até o contato. A segunda versão corrige a inclinação prematura observada na primeira prova. A cena usa geometria, materiais e iluminação próprios. O render em lote usa a CLI do Blender.
+
+Em uma instância descartável já conectada ao MCP, execute este código pela ferramenta de Python do Blender, trocando os caminhos conforme o ambiente. Escolha uma pasta de destino que ainda não exista.
+
+```python
+import runpy
+from pathlib import Path
+
+produzir = runpy.run_path("modelos/projetos/neve_em_camadas.py")["produzir"]
+produzir(Path("MinhaCenaSnowball"))
+```
+
+Renderize com `blender -b MinhaCenaSnowball/neve.blend -a`. Confira os quadros 1, 24 e 48, o contato dos aros com o piso e a silhueta. O método vem da [skill de pré-visualização local](../skills/blender-previs-local/SKILL.md).
+
+Se o status do conector indicar protocolo desatualizado, compare a versão instalada com a exigida pelo servidor. Use a versão do add-on que acompanha o conector ativo, reinicie o Blender e conecte o servidor pelo painel **MCP for Blender**. A prova usou o protocolo 19 em 8 de dezembro e a conexão ficou restrita a `127.0.0.1:9876`. O número de protocolo depende da versão do conector.
+
+## Ensaio anterior de leitura de movimento
+
 Comece com uma ação que pode falhar de modo visível. Este exemplo usa uma peça quadrada com uma marca azul assimétrica. O desenho permite conferir se o giro revela uma face diferente e se o vínculo da marca ao corpo se mantém.
 
 1. Confira que a câmera ativa enquadra a peça e que o destino está livre.

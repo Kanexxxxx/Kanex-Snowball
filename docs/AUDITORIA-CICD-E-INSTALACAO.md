@@ -4,6 +4,10 @@
 
 ---
 
+## Revisão integrada em 7 de dezembro
+
+Em `40d34ae`, a [validação](https://github.com/Kanexxxxx/Kanex-Snowball/actions/runs/47919168121), o [CodeQL](https://github.com/Kanexxxxx/Kanex-Snowball/actions/runs/47919165013), a [inspeção de segurança](https://github.com/Kanexxxxx/Kanex-Snowball/actions/runs/47919167946) e a [compilação nativa](https://github.com/Kanexxxxx/Kanex-Snowball/actions/runs/47919168245) terminaram com sucesso. O job de publicação foi pulado. A última [publicação do portal](https://github.com/Kanexxxxx/Kanex-Snowball/actions/runs/47888679584) serve a revisão anterior `b4ea7b5`. A reexecução pública do workflow corrigido depende da autorização do fundador.
+
 ## 1. Causa raiz da falha real de instalação no PowerShell 5.1 (`C:\WINDOWS\system32`)
 
 O fundador executou o comando então publicado no `README.md`:
@@ -30,8 +34,8 @@ O fundador executou o comando então publicado no `README.md`:
 
 | Execução | Evento / SHA | Conclusão | Causa real verificada pela API do GitHub | Ação adotada |
 | :--- | :--- | :---: | :--- | :--- |
-| **CodeQL** (`47899844083`) | `dynamic` / `25baed3` (`19:16:20Z–19:20:19Z`) | `startup_failure` (0 jobs, 0 check-runs) | Instabilidade transitória de agendamento do GitHub Actions na janela `19:16–19:20Z` (no mesmo minuto os jobs `Dependency Graph` ficaram presos em `queued` por >30 min). Na execução seguinte (`47902918006` no PR #10), o mesmo CodeQL rodou e **passou 4/4**. | Nenhuma proteção desativada; CodeQL confirmado operacional. |
-| **Validar Kanex Snowball** (`47900055274`) | `push main` / `25baed3` (`19:19:42Z`) | `startup_failure` (0 jobs, 0 check-runs) | Mesmo incidente transitório de inicialização de `19:19Z`: `validacao.yml` não havia sido alterado pelo PR #9 (era idêntico ao run aprovado `47898090190`). | Adicionado `concurrency:` com cancelamento de PRs obsoletos e validação `sh -n setup/instalar.sh`. |
+| **CodeQL** (`47899844083`) | `dynamic` / `25baed3` (`19:16:20Z–19:20:19Z`) | `startup_failure` (0 jobs, 0 check-runs) | Causa não confirmada. Houve correlação temporal na janela `19:16–19:20Z` (no mesmo minuto os jobs `Dependency Graph` ficaram presos em `queued` por >30 min). Na execução seguinte (`47902918006` no PR #10), o mesmo CodeQL rodou e **passou 4/4**. | Nenhuma proteção desativada; CodeQL confirmado operacional. |
+| **Validar Kanex Snowball** (`47900055274`) | `push main` / `25baed3` (`19:19:42Z`) | `startup_failure` (0 jobs, 0 check-runs) | Causa não confirmada. Falha anterior ao primeiro job em `19:19Z`: `validacao.yml` não havia sido alterado pelo PR #9 (era idêntico ao run aprovado `47898090190`). | Adicionado `concurrency:` com cancelamento de PRs obsoletos e validação `sh -n setup/instalar.sh`. |
 | **Publicar Portal** (`47885847357`) | `workflow_dispatch` / `c0574a6` (`18:02:11Z`) | `failure` | Confirmado via annotation da API: `Multiple artifacts named "github-pages" were unexpectedly found for this workflow run. Artifact count is 2.` | Nome do artefato endurecido para `github-pages-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}` + novo job **`smoke-test-publico`** após deploy exigindo HTTP 200 sem autenticação. |
 | **Validar** (`47876628451`, `47876878547`) | `pull_request` / `33e59b0`, `ddc7853` | `failure` | Falha histórica de Python 3.9 em `ubuntu-latest` (26.04) e resolução de caminhos no Diretor — já corrigida em `47877975793` fixando `ubuntu-24.04`. | Confirmado sem regressão; `ubuntu-24.04` mantido em todos os workflows. |
 | **Release CLI** (`47904145313`) | `pull_request` / PR #10 | `success` | Passou em 11/11 jobs (inclusive binários sem Node/Python/Git em Linux/Windows/macOS), mas emitia 8 warnings de cache `go.sum` ausente. | Adicionado `cache: false` em `setup-go` e `concurrency:`. |

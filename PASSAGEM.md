@@ -1,5 +1,16 @@
 # Passagem do Kanex Snowball
 
+## Recuperação iniciada a partir da main de 7 de dezembro
+
+Em 8 de dezembro de 2026, a branch `codex/recuperacao-snowball` partiu de `40d34ae`, com os PRs #1 a #13 integrados e três regras de proteção ativas. A primeira ativação do próprio Snowball usou a biblioteca fixada nessa revisão. A branch contém a proposta editorial e a animação da ponte, o início simplificado, a distribuição portátil, a seleção por intenção da IA anfitriã e a revisão das aprovações estritas.
+
+- Em Windows, a suíte integrada passou com 64 testes. O Chrome a 390 px exibiu a frase original, abriu o jogo e filtrou as skills por Blender sem erros JavaScript nos fluxos observados. As mídias do portal foram decodificadas com FFmpeg.
+- O [guia do Blender](docs/35-prova-blender.md) registra a cena criada pelo MCP e o render de 48 quadros. A fila audiovisual gerou um vídeo vertical de 27 segundos, preservou seu hash na segunda execução e registrou a falha de um plano incompleto. A voz-guia local e as imagens fixas entram como prévia de direção, com revisão editorial pendente.
+- A [instalação](docs/INSTALACAO-UNIFICADA.md) aponta para quatro artefatos da CI integrada. O executável Windows AMD64 foi exercitado com PATH reduzido ao System32. A primeira release permanente ainda depende da autorização do fundador.
+- A aprovação estética e a publicação permanecem pendentes. Também faltam a comparação controlada com a mesma IA, a continuidade validada entre mais clientes vivos e a revisão individual de procedência dos arquivos auxiliares. O diagnóstico estrutural dos adaptadores pode ser reproduzido com `python ferramentas/testar_compatibilidade_ia.py`.
+
+## Registro histórico da auditoria posterior ao PR #9
+
 **7 de dezembro de 2026.** A `main` incorpora até o PR #9 (`25baed3`). As correções obrigatórias da auditoria independente pós-PR #9 estão na branch `fix/auditoria-pos-pr9`, vinculadas ao commit exato deste PR e pendentes de revisão/merge exclusivo de `@Kanexxxxx`.
 
 | Item da Auditoria | Implementação Verificada & Limites Honestos |

@@ -70,8 +70,6 @@ jobs:
           - { goos: windows, goarch: arm64, ext: ".exe", archive: "zip" }
           - { goos: linux, goarch: amd64, ext: "", archive: "tar.gz" }
           - { goos: linux, goarch: arm64, ext: "", archive: "tar.gz" }
-          - { goos: darwin, goarch: amd64, ext: "", archive: "tar.gz" }
-          - { goos: darwin, goarch: arm64, ext: "", archive: "tar.gz" }
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
@@ -129,7 +127,6 @@ jobs:
         include:
           - { label: "Linux amd64", os: ubuntu-24.04, artifact: "snowball-linux-amd64", goos: linux, goarch: amd64 }
           - { label: "Windows amd64", os: windows-latest, artifact: "snowball-windows-amd64", goos: windows, goarch: amd64 }
-          - { label: "macOS arm64", os: macos-latest, artifact: "snowball-darwin-arm64", goos: darwin, goarch: arm64 }
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
@@ -195,12 +192,32 @@ jobs:
           & $bin remove skill algorithmic-art --projeto $proj; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           & $bin update --projeto $proj --fonte-local $kit; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+  compatibilidade-macos:
+    name: Compatibilidade futura do macOS
+    if: github.event_name == 'workflow_dispatch' && !inputs.publicar_release
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5
+        with:
+          go-version: "1.23"
+          cache: false
+      - working-directory: cli/go
+        run: |
+          go test ./...
+          go build -o "$RUNNER_TEMP/snowball" .
+          env -i HOME="$RUNNER_TEMP" PATH=/nonexistent "$RUNNER_TEMP/snowball" doctor
+
   publish-release:
     name: Publicar Release Oficial (Autorização do Fundador)
     needs: [build-and-package, test-runtime-free]
     if: >-
+      github.actor == 'Kanexxxxx' && (
       (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) ||
-      (github.event_name == 'workflow_dispatch' && inputs.publicar_release == true && github.actor == 'Kanexxxxx' && inputs.tag != '')
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publicar_release == true && inputs.tag != ''))
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -230,6 +247,16 @@ jobs:
             echo "Tag inválida: $TAG" >&2
             exit 1
           fi
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            # Se a tag já existe, os binários precisam corresponder exatamente à revisão dela.
+            if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; then
+              git fetch --no-tags origin "refs/tags/$TAG"
+              test "$(git rev-parse 'FETCH_HEAD^{commit}')" = "$GITHUB_SHA"
+            else
+              status=$?
+              test "$status" -eq 2
+            fi
+          fi
           mkdir -p release-files
           cp all-artifacts/*.zip all-artifacts/*.tar.gz release-files/
           (cd release-files && sha256sum snowball-* | sort -k2 > SHA256SUMS.txt)
@@ -239,6 +266,7 @@ jobs:
             EXTRA_ARGS+=(--draft)
           fi
           gh release create "$TAG" release-files/* \
+            --target "$GITHUB_SHA" \
             --title "Kanex Snowball CLI ${TAG}" \
             --notes "Release oficial do CLI nativo independente Kanex Snowball (${TAG}). Verifique a integridade com SHA256SUMS.txt antes da execução." \
             "${EXTRA_ARGS[@]}"

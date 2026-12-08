@@ -197,12 +197,12 @@ if ($releasePkgUrl) {
     $targetRelPath = "cli/snowball.mjs"
 } elseif ($pyInfo.Ok) {
     $modo = "python"
-    $targetRelPath = "setup/snowball.py"
+    $targetRelPath = "setup/snowball.pyz"
 } else {
     Write-Host ""
     Write-Host "  Nenhuma Release binária publicada e nenhum runtime suportado (Node.js >= 18 ou Python >= 3.9) encontrado." -ForegroundColor Yellow
     Write-Host "  1) Modo Chat/Celular (zero instalação): https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/COMECE-AQUI.md"
-    Write-Host "  2) Instale Node.js 18+ ou Python 3.9+ e execute este instalador novamente."
+    Write-Host "  2) Baixe o executavel portatil: https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/docs/INSTALACAO-UNIFICADA.md"
     exit 1
 }
 
@@ -241,6 +241,7 @@ if (-not $Sim) {
 }
 
 $wrapperPath = Join-Path $BinDir "snowball.cmd"
+Assert-NoSymlinkChain -TargetPath $wrapperPath
 if ((Test-Path -LiteralPath $wrapperPath) -and -not $Forcar) {
     $existingContent = Get-Content -LiteralPath $wrapperPath -Raw -ErrorAction SilentlyContinue
     if ($existingContent -notmatch "KANEX-SNOWBALL-MANAGED") {
@@ -282,7 +283,12 @@ try {
                 if ($entry.FullName -match "(^|[\\/])\.\.([\\/]|$)" -or $entry.FullName -match "^[\\/]" -or $entry.FullName -match ":") {
                     throw "Entrada insegura (path traversal) detectada no arquivo zip: $($entry.FullName)"
                 }
-                if ($entry.Name -eq "snowball.exe") { $exeEntry = $entry }
+                if ($entry.FullName -ceq "snowball.exe") {
+                    if ($exeEntry -or $entry.Length -lt 1 -or $entry.Length -gt $MaxReleaseBytes) {
+                        throw "Entrada snowball.exe duplicada ou com tamanho inválido."
+                    }
+                    $exeEntry = $entry
+                }
             }
             if (-not $exeEntry) { throw "Binário snowball.exe não encontrado no pacote da Release." }
             $stagedBin = Join-Path $stageDir "snowball.exe"
@@ -292,6 +298,12 @@ try {
         }
         $finalBin = Join-Path $BinDir "snowball.exe"
         Assert-InsideRoot -RootDir $InstallRoot -CandidatePath $finalBin
+        Assert-NoSymlinkChain -TargetPath $finalBin
+        if ((Test-Path -LiteralPath $finalBin) -and -not $Forcar) {
+            if ((Get-FileHash -LiteralPath $finalBin).Hash -ne (Get-FileHash -LiteralPath $stagedBin).Hash) {
+                throw "O executável de destino já existe. Guarde uma cópia e use -Forcar para substituí-lo."
+            }
+        }
         Move-Item -LiteralPath $stagedBin -Destination $finalBin -Force
         Write-Host "  Binário nativo verificado (SHA-256: $actualHash) instalado em $finalBin" -ForegroundColor Green
     } else {
@@ -311,14 +323,21 @@ try {
             throw "SHA-256 calculado ($sha256) diverge de -Sha256Esperado ($Sha256Esperado)."
         }
 
-        $destName = if ($modo -eq "node") { "snowball.mjs" } else { "snowball.py" }
+        $destName = if ($modo -eq "node") { "snowball.mjs" } else { "snowball.pyz" }
         $cliDest = Join-Path $InstallRoot $destName
         Assert-InsideRoot -RootDir $InstallRoot -CandidatePath $cliDest
         Assert-NoSymlinkChain -TargetPath $cliDest
+        if ((Test-Path -LiteralPath $cliDest) -and -not $Forcar) {
+            $hashExistente = (Get-FileHash -LiteralPath $cliDest).Hash
+            $gerenciado = (Test-Path -LiteralPath $wrapperPath) -and
+                ((Get-Content -LiteralPath $wrapperPath -Raw) -match "KANEX-SNOWBALL-MANAGED sha256=$hashExistente ")
+            if (-not $gerenciado) { throw "Arquivo de destino já existe e foi preservado: $cliDest" }
+        }
         Move-Item -LiteralPath $stagedFile -Destination $cliDest -Force
 
-        $runner = if ($modo -eq "node") { "node `"$cliDest`" %*" } else { "$($pyInfo.Cmd) -I `"$cliDest`" %*" }
         $stagedWrap = Join-Path $stageDir "snowball.cmd"
+        # O caminho do perfil pode conter acentos. %~dp0 aponta ao diretório do próprio launcher.
+        $runner = if ($modo -eq "node") { "node `"%~dp0..\$destName`" %*" } else { "$($pyInfo.Cmd) -I `"%~dp0..\$destName`" %*" }
         $wrapperBody = "@echo off`r`nREM KANEX-SNOWBALL-MANAGED sha256=$sha256 rev=$sha`r`n$runner`r`n"
         Set-Content -LiteralPath $stagedWrap -Value $wrapperBody -Encoding ASCII
         Assert-InsideRoot -RootDir $InstallRoot -CandidatePath $wrapperPath

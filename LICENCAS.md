@@ -62,4 +62,4 @@ O fundador deseja permitir projetos lucrativos independentes e restringir a come
 
 ## 🧩 Licenças por componente
 
-Cada skill nova deve chegar com sua própria informação de licença, autoria, origem, versão e avisos aplicáveis. Não aplicar a licença do Snowball a material de terceiros sem autorização. Consulte o [plano de auditoria](docs/LICENCIAMENTO-MULTIPLO.md). Apoio financeiro espontâneo sem acesso condicionado é tratado em [APOIE.md](APOIE.md); a minuta futura deverá esclarecer sua compatibilidade.
+Cada skill nova deve chegar com sua própria informação de licença, autoria, origem, versão e avisos aplicáveis. Não aplicar a licença do Snowball a material de terceiros sem autorização. Consulte o [plano de auditoria](docs/LICENCIAMENTO-MULTIPLO.md).

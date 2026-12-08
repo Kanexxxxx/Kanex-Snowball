@@ -136,6 +136,8 @@ def _validar_comprovante_humano(
         )
 
     if confirmacao_github:
+        if len(hashes_evidencias) != 1:
+            raise ValueError("Agrupe múltiplas evidências em um manifesto e aprove seu hash.")
         alvo_sha = sha_aprovado or next(iter(hashes_evidencias))
         verificacao_github = verificar_confirmacao_github(
             referencia_pr=confirmacao_github,
@@ -159,7 +161,7 @@ def _validar_comprovante_humano(
         aviso = None
     elif autenticacao_criptografica:
         nivel = "aprovacao_criptografica_chave_local_sem_separacao"
-        aviso = "Assinatura SSH verificada matematicamente, porém allowed_signers está dentro da pasta do projeto."
+        aviso = "Assinatura SSH verificada matematicamente, mas a lista de chaves não atende à política administrativa de confiança."
     elif verificacao_github and verificacao_github.get("verificada"):
         nivel = "aprovacao_externa_github_verificada"
         aviso = None
@@ -173,7 +175,7 @@ def _validar_comprovante_humano(
     if exigir_autenticacao and nivel not in {"aprovacao_criptografica_verificada", "aprovacao_externa_github_verificada"}:
         raise ValueError(
             f"Modo estrito ativo: '{nivel}' não é aceito. "
-            "Forneça assinatura SSH verificada com allowed_signers externo ou revisão APPROVED no GitHub."
+            "Forneça assinatura SSH verificada com a lista administrativa protegida ou revisão APPROVED no GitHub."
         )
 
     return {
@@ -332,7 +334,7 @@ def main():
     r.add_argument("--responsavel", choices=["diretor", "ferramenta", "revisor", "humano"], default="diretor")
     r.add_argument("--comprovante-humano", help="JSON de aprovação humana contendo aprovador, decisao, origem_interacao e artefato_sha256")
     r.add_argument("--assinatura-ssh", help="Arquivo .sig gerado com `ssh-keygen -Y sign -n kanex-snowball-aprovacao`")
-    r.add_argument("--chaves-autorizadas", help="Arquivo allowed_signers (preferencialmente externo ao projeto)")
+    r.add_argument("--chaves-autorizadas", help="Arquivo allowed_signers (provisionado pelo administrador para modo estrito)")
     r.add_argument("--confirmacao-github", help="Pull Request no formato owner/repo#numero com revisão APPROVED contendo o SHA-256")
     r.add_argument("--exigir-autenticacao", action="store_true", help="Rejeita aprovação declarada não autenticada")
     a = p.parse_args()
