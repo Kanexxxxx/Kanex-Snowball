@@ -122,7 +122,7 @@ class DiretorTest(unittest.TestCase):
                                assinatura_ssh=str(sig_path), chaves_autorizadas=str(allowed),
                                exigir_autenticacao=True)
             politica = patch.object(assinatura, "POLITICA_CHAVES", allowed)
-            acesso = patch.object(assinatura.os, "access", return_value=False)
+            acesso = patch.object(assinatura, "access", return_value=False)
             politica.start()
             acesso.start()
             self.addCleanup(politica.stop)

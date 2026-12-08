@@ -14,6 +14,7 @@ import re
 import shutil
 import subprocess
 import urllib.request
+from os import access
 from pathlib import Path
 
 NAMESPACE_PADRAO = "kanex-snowball-aprovacao"
@@ -85,8 +86,8 @@ def verificar_assinatura_ssh(
 
     signers = allowed_signers_path.resolve()
     separacao_permissoes = (
-        signers == POLITICA_CHAVES and not os.access(signers, os.W_OK)
-        and not os.access(signers.parent, os.W_OK)
+        POLITICA_CHAVES is not None and signers == POLITICA_CHAVES.resolve()
+        and not access(signers, os.W_OK) and not access(signers.parent, os.W_OK)
         and (projeto_raiz is None or projeto_raiz.resolve() not in signers.parents)
     )
 
