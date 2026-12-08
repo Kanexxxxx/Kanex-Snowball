@@ -1,3 +1,5 @@
+> Kanex Snowball modified this file. See skills/ORIGENS.md for the upstream revision and changes.
+
 # Cloud Run rendering on Google Cloud
 
 Use `hyperframes cloudrun` only when the user explicitly wants self-managed Google Cloud infrastructure. It deploys Cloud Run, Workflows, and Cloud Storage. For a managed default use `hyperframes cloud`; for AWS use `hyperframes lambda`.

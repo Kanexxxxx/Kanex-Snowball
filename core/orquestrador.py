@@ -16,6 +16,7 @@ import argparse
 import hashlib
 from html import escape
 import json
+import math
 import os
 import platform
 import shutil
@@ -32,6 +33,7 @@ if str(KIT) not in sys.path:
 
 from core import diretor
 from core.memoria import GerenciadorMemoria
+from ferramentas import ambiente as ambiente_local
 from setup.biblioteca import busca_ordenada
 from security import scanner
 from snowball_cli import motor
@@ -69,7 +71,9 @@ def detectar_hardware() -> dict:
 
 
 def planejar(objetivo: str, ambiente: str = "antigravity", fonte_local: Path | None = None,
-             *, pacote_anfitria: str | None = None, justificativa: str | None = None) -> dict:
+             *, pacote_anfitria: str | None = None, justificativa: str | None = None,
+             diagnosticar: bool = False, orcamento_brl: float = 0.0,
+             uso_simultaneo: bool = False) -> dict:
     """Analisa objetivo + ambiente e escolhe pacote, skills e especialistas reais do catálogo."""
     src = motor.Source(local_root=fonte_local or KIT)
     palavras = set(motor.tokenize(objetivo))
@@ -89,9 +93,19 @@ def planejar(objetivo: str, ambiente: str = "antigravity", fonte_local: Path | N
         tipo = next((t for _, p, t in REGRAS_DOMINIO if p == pacote), "geral")
     elif justificativa:
         raise ValueError("Informe o pacote associado à justificativa.")
+    if not math.isfinite(orcamento_brl) or orcamento_brl < 0:
+        raise ValueError("Informe um orçamento finito e igual ou superior a zero.")
 
     skills, agentes = motor.resolve_pack_members(src, pacote)
     hw = detectar_hardware()
+    estrategia = None
+    if diagnosticar:
+        detalhes = ambiente_local.detectar()
+        detalhes["blender"].pop("executavel", None)
+        hw.update(detalhes)
+        estrategia = ambiente_local.recomendar_estrategia(
+            hw, orcamento_mensal_brl=orcamento_brl, uso_simultaneo=uso_simultaneo
+        )
 
     # Busca até 3 recursos complementares pelo objetivo real
     indice = json.loads(src.read_file("recursos/indice.json").decode("utf-8"))
@@ -115,6 +129,9 @@ def planejar(objetivo: str, ambiente: str = "antigravity", fonte_local: Path | N
         "agentes_pacote": agentes,
         "skills_complementares_sugeridas": [it["nome"] for it, _ in sugeridos],
         "hardware_detectado": hw,
+        "orcamento_mensal_brl": orcamento_brl,
+        "uso_simultaneo": uso_simultaneo,
+        "estrategia_de_execucao": estrategia,
     }
 
 
@@ -368,6 +385,9 @@ def main(argv: list[str] | None = None) -> int:
     p_plan.add_argument("--ambiente", default="antigravity", choices=list(motor.ENV_TARGETS))
     p_plan.add_argument("--pacote", help="Pacote escolhido pela IA após interpretar o pedido")
     p_plan.add_argument("--justificativa", help="Evidência do pedido que motivou a seleção")
+    p_plan.add_argument("--diagnosticar", action="store_true", help="Medir recursos locais para planejar a execução")
+    p_plan.add_argument("--orcamento-brl", type=float, default=0.0, help="Orçamento mensal")
+    p_plan.add_argument("--uso-simultaneo", action="store_true", help="Planejar trabalho junto com outros aplicativos")
 
     p_demo = sub.add_parser("executar-demo-web", help="Executa pipeline autônomo completo produzindo entrega web real")
     p_demo.add_argument("destino", type=Path)
@@ -377,8 +397,13 @@ def main(argv: list[str] | None = None) -> int:
 
     a = p.parse_args(argv)
     if a.cmd == "planejar":
-        print(json.dumps(planejar(a.objetivo, ambiente=a.ambiente, pacote_anfitria=a.pacote,
-                                  justificativa=a.justificativa), ensure_ascii=False, indent=2))
+        try:
+            plano = planejar(a.objetivo, ambiente=a.ambiente, pacote_anfitria=a.pacote,
+                             justificativa=a.justificativa, diagnosticar=a.diagnosticar,
+                             orcamento_brl=a.orcamento_brl, uso_simultaneo=a.uso_simultaneo)
+        except ValueError as erro:
+            p_plan.error(str(erro))
+        print(json.dumps(plano, ensure_ascii=True, indent=2))
         return 0
     res = construir_entrega_web_real(
         a.destino,

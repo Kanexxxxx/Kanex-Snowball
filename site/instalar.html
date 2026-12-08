@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>InstalaÃ§Ã£o Universal &amp; Requisitos â€” Kanex Snowball</title>
-  <meta name="description" content="Use o Kanex Snowball no chat ou celular sem pasta, via CLI universal snowball (Node.js, Python ou Go) ou em projetos jÃ¡ existentes.">
+  <title>Instalação Universal &amp; Requisitos — Kanex Snowball</title>
+  <meta name="description" content="Use o Kanex Snowball no chat ou celular sem pasta, via CLI universal snowball (Node.js, Python ou Go) ou em projetos já existentes.">
   <link rel="icon" href="assets/dobra.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#conteudo">Ir para o conteÃºdo principal</a>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
   <div id="site-header"></div>
 
   <main id="conteudo">
     <section class="page-hero">
       <div class="container">
-        <span class="badge badge-emerald">InstalaÃ§Ã£o Universal Â· Qualquer Pasta ou Sem Pasta</span>
-        <h1>Comece sem depender de uma Ãºnica ferramenta</h1>
+        <span class="badge badge-emerald">Instalação Universal · Qualquer Pasta ou Sem Pasta</span>
+        <h1>Comece sem depender de uma única ferramenta</h1>
         <p class="lead">
-          VocÃª nÃ£o precisa saber programar, nÃ£o precisa ter Python 3.9 instalado e nem precisa ter criado uma pasta antes.
+          Você não precisa saber programar, não precisa ter Python 3.9 instalado e nem precisa ter criado uma pasta antes.
           Escolha abaixo o modo que combina com o que existe hoje no seu dispositivo.
         </p>
       </div>
@@ -27,57 +27,57 @@
     <section class="section">
       <div class="container">
         <h2>Escolha seu modo de entrada</h2>
-        <div class="tabs" role="tablist" aria-label="OpÃ§Ãµes de instalaÃ§Ã£o universal">
+        <div class="tabs" role="tablist" aria-label="Opções de instalação universal">
           <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="inst-chat">1. Chat / Celular (Sem pasta)</button>
           <button class="tab" type="button" role="tab" aria-selected="false" data-tab="inst-win">2. Windows</button>
           <button class="tab" type="button" role="tab" aria-selected="false" data-tab="inst-unix">3. Linux</button>
           <button class="tab" type="button" role="tab" aria-selected="false" data-tab="inst-cli">4. CLI Universal (Node / Python / Go)</button>
-          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="inst-exist">5. Projeto jÃ¡ existente</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="inst-exist">5. Projeto já existente</button>
         </div>
 
         <div id="panel-inst-chat" class="tab-panel active">
           <div class="glass-card">
-            <span class="badge badge-emerald">Zero requisitos Â· Funciona no celular</span>
-            <h3>Protocolo de inÃ­cio direto no chat (ChatGPT, Claude, Gemini, Codex, Antigravity)</h3>
+            <span class="badge badge-emerald">Zero requisitos · Funciona no celular</span>
+            <h3>Protocolo de início direto no chat (ChatGPT, Claude, Gemini, Codex, Antigravity)</h3>
             <p class="muted">
-              Conte sua ideia, suas referÃªncias e o que vocÃª tem Ã  mÃ£o. A IA escolhe o que consultar conforme o seu projeto.
+              Conte sua ideia, suas referências e o que você tem à mão. A IA escolhe o que consultar conforme o seu projeto.
             </p>
             <div class="code-box">
               <button class="btn btn-sm btn-copy" type="button" data-copy="code-inst-chat">Copiar</button>
-              <pre id="code-inst-chat">ATIVAR SNOWBALL. Leia o protocolo em https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/ATIVAR.md e me ajude a testar esta ideia com o que tenho hoje. Minha ideia Ã©â€¦</pre>
+              <pre id="code-inst-chat">ATIVAR SNOWBALL. Leia o protocolo em https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/ATIVAR.md e me ajude a testar esta ideia com o que tenho hoje. Minha ideia é…</pre>
             </div>
           </div>
         </div>
 
         <div id="panel-inst-win" class="tab-panel">
           <h3>Executar no Windows</h3>
-          <p>Abra o <a href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/docs/INSTALACAO-UNIFICADA.md">guia de download e verificaÃ§Ã£o</a>, escolha o pacote para seu processador e extraia os arquivos. Na pasta extraÃ­da, execute:</p>
+          <p>Abra o <a href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/docs/INSTALACAO-UNIFICADA.md">guia de download e verificação</a>, escolha o pacote para seu processador e extraia os arquivos. Na pasta extraída, execute:</p>
           <div class="code-box"><button class="btn btn-sm btn-copy" type="button" data-copy="code-inst-win">Copiar</button><pre id="code-inst-win">.\snowball.exe doctor</pre></div>
-          <p class="muted">Os artefatos de teste do GitHub Actions exigem login e tÃªm validade limitada. O guia inclui a alternativa por cÃ³digo-fonte.</p>
+          <p>Na seção <strong>Artifacts</strong>, procure <code>snowball-windows-amd64</code> para Intel ou AMD ou <code>snowball-windows-arm64</code> para Windows em ARM.</p>
+          <a class="btn btn-primary" href="https://github.com/Kanexxxxx/Kanex-Snowball/actions/runs/47919168245#artifacts">Baixar a compilação testada</a>
+          <p class="muted">Os artefatos do GitHub Actions exigem login e expiram. O guia explica como usar o código-fonte.</p>
         </div>
 
         <div id="panel-inst-unix" class="tab-panel">
           <h3>Executar no Linux</h3>
-          <p>Abra o <a href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/docs/INSTALACAO-UNIFICADA.md">guia de download e verificaÃ§Ã£o</a>, escolha o pacote para seu processador e extraia os arquivos. Na pasta extraÃ­da, execute:</p>
+          <p>Abra o <a href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/docs/INSTALACAO-UNIFICADA.md">guia de download e verificação</a>, escolha o pacote para seu processador e extraia os arquivos. Na pasta extraída, execute:</p>
           <div class="code-box"><button class="btn btn-sm btn-copy" type="button" data-copy="code-inst-unix">Copiar</button><pre id="code-inst-unix">./snowball doctor</pre></div>
-          <p class="muted">Os artefatos de teste do GitHub Actions exigem login e tÃªm validade limitada. O guia inclui a alternativa por cÃ³digo-fonte.</p>
+          <p>Na seção <strong>Artifacts</strong>, procure <code>snowball-linux-amd64</code> para Intel ou AMD ou <code>snowball-linux-arm64</code> para ARM.</p>
+          <a class="btn btn-primary" href="https://github.com/Kanexxxxx/Kanex-Snowball/actions/runs/47919168245#artifacts">Baixar a compilação testada</a>
+          <p class="muted">Os artefatos do GitHub Actions exigem login e expiram. O guia explica como usar o código-fonte.</p>
         </div>
 
         <div id="panel-inst-cli" class="tab-panel">
           <div class="glass-card">
-            <h3>Usar a partir do cÃ³digo-fonte</h3>
-            <p>Depois de baixar e extrair o repositÃ³rio, abra um terminal na raiz e escolha um dos comandos conforme o que vocÃª jÃ¡ tem instalado.</p>
+            <h3>Usar a partir do código-fonte</h3>
+            <p>Depois de baixar e extrair o repositório, abra um terminal na raiz e escolha um dos comandos conforme o que você já tem instalado.</p>
             <div class="code-box">
               <button class="btn btn-sm btn-copy" type="button" data-copy="code-inst-cli">Copiar</button>
-              <pre id="code-inst-cli"># Via Node.js 18+ (nÃ£o exige Python nem Git)
+              <pre id="code-inst-cli"># Node.js 18+
 node cli/snowball.mjs doctor
-node cli/snowball.mjs list packs
-node cli/snowball.mjs info rossark-motion-skill
-node cli/snowball.mjs init "app de controle financeiro"
 
-# Via Python 3.9+ / uvx / pipx
-uvx --from git+https://github.com/Kanexxxxx/Kanex-Snowball snowball doctor
-python -m snowball_cli.cli list packs</pre>
+# Python 3.9+
+python -m snowball_cli.cli doctor</pre>
             </div>
 
           </div>
@@ -85,10 +85,10 @@ python -m snowball_cli.cli list packs</pre>
 
         <div id="panel-inst-exist" class="tab-panel">
           <div class="glass-card">
-            <span class="badge badge-amber">NÃ£o destrutivo</span>
-            <h3>Adicionar o Snowball a uma pasta de projeto que jÃ¡ existe</h3>
+            <span class="badge badge-amber">Não destrutivo</span>
+            <h3>Adicionar o Snowball a uma pasta de projeto que já existe</h3>
             <p class="muted">
-              Use a flag <code>--existente</code> (ou informe o caminho) para configurar o Snowball preservando todos os seus arquivos atuais â€” sem sobrescrever nada sem aviso.
+              Use a flag <code>--existente</code> (ou informe o caminho) para configurar o Snowball preservando todos os seus arquivos atuais — sem sobrescrever nada sem aviso.
             </p>
             <div class="code-box">
               <button class="btn btn-sm btn-copy" type="button" data-copy="code-inst-exist">Copiar</button>
@@ -102,9 +102,9 @@ snowball verify --pasta "."</pre>
 
     <section class="section section-alt">
       <div class="container">
-        <h2>Requisitos obrigatÃ³rios vs. ferramentas opcionais</h2>
+        <h2>Requisitos obrigatórios vs. ferramentas opcionais</h2>
         <p class="muted" style="margin-bottom:1.2rem;">
-          TransparÃªncia total: vocÃª sabe exatamente o que precisa ter instalado para cada modo â€” e o que sÃ³ precisa instalar se for usar uma trilha avanÃ§ada.
+          Transparência total: você sabe exatamente o que precisa ter instalado para cada modo — e o que só precisa instalar se for usar uma trilha avançada.
         </p>
         <div style="overflow-x:auto;">
           <table class="data-table">
@@ -112,46 +112,46 @@ snowball verify --pasta "."</pre>
               <tr>
                 <th>Ferramenta / Ambiente</th>
                 <th>Status</th>
-                <th>Quando vocÃª precisa dela</th>
-                <th>Alternativa se vocÃª nÃ£o tiver</th>
+                <th>Quando você precisa dela</th>
+                <th>Alternativa se você não tiver</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>Navegador ou app de IA</strong></td>
-                <td><span class="badge badge-emerald">ObrigatÃ³rio (Modo Chat)</span></td>
+                <td><span class="badge badge-emerald">Obrigatório (Modo Chat)</span></td>
                 <td>Usar o Snowball pelo celular ou chat (ChatGPT, Claude, Gemini, Codex).</td>
-                <td>Nenhuma â€” Ã© o ponto de partida mais simples.</td>
+                <td>Nenhuma — é o ponto de partida mais simples.</td>
               </tr>
               <tr>
                 <td><strong>Node.js 18+ <em>ou</em> Python 3.9+</strong></td>
-                <td><span class="badge">Um dos dois (CLI local)</span></td>
-                <td>Rodar <code>snowball init</code>, <code>search</code>, <code>doctor</code> e <code>verify</code> no PC.</td>
-                <td>NÃ£o precisa ter ambos! Se tiver Node, nÃ£o precisa de Python. (Ou use o Modo Chat.)</td>
+                <td><span class="badge">Opção pelo código-fonte</span></td>
+                <td>Executar a CLI a partir de uma cópia do repositório.</td>
+                <td>A versão portátil funciona sem Node.js, Python ou Git.</td>
               </tr>
               <tr>
                 <td><strong>Git</strong></td>
                 <td><span class="badge badge-amber">Opcional</span></td>
-                <td>Clonar manualmente, versionar histÃ³rico ou abrir Pull Requests no GitHub.</td>
+                <td>Clonar manualmente, versionar histórico ou abrir Pull Requests no GitHub.</td>
                 <td>O instalador e a CLI em Node funcionam mesmo sem Git no PATH.</td>
               </tr>
               <tr>
                 <td><strong>FFmpeg</strong></td>
                 <td><span class="badge badge-amber">Opcional (Audiovisual)</span></td>
-                <td>Somente se o seu projeto renderizar vÃ­deos, extrair Ã¡udio ou normalizar volume.</td>
-                <td>DispensÃ¡vel para projetos de sites, texto, design ou cÃ³digo.</td>
+                <td>Somente se o seu projeto renderizar vídeos, extrair áudio ou normalizar volume.</td>
+                <td>Dispensável para projetos de sites, texto, design ou código.</td>
               </tr>
               <tr>
                 <td><strong>Blender 4.x / 5.x</strong></td>
                 <td><span class="badge badge-amber">Opcional (3D)</span></td>
-                <td>Somente se vocÃª for modelar, iluminar ou animar cenas 3D localmente.</td>
-                <td>DispensÃ¡vel para qualquer projeto fora da trilha 3D.</td>
+                <td>Somente se você for modelar, iluminar ou animar cenas 3D localmente.</td>
+                <td>Dispensável para qualquer projeto fora da trilha 3D.</td>
               </tr>
               <tr>
                 <td><strong>GPU dedicada (VRAM)</strong></td>
                 <td><span class="badge badge-amber">Opcional (IA local)</span></td>
                 <td>Somente se quiser rodar modelos pesados localmente sem pagar APIs.</td>
-                <td>Use o <a href="modelos.html">comparador de hardware</a> para ver opÃ§Ãµes de CPU ou nuvem.</td>
+                <td>Use o <a href="modelos.html">comparador de hardware</a> para ver opções de CPU ou nuvem.</td>
               </tr>
             </tbody>
           </table>

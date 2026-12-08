@@ -95,10 +95,21 @@ jobs:
         run: |
           set -eu
           BASE="${BASE_URL%/}"
-          sleep 10
+          : "${BASE:?URL do deploy ausente}"
+          for attempt in 1 2 3 4 5 6; do
+            PUBLIC_SHA="$(curl -fsS --max-time 15 "$BASE/data/catalogo.json" | jq -r '.revisao_git // empty')" || PUBLIC_SHA=""
+            if [ "$PUBLIC_SHA" = "$GITHUB_SHA" ]; then
+              break
+            fi
+            if [ "$attempt" -eq 6 ]; then
+              echo "Revisão publicada divergente. Esperada ${GITHUB_SHA}. Recebida ${PUBLIC_SHA:-ausente}." >&2
+              exit 1
+            fi
+            sleep 8
+          done
           for path in "" "/skills.html" "/instalar.html" "/direcoes.html" "/data/catalogo.json"; do
             url="${BASE}${path}"
-            code="$(curl -sS -o /dev/null -w '%{http_code}' "$url")"
+            code="$(curl -sS --max-time 15 -o /dev/null -w '%{http_code}' "$url")"
             echo "HTTP ${code} -> ${url}"
             if [ "$code" != "200" ]; then
               echo "FALHA PÓS-PUBLICAÇÃO: ${url} retornou HTTP ${code}" >&2

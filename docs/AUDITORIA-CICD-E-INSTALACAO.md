@@ -1,12 +1,19 @@
 # Auditoria Forense de CI/CD, GitHub Actions e Falha HTTP 404 na Instalação
 
-**Data:** 2026-12-07 · **Base auditada:** `main` em `25baed3fe044633c2aabf9cbbb03d9d693aa0685`
+**Auditoria original:** 7 de dezembro de 2026, na revisão `25baed3fe044633c2aabf9cbbb03d9d693aa0685`.
 
 ---
 
 ## Revisão integrada em 7 de dezembro
 
 Em `40d34ae`, a [validação](https://github.com/Kanexxxxx/Kanex-Snowball/actions/runs/47919168121), o [CodeQL](https://github.com/Kanexxxxx/Kanex-Snowball/actions/runs/47919165013), a [inspeção de segurança](https://github.com/Kanexxxxx/Kanex-Snowball/actions/runs/47919167946) e a [compilação nativa](https://github.com/Kanexxxxx/Kanex-Snowball/actions/runs/47919168245) terminaram com sucesso. O job de publicação foi pulado. A última [publicação do portal](https://github.com/Kanexxxxx/Kanex-Snowball/actions/runs/47888679584) serve a revisão anterior `b4ea7b5`. A reexecução pública do workflow corrigido depende da autorização do fundador.
+
+## Revalidação em 8 de dezembro
+
+- A API do GitHub retornou zero releases. A execução nativa de `40d34ae` compilou os quatro pacotes para Windows e Linux. Os testes do executável sem Node, Python e Git passaram no Windows AMD64 e no Linux AMD64. ARM64 teve compilação e empacotamento, com teste de execução pendente.
+- O deployment Pages `8356773117` respondeu como bem-sucedido. O catálogo HTTP 200 retornou `b4ea7b540a3864ca78cd60465a5e08fcc4bd0b2f`. O portal, portanto, ainda expõe a revisão histórica. A raiz e o catálogo deram 200. A página `instalar.html`, os dois caminhos históricos dos instaladores e `media/hero-snowball.mp4` deram 404. [Portal publicado](https://kanexxxxx.github.io/Kanex-Snowball/)
+- A consulta restrita ao assunto Kanex Snowball confirmou dez avisos de falha na conta consultada. A API confirmou zero jobs nas duas falhas de inicialização. Na segunda tentativa da publicação `47885847357`, a API listou dois artefatos chamados `github-pages` e a anotação do deploy registrou a duplicação. A correção passou a exportar o nome com o ID da execução e o número da tentativa para o job de deploy. O teste pós-deploy compara a revisão do catálogo servido com o SHA da execução. A validação pública desse workflow depende de um deploy autorizado.
+- A falha de mídia em `eb6c5db` pertence a um commit anterior à conciliação e não se repetiu na validação de `40d34ae`. O novo job de build do portal decodifica os arquivos MP4 e WebM antes do envio de artefato.
 
 ## 1. Causa raiz da falha real de instalação no PowerShell 5.1 (`C:\WINDOWS\system32`)
 

@@ -1,4 +1,10 @@
-<h1 align="center">Kanex Snowball</h1>
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/dobra-escuro.svg">
+    <img src="assets/brand/dobra-claro.svg" width="38" height="38" alt="">
+  </picture>
+  Kanex Snowball
+</h1>
 
 <p align="center"><strong>Coragem é colocar uma ideia à prova e aprender antes que o medo decida por você.</strong></p>
 
@@ -33,7 +39,7 @@ Se o chat não abrir o link, anexe [ATIVAR.md](ATIVAR.md) e [AGENTE.md](AGENTE.m
 
 ## Dentro da biblioteca
 
-Uma **skill** ensina uma tarefa, como revisar o movimento de uma animação. Um **especialista** dá à IA um papel e critérios para avaliar aquele trabalho. Os **pacotes** reúnem os recursos de um projeto. As **fichas de modelos** ajudam a verificar o que cabe no seu computador. Descrever a sua ideia já é suficiente para começar a busca. [Explorar a biblioteca](https://kanexxxxx.github.io/Kanex-Snowball/skills.html)
+Uma **skill** ensina uma tarefa, como revisar o movimento de uma animação. Um **especialista** dá à IA um papel e critérios para avaliar aquele trabalho. Os **pacotes** reúnem os recursos de um projeto. As **fichas de modelos** ajudam a verificar o que cabe no seu computador. Descrever a sua ideia já é suficiente para começar a busca. [Explorar a biblioteca](recursos/README.md)
 
 Se um método funcionou bem numa máquina simples, conte qual era o equipamento, o que você tentou e o que deu certo. Você escolhe o que deseja compartilhar. A comunidade revisa a contribuição antes de incorporá-la ao acervo. [Compartilhar conhecimento](CONTRIBUINDO.md)
 

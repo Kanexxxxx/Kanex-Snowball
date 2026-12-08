@@ -121,6 +121,7 @@
         a.href = href;
         a.textContent = label;
         if (group.includes(page)) a.className = "active";
+        if (page === href) a.setAttribute("aria-current", "page");
         nav.appendChild(a);
       });
 
@@ -141,6 +142,13 @@
       menuBtn.addEventListener("click", () => {
         const open = nav.classList.toggle("open");
         menuBtn.setAttribute("aria-expanded", String(open));
+        if (open) nav.querySelector("a")?.focus();
+      });
+      nav.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && nav.classList.contains("open")) {
+          menuBtn.click();
+          menuBtn.focus();
+        }
       });
 
       actions.append(themeBtn, menuBtn);
@@ -162,7 +170,10 @@
           const a = document.createElement("a");
           a.href = href;
           a.textContent = label;
-          if (page === href) a.className = "active";
+          if (page === href) {
+            a.className = "active";
+            a.setAttribute("aria-current", "page");
+          }
           subWrap.appendChild(a);
         });
         subBar.appendChild(subWrap);
@@ -233,17 +244,41 @@
   /* 2. Abas e botões copiar globais */
   function bindInteractiveChrome() {
     document.querySelectorAll(".tabs").forEach((group) => {
-      const buttons = group.querySelectorAll(".tab");
-      buttons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          buttons.forEach((b) => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
-          btn.classList.add("active");
-          btn.setAttribute("aria-selected", "true");
-          const scope = group.parentElement || document;
-          scope.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
-          const target = document.getElementById("panel-" + btn.dataset.tab);
-          if (target) target.classList.add("active");
+      const buttons = [...group.querySelectorAll(".tab")];
+      const panels = buttons.map((button) => document.getElementById("panel-" + button.dataset.tab));
+      function select(index) {
+        buttons.forEach((button, i) => {
+          const selected = i === index;
+          button.tabIndex = selected ? 0 : -1;
+          button.setAttribute("aria-selected", String(selected));
+          button.classList.toggle("active", selected);
+          panels[i]?.classList.toggle("active", selected);
         });
+      }
+      buttons.forEach((button, index) => {
+        const panel = panels[index];
+        if (panel) {
+          button.id = "tab-" + button.dataset.tab;
+          button.setAttribute("aria-controls", panel.id);
+          panel.setAttribute("role", "tabpanel");
+          panel.setAttribute("aria-labelledby", button.id);
+        }
+        button.addEventListener("click", () => select(index));
+      });
+      select(Math.max(0, buttons.findIndex((button) => button.classList.contains("active"))));
+      group.addEventListener("keydown", (event) => {
+        const index = buttons.indexOf(event.target);
+        if (index < 0) return;
+        const next = {
+          ArrowLeft: (index + buttons.length - 1) % buttons.length,
+          ArrowRight: (index + 1) % buttons.length,
+          Home: 0,
+          End: buttons.length - 1,
+        }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        select(next);
+        buttons[next].focus();
       });
     });
 
@@ -255,27 +290,18 @@
     });
   }
 
-  /* 3. Controle respeitoso do vídeo 3D do hero (reduced-motion + economia fora de tela) */
+  /* 3. Pausa o vídeo do hero fora de tela ou ao trocar de aba. */
   function initHeroVideo() {
     const video = document.getElementById("hero-sculpture-video");
     if (!video) return;
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let visible = false;
-    function sync() {
-      if (document.hidden || preference.matches || !visible) video.pause();
-      else video.play().catch(() => {});
-    }
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting;
-        sync();
+        if (!entry.isIntersecting) video.pause();
       }).observe(video);
-    } else {
-      visible = true;
-      sync();
     }
-    preference.addEventListener("change", sync);
-    document.addEventListener("visibilitychange", sync);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) video.pause();
+    });
   }
 
   /* 3b. Animação do Núcleo Snowball (princípios rossark-motion-skill: seeded(i), fora de fase, pausa fora da tela, reduced-motion = estático) */
@@ -419,6 +445,7 @@
     let activeCat = "Todas";
 
     let previousFocus;
+    const outsideDrawer = [...document.querySelectorAll("body > main, body > .topbar, body > .footer, body > .skip-link")];
     function openDetail(sk) {
       previousFocus = document.activeElement;
       if (!backdrop || !drawerBody) return;
@@ -475,12 +502,14 @@
 
       drawerBody.append(h2, bRow, desc, meta, cmd, link);
       backdrop.classList.add("open");
+      outsideDrawer.forEach((element) => { element.inert = true; });
       if (closeBtn) closeBtn.focus();
     }
 
     if (closeBtn && backdrop) {
       function close() {
         backdrop.classList.remove("open");
+        outsideDrawer.forEach((element) => { element.inert = false; });
         previousFocus?.focus();
       }
       closeBtn.addEventListener("click", close);
@@ -521,15 +550,13 @@
         .filter(Boolean)
         .sort((a, b) => b.score - a.score || a.sk.nome.localeCompare(b.sk.nome));
 
-      if (countEl) countEl.textContent = `${filtered.length} skill(s) encontradas de ${allSkills.length}. Clique em um card para abrir detalhes completos.`;
+      if (countEl) countEl.textContent = filtered.length
+        ? `${filtered.length} de ${allSkills.length} skills. Selecione um nome para abrir a ficha.`
+        : "Nenhuma skill encontrada. Tente outra busca ou categoria.";
       grid.textContent = "";
       filtered.forEach(({ sk }) => {
         const card = document.createElement("article");
         card.className = "glass-card";
-        card.style.cursor = "pointer";
-        card.tabIndex = 0;
-        card.setAttribute("role", "button");
-        card.setAttribute("aria-label", `Abrir detalhes da skill ${sk.nome}`);
 
         const badges = document.createElement("div");
         badges.className = "badge-row";
@@ -542,7 +569,13 @@
         badges.append(b1, b2);
 
         const h3 = document.createElement("h3");
-        h3.textContent = sk.nome;
+        const detail = document.createElement("button");
+        detail.type = "button";
+        detail.className = "skill-detail";
+        detail.textContent = sk.nome;
+        detail.setAttribute("aria-haspopup", "dialog");
+        detail.addEventListener("click", () => openDetail(sk));
+        h3.appendChild(detail);
         const p = document.createElement("p");
         p.className = "muted";
         p.textContent = sk.uso.slice(0, 165) + (sk.uso.length > 165 ? "…" : "");
@@ -558,8 +591,6 @@
         cp.addEventListener("click", (e) => { e.stopPropagation(); copyText(sk.comando_cli); });
         cmd.append(code, cp);
 
-        card.addEventListener("click", () => openDetail(sk));
-        card.addEventListener("keydown", (e) => { if (e.target === card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openDetail(sk); } });
         card.append(badges, h3, p, cmd);
         grid.appendChild(card);
       });
@@ -569,17 +600,21 @@
       .then((r) => r.json())
       .then((data) => {
         allSkills = data.skills || [];
-        const cats = ["Todas", ...new Set(allSkills.map((s) => s.categoria_dominio))].sort((a, b) => a === "Todas" ? -1 : a.localeCompare(b));
+        const categories = [...new Set(allSkills.map((s) => s.categoria_dominio))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+        const cats = ["Todas", ...categories];
         if (pillsWrap) {
           cats.forEach((c) => {
             const b = document.createElement("button");
             b.type = "button";
             b.className = "pill" + (c === "Todas" ? " active" : "");
             b.textContent = c;
+            b.setAttribute("aria-pressed", String(c === "Todas"));
             b.addEventListener("click", () => {
-              pillsWrap.querySelectorAll(".pill").forEach((x) => x.classList.remove("active"));
-              b.classList.add("active");
               activeCat = c;
+              pillsWrap.querySelectorAll(".pill").forEach((item) => {
+                item.classList.toggle("active", item === b);
+                item.setAttribute("aria-pressed", String(item === b));
+              });
               render();
             });
             pillsWrap.appendChild(b);
@@ -658,10 +693,13 @@
             b.type = "button";
             b.className = "pill" + (g === "Todos" ? " active" : "");
             b.textContent = g;
+            b.setAttribute("aria-pressed", String(g === "Todos"));
             b.addEventListener("click", () => {
-              pills.querySelectorAll(".pill").forEach((x) => x.classList.remove("active"));
-              b.classList.add("active");
               active = g;
+              pills.querySelectorAll(".pill").forEach((item) => {
+                item.classList.toggle("active", item === b);
+                item.setAttribute("aria-pressed", String(item === b));
+              });
               render();
             });
             pills.appendChild(b);
@@ -869,7 +907,7 @@
           set("m-stars", repo.stargazers_count ?? "—");
           set("m-forks", repo.forks_count ?? "—");
           set("m-issues", repo.open_issues_count ?? "—");
-          if (repo.pushed_at) set("m-updated", `Último envio na main: ${new Date(repo.pushed_at).toLocaleDateString("pt-BR")}`);
+          if (repo.pushed_at) set("m-updated", `Último envio ao repositório: ${new Date(repo.pushed_at).toLocaleDateString("pt-BR")}`);
         })
         .catch(() => {
           const el = document.getElementById("m-updated");
@@ -892,7 +930,7 @@
     const titleEl = document.getElementById("demo-title");
     const subEl = document.getElementById("demo-subtitle");
     const descEl = document.getElementById("demo-desc");
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const META = {
       aurora: {
@@ -939,6 +977,8 @@
     }
 
     function draw(now) {
+      raf = 0;
+      const reduced = motion.matches;
       const mode = dirSel ? dirSel.value : "aurora";
       const m = META[mode] || META.aurora;
       const seed = Number(seedInput ? seedInput.value : 42);
@@ -1006,18 +1046,21 @@
       if (!reduced && visible && !document.hidden) raf = requestAnimationFrame(draw);
     }
 
-    [dirSel, seedInput, densInput].forEach((el) => el && el.addEventListener("input", () => { syncMeta(); draw(performance.now()); }));
-    [dirSel].forEach((el) => el && el.addEventListener("change", () => { syncMeta(); draw(performance.now()); }));
-    if ("IntersectionObserver" in window) {
-      const obs = new IntersectionObserver((entries) => {
-        visible = entries[0].isIntersecting;
-        if (visible && !reduced && !raf) raf = requestAnimationFrame(draw);
-        if (!visible && raf) { cancelAnimationFrame(raf); raf = 0; }
-      });
-      obs.observe(canvas);
+    function refresh() {
+      cancelAnimationFrame(raf);
+      syncMeta();
+      draw(performance.now());
     }
-    syncMeta();
-    draw(performance.now());
+    [dirSel, seedInput, densInput].forEach((el) => el?.addEventListener("input", refresh));
+    motion.addEventListener("change", refresh);
+    document.addEventListener("visibilitychange", refresh);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        refresh();
+      }).observe(canvas);
+    }
+    refresh();
   }
 
   const docsSearch = document.getElementById("docs-search");

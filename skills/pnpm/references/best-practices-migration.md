@@ -19,7 +19,7 @@ If you install pnpm another way, update the pin too, otherwise pnpm 12 runs the 
 
 - **Unrecognized `pnpm-workspace.yaml` settings fail** (`ERR_PNPM_UNRECOGNIZED_WORKSPACE_SETTINGS`) when the project pins a pnpm version the running one satisfies (else still a warning). `confirmModulesPurge` is rejected. `pnpm config` never fails on it.
 - **Boolean flag + separate value is rejected**: use `--frozen-lockfile=false` / `--no-frozen-lockfile`, not `--frozen-lockfile false`.
-- **Git dependency resolution:** GitHub/GitLab/Bitbucket specifiers resolve via the host's HTTPS URL and pnpm never records an SSH URL (no network probing). Old `git@...` lockfile entries change only on re-resolve (`pnpm update <pkg>`). Private SSH: `git config --global url."email-de-exemplo:".insteadOf https://github.com/`.
+- **Git dependency resolution:** GitHub/GitLab/Bitbucket specifiers resolve via the host's HTTPS URL and pnpm never records an SSH URL (no network probing). Old `git@...` lockfile entries change only on re-resolve (`pnpm update <pkg>`). Private SSH: `git config --global url."git@github.com:".insteadOf https://github.com/`.
 - **pnpmfile hooks:** `importPackage` is not run (use `packageImportMethod`); `filterLog` is ignored with a warning (use `loglevel`).
 - **`engineStrict`** fails when an incompatible package is reached via regular `dependencies` even under an optional subtree; with `--no-runtime`/`runtime: false` it checks the root `engines.node` against the active Node.js.
 - **Naming a package manager/runtime installs the tool**, not the npm package: `pnpm add -g yarn`, `pnx node@22`. `yarn@npm:yarn@1.22.22` still installs the package.

@@ -4,6 +4,7 @@ Cada subpasta contém plano.json no formato de templates/plano.json.
 """
 import argparse
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -21,16 +22,29 @@ erros=0
 for plano in planos:
     saida=a.saida/(plano.parent.name+".mp4")
     if saida.exists():
-        print("Versão existente, preservada:",saida)
-        continue
-    with tempfile.TemporaryDirectory(dir=a.saida) as tmp:
-        master=Path(tmp)/"master.mp4"
-        feito=subprocess.run([sys.executable,str(midia),"montar",str(plano),str(master)])
-        if feito.returncode == 0:
-            feito=subprocess.run([sys.executable,str(midia),"verificar",str(master)])
-        if feito.returncode == 0 and not saida.exists():
-            master.rename(saida)
-        erros+=int(feito.returncode!=0)
-        with (a.saida/"progresso.jsonl").open("a",encoding="utf-8") as f:
-            f.write(json.dumps({"episodio":plano.parent.name,"codigo":feito.returncode})+"\n")
+        feito = subprocess.run([sys.executable, str(midia), "verificar", str(saida)])
+        codigo = feito.returncode
+        print("Versão válida preservada:" if codigo == 0 else "Arquivo inválido preservado:", saida)
+        estado = "preservado" if codigo == 0 else "saida_invalida"
+    else:
+        with tempfile.TemporaryDirectory(dir=a.saida) as tmp:
+            master = Path(tmp) / "master.mp4"
+            feito = subprocess.run([sys.executable, str(midia), "montar", str(plano), str(master)])
+            if feito.returncode == 0:
+                feito = subprocess.run([sys.executable, str(midia), "verificar", str(master)])
+            codigo = feito.returncode
+            estado = "falha"
+            if codigo == 0:
+                try:
+                    if os.name == "nt":
+                        master.rename(saida)
+                    else:
+                        os.link(master, saida)
+                    estado = "entregue"
+                except OSError as erro:
+                    print(f"Falha ao promover {saida.name}: {erro}", file=sys.stderr)
+                    codigo = 1
+    erros += int(codigo != 0)
+    with (a.saida / "progresso.jsonl").open("a", encoding="utf-8") as f:
+        f.write(json.dumps({"episodio": plano.parent.name, "codigo": codigo, "estado": estado}) + "\n")
 raise SystemExit(bool(erros))

@@ -25,6 +25,8 @@ def conciliar() -> dict:
 
     indice_atual = json.loads(indice_path.read_text(encoding="utf-8"))
     curadoria_atual = json.loads(curadoria_path.read_text(encoding="utf-8"))
+    atribuicoes = json.loads((KIT / "recursos/atribuicoes-skills.json").read_text(encoding="utf-8"))
+    atribuicoes_por_skill = {item["nome"]: item for item in atribuicoes}
 
     # Preserva entradas externas (ferramentas/modelos/serviços) atribuindo maturidade 1 (analisado) ou 2 (integrado)
     externos = []
@@ -44,11 +46,10 @@ def conciliar() -> dict:
         # Nível 2 = autorizado e integrado; Nível 3 = aprofundado e coberto por validação de catálogo/testes
         mat = 3 if (tem_lic and tam >= 900) else (2 if tem_lic else 1)
         skills_reais[nome] = {
+            **atribuicoes_por_skill.get(nome, {}),
             "nome": nome,
             "categoria": "skill instalável",
             "uso": _descricao_frontmatter(sk_md),
-            "fonte": f"skills/{nome}/SKILL.md",
-            "validacao": "Distribuída na biblioteca oficial com LICENSE individual." if tem_lic else "Licença pendente.",
             "nivel_maturidade": mat,
         }
 

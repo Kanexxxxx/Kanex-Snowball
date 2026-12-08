@@ -1,3 +1,4 @@
+# Kanex Snowball modified this file. See skills/ORIGENS.md for the upstream revision and changes.
 from playwright.sync_api import sync_playwright
 import os
 
@@ -19,7 +20,7 @@ with sync_playwright() as p:
     # Interact with elements
     page.click('text=Click Me')
     page.fill('#name', 'John Doe')
-    page.fill('#email', 'email-de-exemplo')
+    page.fill('#email', 'john@example.com')
 
     # Submit form
     page.click('button[type="submit"]')

@@ -60,6 +60,14 @@ function Assert-InsideRoot {
     }
 }
 
+function Assert-InstallationFile {
+    param([string]$Path)
+    Assert-NoSymlinkChain -TargetPath $Path
+    if ((Test-Path -LiteralPath $Path) -and -not (Test-Path -LiteralPath $Path -PathType Leaf)) {
+        throw "Era esperado um arquivo regular: $Path"
+    }
+}
+
 function Get-NodeVersionOk {
     $cmd = Get-Command node -ErrorAction SilentlyContinue
     if (-not $cmd) { return @{ Ok = $false; Versao = "ausente" } }
@@ -241,7 +249,7 @@ if (-not $Sim) {
 }
 
 $wrapperPath = Join-Path $BinDir "snowball.cmd"
-Assert-NoSymlinkChain -TargetPath $wrapperPath
+Assert-InstallationFile -Path $wrapperPath
 if ((Test-Path -LiteralPath $wrapperPath) -and -not $Forcar) {
     $existingContent = Get-Content -LiteralPath $wrapperPath -Raw -ErrorAction SilentlyContinue
     if ($existingContent -notmatch "KANEX-SNOWBALL-MANAGED") {
@@ -297,14 +305,29 @@ try {
             $zip.Dispose()
         }
         $finalBin = Join-Path $BinDir "snowball.exe"
+        $binReceipt = Join-Path $BinDir "snowball.exe.sha256"
         Assert-InsideRoot -RootDir $InstallRoot -CandidatePath $finalBin
-        Assert-NoSymlinkChain -TargetPath $finalBin
+        Assert-InstallationFile -Path $finalBin
+        Assert-InstallationFile -Path $binReceipt
+        $binHash = (Get-FileHash -LiteralPath $stagedBin).Hash
+        $hasReceipt = Test-Path -LiteralPath $binReceipt
+        $receipt = if ($hasReceipt) {
+            Get-Content -LiteralPath $binReceipt -Raw
+        }
+        if ($hasReceipt -and -not $Forcar -and $receipt -notmatch '^KANEX-SNOWBALL-MANAGED sha256=[0-9a-f]{64}\s*$') {
+            throw "O recibo de destino pertence a outro programa: $binReceipt"
+        }
         if ((Test-Path -LiteralPath $finalBin) -and -not $Forcar) {
-            if ((Get-FileHash -LiteralPath $finalBin).Hash -ne (Get-FileHash -LiteralPath $stagedBin).Hash) {
+            $installedHash = (Get-FileHash -LiteralPath $finalBin).Hash
+            $managed = $receipt -and ($receipt.Trim() -eq "KANEX-SNOWBALL-MANAGED sha256=$installedHash")
+            if ($installedHash -ne $binHash -and -not $managed) {
                 throw "O executável de destino já existe. Guarde uma cópia e use -Forcar para substituí-lo."
             }
         }
+        $stagedReceipt = Join-Path $stageDir "snowball.exe.sha256"
+        Set-Content -LiteralPath $stagedReceipt -Value "KANEX-SNOWBALL-MANAGED sha256=$binHash" -Encoding ASCII
         Move-Item -LiteralPath $stagedBin -Destination $finalBin -Force
+        Move-Item -LiteralPath $stagedReceipt -Destination $binReceipt -Force
         Write-Host "  Binário nativo verificado (SHA-256: $actualHash) instalado em $finalBin" -ForegroundColor Green
     } else {
         $meta = Invoke-RestMethod -Uri "$ApiBase/contents/${targetRelPath}?ref=$sha" -Headers @{ "User-Agent" = $UserAgent } -TimeoutSec 25
@@ -326,7 +349,7 @@ try {
         $destName = if ($modo -eq "node") { "snowball.mjs" } else { "snowball.pyz" }
         $cliDest = Join-Path $InstallRoot $destName
         Assert-InsideRoot -RootDir $InstallRoot -CandidatePath $cliDest
-        Assert-NoSymlinkChain -TargetPath $cliDest
+        Assert-InstallationFile -Path $cliDest
         if ((Test-Path -LiteralPath $cliDest) -and -not $Forcar) {
             $hashExistente = (Get-FileHash -LiteralPath $cliDest).Hash
             $gerenciado = (Test-Path -LiteralPath $wrapperPath) -and
@@ -353,7 +376,7 @@ try {
 }
 
 $userPath = [Environment]::GetEnvironmentVariable("Path", "User")
-if (-not $Sim -and ($userPath -notlike "*$BinDir*")) {
+if (-not $Sim -and (($userPath -split ";") -notcontains $BinDir)) {
     $addPath = Read-Host "  Adicionar '$BinDir' ao PATH do usuário atual? [S/n]"
     if ($addPath.Trim().ToLower() -notin @("n", "nao")) {
         [Environment]::SetEnvironmentVariable("Path", "$userPath;$BinDir", "User")
@@ -362,4 +385,6 @@ if (-not $Sim -and ($userPath -notlike "*$BinDir*")) {
 }
 
 Write-Host ""
-Write-Host "  Instalação íntegra concluída! Execute: snowball doctor" -ForegroundColor Cyan
+$installedCommand = if ($modo -eq "native-release") { $finalBin } else { $wrapperPath }
+$escapedCommand = $installedCommand.Replace("'", "''")
+Write-Host "  Instalação íntegra concluída. Execute: & '$escapedCommand' doctor" -ForegroundColor Cyan

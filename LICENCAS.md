@@ -35,12 +35,12 @@ O projeto incentiva o compartilhamento gratuito, mas isso não constitui uma pro
 |---|---|
 | Código e documentação originais abrangidos pela licença principal | [MIT](LICENSE) |
 | Skills próprias com aviso permissivo individual | Arquivo LICENSE dentro da skill |
-| Obsidian Skills, Superpowers, Scenario e HyperFrames | Aviso original anexado; verifique a revisão e os termos por skill |
+| Obsidian Skills, Superpowers, Scenario, HyperFrames e Rossark | Aviso original anexado, com as revisões de origem registradas |
 | Importações de Anthropic e antfu | Licença do pacote ou da skill e registro de procedência |
 | Modelos de IA, pesos, vozes, músicas, fontes e assets | Termos da variante, do arquivo ou do serviço; links no catálogo |
 | Conteúdo próprio tratado no projeto | Direitos e autorizações acordados com o criador |
 
-Os avisos específicos de componentes de terceiros devem ser preservados. A MIT da raiz não relicencia material alheio. Os registros por skill indicam autoria ou origem, revisão quando identificada, licença, caminho do aviso e hash do manifesto. Quando os termos não forem confirmados, mantenha a referência sem distribuir o material.
+Preserve os avisos específicos de terceiros. Os registros por skill indicam autoria ou origem, revisão, licença, caminho do aviso e hash do manifesto. Para referências cujos termos seguem pendentes, consulte a fonte antes de redistribuir. [Auditoria de procedência](docs/LICENCIAMENTO-MULTIPLO.md)
 
 ## Contribuições e conhecimento coletivo
 

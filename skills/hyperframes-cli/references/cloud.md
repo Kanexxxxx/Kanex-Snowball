@@ -1,3 +1,5 @@
+> Kanex Snowball modified this file. See skills/ORIGENS.md for the upstream revision and changes.
+
 # cloud — HeyGen-hosted rendering (zero-infra)
 
 `hyperframes cloud render` renders a composition on HeyGen's managed cloud. The CLI zips the project, uploads it, runs the render on HeyGen's infrastructure (Chromium + FFmpeg), and downloads the finished video. Nothing to deploy, and no Chrome/FFmpeg/AWS to manage; the server applies the selected credential's render allowance or billing.

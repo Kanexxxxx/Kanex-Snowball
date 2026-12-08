@@ -152,6 +152,11 @@ class GovernancaESegurancaSnowballTests(unittest.TestCase):
         res = escanear_texto(skill_mal, nome_arquivo="skills/falsa/SKILL.md")
         self.assertTrue(res["bloqueado"])
         self.assertTrue(any(a["regra"] in {"override-instrucoes", "auto-aprovacao-ou-merge"} for a in res["achados"]))
+        (self.tmp / "SKILL.md").write_text(skill_mal, encoding="utf-8")
+        rel = avaliar(_contribuicao_valida(), arquivos_afetados=["SKILL.md"],
+                      raiz_revisao=self.tmp)
+        self.assertEqual(rel["recomendacao_agentes"], "recomendada_rejeicao")
+        self.assertIn("SKILL.md", rel["arquivos_verificados_sha256"])
 
     def test_09_pr_alterando_configuracao_critica_sinalizado(self):
         c = _contribuicao_valida(id="toca-codeowners")

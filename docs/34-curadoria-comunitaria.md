@@ -21,4 +21,10 @@ python -m security.quarentena situacao ID
 
 O comando de avaliação registra a triagem. O parecer especializado considera o diff, os testes, o contexto e as limitações da proposta. A decisão autenticada e o registro do merge podem ser conferidos com `python -m security.quarentena decidir --help` e `python -m security.quarentena incorporacao --help`.
 
+Para conferir arquivos da proposta, use uma cópia isolada daquela revisão e informe os caminhos relativos. O parecer registra o SHA-256 dos bytes que foram inspecionados. Binários, arquivos grandes e caminhos sem inspeção exigem avaliação adequada ao formato.
+
+```text
+python ferramentas/avaliar_contribuicao.py proposta.json --raiz-revisao revisao-isolada --arquivos skills/minha-skill/SKILL.md
+```
+
 O catálogo inicial reúne aprendizados de vídeo, animação, voz local, checkout e jogos. [Registros de conhecimento](../knowledge/catalogo.json) · [Como contribuir](../CONTRIBUINDO.md)

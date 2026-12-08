@@ -45,9 +45,20 @@ fail() {
 }
 
 check_no_symlink() {
-  if [ -L "$1" ]; then
-    fail "Link simbólico não permitido no caminho de instalação: $1"
-  fi
+  case "$1" in
+    /*) check_path="$1" ;;
+    *) check_path="$PWD/$1" ;;
+  esac
+  while [ "$check_path" != "/" ]; do
+    if [ -L "$check_path" ]; then
+      fail "Link simbólico não permitido no caminho de instalação: $check_path"
+    fi
+    check_path="$(dirname "$check_path")"
+  done
+}
+
+quote_shell_path() {
+  printf "'%s'" "$(printf '%s' "$1" | sed "s/'/'\\\\''/g")"
 }
 
 sha256_file() {
@@ -117,6 +128,8 @@ for cand in python3 python; do
 done
 
 printf '\n  KANEX SNOWBALL | Instalador Universal (POSIX sh, sem sudo)\n'
+case "$INSTALL_ROOT" in /*) ;; *) INSTALL_ROOT="$PWD/$INSTALL_ROOT" ;; esac
+case "$BIN_DIR" in /*) ;; *) BIN_DIR="$PWD/$BIN_DIR" ;; esac
 check_no_symlink "$INSTALL_ROOT"
 check_no_symlink "$BIN_DIR"
 check_no_symlink "$BIN_DIR/snowball"
@@ -199,16 +212,32 @@ if [ "$SIM" -eq 0 ]; then
   esac
 fi
 
-if [ -e "$BIN_DIR/snowball" ] && [ "$FORCAR" -eq 0 ]; then
-  if ! grep -q "KANEX-SNOWBALL-MANAGED" "$BIN_DIR/snowball" 2>/dev/null; then
-    fail "'$BIN_DIR/snowball' já existe e não pertence ao Kanex Snowball. Use --forcar se desejar substituir."
-  fi
-fi
-
 STAGE_DIR="$(mktemp -d "${TMPDIR:-/tmp}/snowball-inst.XXXXXX")"
 mkdir -p "$INSTALL_ROOT" "$BIN_DIR"
 check_no_symlink "$INSTALL_ROOT"
 check_no_symlink "$BIN_DIR"
+check_no_symlink "$BIN_DIR/snowball"
+RECEIPT="$BIN_DIR/.snowball.sha256"
+check_no_symlink "$RECEIPT"
+for target in "$BIN_DIR/snowball" "$RECEIPT"; do
+  if [ -e "$target" ] && [ ! -f "$target" ]; then
+    fail "Era esperado um arquivo regular: $target"
+  fi
+done
+
+# O recibo cobre atualizações de binários e o comentário cobre launchers anteriores.
+if [ "$FORCAR" -eq 0 ]; then
+  if [ -e "$RECEIPT" ] && ! grep -Eq '^KANEX-SNOWBALL-MANAGED sha256=[0-9a-f]{64}$' "$RECEIPT"; then
+    fail "O recibo de destino pertence a outro programa: $RECEIPT"
+  fi
+  if [ -e "$BIN_DIR/snowball" ]; then
+    installed_hash="$(sha256_file "$BIN_DIR/snowball")"
+    if ! grep -Fqx "KANEX-SNOWBALL-MANAGED sha256=$installed_hash" "$RECEIPT" 2>/dev/null &&
+       ! grep -q '^# KANEX-SNOWBALL-MANAGED sha256=' "$BIN_DIR/snowball"; then
+      fail "'$BIN_DIR/snowball' já existe e não pertence ao Kanex Snowball. Use --forcar se desejar substituir."
+    fi
+  fi
+fi
 
 if [ "$MODO" = "native-release" ]; then
   download_limited "$RELEASE_SUMS_URL" "$STAGE_DIR/SHA256SUMS.txt" 262144
@@ -225,8 +254,11 @@ if [ "$MODO" = "native-release" ]; then
   fi
   tar -xzf "$STAGE_DIR/$RELEASE_PKG_NAME" -C "$STAGE_DIR" snowball
   check_no_symlink "$STAGE_DIR/snowball"
+  [ -f "$STAGE_DIR/snowball" ] || fail "O pacote não contém um binário snowball regular."
+  printf 'KANEX-SNOWBALL-MANAGED sha256=%s\n' "$(sha256_file "$STAGE_DIR/snowball")" > "$STAGE_DIR/receipt"
   chmod +x "$STAGE_DIR/snowball"
   mv "$STAGE_DIR/snowball" "$BIN_DIR/snowball"
+  mv "$STAGE_DIR/receipt" "$RECEIPT"
   printf '  Binário nativo verificado (SHA-256: %s) instalado em %s\n' "$ACTUAL_HASH" "$BIN_DIR/snowball"
 else
   META_JSON="$(curl -fsSL -H "User-Agent: $USER_AGENT" --max-time 25 "${API_BASE}/contents/${TARGET_REL}?ref=${SHA}")"
@@ -249,12 +281,15 @@ else
 
   if [ "$MODO" = "node" ]; then
     DEST_FILE="$INSTALL_ROOT/snowball.mjs"
-    EXEC_LINE="exec node \"$DEST_FILE\" \"\$@\""
+    EXEC_LINE="exec node $(quote_shell_path "$DEST_FILE") \"\$@\""
   else
     DEST_FILE="$INSTALL_ROOT/snowball.pyz"
-    EXEC_LINE="exec \"$PY_CMD\" -I \"$DEST_FILE\" \"\$@\""
+    EXEC_LINE="exec \"$PY_CMD\" -I $(quote_shell_path "$DEST_FILE") \"\$@\""
   fi
   check_no_symlink "$DEST_FILE"
+  if [ -e "$DEST_FILE" ] && [ ! -f "$DEST_FILE" ]; then
+    fail "Era esperado um arquivo regular: $DEST_FILE"
+  fi
   if [ -e "$DEST_FILE" ] && [ "$FORCAR" -eq 0 ]; then
     existing_hash="$(sha256_file "$DEST_FILE")"
     if ! grep -Fq "KANEX-SNOWBALL-MANAGED sha256=$existing_hash " "$BIN_DIR/snowball" 2>/dev/null; then

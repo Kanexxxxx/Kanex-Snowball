@@ -1,29 +1,23 @@
-# Compatibilidade Multi-IA — Provas Reais e Limites Honestos
+# Compatibilidade multi-IA
 
-**Data:** 2026-12-07 · **Script reproduzível:** `ferramentas/testar_compatibilidade_ia.py`
+## Evidência de 8 de dezembro de 2026
 
-Seguindo a auditoria independente pós-PR #9, este documento **não** trata a simples presença de arquivos (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`) como comprovação de funcionamento nativo. Cada ambiente abaixo separa rigorosamente:
-1. Materialização real de arquivos, skills multi-arquivo, especialistas adaptados e recibos SHA-256;
-2. Execução efetiva no cliente real de IA nesta máquina.
+| Cliente | Materialização local | Prova no cliente |
+| --- | --- | --- |
+| Codex CLI 0.174.0-alpha.17 | Instruções, três skills e quatro especialistas TOML com recibo conferido. | Sessões reais geraram as duas soluções da agenda. A configuração somente leitura da prova bloqueou a leitura via terminal. Ambas receberam os arquivos em texto na repetição. |
+| Claude Code 2.1.334 | Instruções, três skills e quatro especialistas Markdown com recibo conferido. | O cliente retornou HTTP 429 por limite semanal na tentativa de retomar a passagem. |
+| Antigravity CLI | Instruções, três skills e quatro especialistas Markdown com recibo conferido. | A retomada com terminal ultrapassou o limite de tempo. Na repetição com a passagem em texto, a conta informou limite de uso. |
+| Gemini CLI | Instruções, três skills e quatro especialistas Markdown com recibo conferido. | Executável ausente no PATH do host. |
+| Portátil | Instruções, skills e especialistas em pasta para leitura manual com recibo conferido. | Use em chat com os arquivos autorizados ou passe um resumo sanitizado com o estado do projeto. |
 
----
+A prova histórica de 7 de dezembro registrou leitura de instruções, aplicação da skill de briefing e do especialista de sites, verificação de dez arquivos e atualização da passagem em uma sessão Antigravity. A descoberta e a execução atuais dependem da versão, das permissões e da disponibilidade da conta.
 
-## Matriz Honesta de Compatibilidade Real
+Copilot e VS Code documentam suporte a skills de projeto. Cursor e Claude Desktop podem receber a passagem pelo fluxo portátil desta versão. O suporte informado pelos fornecedores e a ativação nativa do Snowball são evidências diferentes. [Codex](https://developers.openai.com/codex/guides/agents-md) · [Claude Code](https://code.claude.com/docs/en/how-claude-code-works) · [Gemini CLI](https://geminicli.com/docs/cli/skills/) · [GitHub Copilot](https://docs.github.com/en/copilot/concepts/customizations/agent-skills)
 
-| Ambiente | Materialização & Recibo SHA-256 | Teste Real no Cliente | Evidência Concreta / Limite Honesto |
-| :--- | :---: | :---: | :--- |
-| **Antigravity** | ✅ Verificada (`10 arquivos`, recibo íntegro) | ✅ **Verificado em sessão viva** | Subagente vivo (`self` / Antigravity) inicializado em projeto limpo `--ambiente antigravity --pack sites`: descobriu `AGENTS.md`, `PASSAGEM.md`, 3 skills e 4 especialistas; leu e aplicou `.agents/skills/briefing-de-site/SKILL.md` e `.agents/agents/arquiteto-de-site.md` para gerar `briefing-gerado.md`; executou `snowball verify` (`integro: true`, 10 arquivos) e atualizou `PASSAGEM.md` com checkpoint de continuidade `CHECKPOINT_AGY_CONTINUIDADE_01`, relido e conferido em disco. |
-| **Claude Code** | ✅ Verificada (`10 arquivos`, recibo íntegro) | ⚠️ **Bloqueado por limite de conta** | Executável `claude` `2.1.334 (Claude Code)` foi encontrado e acionado de verdade via `ferramentas/testar_compatibilidade_ia.py` dentro do projeto `--ambiente claude`. O cliente executou e retornou código `1` com mensagem real da conta: `You've hit your weekly limit`. Não declarado como verificado nativamente até nova execução com cota disponível. |
-| **Codex CLI** | ✅ Verificada (especialistas `.toml` + skills) | ⏳ **Não instalado neste host** | Binário `codex` não encontrado no `PATH` desta máquina Windows. Materialização e formato `.toml` verificados por testes automatizados, mas execução nativa no cliente Codex **ainda não comprovada** aqui. |
-| **Gemini CLI** | ✅ Verificada (`GEMINI.md` + frontmatter `kind: local`) | ⏳ **Não instalado neste host** | Binário `gemini` não encontrado no `PATH` desta máquina Windows. Materialização verificada, execução nativa no cliente Gemini **ainda não comprovada** aqui. |
-| **Portátil / Chat / Celular** | ✅ Verificada (`capacidades/skills`, `AGENTE.md`) | ℹ️ **Fluxo manual** | Independe de instalação local; depende de o usuário fornecer o prompt/arquivos no chat. |
+## Reproduzir
 
----
-
-## Como reproduzir a verificação na sua máquina
-
-```sh
-python ferramentas/testar_compatibilidade_ia.py
+```text
+python ferramentas/testar_compatibilidade_ia.py --somente-materializacao
 ```
 
-O script cria projetos isolados temporários para os 5 ambientes via `snowball_cli.motor.init_project`, confere os recibos e tenta acionar apenas os clientes reais encontrados no `PATH`, classificando honestamente cada resultado (`cliente_real_verificado`, `bloqueado_por_limite_de_conta`, `bloqueado_por_autenticacao` ou `nao_instalado`).
+O comando cria cinco projetos temporários e confere o arquivo de entrada e os hashes dos arquivos instalados. Sem a opção, o script também tenta a prova de leitura no Claude Code se estiver instalado. Ela exige a recuperação de um identificador recém-gravado e de um critério da skill. Confirme a versão, a descoberta e a execução efetiva ao testar outros clientes. Consulte [formatos dos adaptadores](29-compatibilidade.md) e [como passar o estado adiante](36-continuidade-multiagentes.md).

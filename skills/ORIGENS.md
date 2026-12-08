@@ -28,9 +28,9 @@ Versões fixadas. Cada diretório preserva a licença.
 - [scenario-blender-blockout](https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-blockout)
 - [scenario-blender-export](https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-export)
 
-- rossark-motion-skill — distribuição MIT de rossark0, preservada com ferramentas e templates de texto. As demonstrações em vídeo e GIF ficaram fora do pacote.
+- [rossark-motion-skill](https://github.com/rossark0/rossark-motion-skill/tree/9b20964e32f07f8ac7e2948cd175746fa4a7712f) · MIT. O README aponta os vídeos e GIFs para a origem. Ferramentas, templates, demonstrações em código e aviso correspondem à revisão fixada.
 
-Na referência preview-render da skill hyperframes-cli foi generalizado um caminho ilustrativo. Para uso do kit, envio de feedback externo depende de autorização do criador.
+No HyperFrames CLI e Registry, os links para componentes separados apontam para a revisão de origem e o caminho ilustrativo de preview foi generalizado. A cópia Snowball orienta o uso de `HYPERFRAMES_NO_TELEMETRY=1` durante comandos de rotina. A submissão de eventos e feedback depende de autorização expressa para o destino e os dados da submissão.
 
 ## Importações da vistoria
 
@@ -45,4 +45,4 @@ Na referência preview-render da skill hyperframes-cli foi generalizado um camin
 - [vue](https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/vue) · MIT. Licença original preservada.
 - [webapp-testing](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing) · Apache-2.0. Licença original preservada.
 
-As cópias de Nuxt, pnpm, VitePress e webapp-testing tiveram identificadores ilustrativos substituídos. Espaços finais foram normalizados nas importações. As licenças foram preservadas.
+Exemplos de sintaxe e endereços reservados foram conferidos nas cópias de Nuxt, pnpm e webapp-testing. A referência VitePress mantém o marcador genérico para a chave do projeto. O visualizador algorithmic-art fixa a integridade SHA-384 do p5.js 1.7.0. Consulte o aviso individual em cada pacote.

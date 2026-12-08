@@ -31,3 +31,16 @@ Os comandos `install`, `remove`, `update`, `revert` e `verify` gerenciam os recu
 Quem já tem o código pode executar `node cli/snowball.mjs doctor` com Node.js 18+ ou `python -m snowball_cli.cli doctor` com Python 3.9+. Os instaladores de perfil continuam disponíveis para inspeção e execução local em [PowerShell](../setup/instalar.ps1) e [shell POSIX](../setup/instalar.sh).
 
 Para trabalhar sem terminal ou sem conta GitHub, [ative no chat](../COMECE-AQUI.md).
+
+## Validação da distribuição
+
+| Ambiente | Verificação |
+| --- | --- |
+| Windows AMD64 e Linux AMD64 em `40d34ae` | A CI executou os portáteis sem Node, Python ou Git. Criou um projeto com espaços e acento, instalou e removeu uma skill, atualizou e conferiu o recibo. [Execução da CI](https://github.com/Kanexxxxx/Kanex-Snowball/actions/runs/47919168245) |
+| Windows ARM64 e Linux ARM64 em `40d34ae` | Pacotes compilados e conferidos por SHA-256. A execução em hardware ARM64 ainda precisa ser testada. |
+| Windows PowerShell 5.1 e 7.7 | Com o terminal no System32, o instalador colocou o binário AMD64 verificado por SHA-256 em pasta com espaço e acento. O comando `.\snowball.exe doctor` passou com PATH restrito. Os fallbacks Node e Python foram testados separadamente, sem Git. HTTP 404 e download truncado interromperam a instalação antes de gravar o launcher. |
+| Atualização do instalador de perfil | Uma regressão isolada confirmou a atualização de binário gerenciado e a preservação de um executável de terceiros. |
+| Projeto existente, Windows AMD64 | Em um projeto com arquivo anterior, `init --existente` preservou esse arquivo e materializou 53 arquivos de habilidades e especialistas. Instalamos a skill `algorithmic-art` com cinco arquivos e revertemos por recibo. O `verify` final confirmou os 53 arquivos originais. |
+| Shell POSIX em MSYS no Windows | O script instalou o fallback Node em um caminho com espaço, acento, apóstrofo e cifrão. O diagnóstico executou com conversão de caminho Windows no ambiente de teste. O pacote nativo Linux AMD64 foi executado na CI da revisão integrada. |
+
+O repositório oficial ainda tem zero releases. Um comando de registro como `winget install Kanex.Snowball` depende da publicação de um instalador estável, do envio de manifesto e da aceitação no catálogo do WinGet. O ID consultado está indisponível. A alternativa disponível é o download portátil desta página. [Publicação de pacotes WinGet](https://learn.microsoft.com/en-us/windows/package-manager/package/)

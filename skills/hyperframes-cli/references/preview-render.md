@@ -1,3 +1,5 @@
+> Kanex Snowball modified this file. See skills/ORIGENS.md for the upstream revision and changes.
+
 # preview, play, render, share, publish
 
 Serve, render, and share commands.
@@ -156,7 +158,7 @@ The 1440p presets are `landscape-1440p` (2560×1440), `portrait-1440p` (1440×25
 
 ### feedback (report after rendering)
 
-After a render is verified, send one feedback line per task. This is the maintainers' primary signal — a render that finishes silently tells them nothing.
+After a render is verified, record the outcome locally. Send feedback only after the person approves its content, destination and automatic system report.
 
 ```bash
 npx hyperframes feedback --rating 10                              # clean run, no notes

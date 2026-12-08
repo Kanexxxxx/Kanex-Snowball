@@ -11,7 +11,10 @@ DESTINO = RAIZ / "setup" / "snowball.pyz"
 def empacotar():
     resultado = BytesIO()
     with ZipFile(resultado, "w") as pacote:
-        entradas = {"__main__.py": "from snowball_cli.cli import main\nraise SystemExit(main())\n"}
+        entradas = {
+            "__main__.py": "from snowball_cli.cli import main\nraise SystemExit(main())\n",
+            "LICENSE": (RAIZ / "LICENSE").read_text(encoding="utf-8"),
+        }
         for nome in ("__init__.py", "cli.py", "motor.py"):
             relativo = f"snowball_cli/{nome}"
             entradas[relativo] = (RAIZ / relativo).read_text(encoding="utf-8")
