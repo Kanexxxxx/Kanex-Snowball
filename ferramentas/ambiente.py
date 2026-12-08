@@ -1,7 +1,9 @@
 """Inventário local do criador, sem rede ou identificadores pessoais."""
 from __future__ import annotations
 from typing import Any
+import argparse
 import json
+import math
 import os
 import platform
 import shutil
@@ -134,5 +136,20 @@ def recomendar_estrategia(
 
 
 
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--orcamento", type=float, default=0.0, help="Teto mensal em reais")
+    cli.add_argument("--meta-gpu", type=int, choices=range(20, 101), default=100, metavar="20–100")
+    cli.add_argument("--uso-simultaneo", action="store_true")
+    args = cli.parse_args()
+    if not math.isfinite(args.orcamento) or args.orcamento < 0:
+        cli.error("O orçamento mensal deve ser finito e igual ou superior a zero.")
+    inventario = detectar()
+    inventario["estrategia_de_execucao"] = recomendar_estrategia(
+        inventario, args.orcamento, args.meta_gpu, args.uso_simultaneo
+    )
+    print(json.dumps(inventario, indent=2, ensure_ascii=True))
+
+
 if __name__ == "__main__":
-    print(json.dumps(detectar(), indent=2, ensure_ascii=False))
+    main()
