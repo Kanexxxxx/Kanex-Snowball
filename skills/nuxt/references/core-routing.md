@@ -237,14 +237,14 @@ Props are fully typed from the layout's `defineProps`. Also works dynamically: `
 
 ## Named Views
 
-A route can render into multiple `<NuxtPage>` outlets. Add named view files with the `email-de-exemplo` convention next to the default route file:
+A route can render into multiple `<NuxtPage>` outlets. Add named view files with the `name@view.vue` convention next to the default route file:
 
 ```
 pages/
 ├── parent.vue
 └── parent/
     ├── child.vue           → default <NuxtPage />
-    └── email-de-exemplo   → <NuxtPage name="sidebar" />
+    └── child@sidebar.vue   → <NuxtPage name="sidebar" />
 ```
 
 ```vue

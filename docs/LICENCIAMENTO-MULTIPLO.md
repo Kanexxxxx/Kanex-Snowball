@@ -1,10 +1,28 @@
 # ⚖️ Licenciamento múltiplo e respeito à autoria
 
-> Estado: inventário preliminar. A licença MIT vigente e os avisos individuais permanecem intactos. A minuta anti-revenda não está em vigor.
+> A licença MIT vigente e os avisos individuais permanecem intactos. A minuta anti-revenda está em revisão.
 
 ## O que já existe
 
-Na revisão `2afbc2ffea2bb2a8feb3a797965443089efad8d6`, o [manifesto](../recursos/atribuicoes-skills.json) registra 105 skills: 80 MIT, 7 Apache-2.0 e 18 com aviso permissivo próprio. As origens declaradas são 69 Kanex, 15 Scenario Labs, 7 antfu, 4 Obsidian, 4 HyperFrames, 3 Anthropic, 2 Superpowers e 1 Rossark. São metadados, não uma certificação de titularidade ou auditoria individual. A árvore Git consultada nessa revisão não estava truncada: 692 arquivos; os 105 caminhos de aviso de licença declarados no manifesto estavam presentes (105/105). Este teste comprova presença, não validade, conteúdo ou autorização de cada aviso. Recalcular após a reconstrução.
+O manifesto registra 105 skills, das quais 80 são MIT, sete são Apache-2.0 e 18 têm aviso permissivo próprio. As origens declaradas incluem 69 skills do próprio Snowball e 36 importadas. [Atribuições por skill](../recursos/atribuicoes-skills.json)
+
+## Conferência em 8 de dezembro de 2026
+
+Comparamos 303 arquivos das 36 skills importadas, incluindo referências, scripts e demonstrações em código. Na revisão `ba3c8d8`, 199 arquivos eram idênticos no caminho de origem, 35 eram avisos idênticos copiados de outro caminho na origem e os 69 restantes tinham caminho localizado com diferenças. Destas, 51 se limitavam a espaços e quebras de linha. As 18 diferenças textuais incluíam links fixados, exemplos sanitizados e o hash de integridade do visualizador p5.js. [Revisões e alterações das importações](../skills/ORIGENS.md)
+
+A revisão `9b20964e32f07f8ac7e2948cd175746fa4a7712f` de Rossark corresponde a 17 dos 18 arquivos distribuídos, incluindo licença, código e documentos. O README foi adaptado para apontar para as mídias na origem. A coletânea Finn × Blender MCP é referência de estudo, com licença geral e termos dos ativos ainda sem confirmação. [Rossark na revisão conferida](https://github.com/rossark0/rossark-motion-skill/tree/9b20964e32f07f8ac7e2948cd175746fa4a7712f) · [Prova de Blender](35-prova-blender.md)
+
+Os hashes desatualizados dos manifestos foram corrigidos. `python ferramentas/gerar_catalogo.py` confere se cada skill tem registro e aviso e se o SHA-256 do `SKILL.md` com quebras de linha LF corresponde aos dois índices usados pelo catálogo. Os avisos Apache foram preservados, e as cópias modificadas receberam indicação no próprio arquivo.
+
+## Outros insumos
+
+| Insumo | Evidência e escopo |
+|---|---|
+| Dobra em K e sequência da ponte | Os SVGs e a imagem-fonte foram produzidos para o Snowball na recuperação. A imagem da ponte foi gerada com ImageGen. O render usa a imagem-fonte e o script FFmpeg versionados. [Fontes da marca](../assets/brand) · [Script de render](../ferramentas/render_ponte.py) |
+| Mídias legadas do portal | A introdução no Git está em `eb6c5db`, que descreve a produção 3D no Blender. A trajetória das mídias pode ser consultada no Git. O commit, por si só, não declara titularidade de insumos eventualmente incorporados. [Composição visual](../docs/37-diario-reconstrucao-portal.md) |
+| Fontes do portal | Inter, JetBrains Mono e Space Grotesk são solicitadas ao Google Fonts e a árvore do Snowball não contém seus arquivos de fonte. As famílias usam OFL 1.1. [Inter](https://github.com/google/fonts/blob/main/ofl/inter/OFL.txt) · [JetBrains Mono](https://github.com/google/fonts/blob/main/ofl/jetbrainsmono/OFL.txt) · [Space Grotesk](https://github.com/google/fonts/blob/main/ofl/spacegrotesk/OFL.txt) |
+| p5.js 1.7.0 | O visualizador algorithmic-art carrega a biblioteca no CDN com integridade SHA-384. A licença da biblioteca é própria. [Licença do p5.js](https://github.com/processing/p5.js/blob/v1.7.0/license.txt) |
+| Modelos, pesos e vozes | O repositório mantém fichas e referências. Antes de baixar ou redistribuir, confira licença do código, pesos, voz, saída e avisos de cada variante. [Guia de modelos](../models/README.md) |
 
 ## Arquitetura recomendada
 
@@ -27,10 +45,10 @@ Manter estados: descoberto, origem confirmada, licença revisada, distribuição
 
 ## Transição
 
-1. Inventariar toda a árvore após integração da reconstrução, incluindo recursos novos e dependências.
+1. Vincular cada proposta de relicenciamento aos caminhos e revisões efetivamente cobertos. Confirmar a titularidade dos materiais próprios e os direitos de insumos incorporados.
 2. Conferir avisos nas revisões de origem e direitos de cada titular; revisar compatibilidade de material misto.
 3. Implementar manifesto por arquivo/componente, textos efetivos em LICENSES/ e cabeçalhos SPDX ou REUSE.toml. Para futura licença própria, considerar LicenseRef-Kanex-Snowball-1.0 (não significa aprovação SPDX/OSI).
-4. Revisar a [minuta](../PROPOSTA-LICENCA.md) com profissional jurídico, incluindo direitos anteriores, exceções, doações voluntárias e contribuições futuras.
+4. Revisar a minuta com profissional jurídico, incluindo direitos anteriores, exceções e contribuições futuras. [Minuta de licença](../PROPOSTA-LICENCA.md)
 5. Somente após autorização de Kanex e dos demais titulares pertinentes, publicar a licença definitiva, revisão de vigência e avisos de distribuição. Executar verificação REUSE e testes de empacotamento; não alegar conformidade antes dos testes.
 
 A restrição anti-revenda não deve ser anunciada como open source no sentido da OSI. Não restringe fatos, ideias ou desenvolvimento independente. Este plano não muda direitos atuais.

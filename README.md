@@ -1,105 +1,50 @@
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/dobra-escuro.svg">
+    <img src="assets/brand/dobra-claro.svg" width="38" height="38" alt="">
+  </picture>
+  Kanex Snowball
+</h1>
+
+<p align="center"><strong>Coragem é colocar uma ideia à prova e aprender antes que o medo decida por você.</strong></p>
+
 <p align="center">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/brand/hero-snowball-poster.png">
-    <img src="assets/brand/hero-snowball.gif" width="100%" alt="Kanex Snowball — Escultura 3D em movimento representando camadas de conhecimento que se somam em torno de uma ideia central">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/brand/ponte-fonte.jpg">
+    <img src="assets/brand/ponte.gif" width="560" alt="Uma dobra de papel vira um arco, depois uma ponte. Outra pessoa pode começar pelo arco que já aprendemos a fazer.">
   </picture>
 </p>
 
-<p align="center">
-  <a href="https://kanexxxxx.github.io/Kanex-Snowball/">Portal</a> ·
-  <a href="COMECE-AQUI.md">Comece Aqui</a> ·
-  <a href="docs/README.md">Documentação</a> ·
-  <a href="LICENCAS.md">Licenças</a> ·
-  <a href="https://github.com/sponsors/Kanexxxxx">Apoio Voluntário</a>
-</p>
+<p align="center"><a href="https://kanexxxxx.github.io/Kanex-Snowball/">Portal</a> · <a href="COMECE-AQUI.md">Começar</a> · <a href="recursos/README.md">Biblioteca</a> · <a href="docs/README.md">Documentação</a></p>
 
-<p align="center">
-  <em>Criado por um. Aprimorado por muitos. Construído para todos.</em>
-</p>
+Você conserta coisas em casa e quer mostrar, pelo celular, como ajustar uma porta que raspa no chão. O Snowball ajuda a sua IA a preparar um primeiro teste com o que você tem. Neste caso, pode bastar gravar a porta antes, mostrar o ajuste e terminar com o som dela fechando. Você vê se alguém consegue repetir o conserto antes de investir num canal inteiro.
 
----
+A biblioteca reúne experiências de quem já tentou, recursos para fazer o trabalho e maneiras de conferir o resultado. Sua IA consulta o que cabe na sua ideia, no seu equipamento e no seu orçamento. Quando alguém descobre um caminho melhor, pode compartilhar o que aprendeu. Depois da revisão, outra pessoa consegue começar desse ponto.
 
-## O que é o Kanex Snowball
+## Começar agora
 
-O **Kanex Snowball** é uma biblioteca aberta e um fluxo de trabalho para ajudar qualquer pessoa — programando ou não — a tirar uma ideia do papel com método, direção criativa e verificação real.
-
-Em vez de despejar centenas de arquivos de uma vez na sua IA, o Snowball carrega apenas as skills, especialistas e referências que o projeto precisa naquele momento. Funciona com qualquer assistente de IA (ChatGPT, Claude, Gemini, Codex, Antigravity), sem prender você a uma única ferramenta nem a um único sistema operacional.
-
----
-
-## Comece do seu jeito
-
-### 1. Direto no chat ou no celular (sem instalar nada e sem criar pasta)
-
-Se você ainda não tem pasta criada ou está no celular, copie este pedido no seu assistente de IA:
+**No chat ou celular**, cole esta mensagem na IA que você já usa e complete a última frase.
 
 ```text
-Use a metodologia do Kanex Snowball (https://github.com/Kanexxxxx/Kanex-Snowball).
-Ainda não criei uma pasta para o projeto. Antes de gerar arquivos ou código:
-1. Faça até 5 perguntas curtas para entender minha ideia, meu objetivo e meus limites de custo/hardware.
-2. Recomende apenas o pacote de skills e especialistas necessário para começar.
-3. Só depois proponha criar a pasta do projeto ou produzir a primeira entrega verificável.
-Minha ideia: [descreva em 1 frase]
+ATIVAR SNOWBALL. Leia o protocolo em https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/ATIVAR.md e me ajude a testar esta ideia com o que tenho hoje. Minha ideia é…
 ```
 
-> Se o seu chat não abrir links externos, anexe [`ATIVAR.md`](ATIVAR.md) e [`AGENTE.md`](AGENTE.md).
+Se o chat não abrir o link, anexe [ATIVAR.md](ATIVAR.md) e [AGENTE.md](AGENTE.md). Uma conversa pode produzir um roteiro ou revisar uma ideia. Para criar e testar arquivos, a IA precisa de acesso à pasta do projeto.
 
-### 2. No computador (CLI universal para qualquer pasta)
+**No Windows ou Linux**, baixe e extraia a versão portátil seguindo o [guia de instalação e verificação](docs/INSTALACAO-UNIFICADA.md). A compilação de teste exige login no GitHub. O guia também explica como usar o código-fonte. Na pasta extraída, confira seu ambiente com um comando.
 
-O comando `snowball` instala os recursos necessários em qualquer pasta (inclusive com espaços ou acentos) e detecta automaticamente **Node.js 18+** *ou* **Python 3.9+** — você não precisa instalar ambos nem ter Git. O binário nativo em Go também está incluído em `cli/go/` (publicado em Releases apenas mediante autorização do fundador).
+| Windows PowerShell | Linux |
+| --- | --- |
+| `.\snowball.exe doctor` | `./snowball doctor` |
 
-**Windows (PowerShell 5.1 ou 7 — baixa em `%TEMP%`, nunca grava na pasta do sistema):**
+## Dentro da biblioteca
 
-```powershell
-$ErrorActionPreference='Stop'; $f=Join-Path $env:TEMP 'snowball-instalar.ps1'; Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/setup/instalar.ps1' -OutFile $f; & $f
-```
+Uma **skill** ensina uma tarefa, como revisar o movimento de uma animação. Um **especialista** dá à IA um papel e critérios para avaliar aquele trabalho. Os **pacotes** reúnem os recursos de um projeto. As **fichas de modelos** ajudam a verificar o que cabe no seu computador. Descrever a sua ideia já é suficiente para começar a busca. [Explorar a biblioteca](recursos/README.md)
 
-**macOS e Linux (POSIX `sh`, sem `sudo`):**
+Se um método funcionou bem numa máquina simples, conte qual era o equipamento, o que você tentou e o que deu certo. Você escolhe o que deseja compartilhar. A comunidade revisa a contribuição antes de incorporá-la ao acervo. [Compartilhar conhecimento](CONTRIBUINDO.md)
 
-```sh
-f="$(mktemp "${TMPDIR:-/tmp}/snowball-instalar.XXXXXX")" && curl -fsSL "https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/setup/instalar.sh" -o "$f" && sh "$f"; rm -f "$f"
-```
+> O conhecimento que compartilhamos gratuitamente deve servir para construir oportunidades, não para transformar a generosidade coletiva em propriedade comercial de terceiros.
 
-> Quer inspecionar os instaladores antes de rodar? Leia [`setup/instalar.ps1`](setup/instalar.ps1) e [`setup/instalar.sh`](setup/instalar.sh). Ferramentas como **FFmpeg**, **Blender** ou **GPU local** são totalmente opcionais — só entram quando o seu projeto pede vídeo, 3D ou IA local.
+O código original tem licença MIT. Recursos de terceiros seguem os termos de seus autores. [Licenças](LICENCAS.md) · [Créditos](ACKNOWLEDGMENTS.md) · [Segurança](SECURITY.md) · [Atualizações](CHANGELOG.md)
 
----
-
-## O que é possível criar
-
-| Mundos 3D & Audiovisual | Interfaces & Produtos Web | Sistemas, Jogos & Automação |
-| :---: | :---: | :---: |
-| <img src="assets/brand/cena-mundo-3d.png" width="100%" alt="Cena 3D arquitetônica mostrando a passagem de esboço estrutural para volumes sólidos iluminados"> | <img src="assets/brand/cena-interface.png" width="100%" alt="Painel editorial em vidro fosco com cartões estruturados e acento luminoso"> | <img src="assets/brand/cena-convergencia.png" width="100%" alt="Órbitas de latão e ardósia convergindo em torno do núcleo geodésico central"> |
-| Cenas em Blender, iluminação, motion, dublagem e edição com ferramentas abertas. | Sites, portais e aplicações responsivas com identidade própria e testes reais. | Especialistas coordenados, jogos, APIs e automações com verificação independente. |
-
----
-
-## Explorar e usar a biblioteca
-
-O catálogo reúne **105 skills instaláveis**, **40 especialistas**, **44 pacotes por objetivo** e **14 fichas técnicas de modelos de IA** (com requisitos de RAM/VRAM e licença de pesos). Carregar apenas o pacote necessário reduz o contexto enviado à IA em mais de 80% na medição do repositório.
-
-```bash
-snowball doctor                                   # verifica o ambiente e ferramentas opcionais
-snowball search "quero criar um site moderno"     # encontra pacotes, skills e especialistas por intenção
-snowball init "meu projeto" --pack sites          # cria a pasta e materializa apenas os recursos do pacote
-snowball verify --pasta "meu projeto"             # valida integridade (SHA-256) dos arquivos instalados
-```
-
-> Para adicionar o Snowball a um projeto que já existe sem sobrescrever seus arquivos, use `snowball init "melhoria" --existente --pasta "."`.
-
----
-
-## Documentação e Portal
-
-- **Primeiros passos:** [`COMECE-AQUI.md`](COMECE-AQUI.md) — guia direto para a primeira sessão.
-- **Índice oficial da documentação:** [`docs/README.md`](docs/README.md) — mapa canônico de instalação ([`INSTALACAO-UNIFICADA.md`](docs/INSTALACAO-UNIFICADA.md)), CLI ([`ARQUITETURA-CLI.md`](docs/ARQUITETURA-CLI.md)), compatibilidade multi-IA ([`38-compatibilidade-multi-ia-real.md`](docs/38-compatibilidade-multi-ia-real.md)) e auditoria estrutural.
-- **Portal interativo:** [kanexxxxx.github.io/Kanex-Snowball](https://kanexxxxx.github.io/Kanex-Snowball/) — busca de skills, comparador de modelos por GPU e estudo das direções visuais.
-- **Segurança e transparência:** [`SECURITY.md`](SECURITY.md) — quarentena de contribuições, scanner automatizado e bloqueio de autoaprovação simulada.
-
----
-
-## Comunidade, Licença e Apoio
-
-Você não precisa saber programar para contribuir: relatar onde travou, sugerir melhorias de texto ou propor novas ideias ajuda o projeto tanto quanto código. Veja como participar em [`CONTRIBUTING.md`](CONTRIBUTING.md).
-
-- **Licença:** o código e a documentação originais do repositório estão sob a **[Licença MIT](LICENSE)**. Recursos de terceiros preservam suas licenças e créditos explícitos em [`LICENCAS.md`](LICENCAS.md) e [`ACKNOWLEDGMENTS.md`](ACKNOWLEDGMENTS.md).
-- **100% gratuito, sem paywall:** todo o ecossistema é livre para usar. Se quiser apoiar a continuidade do trabalho de forma voluntária, o canal oficial é [GitHub Sponsors](https://github.com/sponsors/Kanexxxxx).
+**Criado por um. Aprimorado por muitos. Construído para todos.**

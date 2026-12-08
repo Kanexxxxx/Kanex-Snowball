@@ -48,12 +48,12 @@ This creates a `.patch` file in `patches/` and records it in `pnpm-workspace.yam
 
 ```
 patches/
-└── email-de-exemplo
+└── express@4.18.2.patch
 ```
 
 ```yaml title="pnpm-workspace.yaml"
 patchedDependencies:
-  express@4.18.2: patches/email-de-exemplo
+  express@4.18.2: patches/express@4.18.2.patch
 ```
 
 > `patchedDependencies` (like all pnpm settings) now lives in `pnpm-workspace.yaml`, not the `package.json#pnpm` field.
@@ -118,9 +118,9 @@ Patches are shared across the whole workspace from the root `pnpm-workspace.yaml
 
 ```yaml title="pnpm-workspace.yaml"
 patchedDependencies:
-  express@4.18.2: patches/email-de-exemplo
-  lodash@4.17.21: patches/email-de-exemplo
-  '@types/node@20.10.0': patches/@email-de-exemplo
+  express@4.18.2: patches/express@4.18.2.patch
+  lodash@4.17.21: patches/lodash@4.17.21.patch
+  '@types/node@20.10.0': patches/@types__node@20.10.0.patch
 ```
 
 A version-less key (`express:`) patches every installed version. All workspace packages using a matching version get the patch.
@@ -151,7 +151,7 @@ allowUnusedPatches: true   # don't fail when a listed patch wasn't applied
 2. **Document patches**: Add comments explaining why the patch exists:
    ```bash
    # In patches/README.md
-   ## email-de-exemplo
+   ## express@4.18.2.patch
    Fixes timeout issue. PR pending: https://github.com/expressjs/express/pull/1234
    ```
 

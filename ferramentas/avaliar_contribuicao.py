@@ -10,6 +10,7 @@ Executa:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -22,6 +23,7 @@ if str(KIT) not in sys.path:
 
 from security.quarentena import calcular_sha_conteudo  # noqa: E402
 from security.scanner import escanear_texto, verificar_licenca  # noqa: E402
+from core.evidencias import arquivo_do_projeto  # noqa: E402
 
 CAMPOS_OBRIGATORIOS = (
     "id", "titulo", "autor", "categoria", "contexto", "problema",
@@ -53,6 +55,8 @@ def avaliar(
     contribuicao: dict[str, Any],
     arquivos_afetados: list[str] | None = None,
     indice_conhecimento: list[dict[str, Any]] | None = None,
+    *,
+    raiz_revisao: Path | None = None,
 ) -> dict[str, Any]:
     faltas = [c for c in CAMPOS_OBRIGATORIOS if not contribuicao.get(c)]
     declaracoes = contribuicao.get("declaracoes")
@@ -71,9 +75,26 @@ def avaliar(
     texto_completo = json.dumps(contribuicao, ensure_ascii=False)
     scan_conteudo = escanear_texto(texto_completo, nome_arquivo=f"{contribuicao.get('id', 'proposta')}.json")
     achados = list(scan_conteudo["achados"])
+    arquivos_verificados = {}
+    raiz = raiz_revisao.resolve() if raiz_revisao else None
     for arq in arquivos_afetados or []:
         res_arq = escanear_texto("", nome_arquivo=arq, verificar_codigo=False)
         achados.extend(res_arq["achados"])
+        if raiz is None:
+            faltas.append(f"cópia de revisão ausente para {arq}")
+            continue
+        try:
+            caminho = arquivo_do_projeto(raiz, arq)
+            with caminho.open("rb") as arquivo:
+                bruto = arquivo.read(2_000_001)
+            if len(bruto) > 2_000_000 or b"\x00" in bruto:
+                raise ValueError("Arquivo binário ou acima do limite da análise textual.")
+            texto = bruto.decode("utf-8-sig")
+        except (ValueError, OSError):
+            faltas.append(f"arquivo sem inspeção textual: {arq}")
+            continue
+        achados.extend(escanear_texto(texto, nome_arquivo=arq)["achados"])
+        arquivos_verificados[arq] = hashlib.sha256(bruto).hexdigest()
 
     criticos = [a for a in achados if a["severidade"] == "critico"]
     altos = [a for a in achados if a["severidade"] == "alto"]
@@ -108,6 +129,7 @@ def avaliar(
         "autor": contribuicao.get("autor", {}),
         "sha_conteudo_avaliado": sha,
         "arquivos_afetados": arquivos_afetados or [],
+        "arquivos_verificados_sha256": arquivos_verificados,
         "licenca": {"valida": lic_ok, "detalhe": lic_msg},
         "seguranca": {"falha_critica_ou_alta": falha_seguranca, "achados": achados},
         "duplicacao": duplicatas,
@@ -130,10 +152,11 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("contribuicao_json", type=Path)
     p.add_argument("--arquivos", nargs="*", default=[])
+    p.add_argument("--raiz-revisao", type=Path, help="Raiz da cópia isolada da contribuição")
     a = p.parse_args()
     dados = json.loads(a.contribuicao_json.read_text(encoding="utf-8-sig"))
-    rel = avaliar(dados, arquivos_afetados=a.arquivos)
-    print(json.dumps(rel, ensure_ascii=False, indent=2))
+    rel = avaliar(dados, arquivos_afetados=a.arquivos, raiz_revisao=a.raiz_revisao)
+    print(json.dumps(rel, ensure_ascii=True, indent=2))
     raise SystemExit(2 if rel["seguranca"]["falha_critica_ou_alta"] or not rel["licenca"]["valida"] else 0)
 
 

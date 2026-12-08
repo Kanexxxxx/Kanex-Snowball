@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import http.server
+import io
 import json
 import os
 import shutil
@@ -10,6 +11,7 @@ import subprocess
 import tempfile
 import threading
 import unittest
+import zipfile
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -34,6 +36,81 @@ class SegurancaInstaladoresTest(unittest.TestCase):
             "SHA256SUMS.txt",
         ):
             self.assertIn(must, sh_text, f"Proteção ausente em setup/instalar.sh: {must}")
+
+    @unittest.skipUnless(os.name == "nt", "Requer Windows")
+    def test_release_nativa_pode_atualizar_binario_gerenciado_sem_runtime(self):
+        payload = b"binario da compilacao A"
+        binary_entry = "snowball.exe"
+        pkg_name = "snowball-windows-amd64.zip"
+
+        class Handler(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                base = f"http://127.0.0.1:{self.server.server_port}"
+                with io.BytesIO() as arquivo:
+                    with zipfile.ZipFile(arquivo, "w") as pacote:
+                        pacote.writestr(binary_entry, payload)
+                    zip_bytes = arquivo.getvalue()
+                responses = {
+                    "/releases/latest": json.dumps(
+                        {"tag_name": "v2.1.0", "assets": [
+                            {"name": name, "browser_download_url": f"{base}/{name}"}
+                            for name in (pkg_name, "SHA256SUMS.txt")
+                        ]}
+                    ).encode(),
+                    f"/{pkg_name}": zip_bytes,
+                    "/SHA256SUMS.txt": f"{hashlib.sha256(zip_bytes).hexdigest()}  {pkg_name}\n".encode(),
+                }
+                body = responses.get(self.path)
+                self.send_response(200 if body else 404)
+                self.send_header("Content-Type", "application/json" if self.path.endswith("latest") else "application/octet-stream")
+                self.end_headers()
+                if body:
+                    self.wfile.write(body)
+
+            def log_message(self, fmt, *args):
+                pass
+
+        with http.server.HTTPServer(("127.0.0.1", 0), Handler) as srv, tempfile.TemporaryDirectory() as tmp:
+            thread = threading.Thread(target=srv.serve_forever, daemon=True)
+            thread.start()
+            system32 = Path(os.environ.get("SystemRoot", r"C:\Windows")) / "System32"
+            env = {
+                **os.environ, "PATH": str(system32), "PROCESSOR_ARCHITECTURE": "AMD64",
+                "PSModulePath": str(system32 / "WindowsPowerShell/v1.0/Modules"),
+                "SNOWBALL_API_BASE": f"http://127.0.0.1:{srv.server_port}",
+            }
+            root = Path(tmp) / "Áudio com espaço"
+            exe = root / "bin" / "snowball.exe"
+            cmd = [
+                str(system32 / "WindowsPowerShell/v1.0/powershell.exe"), "-NoProfile", "-ExecutionPolicy", "Bypass",
+                "-File", str(RAIZ / "setup/instalar.ps1"), "-InstallRoot", str(root), "-Sim",
+            ]
+            try:
+                first = subprocess.run(cmd, env=env, cwd=system32, capture_output=True, timeout=35)
+                self.assertEqual(first.returncode, 0, first.stderr)
+                self.assertEqual(exe.read_bytes(), payload)
+                receipt = exe.with_suffix(".exe.sha256")
+                self.assertIn(hashlib.sha256(payload).hexdigest().upper(), receipt.read_text())
+
+                payload = b"binario da compilacao B"
+                update = subprocess.run(cmd, env=env, cwd=system32, capture_output=True, timeout=35)
+                self.assertEqual(update.returncode, 0, update.stderr)
+                self.assertEqual(exe.read_bytes(), payload)
+
+                binary_entry = "README.md"
+                incomplete = subprocess.run(cmd, env=env, cwd=system32, capture_output=True, timeout=35)
+                self.assertNotEqual(incomplete.returncode, 0)
+                self.assertIn(b"snowball.exe", incomplete.stderr)
+                self.assertEqual(exe.read_bytes(), payload)
+
+                binary_entry = "snowball.exe"
+                exe.write_bytes(b"executavel de outro programa")
+                reject = subprocess.run(cmd, env=env, cwd=system32, capture_output=True, timeout=35)
+                self.assertNotEqual(reject.returncode, 0)
+                self.assertEqual(exe.read_bytes(), b"executavel de outro programa")
+            finally:
+                srv.shutdown()
+                thread.join(timeout=3)
 
     @unittest.skipUnless(os.name == "nt" and shutil.which("powershell"), "Teste executável do instalar.ps1 requer PowerShell no Windows")
     def test_instalar_ps1_valida_hash_rejeita_adulteracao_e_protege_sobrescrita(self):

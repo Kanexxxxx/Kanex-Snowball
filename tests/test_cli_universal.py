@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -28,7 +29,6 @@ PAGINAS_ESPERADAS = [
     "licencas.html",
     "comunidade.html",
     "atualizacoes.html",
-    "apoie.html",
     "direcoes.html",
 ]
 
@@ -37,19 +37,19 @@ class CliUniversalTest(unittest.TestCase):
     @unittest.skipUnless(NODE, "Node.js nao encontrado no ambiente")
     def test_sintaxe_js_cli_e_portal(self):
         for rel in ("cli/snowball.mjs", "site/app.js"):
-            r = subprocess.run([NODE, "--check", str(RAIZ / rel)], capture_output=True, text=True)
+            r = subprocess.run([NODE, "--check", str(RAIZ / rel)], capture_output=True, encoding="utf-8")
             self.assertEqual(r.returncode, 0, f"Erro de sintaxe em {rel}: {r.stderr}")
 
     @unittest.skipUnless(NODE, "Node.js nao encontrado no ambiente")
     def test_node_cli_doctor_e_search_sem_ruido(self):
-        r_doc = subprocess.run([NODE, str(RAIZ / "cli/snowball.mjs"), "doctor"], capture_output=True, text=True)
+        r_doc = subprocess.run([NODE, str(RAIZ / "cli/snowball.mjs"), "doctor"], capture_output=True, encoding="utf-8")
         self.assertEqual(r_doc.returncode, 0, r_doc.stderr)
         self.assertIn("Node.js", r_doc.stdout)
 
         r_search = subprocess.run(
             [NODE, str(RAIZ / "cli/snowball.mjs"), "search", "quero animar uma personagem 3d"],
             capture_output=True,
-            text=True,
+            encoding="utf-8",
         )
         self.assertEqual(r_search.returncode, 0, r_search.stderr)
         self.assertNotIn("ideia-em-uma-frase", r_search.stdout)
@@ -61,7 +61,7 @@ class CliUniversalTest(unittest.TestCase):
             r_init = subprocess.run(
                 [NODE, str(RAIZ / "cli/snowball.mjs"), "init", "site editorial", "--pasta", str(destino)],
                 capture_output=True,
-                text=True,
+                encoding="utf-8",
             )
             self.assertEqual(r_init.returncode, 0, r_init.stderr + r_init.stdout)
             self.assertTrue(destino.exists())
@@ -82,7 +82,7 @@ class CliUniversalTest(unittest.TestCase):
                     str(destino_ex),
                 ],
                 capture_output=True,
-                text=True,
+                encoding="utf-8",
             )
             self.assertEqual(r_ex.returncode, 0, r_ex.stderr + r_ex.stdout)
             self.assertEqual(sentinela.read_text(encoding="utf-8"), "conteudo original intacto")
@@ -91,8 +91,9 @@ class CliUniversalTest(unittest.TestCase):
         r_list = subprocess.run(
             [sys.executable, "-m", "snowball_cli.cli", "list", "packs"],
             cwd=str(RAIZ),
+            env={**os.environ, "PYTHONIOENCODING": "utf-8"},
             capture_output=True,
-            text=True,
+            encoding="utf-8",
         )
         self.assertEqual(r_list.returncode, 0, r_list.stderr)
         self.assertIn("sites", r_list.stdout)
@@ -100,8 +101,9 @@ class CliUniversalTest(unittest.TestCase):
         r_info = subprocess.run(
             [sys.executable, "-m", "snowball_cli.cli", "info", "rossark-motion-skill"],
             cwd=str(RAIZ),
+            env={**os.environ, "PYTHONIOENCODING": "utf-8"},
             capture_output=True,
-            text=True,
+            encoding="utf-8",
         )
         self.assertEqual(r_info.returncode, 0, r_info.stderr)
         self.assertIn("rossark-motion-skill", r_info.stdout)
@@ -138,8 +140,9 @@ class QualidadeEContextoTest(unittest.TestCase):
         r = subprocess.run(
             [sys.executable, str(RAIZ / "ferramentas/medir_contexto.py")],
             cwd=str(RAIZ),
+            env={**os.environ, "PYTHONIOENCODING": "utf-8"},
             capture_output=True,
-            text=True,
+            encoding="utf-8",
         )
         self.assertEqual(r.returncode, 0, r.stderr)
         dados = json.loads(r.stdout)
@@ -160,6 +163,11 @@ class PortalESvgTest(unittest.TestCase):
                 if not href.startswith("http"):
                     self.assertTrue((site_dir / href).exists(), f"Link quebrado {href} em site/{pag}")
 
+        legacy = (site_dir / "apoie.html").read_text(encoding="utf-8")
+        self.assertIn("url=comunidade.html", legacy)
+        self.assertFalse((RAIZ / ".github/FUNDING.yml").exists())
+        for path in [RAIZ / "README.md", site_dir / "app.js", *site_dir.glob("*.html")]:
+            self.assertNotIn("github.com/sponsors/", path.read_text(encoding="utf-8"))
         for j in ("catalogo.json", "skills.json", "agentes.json", "modelos.json", "pacotes.json", "ferramentas.json", "conhecimento.json"):
             dados = json.loads((site_dir / "data" / j).read_text(encoding="utf-8"))
             self.assertIsInstance(dados, dict)
@@ -169,11 +177,8 @@ class PortalESvgTest(unittest.TestCase):
         # README deve ser conciso e usar mídia real 3D em vez de cards SVG genéricos
         self.assertLessEqual(len(readme.splitlines()), 160, "README voltou a ficar excessivamente longo")
         for rel in (
-            "assets/brand/hero-snowball.gif",
-            "assets/brand/hero-snowball-poster.png",
-            "assets/brand/cena-mundo-3d.png",
-            "assets/brand/cena-interface.png",
-            "assets/brand/cena-convergencia.png",
+            "assets/brand/ponte.gif",
+            "assets/brand/ponte-fonte.jpg",
         ):
             self.assertIn(rel, readme, f"Midia visual ausente no README: {rel}")
             path = RAIZ / rel
@@ -181,6 +186,8 @@ class PortalESvgTest(unittest.TestCase):
 
         # Portal deve ter vídeo real (WebM + MP4) + pôster + 3 cenas 3D e 5 itens no menu principal
         for rel in (
+            "site/media/ponte.mp4",
+            "site/media/ponte.webp",
             "site/media/hero-snowball.mp4",
             "site/media/hero-snowball.webm",
             "site/media/hero-snowball-poster.png",

@@ -14,7 +14,9 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+from html import escape
 import json
+import math
 import os
 import platform
 import shutil
@@ -30,6 +32,9 @@ if str(KIT) not in sys.path:
     sys.path.insert(0, str(KIT))
 
 from core import diretor
+from core.memoria import GerenciadorMemoria
+from ferramentas import ambiente as ambiente_local
+from setup.biblioteca import busca_ordenada
 from security import scanner
 from snowball_cli import motor
 
@@ -65,7 +70,10 @@ def detectar_hardware() -> dict:
     }
 
 
-def planejar(objetivo: str, ambiente: str = "antigravity", fonte_local: Path | None = None) -> dict:
+def planejar(objetivo: str, ambiente: str = "antigravity", fonte_local: Path | None = None,
+             *, pacote_anfitria: str | None = None, justificativa: str | None = None,
+             diagnosticar: bool = False, orcamento_brl: float = 0.0,
+             uso_simultaneo: bool = False) -> dict:
     """Analisa objetivo + ambiente e escolhe pacote, skills e especialistas reais do catálogo."""
     src = motor.Source(local_root=fonte_local or KIT)
     palavras = set(motor.tokenize(objetivo))
@@ -78,18 +86,33 @@ def planejar(objetivo: str, ambiente: str = "antigravity", fonte_local: Path | N
             pacote, tipo = pack_cand, tipo_cand
             break
 
+    if pacote_anfitria is not None:
+        if not (justificativa or "").strip():
+            raise ValueError("Registre por que a interpretação da anfitriã atende ao objetivo.")
+        pacote = pacote_anfitria
+        tipo = next((t for _, p, t in REGRAS_DOMINIO if p == pacote), "geral")
+    elif justificativa:
+        raise ValueError("Informe o pacote associado à justificativa.")
+    if not math.isfinite(orcamento_brl) or orcamento_brl < 0:
+        raise ValueError("Informe um orçamento finito e igual ou superior a zero.")
+
     skills, agentes = motor.resolve_pack_members(src, pacote)
     hw = detectar_hardware()
+    estrategia = None
+    if diagnosticar:
+        detalhes = ambiente_local.detectar()
+        detalhes["blender"].pop("executavel", None)
+        hw.update(detalhes)
+        estrategia = ambiente_local.recomendar_estrategia(
+            hw, orcamento_mensal_brl=orcamento_brl, uso_simultaneo=uso_simultaneo
+        )
 
     # Busca até 3 recursos complementares pelo objetivo real
     indice = json.loads(src.read_file("recursos/indice.json").decode("utf-8"))
-    sugeridos = []
-    for it in indice:
-        txt = motor.fold_ascii(f"{it.get('nome', '')} {it.get('uso', '')}")
-        score = sum(2 for w in palavras if w in txt) + sum(1 for w in expansao if w in txt)
-        if score > 0 and it.get("categoria") == "skill instalável" and it["nome"] not in skills:
-            sugeridos.append((score, it["nome"]))
-    sugeridos.sort(key=lambda r: (-r[0], r[1]))
+    outras_skills = [it for it in indice if it.get("categoria") == "skill instalável"
+                     and it["nome"] not in skills]
+    sugeridos = busca_ordenada(outras_skills, objetivo, 3)
+    memoria = GerenciadorMemoria(fonte_local or KIT)
 
     return {
         "protocolo": 1,
@@ -98,10 +121,17 @@ def planejar(objetivo: str, ambiente: str = "antigravity", fonte_local: Path | N
         "ambiente": ambiente,
         "pacote_selecionado": pacote,
         "tipo_projeto": tipo,
+        "origem_selecao": "anfitria" if pacote_anfitria else "heuristica",
+        "justificativa": justificativa,
+        "requer_pesquisa": pacote == "descoberta",
+        "conhecimentos_sugeridos": memoria.buscar(objetivo, limite=3),
         "skills_pacote": skills,
         "agentes_pacote": agentes,
-        "skills_complementares_sugeridas": [n for _, n in sugeridos[:3]],
+        "skills_complementares_sugeridas": [it["nome"] for it, _ in sugeridos],
         "hardware_detectado": hw,
+        "orcamento_mensal_brl": orcamento_brl,
+        "uso_simultaneo": uso_simultaneo,
+        "estrategia_de_execucao": estrategia,
     }
 
 
@@ -125,11 +155,15 @@ def executar_pipeline(
     ambiente: str = "antigravity",
     fonte_local: Path | None = None,
     existente: bool = False,
+    *,
+    pacote_anfitria: str | None = None,
+    justificativa: str | None = None,
 ) -> dict:
     """Executa ciclo fechado completo: planejar -> materializar -> executar/recuperar -> validar -> aguardar humano."""
     fonte = fonte_local or KIT
     src = motor.Source(local_root=fonte)
-    plano = planejar(objetivo, ambiente=ambiente, fonte_local=fonte)
+    plano = planejar(objetivo, ambiente=ambiente, fonte_local=fonte,
+                     pacote_anfitria=pacote_anfitria, justificativa=justificativa)
 
     # 1. Materialização real do projeto e dos recursos selecionados
     init_res = motor.init_project(
@@ -249,32 +283,20 @@ def executar_pipeline(
     rel_path = raiz / "relatorio-validacao-independente.json"
     rel_path.write_text(json.dumps(relatorio_validacao, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    validacao_passou = (not bloqueado) and recibos_ok and (not scan_res["bloqueado"])
+    etapas = diretor.estado(raiz)
+    entrega_completa = all(etapas[e]["estado"] == "concluido" for e in ("prova", "producao"))
+    validacao_passou = entrega_completa and (not bloqueado) and recibos_ok and (not scan_res["bloqueado"])
     if validacao_passou:
-        est = diretor.estado(raiz)
-        if est["prova"]["estado"] == "concluido" and est["producao"]["estado"] == "concluido":
-            diretor.registrar(
-                raiz,
-                "validacao-tecnica",
-                "concluido",
-                f"Integridade ({arquivos_verificados} arquivos) + scanner (0 críticos/altos) aprovados.",
-                ["relatorio-validacao-independente.json"],
-                "ferramenta",
-            )
-            diretor.registrar(
-                raiz,
-                "revisao-especializada",
-                "concluido",
-                "Revisão independente concluída; aguardando aprovação humana autenticada.",
-                ["relatorio-validacao-independente.json"],
-                "revisor",
-            )
+        diretor.registrar(raiz, "validacao-tecnica", "concluido",
+                          f"Integridade de {arquivos_verificados} arquivos e scanner verificados.",
+                          ["relatorio-validacao-independente.json"], "ferramenta")
 
     rel_sha = hashlib.sha256(rel_path.read_bytes()).hexdigest()
     resumo_final = {
         "projeto": str(raiz),
         "pacote": plano["pacote_selecionado"],
-        "estado_orquestracao": "aguardando_aprovacao_humana" if validacao_passou else "bloqueado",
+        "estado_orquestracao": "aguardando_revisao_especializada" if validacao_passou else "bloqueado",
+        "validacao_tecnica_aprovada": validacao_passou,
         "validacao_independente_aprovada": validacao_passou,
         "relatorio_validacao": "relatorio-validacao-independente.json",
         "relatorio_sha256": rel_sha,
@@ -296,9 +318,10 @@ def construir_entrega_web_real(destino: Path, objetivo: str, injetar_falha_recup
 
     def gerar_prova(raiz: Path, tentativa: int) -> tuple[int, str, str]:
         (raiz / "entrega").mkdir(exist_ok=True)
+        html_escape = escape(objetivo)
         html = (
             "<!doctype html>\n<html lang='pt-BR'><head><meta charset='utf-8'>"
-            f"<title>{objetivo}</title></head><body><h1>{objetivo}</h1>"
+            f"<title>{html_escape}</title></head><body><h1>{html_escape}</h1>"
             "<main id='app'></main><script src='app.js'></script></body></html>\n"
         )
         (raiz / "entrega/index.html").write_text(html, encoding="utf-8")
@@ -360,6 +383,11 @@ def main(argv: list[str] | None = None) -> int:
     p_plan = sub.add_parser("planejar", help="Gera plano operacional real para um objetivo")
     p_plan.add_argument("objetivo")
     p_plan.add_argument("--ambiente", default="antigravity", choices=list(motor.ENV_TARGETS))
+    p_plan.add_argument("--pacote", help="Pacote escolhido pela IA após interpretar o pedido")
+    p_plan.add_argument("--justificativa", help="Evidência do pedido que motivou a seleção")
+    p_plan.add_argument("--diagnosticar", action="store_true", help="Medir recursos locais para planejar a execução")
+    p_plan.add_argument("--orcamento-brl", type=float, default=0.0, help="Orçamento mensal")
+    p_plan.add_argument("--uso-simultaneo", action="store_true", help="Planejar trabalho junto com outros aplicativos")
 
     p_demo = sub.add_parser("executar-demo-web", help="Executa pipeline autônomo completo produzindo entrega web real")
     p_demo.add_argument("destino", type=Path)
@@ -369,7 +397,13 @@ def main(argv: list[str] | None = None) -> int:
 
     a = p.parse_args(argv)
     if a.cmd == "planejar":
-        print(json.dumps(planejar(a.objetivo, ambiente=a.ambiente), ensure_ascii=False, indent=2))
+        try:
+            plano = planejar(a.objetivo, ambiente=a.ambiente, pacote_anfitria=a.pacote,
+                             justificativa=a.justificativa, diagnosticar=a.diagnosticar,
+                             orcamento_brl=a.orcamento_brl, uso_simultaneo=a.uso_simultaneo)
+        except ValueError as erro:
+            p_plan.error(str(erro))
+        print(json.dumps(plano, ensure_ascii=True, indent=2))
         return 0
     res = construir_entrega_web_real(
         a.destino,

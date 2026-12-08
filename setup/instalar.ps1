@@ -60,6 +60,14 @@ function Assert-InsideRoot {
     }
 }
 
+function Assert-InstallationFile {
+    param([string]$Path)
+    Assert-NoSymlinkChain -TargetPath $Path
+    if ((Test-Path -LiteralPath $Path) -and -not (Test-Path -LiteralPath $Path -PathType Leaf)) {
+        throw "Era esperado um arquivo regular: $Path"
+    }
+}
+
 function Get-NodeVersionOk {
     $cmd = Get-Command node -ErrorAction SilentlyContinue
     if (-not $cmd) { return @{ Ok = $false; Versao = "ausente" } }
@@ -197,12 +205,12 @@ if ($releasePkgUrl) {
     $targetRelPath = "cli/snowball.mjs"
 } elseif ($pyInfo.Ok) {
     $modo = "python"
-    $targetRelPath = "setup/snowball.py"
+    $targetRelPath = "setup/snowball.pyz"
 } else {
     Write-Host ""
     Write-Host "  Nenhuma Release binária publicada e nenhum runtime suportado (Node.js >= 18 ou Python >= 3.9) encontrado." -ForegroundColor Yellow
     Write-Host "  1) Modo Chat/Celular (zero instalação): https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/COMECE-AQUI.md"
-    Write-Host "  2) Instale Node.js 18+ ou Python 3.9+ e execute este instalador novamente."
+    Write-Host "  2) Baixe o executavel portatil: https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/docs/INSTALACAO-UNIFICADA.md"
     exit 1
 }
 
@@ -241,6 +249,7 @@ if (-not $Sim) {
 }
 
 $wrapperPath = Join-Path $BinDir "snowball.cmd"
+Assert-InstallationFile -Path $wrapperPath
 if ((Test-Path -LiteralPath $wrapperPath) -and -not $Forcar) {
     $existingContent = Get-Content -LiteralPath $wrapperPath -Raw -ErrorAction SilentlyContinue
     if ($existingContent -notmatch "KANEX-SNOWBALL-MANAGED") {
@@ -282,7 +291,12 @@ try {
                 if ($entry.FullName -match "(^|[\\/])\.\.([\\/]|$)" -or $entry.FullName -match "^[\\/]" -or $entry.FullName -match ":") {
                     throw "Entrada insegura (path traversal) detectada no arquivo zip: $($entry.FullName)"
                 }
-                if ($entry.Name -eq "snowball.exe") { $exeEntry = $entry }
+                if ($entry.FullName -ceq "snowball.exe") {
+                    if ($exeEntry -or $entry.Length -lt 1 -or $entry.Length -gt $MaxReleaseBytes) {
+                        throw "Entrada snowball.exe duplicada ou com tamanho inválido."
+                    }
+                    $exeEntry = $entry
+                }
             }
             if (-not $exeEntry) { throw "Binário snowball.exe não encontrado no pacote da Release." }
             $stagedBin = Join-Path $stageDir "snowball.exe"
@@ -291,8 +305,29 @@ try {
             $zip.Dispose()
         }
         $finalBin = Join-Path $BinDir "snowball.exe"
+        $binReceipt = Join-Path $BinDir "snowball.exe.sha256"
         Assert-InsideRoot -RootDir $InstallRoot -CandidatePath $finalBin
+        Assert-InstallationFile -Path $finalBin
+        Assert-InstallationFile -Path $binReceipt
+        $binHash = (Get-FileHash -LiteralPath $stagedBin).Hash
+        $hasReceipt = Test-Path -LiteralPath $binReceipt
+        $receipt = if ($hasReceipt) {
+            Get-Content -LiteralPath $binReceipt -Raw
+        }
+        if ($hasReceipt -and -not $Forcar -and $receipt -notmatch '^KANEX-SNOWBALL-MANAGED sha256=[0-9a-f]{64}\s*$') {
+            throw "O recibo de destino pertence a outro programa: $binReceipt"
+        }
+        if ((Test-Path -LiteralPath $finalBin) -and -not $Forcar) {
+            $installedHash = (Get-FileHash -LiteralPath $finalBin).Hash
+            $managed = $receipt -and ($receipt.Trim() -eq "KANEX-SNOWBALL-MANAGED sha256=$installedHash")
+            if ($installedHash -ne $binHash -and -not $managed) {
+                throw "O executável de destino já existe. Guarde uma cópia e use -Forcar para substituí-lo."
+            }
+        }
+        $stagedReceipt = Join-Path $stageDir "snowball.exe.sha256"
+        Set-Content -LiteralPath $stagedReceipt -Value "KANEX-SNOWBALL-MANAGED sha256=$binHash" -Encoding ASCII
         Move-Item -LiteralPath $stagedBin -Destination $finalBin -Force
+        Move-Item -LiteralPath $stagedReceipt -Destination $binReceipt -Force
         Write-Host "  Binário nativo verificado (SHA-256: $actualHash) instalado em $finalBin" -ForegroundColor Green
     } else {
         $meta = Invoke-RestMethod -Uri "$ApiBase/contents/${targetRelPath}?ref=$sha" -Headers @{ "User-Agent" = $UserAgent } -TimeoutSec 25
@@ -311,14 +346,21 @@ try {
             throw "SHA-256 calculado ($sha256) diverge de -Sha256Esperado ($Sha256Esperado)."
         }
 
-        $destName = if ($modo -eq "node") { "snowball.mjs" } else { "snowball.py" }
+        $destName = if ($modo -eq "node") { "snowball.mjs" } else { "snowball.pyz" }
         $cliDest = Join-Path $InstallRoot $destName
         Assert-InsideRoot -RootDir $InstallRoot -CandidatePath $cliDest
-        Assert-NoSymlinkChain -TargetPath $cliDest
+        Assert-InstallationFile -Path $cliDest
+        if ((Test-Path -LiteralPath $cliDest) -and -not $Forcar) {
+            $hashExistente = (Get-FileHash -LiteralPath $cliDest).Hash
+            $gerenciado = (Test-Path -LiteralPath $wrapperPath) -and
+                ((Get-Content -LiteralPath $wrapperPath -Raw) -match "KANEX-SNOWBALL-MANAGED sha256=$hashExistente ")
+            if (-not $gerenciado) { throw "Arquivo de destino já existe e foi preservado: $cliDest" }
+        }
         Move-Item -LiteralPath $stagedFile -Destination $cliDest -Force
 
-        $runner = if ($modo -eq "node") { "node `"$cliDest`" %*" } else { "$($pyInfo.Cmd) -I `"$cliDest`" %*" }
         $stagedWrap = Join-Path $stageDir "snowball.cmd"
+        # O caminho do perfil pode conter acentos. %~dp0 aponta ao diretório do próprio launcher.
+        $runner = if ($modo -eq "node") { "node `"%~dp0..\$destName`" %*" } else { "$($pyInfo.Cmd) -I `"%~dp0..\$destName`" %*" }
         $wrapperBody = "@echo off`r`nREM KANEX-SNOWBALL-MANAGED sha256=$sha256 rev=$sha`r`n$runner`r`n"
         Set-Content -LiteralPath $stagedWrap -Value $wrapperBody -Encoding ASCII
         Assert-InsideRoot -RootDir $InstallRoot -CandidatePath $wrapperPath
@@ -334,7 +376,7 @@ try {
 }
 
 $userPath = [Environment]::GetEnvironmentVariable("Path", "User")
-if (-not $Sim -and ($userPath -notlike "*$BinDir*")) {
+if (-not $Sim -and (($userPath -split ";") -notcontains $BinDir)) {
     $addPath = Read-Host "  Adicionar '$BinDir' ao PATH do usuário atual? [S/n]"
     if ($addPath.Trim().ToLower() -notin @("n", "nao")) {
         [Environment]::SetEnvironmentVariable("Path", "$userPath;$BinDir", "User")
@@ -343,4 +385,6 @@ if (-not $Sim -and ($userPath -notlike "*$BinDir*")) {
 }
 
 Write-Host ""
-Write-Host "  Instalação íntegra concluída! Execute: snowball doctor" -ForegroundColor Cyan
+$installedCommand = if ($modo -eq "native-release") { $finalBin } else { $wrapperPath }
+$escapedCommand = $installedCommand.Replace("'", "''")
+Write-Host "  Instalação íntegra concluída. Execute: & '$escapedCommand' doctor" -ForegroundColor Cyan

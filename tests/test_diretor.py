@@ -1,9 +1,8 @@
-import http.server
+import io
 import json
 import os
 import subprocess
 import tempfile
-import threading
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -116,7 +115,18 @@ class DiretorTest(unittest.TestCase):
             sig_path = Path(str(comp_path) + ".sig")
             self.assertTrue(sig_path.is_file())
 
-            # 1. Assinatura real com allowed_signers externo passa em modo estrito!
+            # Uma chave fora do projeto continua sob controle de quem a criou.
+            with self.assertRaisesRegex(ValueError, "Modo estrito"):
+                self.registrar("aprovacao-humana", responsavel="humano",
+                               comprovante_humano=".agente-local/aprovacao.json",
+                               assinatura_ssh=str(sig_path), chaves_autorizadas=str(allowed),
+                               exigir_autenticacao=True)
+            politica = patch.object(assinatura, "POLITICA_CHAVES", allowed)
+            acesso = patch.object(assinatura, "access", return_value=False)
+            politica.start()
+            acesso.start()
+            self.addCleanup(politica.stop)
+            self.addCleanup(acesso.stop)
             ev = self.registrar(
                 "aprovacao-humana",
                 responsavel="humano",
@@ -147,31 +157,20 @@ class DiretorTest(unittest.TestCase):
         sha = impressao(self.raiz / "prova.md")
         payload_reviews = []
 
-        class Handler(http.server.BaseHTTPRequestHandler):
-            def do_GET(self):
-                body = json.dumps(payload_reviews).encode("utf-8")
-                self.send_response(200)
-                self.send_header("Content-Type", "application/json")
-                self.end_headers()
-                self.wfile.write(body)
+        head = "a" * 40
 
-            def log_message(self, fmt, *args):
-                pass
-
-        srv = http.server.HTTPServer(("127.0.0.1", 0), Handler)
-        th = threading.Thread(target=srv.serve_forever, daemon=True)
-        th.start()
-        self.addCleanup(srv.server_close)
-        self.addCleanup(srv.shutdown)
-        api_url = f"http://127.0.0.1:{srv.server_port}"
+        def github(req, timeout):
+            self.assertTrue(req.full_url.startswith("https://api.github.com/repos/Kanexxxxx/Kanex-Snowball/"))
+            data = payload_reviews if "/reviews?" in req.full_url else {"head": {"sha": head}}
+            return io.BytesIO(json.dumps(data).encode())
 
         # 1. Revisão de Bot deve ser rejeitada
         payload_reviews[:] = [{
-            "id": 1, "state": "APPROVED", "author_association": "OWNER",
+            "id": 1, "state": "APPROVED", "commit_id": head, "author_association": "OWNER",
             "user": {"login": "bot-falso", "type": "Bot"},
             "body": f"Aprovado sha={sha}", "submitted_at": "2026-12-07T00:00:00Z",
         }]
-        with patch.dict(os.environ, {"SNOWBALL_GITHUB_API": api_url}):
+        with patch.object(assinatura.urllib.request, "urlopen", github):
             with self.assertRaisesRegex(ValueError, "Nenhuma revisão APPROVED"):
                 self.registrar(
                     "aprovacao-humana",
@@ -182,12 +181,12 @@ class DiretorTest(unittest.TestCase):
 
         # 2. Revisão real de OWNER humano com SHA-256 exato é autenticada externamente
         payload_reviews[:] = [{
-            "id": 2, "state": "APPROVED", "author_association": "OWNER",
+            "id": 2, "state": "APPROVED", "commit_id": head, "author_association": "OWNER",
             "user": {"login": "Kanexxxxx", "type": "User"},
             "body": f"Revisão visual e técnica aprovada para artefato {sha}.",
             "submitted_at": "2026-12-07T19:00:00Z",
         }]
-        with patch.dict(os.environ, {"SNOWBALL_GITHUB_API": api_url}):
+        with patch.object(assinatura.urllib.request, "urlopen", github):
             ev = self.registrar(
                 "aprovacao-humana",
                 responsavel="humano",
@@ -197,6 +196,17 @@ class DiretorTest(unittest.TestCase):
         self.assertEqual(ev["nivel_verificacao"], "aprovacao_externa_github_verificada")
         self.assertTrue(ev["comprovante_humano"]["autenticada_externamente"])
         self.assertEqual(ev["comprovante_humano"]["aprovador"], "Kanexxxxx")
+
+        with patch.object(assinatura.urllib.request, "urlopen", github):
+            with self.assertRaisesRegex(ValueError, "oficial"):
+                assinatura.verificar_confirmacao_github("outro/repo#1", sha)
+            payload_reviews[0]["commit_id"] = "b" * 40
+            with self.assertRaisesRegex(ValueError, "Nenhuma revisão"):
+                assinatura.verificar_confirmacao_github("Kanexxxxx/Kanex-Snowball#9", sha)
+            payload_reviews[0]["commit_id"] = head
+            payload_reviews.append(dict(payload_reviews[0], state="CHANGES_REQUESTED"))
+            with self.assertRaisesRegex(ValueError, "Nenhuma revisão"):
+                assinatura.verificar_confirmacao_github("Kanexxxxx/Kanex-Snowball#9", sha)
 
     def test_avaliacao_8_dimensoes_bloqueia_falhas_criticas(self):
         dims = {k: {"nota": 9.0, "evidencias": ["teste-real"]} for k in avaliacao.PESOS_DIMENSOES}

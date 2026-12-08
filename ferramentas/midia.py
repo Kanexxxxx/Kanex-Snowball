@@ -3,6 +3,7 @@ import argparse
 import json
 import math
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -85,4 +86,9 @@ if __name__ == "__main__":
             cmd.add_argument(campo, type=Path)
     args = vars(p.parse_args())
     acao = args.pop("acao")
-    {"montar": montar, "previa": previa, "verificar": verificar}[acao](**args)
+    try:
+        {"montar": montar, "previa": previa, "verificar": verificar}[acao](**args)
+    except KeyError as erro:
+        sys.exit(f"Dados obrigatórios ausentes: {erro}")
+    except (ValueError, OSError, subprocess.CalledProcessError) as erro:
+        sys.exit(f"Falha em {acao}: {erro}")

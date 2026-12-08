@@ -2,7 +2,7 @@
 
 <img src="assets/brand/comunidade.svg" width="100%" alt="🤝 Como contribuir para o Kanex Snowball">
 
-[🏠 Início](README.md) · [📝 Compartilhar](https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=conhecimento.yml) · [🐛 Feedback](https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=problema.yml) · [💙 Apoiar](APOIE.md)
+[🏠 Início](README.md) · [📝 Compartilhar](https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=conhecimento.yml) · [🐛 Feedback](https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=problema.yml)
 
 </div>
 
@@ -102,8 +102,8 @@ A autoria e as atribuições são preservadas conforme licenças e preferências
 | Aprovada ou recusada | Decisão de Kanex |
 | Incorporada ou revogada | Registro e eventual reversão |
 
-O conhecimento não entra automaticamente na biblioteca nem modifica pesos de modelos. A IA pode preparar o relato, mas você precisa revisar antes do envio. Nenhuma doação influencia a decisão. Cada skill nova exige aviso de licença e origem, com verificação antes de distribuir. Consulte o [plano de licenciamento múltiplo](docs/LICENCIAMENTO-MULTIPLO.md).
+O conhecimento não entra automaticamente na biblioteca nem modifica pesos de modelos. A IA pode preparar o relato, mas você precisa revisar antes do envio. Cada skill nova exige aviso de licença e origem, com verificação antes de distribuir. Consulte o [plano de licenciamento múltiplo](docs/LICENCIAMENTO-MULTIPLO.md).
 
 ## 9. 💬 Feedback e resultados
 
-Conte qual objetivo alcançou, o que faltou, a versão, ambiente e evidências que deseja compartilhar. Avaliações positivas e negativas são bem-vindas. Não publique dados privados ou vulnerabilidades. [Enviar feedback](https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=problema.yml) · [Apoiar voluntariamente](APOIE.md).
+Conte qual objetivo alcançou, o que faltou, a versão, ambiente e evidências que deseja compartilhar. Avaliações positivas e negativas são bem-vindas. Não publique dados privados ou vulnerabilidades. [Enviar feedback](https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=problema.yml).

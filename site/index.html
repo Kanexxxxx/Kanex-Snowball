@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kanex Snowball — De uma ideia solta a projetos reais</title>
   <meta name="description" content="Biblioteca aberta, CLI universal e fluxo multi-IA para transformar ideias em sites, cenas 3D, áudio, jogos e automações com verificação real.">
+  <link rel="icon" href="assets/dobra.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -15,15 +16,9 @@
     <section class="hero hero-editorial">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="hero-kicker">
-            <span class="kicker-dot" aria-hidden="true"></span>
-            Ecossistema Aberto · Multi-IA
-          </span>
-          <h1>De uma ideia solta a um projeto real, com direção e clareza.</h1>
-          <p class="lead">
-            O <strong>Kanex Snowball</strong> organiza o trabalho da sua IA carregando apenas as skills,
-            especialistas e referências que o projeto precisa — no chat, no celular ou em qualquer pasta do computador.
-          </p>
+          <h1>Kanex Snowball</h1>
+          <p class="hero-quote">Coragem é colocar uma ideia à prova e aprender antes que o medo decida por você.</p>
+          <p class="lead">Conte à sua IA o que você quer fazer e com o que pode contar. O Snowball reúne o que outras pessoas já descobriram e ajuda você a experimentar sua ideia.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="instalar.html">Começar agora</a>
             <a class="btn btn-ghost" href="skills.html">Explorar biblioteca</a>
@@ -31,22 +26,11 @@
           <p class="hero-motto">Criado por um. Aprimorado por muitos. Construído para todos.</p>
         </div>
 
-        <figure class="hero-media-stage" aria-label="Escultura 3D em movimento do Núcleo Snowball">
-          <video
-            id="hero-sculpture-video"
-            class="hero-video"
-            autoplay
-            muted
-            loop
-            playsinline
-            preload="metadata"
-            poster="media/hero-snowball-poster.png"
-            aria-label="Animação 3D de camadas orbitais e estrutura geodésica em torno de um núcleo luminoso"
-          >
-            <source src="media/hero-snowball.mp4" type="video/mp4">
-            <source src="media/hero-snowball.webm" type="video/webm">
-            <img src="media/hero-snowball-poster.png" alt="Escultura 3D do Núcleo Snowball">
+        <figure class="hero-media-stage">
+          <video id="hero-sculpture-video" class="hero-video" muted playsinline loop controls preload="none" poster="media/ponte.webp" aria-label="Uma dobra de papel se repete em um arco, que dá forma a uma ponte. Ao lado, começa outro arco.">
+            <source src="media/ponte.mp4" type="video/mp4">
           </video>
+          <figcaption>Da primeira dobra à ponte. Quem aprende a fazer um arco pode ensinar a próxima pessoa a atravessar.</figcaption>
         </figure>
       </div>
     </section>
@@ -103,62 +87,37 @@
         <div class="section-head">
           <div>
             <h2>Comece do jeito que funciona no seu dispositivo</h2>
-            <p class="muted">Sem exigir Python 3.9 nem pasta pré-criada. Escolha o caminho mais simples para você.</p>
+            <p class="muted">Use o chat pelo celular ou leve a biblioteca para o computador.</p>
           </div>
           <a class="btn btn-sm btn-ghost" href="instalar.html">Guia completo e requisitos</a>
         </div>
 
         <div class="tabs" role="tablist" aria-label="Modos de início rápido">
           <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="home-chat">Chat ou Celular (Sem instalar)</button>
-          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="home-term">Computador (Windows / macOS / Linux)</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="home-term">Computador (Windows ou Linux)</button>
         </div>
 
         <div id="panel-home-chat" class="tab-panel active">
           <p class="muted">Cole esta mensagem no ChatGPT, Claude, Gemini, Codex ou Antigravity — mesmo sem ter criado nenhuma pasta:</p>
           <div class="code-box">
             <button class="btn btn-sm btn-copy" type="button" data-copy="cmd-home-chat">Copiar</button>
-            <pre id="cmd-home-chat">Use a metodologia do Kanex Snowball (https://github.com/Kanexxxxx/Kanex-Snowball).
-Ainda não criei uma pasta para o projeto. Antes de gerar arquivos ou código:
-1. Faça até 5 perguntas curtas para entender minha ideia, meu objetivo e meus limites de custo/hardware.
-2. Recomende apenas o pacote de skills e especialistas necessário para começar.
-3. Só depois proponha criar a pasta do projeto ou produzir a primeira entrega verificável.
-Minha ideia: [descreva em 1 frase]</pre>
+            <pre id="cmd-home-chat">ATIVAR SNOWBALL. Leia o protocolo em https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/ATIVAR.md e me ajude a testar esta ideia com o que tenho hoje. Minha ideia é…</pre>
           </div>
         </div>
 
         <div id="panel-home-term" class="tab-panel">
-          <p class="muted">Os instaladores baixam direto do repositório oficial em pasta temporária (nunca gravam em <code>System32</code>) e detectam Node.js 18+ ou Python 3.9+ automaticamente:</p>
-          <div class="code-box">
-            <button class="btn btn-sm btn-copy" type="button" data-copy="cmd-home-win">Copiar Windows</button>
-            <pre id="cmd-home-win">$ErrorActionPreference='Stop'; $f=Join-Path $env:TEMP 'snowball-instalar.ps1'; Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/setup/instalar.ps1' -OutFile $f; &amp; $f</pre>
-          </div>
-          <div class="code-box">
-            <button class="btn btn-sm btn-copy" type="button" data-copy="cmd-home-unix">Copiar macOS / Linux</button>
-            <pre id="cmd-home-unix">f="$(mktemp "${TMPDIR:-/tmp}/snowball-instalar.XXXXXX")" &amp;&amp; curl -fsSL "https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/setup/instalar.sh" -o "$f" &amp;&amp; sh "$f"; rm -f "$f"</pre>
-          </div>
-          <p class="muted">Depois, em qualquer pasta: <code>snowball doctor</code>, <code>snowball search "sua ideia"</code> ou <code>snowball init "meu projeto"</code>. Prefere revisar antes de executar? Inspecione <a href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/setup/instalar.ps1" target="_blank" rel="noopener noreferrer">setup/instalar.ps1</a> ou <a href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/setup/instalar.sh" target="_blank" rel="noopener noreferrer">setup/instalar.sh</a> no GitHub.</p>
+          <p>Escolha a versão para seu computador e extraia o pacote. O comando de diagnóstico mostra o que já está disponível no seu ambiente.</p>
+          <a class="btn btn-primary" href="instalar.html">Abrir instalação para Windows ou Linux</a>
         </div>
       </div>
     </section>
 
     <section class="section section-alt">
       <div class="container">
-        <div class="editorial-pillars">
-          <div>
-            <span class="pillar-num">01</span>
-            <h3>Entender antes de gerar</h3>
-            <p class="muted">Perguntas curtas em linguagem simples transformam intenção vaga em plano claro, respeitando hardware e orçamento.</p>
-          </div>
-          <div>
-            <span class="pillar-num">02</span>
-            <h3>Carregar só o necessário</h3>
-            <p class="muted">O catálogo (<span data-total="skills">105</span> skills, <span data-total="agentes">40</span> especialistas e <span data-total="pacotes">44</span> pacotes) entra sob demanda para manter a IA focada.</p>
-          </div>
-          <div>
-            <span class="pillar-num">03</span>
-            <h3>Verificar sem teatro</h3>
-            <p class="muted">Integridade por SHA-256, scanner de segurança e decisão humana real — <a href="direcoes.html">incluindo as 3 direções visuais e o slot da logo em avaliação pelo fundador</a>.</p>
-          </div>
+        <div class="section-head">
+          <div><h2>O que você aprendeu pode ajudar outra pessoa</h2>
+          <p class="lead">Um teste de animação falhou no seu computador e você encontrou um jeito mais leve? Conte o que funcionou, em qual equipamento e onde ainda falha. Depois de revisado, esse relato pode orientar o próximo projeto.</p>
+          <a href="comunidade.html">Como compartilhar uma experiência</a></div>
         </div>
       </div>
     </section>

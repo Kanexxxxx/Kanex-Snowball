@@ -4,6 +4,8 @@ description: Toolkit for interacting with and testing local web applications usi
 license: Complete terms in LICENSE.txt
 ---
 
+> Kanex Snowball modified this file. See skills/ORIGENS.md for the upstream revision and changes.
+
 # Web Application Testing
 
 To test local web applications, write native Python Playwright scripts.

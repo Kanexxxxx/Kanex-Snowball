@@ -61,7 +61,7 @@ class GerenciadorMemoria:
             return False
         return bool(info["carregamento_automatico_agente"])
 
-    def carregar_conhecimento_validado(self, dominio: str | None = None, limite: int = 8) -> list[dict[str, Any]]:
+    def carregar_conhecimento_validado(self, dominio: str | None = None, limite: int | None = 8) -> list[dict[str, Any]]:
         """Carrega apenas entradas validadas (Camada D/E), filtradas por domínio para economizar tokens."""
         if not self.indice_path.is_file():
             return []
@@ -81,6 +81,16 @@ class GerenciadorMemoria:
             return filtrados[:limite]
         return validos[:limite]
 
+    def buscar(self, tarefa: str, dominio: str | None = None, limite: int = 5):
+        itens = self.carregar_conhecimento_validado(dominio, limite=None)
+        indice = [{**item, "nome": item["titulo"], "categoria": item["dominio"],
+                   "uso": f"{item['resumo']} {' '.join(item.get('tags', []))}"}
+                  for item in itens]
+        return [{"id": item["id"], "titulo": item["titulo"], "fonte": item["arquivo"],
+                 "aplicacao": item["resumo"], "limites": item["limitacoes"],
+                 "evidencia": item["nivel_evidencia"], "termos": termos}
+                for item, termos in busca_ordenada(indice, tarefa, limite)]
+
     def validar_isolamento_quarentena(self, caminho: Path) -> None:
         """Recusa explicitamente qualquer tentativa de carregar um arquivo em quarentena como instrução."""
         partes = {p.lower() for p in Path(caminho).parts}
@@ -98,14 +108,7 @@ def main():
     cli.add_argument("--limite", type=int, choices=range(1, 21), default=5)
     args = cli.parse_args()
     memoria = GerenciadorMemoria(Path(__file__).resolve().parents[1])
-    itens = memoria.carregar_conhecimento_validado(args.dominio, limite=None)
-    selecionaveis = [{**item, "nome": item["titulo"], "categoria": item["dominio"],
-                      "uso": f"{item['resumo']} {' '.join(item.get('tags', []))}",
-                      "fonte": item["arquivo"]} for item in itens]
-    matches = busca_ordenada(selecionaveis, args.busca, args.limite)
-    print(json.dumps([{"id": item["id"], "titulo": item["nome"], "fonte": item["fonte"],
-                       "limites": item["limitacoes"], "evidencia": item["nivel_evidencia"]}
-                      for item, _ in matches], ensure_ascii=True, indent=2))
+    print(json.dumps(memoria.buscar(args.busca, args.dominio, args.limite), ensure_ascii=True, indent=2))
 
 
 if __name__ == "__main__":

@@ -31,6 +31,9 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Conferir pacote portátil Python contra os fontes
+        run: python setup/empacotar_cli_python.py --conferir
+
       - name: Verificar sintaxe POSIX de setup/instalar.sh
         run: sh -n setup/instalar.sh
 

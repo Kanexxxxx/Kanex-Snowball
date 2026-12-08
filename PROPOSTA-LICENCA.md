@@ -46,6 +46,9 @@ Proposta: a autorização sobre Materiais Cobertos termina para quem descumpre a
 | Pessoa escreve do zero um sistema concorrente sem copiar materiais cobertos | Não restringir |
 
 ## 9. Antes da vigência
+
+O manifesto de uma eventual edição deve ligar cada caminho à revisão, ao titular e à evidência de autorização. Registre a licença anterior e os avisos que acompanham aquele arquivo. A proposta alcançaria apenas as entradas expressamente identificadas na edição aprovada. Componentes importados, materiais gerados com ferramentas externas e contribuições de titularidade compartilhada precisam de análise própria. [Auditoria de procedência](docs/LICENCIAMENTO-MULTIPLO.md)
+
 1. Auditar titularidade e licença por caminho e revisão, inclusive conhecimentos, conteúdo gerado por IA, imports e contribuições.
 2. Separar materiais MIT e de terceiros; preservar avisos e direitos já concedidos. Não aplicar retroativamente.
 3. Resolver exceções, permissões comerciais do fundador e termos de novas contribuições com profissional jurídico.
@@ -53,6 +56,6 @@ Proposta: a autorização sobre Materiais Cobertos termina para quem descumpre a
 5. Atualizar instalação, documentação e avisos de redistribuição e verificar que recursos de terceiros não receberam restrições incompatíveis.
 6. Comunicar a data de vigência. Materiais restritos seriam source-available, não open source segundo a OSI.
 
-Referências: https://commonsclause.com/ (alternativa existente, mais ampla quanto a serviços pagos); https://opensource.org/osd ; https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository .
+[Commons Clause](https://commonsclause.com/) · [Definição de open source da OSI](https://opensource.org/osd) · [Licenciamento no GitHub](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)
 
 A minuta não é uma garantia contra cópia, fraude ou infração. As condições dependem dos direitos efetivamente existentes e da legislação aplicável.

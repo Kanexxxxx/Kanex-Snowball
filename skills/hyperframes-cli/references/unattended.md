@@ -1,3 +1,5 @@
+> Kanex Snowball modified this file. See skills/ORIGENS.md for the upstream revision and changes.
+
 # Unattended runs
 
 Scripts, CI and scheduled jobs call the CLI with no TTY. Nothing prompts there: the CLI exits 2 and names the flag (`--yes`) instead of asking, and `npx` skips its own `Ok to proceed?` prompt whenever stdin is not a terminal or CI is detected — it prints a warning and installs. What can still fail is the install itself.

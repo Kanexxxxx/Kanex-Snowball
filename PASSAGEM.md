@@ -1,5 +1,20 @@
 # Passagem do Kanex Snowball
 
+## Recuperação iniciada a partir da main de 7 de dezembro
+
+A recuperação de 7 e 8 de dezembro de 2026 usa `codex/recuperacao-snowball`, baseada em `40d34ae`, com os PRs #1 a #13 integrados e três regras de proteção ativas. A primeira ativação do próprio Snowball usou a biblioteca fixada nessa revisão. A branch contém a proposta editorial e a animação da ponte, o início simplificado, a distribuição portátil, a seleção por intenção da IA anfitriã e a revisão das aprovações estritas.
+
+- O histórico de Agente preserva o diretor de projetos, a biblioteca por objetivo e a curadoria. A revisão `f240648` devolve a frase de coragem e o lema ao primeiro contato. A sequência de `7ccb10e` e `cde674b` preserva a ativação universal e os adaptadores. As revisões de `c0574a6` a `40d34ae` preservam a CLI portátil, o catálogo, a validação por plataforma e o portal. A recuperação aplica os padrões locais de continuidade e pesquisa, com aprendizados privados mantidos nas fontes autorizadas.
+- O portal em revisão foi empacotado e conferido no Chrome em 14 páginas, a 320, 390 e 1280 px. Busca, filtros, foco, cópia de comando e mídia foram exercitados. A publicação de referência continua em `b4ea7b5`. [Portal e publicação](docs/SITE-OFICIAL.md)
+- A instalação passou em PowerShell 5.1 e 7 com executável Windows AMD64 sem runtimes, com Node isolado e com Python isolado. A distribuição integrada tem quatro pacotes com SHA-256 conferidos. Os testes no Linux AMD64 da base rodaram na CI e o shell MSYS foi usado para a prova POSIX local. [Instalação](docs/INSTALACAO-UNIFICADA.md)
+- O [piloto de agenda](exemplos/agenda-oficinas/README.md) tratou uma necessidade fora do catálogo com ferramentas locais, sem custo e com relatório offline. Na comparação, a resposta com Snowball passou em 7 de 7 cenários e a convencional em 5 de 7. A primeira demorou mais e usou mais contexto nesta rodada. O jogo Arquivo da maré passou por vitória, derrota e reinício.
+- A fila de vídeo registrou falha por item, validou a saída completa e preservou seu hash na retomada. A prévia narrada de oficinas foi montada e decodificada, com checagem de legendas e quadros. A prova Blender anterior ficou preservada e a animação 3D foi adiada pelo fundador.
+- O [inventário de licenças](docs/LICENCIAMENTO-MULTIPLO.md) registra os avisos e procedências conferidos, incluindo arquivos auxiliares das 36 skills importadas. A curadoria local da agenda inspecionou o código da proposta e registrou seu SHA. A proposta ficou em revisão e o índice recuperou apenas o aprendizado oficial de continuidade. [Fluxo comunitário](docs/34-curadoria-comunitaria.md)
+- A retomada no cliente Claude retornou limite semanal, e o Antigravity atingiu tempo e depois quota no teste portátil. Os cinco formatos passaram na conferência de arquivos e recibos. [Matriz de compatibilidade](docs/38-compatibilidade-multi-ia-real.md)
+- A aprovação da identidade, o merge, o acionamento de Pages e a primeira release continuam no fluxo do fundador. Para retomar, verifique primeiro os checks da revisão candidata no PR. A publicação deve servir o SHA escolhido pelo fundador e será conferida pelo workflow.
+
+## Registro histórico da auditoria posterior ao PR #9
+
 **7 de dezembro de 2026.** A `main` incorpora até o PR #9 (`25baed3`). As correções obrigatórias da auditoria independente pós-PR #9 estão na branch `fix/auditoria-pos-pr9`, vinculadas ao commit exato deste PR e pendentes de revisão/merge exclusivo de `@Kanexxxxx`.
 
 | Item da Auditoria | Implementação Verificada & Limites Honestos |

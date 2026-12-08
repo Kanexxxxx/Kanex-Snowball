@@ -1,3 +1,5 @@
+> Kanex Snowball modified this file. See skills/ORIGENS.md for the upstream revision and changes.
+
 # Lambda rendering on AWS
 
 Use `hyperframes lambda` when the user explicitly wants self-managed AWS infrastructure or needs distributed rendering. It wraps `@hyperframes/aws-lambda` and AWS SAM.

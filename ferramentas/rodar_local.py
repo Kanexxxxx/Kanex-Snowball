@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -31,14 +32,16 @@ if __name__ == "__main__":
     if a.perfil == "compartilhado":
         if os.name == "nt":
             flags = subprocess.BELOW_NORMAL_PRIORITY_CLASS
-        elif hasattr(os, "nice"):
-            import shutil
-            if shutil.which("nice"):
-                prefixo = ["nice", "-n", "10"]
+        elif shutil.which("nice"):
+            prefixo = ["nice", "-n", "10"]
+        else:
+            p.error("O perfil compartilhado precisa do comando 'nice' neste sistema.")
+    prioridade = "BelowNormal" if flags else "nice +10" if prefixo else "herdada"
     with (log / "saida.log").open("wb") as arquivo:
         resultado = subprocess.run([*prefixo, sys.executable, str(script), *a.argumentos],
                                    stdout=arquivo, stderr=subprocess.STDOUT, creationflags=flags)
     (log / "resultado.json").write_text(json.dumps({"codigo":resultado.returncode,
-        "segundos":round(time.monotonic()-inicio,2),"perfil":a.perfil},indent=2),encoding="utf-8")
+        "segundos":round(time.monotonic()-inicio,2),"perfil":a.perfil,
+        "prioridade_de_lancamento":prioridade},indent=2),encoding="utf-8")
     print("Registro:", log)
     raise SystemExit(resultado.returncode)

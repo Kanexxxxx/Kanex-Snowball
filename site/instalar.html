@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Instalação Universal &amp; Requisitos — Kanex Snowball</title>
   <meta name="description" content="Use o Kanex Snowball no chat ou celular sem pasta, via CLI universal snowball (Node.js, Python ou Go) ou em projetos já existentes.">
+  <link rel="icon" href="assets/dobra.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -28,8 +29,8 @@
         <h2>Escolha seu modo de entrada</h2>
         <div class="tabs" role="tablist" aria-label="Opções de instalação universal">
           <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="inst-chat">1. Chat / Celular (Sem pasta)</button>
-          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="inst-win">2. Windows (Instalador limpo)</button>
-          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="inst-unix">3. macOS / Linux</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="inst-win">2. Windows</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="inst-unix">3. Linux</button>
           <button class="tab" type="button" role="tab" aria-selected="false" data-tab="inst-cli">4. CLI Universal (Node / Python / Go)</button>
           <button class="tab" type="button" role="tab" aria-selected="false" data-tab="inst-exist">5. Projeto já existente</button>
         </div>
@@ -39,86 +40,46 @@
             <span class="badge badge-emerald">Zero requisitos · Funciona no celular</span>
             <h3>Protocolo de início direto no chat (ChatGPT, Claude, Gemini, Codex, Antigravity)</h3>
             <p class="muted">
-              Ideal se você está no celular ou ainda não criou nenhuma pasta. A IA consulta a estrutura do Snowball,
-              faz até 5 perguntas rápidas, recomenda o pacote certo e só depois sugere criar uma pasta nova com o nome da sua ideia.
+              Conte sua ideia, suas referências e o que você tem à mão. A IA escolhe o que consultar conforme o seu projeto.
             </p>
             <div class="code-box">
               <button class="btn btn-sm btn-copy" type="button" data-copy="code-inst-chat">Copiar</button>
-              <pre id="code-inst-chat">Atue usando o ecossistema Kanex Snowball (https://github.com/Kanexxxxx/Kanex-Snowball).
-Ainda não criei uma pasta no computador (posso estar no celular ou chat local).
-Siga estas regras:
-1. Faça no máximo 5 perguntas objetivas para entender minha ideia, público e limite de custo/hardware.
-2. Indique qual pacote de skills e especialistas do Snowball faz sentido (sem carregar tudo de uma vez).
-3. Se estivermos num ambiente com arquivos, sugira criar uma nova pasta limpa para o projeto e confirme antes de gravar qualquer coisa.
-Minha ideia inicial: [escreva sua ideia aqui]</pre>
+              <pre id="code-inst-chat">ATIVAR SNOWBALL. Leia o protocolo em https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/ATIVAR.md e me ajude a testar esta ideia com o que tenho hoje. Minha ideia é…</pre>
             </div>
           </div>
         </div>
 
         <div id="panel-inst-win" class="tab-panel">
-          <div class="glass-card">
-            <span class="badge">Windows 10 / 11 · Sem administrador</span>
-            <h3>Instalador limpo PowerShell (<code>instalar.ps1</code>)</h3>
-            <p class="muted">
-              Detecta automaticamente se você tem <strong>Node.js 18+</strong> ou <strong>Python 3.9+</strong>,
-              baixa uma revisão fixa do repositório com verificação, pede confirmação explícita antes de instalar e registra o comando global <code>snowball</code> em <code>%LOCALAPPDATA%\KanexSnowball</code>.
-            </p>
-            <div class="code-box">
-              <button class="btn btn-sm btn-copy" type="button" data-copy="code-inst-win">Copiar</button>
-              <pre id="code-inst-win">$ErrorActionPreference='Stop'; $f=Join-Path $env:TEMP 'snowball-instalar.ps1'; Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/setup/instalar.ps1' -OutFile $f; &amp; $f</pre>
-            </div>
-            <p class="muted">Após instalar, use de qualquer pasta (inclusive com espaços ou acentos):</p>
-            <div class="code-box">
-              <button class="btn btn-sm btn-copy" type="button" data-copy="code-inst-win2">Copiar</button>
-              <pre id="code-inst-win2">snowball doctor
-snowball search "quero criar um site moderno"
-snowball init "meu novo projeto"</pre>
-            </div>
-            <p class="muted">Quer auditar o script antes de rodar? <a href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/setup/instalar.ps1" target="_blank" rel="noopener noreferrer">Abra setup/instalar.ps1 no GitHub</a>.</p>
-          </div>
+          <h3>Executar no Windows</h3>
+          <p>Abra o <a href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/docs/INSTALACAO-UNIFICADA.md">guia de download e verificação</a>, escolha o pacote para seu processador e extraia os arquivos. Na pasta extraída, execute:</p>
+          <div class="code-box"><button class="btn btn-sm btn-copy" type="button" data-copy="code-inst-win">Copiar</button><pre id="code-inst-win">.\snowball.exe doctor</pre></div>
+          <p>Na seção <strong>Artifacts</strong>, procure <code>snowball-windows-amd64</code> para Intel ou AMD ou <code>snowball-windows-arm64</code> para Windows em ARM.</p>
+          <a class="btn btn-primary" href="https://github.com/Kanexxxxx/Kanex-Snowball/actions/runs/47919168245#artifacts">Baixar a compilação testada</a>
+          <p class="muted">Os artefatos do GitHub Actions exigem login e expiram. O guia explica como usar o código-fonte.</p>
         </div>
 
         <div id="panel-inst-unix" class="tab-panel">
-          <div class="glass-card">
-            <span class="badge">macOS / Linux · Sem sudo</span>
-            <h3>Instalador POSIX (<code>instalar.sh</code>)</h3>
-            <p class="muted">
-              Instala o comando <code>snowball</code> em <code>~/.local/bin/snowball</code> sem exigir senha de administrador,
-              com detecção automática de Node.js ou Python e confirmação explícita do usuário.
-            </p>
-            <div class="code-box">
-              <button class="btn btn-sm btn-copy" type="button" data-copy="code-inst-unix">Copiar</button>
-              <pre id="code-inst-unix">f="$(mktemp "${TMPDIR:-/tmp}/snowball-instalar.XXXXXX")" &amp;&amp; curl -fsSL "https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/setup/instalar.sh" -o "$f" &amp;&amp; sh "$f"; rm -f "$f"</pre>
-            </div>
-            <p class="muted">Quer revisar antes de executar? <a href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/setup/instalar.sh" target="_blank" rel="noopener noreferrer">Abra setup/instalar.sh no GitHub</a>.</p>
-          </div>
+          <h3>Executar no Linux</h3>
+          <p>Abra o <a href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/docs/INSTALACAO-UNIFICADA.md">guia de download e verificação</a>, escolha o pacote para seu processador e extraia os arquivos. Na pasta extraída, execute:</p>
+          <div class="code-box"><button class="btn btn-sm btn-copy" type="button" data-copy="code-inst-unix">Copiar</button><pre id="code-inst-unix">./snowball doctor</pre></div>
+          <p>Na seção <strong>Artifacts</strong>, procure <code>snowball-linux-amd64</code> para Intel ou AMD ou <code>snowball-linux-arm64</code> para ARM.</p>
+          <a class="btn btn-primary" href="https://github.com/Kanexxxxx/Kanex-Snowball/actions/runs/47919168245#artifacts">Baixar a compilação testada</a>
+          <p class="muted">Os artefatos do GitHub Actions exigem login e expiram. O guia explica como usar o código-fonte.</p>
         </div>
 
         <div id="panel-inst-cli" class="tab-panel">
           <div class="glass-card">
-            <span class="badge badge-indigo">Multi-runtime · Sem lock-in</span>
-            <h3>CLI Universal <code>snowball</code> (Node.js, Python ou binário Go)</h3>
-            <p class="muted">
-              O comando principal funciona com <strong>Node.js 18+</strong> (zero dependências, sem Python e sem Git),
-              com <strong>Python 3.9+ / uvx</strong> via <code>pyproject.toml</code>, ou via binário nativo em <strong>Go</strong>
-              (compilado automaticamente para 6 plataformas pelo workflow <code>release-cli.yml</code> em releases oficiais).
-            </p>
+            <h3>Usar a partir do código-fonte</h3>
+            <p>Depois de baixar e extrair o repositório, abra um terminal na raiz e escolha um dos comandos conforme o que você já tem instalado.</p>
             <div class="code-box">
               <button class="btn btn-sm btn-copy" type="button" data-copy="code-inst-cli">Copiar</button>
-              <pre id="code-inst-cli"># Via Node.js 18+ (não exige Python nem Git)
+              <pre id="code-inst-cli"># Node.js 18+
 node cli/snowball.mjs doctor
-node cli/snowball.mjs list packs
-node cli/snowball.mjs info rossark-motion-skill
-node cli/snowball.mjs init "app de controle financeiro"
 
-# Via Python 3.9+ / uvx / pipx
-uvx --from git+https://github.com/Kanexxxxx/Kanex-Snowball snowball doctor
-python -m snowball_cli.cli list packs</pre>
+# Python 3.9+
+python -m snowball_cli.cli doctor</pre>
             </div>
-            <p class="muted">
-              Nota honesta: o código-fonte do binário nativo Go está pronto em <code>cli/go/main.go</code> e configurado no CI
-              <code>.github/workflows/release-cli.yml</code>; os binários prontos passam a ficar disponíveis na página de Releases assim que o fundador publicar uma tag oficial.
-            </p>
+
           </div>
         </div>
 
@@ -164,9 +125,9 @@ snowball verify --pasta "."</pre>
               </tr>
               <tr>
                 <td><strong>Node.js 18+ <em>ou</em> Python 3.9+</strong></td>
-                <td><span class="badge">Um dos dois (CLI local)</span></td>
-                <td>Rodar <code>snowball init</code>, <code>search</code>, <code>doctor</code> e <code>verify</code> no PC.</td>
-                <td>Não precisa ter ambos! Se tiver Node, não precisa de Python. (Ou use o Modo Chat.)</td>
+                <td><span class="badge">Opção pelo código-fonte</span></td>
+                <td>Executar a CLI a partir de uma cópia do repositório.</td>
+                <td>A versão portátil funciona sem Node.js, Python ou Git.</td>
               </tr>
               <tr>
                 <td><strong>Git</strong></td>

@@ -1,72 +1,46 @@
-# Referência da Instalação Universal
+# Usar o Snowball no computador
 
-O Kanex Snowball abandonou o comando inline longo em Python como porta de entrada principal. Hoje existem **quatro caminhos limpos e auditáveis**, para funcionar tanto no celular (sem pasta) quanto em qualquer computador — com Node.js **ou** Python, com **ou** sem Git.
+## Baixar a versão portátil
 
----
+A compilação de 7 de dezembro de 2026 passou nos testes da revisão `40d34ae`. Entre no GitHub, abra a execução abaixo e procure **Artifacts** ao fim da página. O GitHub informa expiração em 7 de março de 2027. A distribuição permanente depende da publicação da primeira release. [Baixar a compilação testada](https://github.com/Kanexxxxx/Kanex-Snowball/actions/runs/47919168245#artifacts)
 
-## 1. Instaladores oficiais auditáveis (Windows, macOS e Linux)
+| Computador | Artefato |
+| --- | --- |
+| Windows em Intel ou AMD de 64 bits | `snowball-windows-amd64` |
+| Windows em ARM de 64 bits | `snowball-windows-arm64` |
+| Linux em Intel ou AMD de 64 bits | `snowball-linux-amd64` |
+| Linux em ARM de 64 bits | `snowball-linux-arm64` |
 
-Todos os pontos de entrada (`README.md`, `COMECE-AQUI.md`, `site/index.html` e `site/instalar.html`) usam os mesmos dois comandos oficiais, verificados pela suíte de testes:
+1. Extraia o ZIP externo do GitHub em uma pasta sua, como Downloads. Dentro dele há um pacote e seu arquivo de conferência `.sha256`.
+2. No Windows, na pasta extraída, rode `Get-FileHash *.zip` no PowerShell e compare o hash completo com o valor do arquivo `.sha256`. No Linux, rode `sha256sum -c *.sha256`. Se divergir, descarte o download.
+3. Extraia o pacote interno em uma pasta nova. No Linux, use `tar -xzf snowball-linux-amd64.tar.gz` (troque `amd64` por `arm64` se necessário).
+4. Abra um terminal nessa pasta. No Windows, rode `.\snowball.exe doctor`. No Linux, rode `./snowball doctor`. O diagnóstico funciona sem Git, Node.js, Python ou Go. A pesquisa remota e o primeiro download de recursos precisam de internet.
 
-- **Windows (PowerShell, sem administrador):**
-  ```powershell
-  $ErrorActionPreference='Stop'; $f=Join-Path $env:TEMP 'snowball-instalar.ps1'; Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/setup/instalar.ps1' -OutFile $f; & $f
-  ```
-- **macOS / Linux (POSIX, sem `sudo`):**
-  ```sh
-  f="$(mktemp "${TMPDIR:-/tmp}/snowball-instalar.XXXXXX")" && curl -fsSL "https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/setup/instalar.sh" -o "$f" && sh "$f"; rm -f "$f"
-  ```
+## Fazer a primeira busca
 
-Os scripts originais vivem em [`setup/instalar.ps1`](../setup/instalar.ps1) e [`setup/instalar.sh`](../setup/instalar.sh) e são espelhados em `site/` durante a geração do portal (`ferramentas/gerar_site_dados.py`).
+No Windows, use `.\snowball.exe search "quero animar um desenho"`. No Linux, use `./snowball search "quero animar um desenho"`. Para trabalhar no chat, descreva sua ideia no [guia de primeira sessão](../COMECE-AQUI.md).
 
-### Garantias de segurança dos instaladores
-- Mostram o destino e o runtime detectado (Node.js 18+ ou Python 3.9+) e **pedem confirmação explícita** antes de baixar ou gravar arquivos.
-- Não exigem privilégios de administrador (instalam no perfil do usuário: `%LOCALAPPDATA%\KanexSnowball` no Windows ou `~/.local/bin/snowball` em macOS/Linux).
-- Não sobrescrevem projetos existentes sem `--existente`.
+## Atualizar, voltar e remover
 
----
+Extraia a nova compilação em outra pasta e rode `doctor` antes de trocar de versão. Até conferir seu projeto, guarde o executável anterior. Volte a ele se necessário. Para desinstalar a versão portátil, remova a pasta que contém **somente** a distribuição extraída. Mantenha seus arquivos de projeto.
 
-## 2. CLI Universal `snowball`
+Os comandos `install`, `remove`, `update`, `revert` e `verify` gerenciam os recursos do projeto. Consulte a [referência da CLI](ARQUITETURA-CLI.md) para os argumentos e os recibos.
 
-| Runtime | Requisitos | Comando direto |
-| :--- | :--- | :--- |
-| **Node.js 18+** | Apenas Node (sem Python, sem Git, zero `npm install`) | `node cli/snowball.mjs <subcomando>` |
-| **Python 3.9+ / uvx** | Python 3.9+ ou `uv` | `python -m snowball_cli.cli <subcomando>` ou `uvx --from git+https://github.com/Kanexxxxx/Kanex-Snowball snowball <subcomando>` |
-| **Go nativo** | Nenhum runtime após compilação | Código em `cli/go/main.go` + CI de release em `.github/workflows/release-cli.yml` |
+## Usar uma cópia do repositório
 
-### Subcomandos disponíveis
-- `snowball doctor` — diagnostica runtimes e ferramentas opcionais (Node, Python, Git, FFmpeg, Blender)
-- `snowball search "<intenção>"` — busca semântica com sinônimos PT-BR e filtro de stopwords
-- `snowball info <recurso>` — exibe ficha completa de uma skill, agente ou pacote
-- `snowball list [skills|agents|packs|models]` — lista recursos do catálogo
-- `snowball init "<ideia>" [--pasta DIR] [--existente]` — inicializa projeto novo ou integra pasta existente
-- `snowball status` / `snowball verify` / `snowball resume` / `snowball contribute` / `snowball update`
+Quem já tem o código pode executar `node cli/snowball.mjs doctor` com Node.js 18+ ou `python -m snowball_cli.cli doctor` com Python 3.9+. Os instaladores de perfil continuam disponíveis para inspeção e execução local em [PowerShell](../setup/instalar.ps1) e [shell POSIX](../setup/instalar.sh).
 
----
+Para trabalhar sem terminal ou sem conta GitHub, [ative no chat](../COMECE-AQUI.md).
 
-## 3. Modo Chat / Celular (Zero instalação)
+## Validação da distribuição
 
-Para quem está no celular ou ainda não criou uma pasta no computador, basta usar o prompt padrão em [`COMECE-AQUI.md`](../COMECE-AQUI.md) ou enviar [`ATIVAR.md`](../ATIVAR.md) no chat. O assistente faz até 5 perguntas rápidas, recomenda o pacote ideal e só depois sugere criar a pasta.
+| Ambiente | Verificação |
+| --- | --- |
+| Windows AMD64 e Linux AMD64 em `40d34ae` | A CI executou os portáteis sem Node, Python ou Git. Criou um projeto com espaços e acento, instalou e removeu uma skill, atualizou e conferiu o recibo. [Execução da CI](https://github.com/Kanexxxxx/Kanex-Snowball/actions/runs/47919168245) |
+| Windows ARM64 e Linux ARM64 em `40d34ae` | Pacotes compilados e conferidos por SHA-256. A execução em hardware ARM64 ainda precisa ser testada. |
+| Windows PowerShell 5.1 e 7.7 | Com o terminal no System32, o instalador colocou o binário AMD64 verificado por SHA-256 em pasta com espaço e acento. O comando `.\snowball.exe doctor` passou com PATH restrito. Os fallbacks Node e Python foram testados separadamente, sem Git. HTTP 404 e download truncado interromperam a instalação antes de gravar o launcher. |
+| Atualização do instalador de perfil | Uma regressão isolada confirmou a atualização de binário gerenciado e a preservação de um executável de terceiros. |
+| Projeto existente, Windows AMD64 | Em um projeto com arquivo anterior, `init --existente` preservou esse arquivo e materializou 53 arquivos de habilidades e especialistas. Instalamos a skill `algorithmic-art` com cinco arquivos e revertemos por recibo. O `verify` final confirmou os 53 arquivos originais. |
+| Shell POSIX em MSYS no Windows | O script instalou o fallback Node em um caminho com espaço, acento, apóstrofo e cifrão. O diagnóstico executou com conversão de caminho Windows no ambiente de teste. O pacote nativo Linux AMD64 foi executado na CI da revisão integrada. |
 
----
-
-## 4. Bootstrap Python legado (uso avançado / fallback offline)
-
-O script [`setup/snowball.py`](../setup/snowball.py) e o gerenciador [`setup/biblioteca.py`](../setup/biblioteca.py) continuam mantidos e testados como camada interna de materialização com verificação de identidade Git e suporte a simulação/reversão:
-
-```sh
-python setup/snowball.py MeuProjeto --simular
-python setup/biblioteca.py buscar "voz local"
-python setup/biblioteca.py instalar . ia-local --simular
-python setup/biblioteca.py reverter . RECIBO --simular
-```
-
----
-
-## 5. Dependências opcionais por domínio
-
-- **FFmpeg / ffprobe:** somente para projetos de áudio e vídeo.
-- **Blender 4.x / 5.x:** somente para projetos 3D (já inclui seu próprio Python).
-- **GPU (VRAM):** somente para modelos de IA pesados executados localmente. Consulte o [Comparador de Modelos](../site/modelos.html).
-
-Consulte também [`docs/ARQUITETURA-CLI.md`](ARQUITETURA-CLI.md) e [`docs/29-compatibilidade.md`](29-compatibilidade.md).
+O repositório oficial ainda tem zero releases. Um comando de registro como `winget install Kanex.Snowball` depende da publicação de um instalador estável, do envio de manifesto e da aceitação no catálogo do WinGet. O ID consultado está indisponível. A alternativa disponível é o download portátil desta página. [Publicação de pacotes WinGet](https://learn.microsoft.com/en-us/windows/package-manager/package/)
