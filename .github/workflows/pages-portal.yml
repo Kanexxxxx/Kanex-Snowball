@@ -107,7 +107,7 @@ jobs:
             fi
             sleep 8
           done
-          for path in "" "/skills.html" "/instalar.html" "/direcoes.html" "/data/catalogo.json"; do
+          for path in "/" "/skills.html" "/instalar.html" "/direcoes.html" "/data/catalogo.json"; do
             url="${BASE}${path}"
             code="$(curl -sS --max-time 15 -o /dev/null -w '%{http_code}' "$url")"
             echo "HTTP ${code} -> ${url}"
