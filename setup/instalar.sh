@@ -1,12 +1,15 @@
 #!/bin/sh
-# Instalador Universal Endurecido do Kanex Snowball para macOS, Linux, WSL e Termux (POSIX sh puro, sem sudo)
-# Fonte oficial (independente do GitHub Pages):
-#   https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/setup/instalar.sh
+# Instalador do Kanex Snowball para Linux, WSL e Termux (POSIX sh puro, sem sudo).
+# Uma linha no terminal:
+#   curl -fsSL https://github.com/Kanexxxxx/Kanex-Snowball/releases/latest/download/install.sh | sh
+# Opções (passe depois de "sh -s --"): --simular (mostra o plano), --sim (automação,
+# sem mexer no perfil do shell), --forcar, --revisao <sha>, --sha256 <hash>, --modo-script.
+# Fonte: https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/setup/instalar.sh
 set -eu
 
 API_BASE="${SNOWBALL_API_BASE:-https://api.github.com/repos/Kanexxxxx/Kanex-Snowball}"
 RAW_BASE="${SNOWBALL_RAW_BASE:-https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball}"
-USER_AGENT="Kanex-Snowball-Installer/2.2"
+USER_AGENT="Kanex-Snowball-Installer/2.3"
 INSTALL_ROOT="${SNOWBALL_INSTALL_ROOT:-${HOME}/.local/share/kanex-snowball}"
 BIN_DIR="${SNOWBALL_BIN_DIR:-${HOME}/.local/bin}"
 MAX_SCRIPT_BYTES=2500000
@@ -127,7 +130,7 @@ for cand in python3 python; do
   fi
 done
 
-printf '\n  KANEX SNOWBALL | Instalador Universal (POSIX sh, sem sudo)\n'
+printf '\n  Kanex Snowball\n  Coragem é colocar uma ideia à prova e aprender antes que o medo decida por você.\n\n'
 case "$INSTALL_ROOT" in /*) ;; *) INSTALL_ROOT="$PWD/$INSTALL_ROOT" ;; esac
 case "$BIN_DIR" in /*) ;; *) BIN_DIR="$PWD/$BIN_DIR" ;; esac
 check_no_symlink "$INSTALL_ROOT"
@@ -171,9 +174,9 @@ elif [ "$PY_OK" -eq 1 ]; then
   MODO="python"
   TARGET_REL="setup/snowball.pyz"
 else
-  printf '\n  Nenhuma Release binária publicada e nenhum runtime suportado (Node.js >= 18 ou Python >= 3.9) encontrado.\n'
-  printf '  1) Modo Chat/Celular (zero instalação): https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/COMECE-AQUI.md\n'
-  printf '  2) Baixe o executavel portatil: https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/docs/INSTALACAO-UNIFICADA.md\n'
+  printf '\n  Nada foi instalado: não achei a Release publicada nem Node.js >= 18 / Python >= 3.9.\n'
+  printf '  Sem instalar nada: abra o Claude, ChatGPT ou Gemini e diga "ATIVAR SNOWBALL".\n'
+  printf '  Guia: https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/COMECE-AQUI.md\n'
   exit 1
 fi
 
@@ -197,19 +200,6 @@ fi
 if [ "$SIMULAR" -eq 1 ]; then
   printf '  Simulação concluída: nenhum arquivo foi gravado.\n'
   exit 0
-fi
-
-if [ "$SIM" -eq 0 ]; then
-  printf '  Autoriza baixar, validar hashes e instalar o comando snowball? [s/N] '
-  if [ -r /dev/tty ]; then
-    read -r RESP </dev/tty || RESP=""
-  else
-    read -r RESP || RESP=""
-  fi
-  case "$(printf '%s' "$RESP" | tr '[:upper:]' '[:lower:]')" in
-    s|sim) ;;
-    *) printf '  Instalação cancelada.\n'; exit 1 ;;
-  esac
 fi
 
 STAGE_DIR="$(mktemp -d "${TMPDIR:-/tmp}/snowball-inst.XXXXXX")"
@@ -308,4 +298,22 @@ EOF
   printf '  Verificado: SHA-256        = %s\n' "$ACTUAL_SHA256"
 fi
 
-printf '\n  Instalação íntegra concluída! Execute: snowball doctor\n\n'
+case ":${PATH}:" in
+  *":${BIN_DIR}:"*)
+    printf '\n  Pronto. Experimente:\n    snowball doctor\n    snowball search "sua ideia"\n\n'
+    ;;
+  *)
+    PATH_LINE="export PATH=$(quote_shell_path "$BIN_DIR"):\"\$PATH\""
+    PERFIL=""
+    if [ "$SIM" -eq 0 ]; then
+      for cand in "$HOME/.bashrc" "$HOME/.zshrc" "$HOME/.profile"; do
+        if [ -f "$cand" ] && [ ! -L "$cand" ]; then PERFIL="$cand"; break; fi
+      done
+      if [ -n "$PERFIL" ] && ! grep -Fqx "$PATH_LINE" "$PERFIL"; then
+        printf '\n# Kanex Snowball\n%s\n' "$PATH_LINE" >> "$PERFIL"
+      fi
+    fi
+    printf '\n  Pronto. Abra um terminal novo (ou rode a linha abaixo) e experimente:\n'
+    printf '    %s\n    snowball doctor\n    snowball search "sua ideia"\n\n' "$PATH_LINE"
+    ;;
+esac

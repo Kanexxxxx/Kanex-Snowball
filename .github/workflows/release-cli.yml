@@ -259,7 +259,10 @@ jobs:
           fi
           mkdir -p release-files
           cp all-artifacts/*.zip all-artifacts/*.tar.gz release-files/
-          (cd release-files && sha256sum snowball-* | sort -k2 > SHA256SUMS.txt)
+          # Instaladores de uma linha: releases/latest/download/install.ps1 e install.sh
+          cp setup/instalar.ps1 release-files/install.ps1
+          cp setup/instalar.sh release-files/install.sh
+          (cd release-files && sha256sum snowball-* install.ps1 install.sh | sort -k2 > SHA256SUMS.txt)
           (cd release-files && sha256sum -c SHA256SUMS.txt)
           EXTRA_ARGS=()
           if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$DRAFT_FLAG" = "true" ]; then
@@ -268,5 +271,5 @@ jobs:
           gh release create "$TAG" release-files/* \
             --target "$GITHUB_SHA" \
             --title "Kanex Snowball CLI ${TAG}" \
-            --notes "Release oficial do CLI nativo independente Kanex Snowball (${TAG}). Verifique a integridade com SHA256SUMS.txt antes da execução." \
+            --notes "Release oficial do CLI nativo independente Kanex Snowball (${TAG}). Instale com uma linha. Windows: irm https://github.com/Kanexxxxx/Kanex-Snowball/releases/latest/download/install.ps1 | iex — Linux: curl -fsSL https://github.com/Kanexxxxx/Kanex-Snowball/releases/latest/download/install.sh | sh. Integridade: SHA256SUMS.txt." \
             "${EXTRA_ARGS[@]}"

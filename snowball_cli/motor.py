@@ -7,6 +7,7 @@ import os
 import platform
 import re
 import shutil
+import tarfile
 import tempfile
 import time
 import unicodedata
@@ -148,7 +149,78 @@ class Source:
         self.offline = offline
         self.repo_api = os.environ.get("SNOWBALL_API_BASE", "https://api.github.com/repos/Kanexxxxx/Kanex-Snowball").rstrip("/")
         self.raw_base = os.environ.get("SNOWBALL_RAW_BASE", "https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball").rstrip("/")
+        # Caminho alternativo quando a API REST recusa (60 consultas/h por IP sem login;
+        # em CGNAT o limite costuma estar esgotado): Git por HTTP + pacote .tar.gz da revisão.
+        self.git_base = os.environ.get("SNOWBALL_GIT_BASE", "https://github.com/Kanexxxxx/Kanex-Snowball").rstrip("/")
+        self.codeload_base = os.environ.get("SNOWBALL_CODELOAD_BASE", "https://codeload.github.com/Kanexxxxx/Kanex-Snowball/tar.gz").rstrip("/")
         self._tree: dict[str, dict] | None = None
+
+    def _revision_via_git(self) -> str:
+        if not self.git_base:
+            raise ValueError("caminho alternativo desativado")
+        advert = self._http_get_limited(f"{self.git_base}/info/refs?service=git-upload-pack", 1_000_000).decode("utf-8", "replace")
+        for line in advert.split("\n"):
+            i = line.find(" refs/heads/main")
+            if i < 40:
+                continue
+            resto = line[i + len(" refs/heads/main"):]
+            if resto and resto[0] != "\x00":
+                continue
+            cand = line[i - 40:i]
+            if RE_SHA40.fullmatch(cand):
+                return cand
+        raise ValueError("refs/heads/main não encontrada na resposta do Git")
+
+    def _use_snapshot(self, rev: str) -> None:
+        """Extrai o pacote da revisão uma única vez no cache e passa a ler dele."""
+        if not RE_SHA40.fullmatch(rev):
+            raise ValueError(f"Revisão inválida para o pacote: {rev}")
+        destino = self.cache_dir / "snapshots" / rev
+        marcador = destino / ".snowball-snapshot-ok"
+        if not marcador.is_file():
+            if self.offline:
+                raise ValueError("Modo --offline sem cópia da biblioteca em cache.")
+            if not self.codeload_base:
+                raise ValueError("caminho alternativo desativado")
+            pacote = self._http_get_limited(f"{self.codeload_base}/{rev}", 64_000_000)
+            destino.parent.mkdir(parents=True, exist_ok=True)
+            tmp = Path(tempfile.mkdtemp(prefix=rev[:12] + "-tmp-", dir=destino.parent))
+            try:
+                arquivos = total = 0
+                import io
+                with tarfile.open(fileobj=io.BytesIO(pacote), mode="r:gz") as tar:
+                    for membro in tar:
+                        if not membro.isreg() or "/" not in membro.name:
+                            continue  # diretórios são recriados; links e cabeçalhos especiais ficam de fora
+                        rel = membro.name.split("/", 1)[1]
+                        if not rel:
+                            continue
+                        validate_rel_posix(rel)
+                        if not 0 <= membro.size <= MAX_FILE_BYTES:
+                            continue  # mídia grande não é lida pela CLI
+                        arquivos += 1
+                        total += membro.size
+                        if arquivos > 40_000 or total > 200_000_000:
+                            raise ValueError("Pacote da biblioteca excede os limites de segurança.")
+                        alvo = tmp.joinpath(*rel.split("/"))
+                        if tmp.resolve() not in alvo.resolve().parents:
+                            raise ValueError(f"Caminho fora da raiz no pacote: {rel}")
+                        alvo.parent.mkdir(parents=True, exist_ok=True)
+                        dados = tar.extractfile(membro).read(membro.size + 1)
+                        if len(dados) != membro.size:
+                            raise ValueError(f"Arquivo truncado no pacote: {rel}")
+                        with open(alvo, "xb") as f:
+                            f.write(dados)
+                if arquivos == 0:
+                    raise ValueError("Pacote da biblioteca vazio.")
+                (tmp / ".snowball-snapshot-ok").write_text(rev + "\n", encoding="utf-8")
+                shutil.rmtree(destino, ignore_errors=True)
+                os.replace(tmp, destino)
+            finally:
+                shutil.rmtree(tmp, ignore_errors=True)
+        self.local_root = destino.resolve()
+        self.revision = rev
+        self._tree = None
 
     def _http_get_limited(self, url: str, limit: int) -> bytes:
         if self.offline:
@@ -178,8 +250,14 @@ class Source:
                 pass
         if self.offline:
             raise ValueError("Modo --offline sem revisão em cache; conecte-se uma vez ou use --fonte-local.")
-        raw = self._http_get_limited(f"{self.repo_api}/git/ref/heads/main", 256 * 1024)
-        sha = json.loads(raw.decode("utf-8")).get("object", {}).get("sha", "")
+        try:
+            raw = self._http_get_limited(f"{self.repo_api}/git/ref/heads/main", 256 * 1024)
+            sha = json.loads(raw.decode("utf-8")).get("object", {}).get("sha", "")
+        except (OSError, ValueError) as erro_api:
+            try:
+                sha = self._revision_via_git()
+            except (OSError, ValueError) as erro_git:
+                raise ValueError(f"{erro_api}; caminho alternativo também falhou: {erro_git}") from erro_git
         if not RE_SHA40.fullmatch(sha):
             raise ValueError(f"Revisão inválida retornada pelo GitHub: {sha}")
         self.revision = sha
@@ -208,8 +286,18 @@ class Source:
         tree_file = self.cache_dir / "trees" / f"{rev}.json"
         if tree_file.is_file():
             raw = tree_file.read_bytes()
+        elif (self.cache_dir / "snapshots" / rev / ".snowball-snapshot-ok").is_file():
+            self._use_snapshot(rev)
+            return self.load_tree()
         else:
-            raw = self._http_get_limited(f"{self.repo_api}/git/trees/{rev}?recursive=1", MAX_TREE_BYTES)
+            try:
+                raw = self._http_get_limited(f"{self.repo_api}/git/trees/{rev}?recursive=1", MAX_TREE_BYTES)
+            except (OSError, ValueError) as erro_api:
+                try:
+                    self._use_snapshot(rev)
+                except (OSError, ValueError, tarfile.TarError) as erro_pacote:
+                    raise ValueError(f"{erro_api}; caminho alternativo também falhou: {erro_pacote}") from erro_pacote
+                return self.load_tree()
             write_file_atomic(tree_file, raw)
         doc = json.loads(raw.decode("utf-8"))
         if doc.get("truncated") is not False:

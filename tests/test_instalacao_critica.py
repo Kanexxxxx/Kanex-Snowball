@@ -30,6 +30,20 @@ class InstalacaoCriticaTest(unittest.TestCase):
         for must in ("git_blob_sha1_file", "sha256_file", "--max-filesize", "trap cleanup EXIT INT TERM", "KANEX-SNOWBALL-MANAGED"):
             self.assertIn(must, sh_text)
 
+    def test_instalar_ps1_e_ascii_puro_para_irm_iex(self):
+        # "irm .../install.ps1 | iex": o PowerShell 5.1 decodifica o download como Latin-1 e o 7
+        # mantém o BOM como caractere; qualquer byte fora do ASCII quebra o param() ou o texto.
+        dados = (RAIZ / "setup/instalar.ps1").read_bytes()
+        self.assertFalse(dados.startswith(b"\xef\xbb\xbf"), "setup/instalar.ps1 não pode ter BOM")
+        fora = sorted({b for b in dados if b > 127})
+        self.assertEqual(fora, [], "setup/instalar.ps1 deve ser ASCII puro (escreva sem acentos)")
+
+    def test_release_anexa_instaladores_de_uma_linha(self):
+        wf = (RAIZ / ".github/workflows/release-cli.yml").read_text(encoding="utf-8")
+        self.assertIn("cp setup/instalar.ps1 release-files/install.ps1", wf)
+        self.assertIn("cp setup/instalar.sh release-files/install.sh", wf)
+        self.assertIn("install.ps1 install.sh | sort -k2 > SHA256SUMS.txt", wf)
+
     @unittest.skipUnless(os.name == "nt" and shutil.which("powershell"), "Requer Windows PowerShell 5.1+")
     def test_fluxo_real_em_system32_aborta_no_404_e_instala_no_200(self):
         rev = "d" * 40

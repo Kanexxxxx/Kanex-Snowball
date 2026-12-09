@@ -1,5 +1,30 @@
 # Prova de movimento no Blender
 
+## Abertura do README: a bola de neve
+
+Em 9 de dezembro de 2026, a animação do topo do README foi refeita no Blender 5.2.2 LTS. A versão anterior (`assets/brand/ponte.gif`) era um movimento de câmera sobre uma foto parada e continua guardada no repositório.
+
+A cena nova conta a ideia do projeto. Numa noite de neve, uma bola pequena rola da esquerda para a direita. Ela cresce a cada volta, recolhe pontos dourados e deixa no chão um sulco com um fio dourado. Dois rastros mais antigos, de quem passou antes, chegam do fundo e se juntam ao caminho dela. Geometria, materiais e luz são criados pelo próprio script, sem ativos de terceiros.
+
+```text
+blender -b --factory-startup --python-exit-code 2 --python modelos/projetos/bola_de_neve.py -- MinhaAbertura --previa
+blender -b --factory-startup --python-exit-code 2 --python modelos/projetos/bola_de_neve.py -- MinhaAbertura
+```
+
+A prévia renderiza os quadros 1, 60 e 120 em 640 × 360, em poucos segundos. A sequência inteira tem 150 quadros em 1280 × 720 a 24 fps, em Eevee com desfoque de movimento, e levou cerca de 2 minutos numa RTX 4060. As saídas publicadas são `assets/brand/bola-de-neve.mp4` (H.264), `bola-de-neve.gif` (640 px, 12 fps) e o pôster `bola-de-neve.jpg`, usado quando o sistema pede menos movimento.
+
+O que foi conferido quadro a quadro:
+
+- **Giro coerente com o deslocamento.** O ângulo de cada quadro é a distância percorrida dividida pelo raio, em torno do eixo perpendicular ao caminho. Os pontos dourados deixam o giro visível.
+- **Contato com o chão.** A bola afunda 7% do raio na neve. O sulco termina sob ela, sem vão.
+- **Leitura sem som.** Começo pequeno e longe, crescimento visível no meio, rastros que se juntam no fim.
+
+Erros que apareceram nas prévias e como foram resolvidos:
+
+- **A cena ficava bege.** A névoa volumétrica do mundo, com sombra volumétrica, absorvia toda a luz da lua, e só as luzes de área quentes chegavam. A névoa virou um céu em degradê.
+- **O script caía em Filmic quando o AgX existia.** O script agora tenta AgX direto.
+- **A câmera de trás escondia o rastro.** Ela virou um travelling lateral.
+
 ## Cena do Snowball pelo MCP
 
 Em 8 de dezembro de 2026, o Codex criou e salvou a cena **O que cada um deixa na neve** no Blender 5.2.2 LTS pelo MCP. A bola facetada ganha um aro a cada passagem. A câmera fixa permite ver se os aros ficam no chão até o contato. A segunda versão corrige a inclinação prematura observada na primeira prova. A cena usa geometria, materiais e iluminação próprios. O render em lote usa a CLI do Blender.

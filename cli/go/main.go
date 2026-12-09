@@ -166,7 +166,7 @@ func loadCatalogIndex(src *Source) ([]Recurso, string, error) {
 	return list, label, nil
 }
 
-func cmdDoctor(src *Source) {
+func cmdDoctor(src *Source, asJSON bool) {
 	tools := []string{"git", "python", "python3", "node", "ffmpeg", "ffprobe", "blender", "ollama", "claude", "codex", "antigravity", "gemini", "gh", "ssh-keygen"}
 	found := map[string]bool{}
 	for _, t := range tools {
@@ -183,9 +183,49 @@ func cmdDoctor(src *Source) {
 		"ferramentas":     found,
 		"aviso":           "Detecção de executáveis no PATH não comprova integração nativa de cada assistente.",
 	}
+	if !asJSON {
+		printDoctorHuman(found)
+		return
+	}
 	enc := json.NewEncoder(os.Stdout)
 	enc.SetIndent("", "  ")
 	_ = enc.Encode(out)
+}
+
+// printDoctorHuman responde à pergunta que importa: o que dá para fazer neste computador.
+func printDoctorHuman(found map[string]bool) {
+	mark := func(ok bool) string {
+		if ok {
+			return "sim"
+		}
+		return "não"
+	}
+	fmt.Printf("Kanex Snowball %s · %s/%s · %d núcleos\n\n", version, runtime.GOOS, runtime.GOARCH, runtime.NumCPU())
+
+	var ias []string
+	for _, k := range []string{"claude", "codex", "gemini", "antigravity", "ollama"} {
+		if found[k] {
+			ias = append(ias, k)
+		}
+	}
+	fmt.Println("IA neste computador")
+	if len(ias) == 0 {
+		fmt.Println("  Nenhuma IA de terminal encontrada. Você pode usar o Snowball pelo chat:")
+		fmt.Println("  cole \"ATIVAR SNOWBALL\" na IA que você já usa.")
+	} else {
+		fmt.Printf("  %s\n", strings.Join(ias, ", "))
+	}
+	fmt.Println()
+	fmt.Println("O que já dá para fazer")
+	fmt.Printf("  Vídeo e áudio (ffmpeg) ........ %s\n", mark(found["ffmpeg"]))
+	fmt.Printf("  Animação 3D (blender) ......... %s\n", mark(found["blender"]))
+	fmt.Printf("  Modelos locais (ollama) ....... %s\n", mark(found["ollama"]))
+	fmt.Printf("  Versionar projetos (git) ...... %s\n", mark(found["git"]))
+	fmt.Println("  Buscar e instalar recursos .... sim (não precisa de Python, Node ou Git)")
+	fmt.Println()
+	fmt.Println("Próximo passo")
+	fmt.Println("  snowball search \"descreva sua ideia\"")
+	fmt.Println("  snowball init --pasta MeuProjeto --pack descoberta")
 }
 
 func cmdSearch(src *Source, query string, limite int) error {
@@ -355,7 +395,7 @@ func cmdInit(src *Source, pf ParsedFlags) error {
 	if err != nil {
 		return err
 	}
-	if src.LocalRoot != "" {
+	if src.LocalRoot != "" && !src.snapshot {
 		if err := ensureInside(src.LocalRoot, abs); err == nil {
 			return errors.New("escolha uma pasta de projeto fora da pasta do kit Snowball")
 		}
@@ -909,7 +949,7 @@ func main() {
 	case "version", "-v", "--version":
 		fmt.Printf("kanex-snowball %s (go-native %s/%s)\n", version, runtime.GOOS, runtime.GOARCH)
 	case "doctor":
-		cmdDoctor(src)
+		cmdDoctor(src, pf.Bools["json"])
 	case "search":
 		lim := 10
 		if v := pf.Values["limite"]; v != "" {
