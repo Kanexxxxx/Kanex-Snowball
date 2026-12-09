@@ -1,5 +1,19 @@
 # Histórico de versões — Kanex Snowball
 
+## v2.1.1, preparada e ainda não lançada (PR #16)
+
+- O portal abre com a animação da bola de neve. A proposta de marca Rastro aparece em `site/direcoes.html`; a Dobra continua sendo a marca em uso até a decisão do fundador.
+- Os instaladores encontram a release e a revisão da `main` sem a API do GitHub. Com a API limitada (403 ou 429), baixam o script pelo raw com limite de tamanho e continuam exigindo o SHA-256 quando ele é informado.
+- As três CLIs desistem de uma conexão parada depois de 25 s (ajustável em `SNOWBALL_HTTP_IDLE_MS`) e tentam o snapshot do codeload uma segunda vez.
+- O teste pós-publicação do Pages pede a raiz do portal com barra.
+- Guia para continuar o desenvolvimento numa máquina nova: [docs/RETOMAR-EM-PC-NOVO.md](docs/RETOMAR-EM-PC-NOVO.md).
+
+## v2.1.0 (2026-12-09)
+
+- Instalação de uma linha: a release anexa `install.ps1` e `install.sh` e inclui os dois no `SHA256SUMS.txt`.
+- As três CLIs (Go, Python e Node) buscam pelo Git por HTTP e pelo codeload quando a API do GitHub responde 403 ou 429.
+- Nova animação de abertura do README (`modelos/projetos/bola_de_neve.py`).
+
 ## Correções obrigatórias da auditoria pós-PR #9 (2026-12-07)
 
 - **CLI Universal Canônica (v2.1.0):** unificação completa de Go (`cli/go/`), Node.js (`cli/snowball.mjs`) e Python (`snowball_cli/motor.py`, `cli.py`) com materialização real multi-arquivo (`SKILL.md`, `LICENSE`, `references/`, `scripts/`), adaptadores por ambiente, cache verificado por Git blob SHA-1, `remove`, `revert`, `update` e `verify` por SHA-256 de recibos.

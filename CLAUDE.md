@@ -8,6 +8,8 @@ Se o criador pediu **ATIVAR AGENTE** ou solicitou explicitamente o uso deste rep
 
 Em pasta ativada, leia `PASSAGEM.md`, o perfil local pertinente e `.agente-local/ativacao.json`. Confira o que já foi escolhido. Busque a biblioteca quando a próxima etapa exigir uma capacidade ou versão diferente. Registre o que foi instalado e onde está o recibo. Em uma conversa nova, se ainda faltar definir a modalidade, comece no pacote `descoberta`. Vídeo faceless geralmente começa em `canal-dark`.
 
+Para continuar o desenvolvimento deste repositório numa máquina nova, siga [docs/RETOMAR-EM-PC-NOVO.md](docs/RETOMAR-EM-PC-NOVO.md).
+
 ## Produção
 
 - Canal, clipe ou animação: use `docs/25-piloto-audiovisual.md` e as provas por tempo. Prepare direção original, imagem, voz, legenda, direitos e custo. Faça revisão técnica e editorial separadamente.

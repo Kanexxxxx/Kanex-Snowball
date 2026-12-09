@@ -23,7 +23,7 @@ import { spawnSync } from "node:child_process";
 import { gunzipSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
 
-const VERSION = "2.1.0";
+const VERSION = "2.1.1";
 const MAX_FILE_BYTES = 2_500_000;
 const MAX_TREE_BYTES = 6_000_000;
 const CACHE_TTL_MS = 24 * 3600 * 1000;

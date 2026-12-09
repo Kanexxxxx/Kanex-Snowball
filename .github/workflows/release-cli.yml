@@ -89,7 +89,7 @@ jobs:
           INPUT_TAG: ${{ inputs.tag }}
         run: |
           set -euo pipefail
-          VER="2.1.0"
+          VER="2.1.1"
           if [ -n "$INPUT_TAG" ]; then
             VER="${INPUT_TAG#v}"
           elif [[ "$REF_NAME" == v* ]]; then
