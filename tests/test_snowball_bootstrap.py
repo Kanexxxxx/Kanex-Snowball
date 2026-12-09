@@ -15,6 +15,8 @@ spec = importlib.util.spec_from_file_location("snowball", RAIZ / "setup" / "snow
 snowball = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(snowball)
 REV = "a" * 40
+OFICIAL_PS1 = "irm https://github.com/Kanexxxxx/Kanex-Snowball/releases/latest/download/install.ps1 | iex"
+OFICIAL_SH = "curl -fsSL https://github.com/Kanexxxxx/Kanex-Snowball/releases/latest/download/install.sh | sh"
 
 
 class BootstrapTest(unittest.TestCase):
@@ -32,8 +34,12 @@ class BootstrapTest(unittest.TestCase):
             self.assertNotIn("kanexxxxx.github.io/Kanex-Snowball/instalar.ps1", texto, f"Dependência indevida do Pages em {caminho}")
             self.assertNotIn("kanexxxxx.github.io/Kanex-Snowball/instalar.sh", texto, f"Dependência indevida do Pages em {caminho}")
             self.assertNotIn("python -I -c \"import hashlib", texto, f"Comando inline legado ainda presente em {caminho}")
-            self.assertNotIn("| sh", texto, f"Remote pipe inseguro presente em {caminho}")
-            self.assertNotIn("| iex", texto, f"Remote pipe inseguro presente em {caminho}")
+            # Só a Release oficial pode ser canalizada ao shell: o script fica anexado à própria
+            # Release (imutável por tag) e confere o SHA-256 do binário antes de instalar.
+            for oficial in (OFICIAL_PS1, OFICIAL_SH):
+                texto = texto.replace(oficial, "")
+            self.assertNotIn("| sh", texto, f"Remote pipe fora da Release oficial em {caminho}")
+            self.assertNotIn("| iex", texto, f"Remote pipe fora da Release oficial em {caminho}")
         self.assertTrue((RAIZ / "setup/instalar.ps1").is_file())
         self.assertTrue((RAIZ / "setup/instalar.sh").is_file())
         self.assertFalse((RAIZ / "site/instalar.ps1").exists(), "site/instalar.ps1 não deve duplicar setup/instalar.ps1")

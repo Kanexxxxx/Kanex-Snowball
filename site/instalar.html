@@ -50,21 +50,19 @@
         </div>
 
         <div id="panel-inst-win" class="tab-panel">
-          <h3>Executar no Windows</h3>
-          <p>Abra o <a href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/docs/INSTALACAO-UNIFICADA.md">guia de download e verificação</a>, escolha o pacote para seu processador e extraia os arquivos. Na pasta extraída, execute:</p>
-          <div class="code-box"><button class="btn btn-sm btn-copy" type="button" data-copy="code-inst-win">Copiar</button><pre id="code-inst-win">.\snowball.exe doctor</pre></div>
-          <p>Na seção <strong>Artifacts</strong>, procure <code>snowball-windows-amd64</code> para Intel ou AMD ou <code>snowball-windows-arm64</code> para Windows em ARM.</p>
-          <a class="btn btn-primary" href="https://github.com/Kanexxxxx/Kanex-Snowball/actions/runs/47919168245#artifacts">Baixar a compilação testada</a>
-          <p class="muted">Os artefatos do GitHub Actions exigem login e expiram. O guia explica como usar o código-fonte.</p>
+          <h3>Instalar no Windows</h3>
+          <p>Cole esta linha no terminal. O instalador baixa o programa da Release oficial, confere o SHA-256 e deixa o comando <code>snowball</code> pronto, sem administrador.</p>
+          <div class="code-box"><button class="btn btn-sm btn-copy" type="button" data-copy="code-inst-win">Copiar</button><pre id="code-inst-win">irm https://github.com/Kanexxxxx/Kanex-Snowball/releases/latest/download/install.ps1 | iex</pre></div>
+          <p>Depois, <code>snowball doctor</code> mostra o que o seu computador já consegue fazer e <code>snowball search "sua ideia"</code> procura recursos. Funciona no PowerShell 5.1 e 7.</p>
+          <p class="muted">Quer ler o script antes ou baixar à mão? Veja o <a href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/docs/INSTALACAO-UNIFICADA.md">guia de instalação e verificação</a>.</p>
         </div>
 
         <div id="panel-inst-unix" class="tab-panel">
-          <h3>Executar no Linux</h3>
-          <p>Abra o <a href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/docs/INSTALACAO-UNIFICADA.md">guia de download e verificação</a>, escolha o pacote para seu processador e extraia os arquivos. Na pasta extraída, execute:</p>
-          <div class="code-box"><button class="btn btn-sm btn-copy" type="button" data-copy="code-inst-unix">Copiar</button><pre id="code-inst-unix">./snowball doctor</pre></div>
-          <p>Na seção <strong>Artifacts</strong>, procure <code>snowball-linux-amd64</code> para Intel ou AMD ou <code>snowball-linux-arm64</code> para ARM.</p>
-          <a class="btn btn-primary" href="https://github.com/Kanexxxxx/Kanex-Snowball/actions/runs/47919168245#artifacts">Baixar a compilação testada</a>
-          <p class="muted">Os artefatos do GitHub Actions exigem login e expiram. O guia explica como usar o código-fonte.</p>
+          <h3>Instalar no Linux</h3>
+          <p>Cole esta linha no terminal. O instalador baixa o programa da Release oficial, confere o SHA-256 e deixa o comando <code>snowball</code> pronto, sem administrador.</p>
+          <div class="code-box"><button class="btn btn-sm btn-copy" type="button" data-copy="code-inst-unix">Copiar</button><pre id="code-inst-unix">curl -fsSL https://github.com/Kanexxxxx/Kanex-Snowball/releases/latest/download/install.sh | sh</pre></div>
+          <p>Depois, <code>snowball doctor</code> mostra o que o seu computador já consegue fazer e <code>snowball search "sua ideia"</code> procura recursos. Vale também para WSL e Termux.</p>
+          <p class="muted">Quer ler o script antes ou baixar à mão? Veja o <a href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/docs/INSTALACAO-UNIFICADA.md">guia de instalação e verificação</a>.</p>
         </div>
 
         <div id="panel-inst-cli" class="tab-panel">

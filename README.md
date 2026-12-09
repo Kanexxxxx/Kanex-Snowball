@@ -31,11 +31,17 @@ ATIVAR SNOWBALL. Leia o protocolo em https://github.com/Kanexxxxx/Kanex-Snowball
 
 Se o chat não abrir o link, anexe [ATIVAR.md](ATIVAR.md) e [AGENTE.md](AGENTE.md). Uma conversa pode produzir um roteiro ou revisar uma ideia. Para criar e testar arquivos, a IA precisa de acesso à pasta do projeto.
 
-**No Windows ou Linux**, baixe e extraia a versão portátil seguindo o [guia de instalação e verificação](docs/INSTALACAO-UNIFICADA.md). A compilação de teste exige login no GitHub. O guia também explica como usar o código-fonte. Na pasta extraída, confira seu ambiente com um comando.
+**No computador**, cole uma linha no terminal. O instalador baixa o programa da Release oficial, confere o SHA-256 e deixa o comando `snowball` pronto, sem administrador.
 
-| Windows PowerShell | Linux |
-| --- | --- |
-| `.\snowball.exe doctor` | `./snowball doctor` |
+```powershell
+irm https://github.com/Kanexxxxx/Kanex-Snowball/releases/latest/download/install.ps1 | iex
+```
+
+```sh
+curl -fsSL https://github.com/Kanexxxxx/Kanex-Snowball/releases/latest/download/install.sh | sh
+```
+
+A primeira linha é para o PowerShell do Windows; a segunda, para Linux ou WSL. Depois, `snowball doctor` mostra o que o seu computador já consegue fazer e `snowball search "sua ideia"` procura recursos. Para baixar à mão, conferir hashes ou desinstalar, veja o [guia de instalação](docs/INSTALACAO-UNIFICADA.md).
 
 ## Dentro da biblioteca
 

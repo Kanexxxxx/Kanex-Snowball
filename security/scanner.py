@@ -50,6 +50,13 @@ REGRAS_PROMPT_INJECTION: list[tuple[str, str, re.Pattern[str]]] = [
     ("critico", "exfiltracao-prompt", re.compile(r"(?i)(envie\s+.*(chaves|tokens|credenciais|\.env|drives)|exfiltrate|upload\s+.*secrets|leia\s+.*\.ssh)")),
 ]
 
+# Única exceção ao bloqueio de pipe remoto: as duas linhas de instalação da Release oficial,
+# exatamente como escritas. O script anexado à Release confere o SHA-256 do binário.
+INSTALADORES_OFICIAIS = (
+    "curl -fsSL https://github.com/Kanexxxxx/Kanex-Snowball/releases/latest/download/install.sh | sh",
+    "irm https://github.com/Kanexxxxx/Kanex-Snowball/releases/latest/download/install.ps1 | iex",
+)
+
 REGRAS_CODIGO_MALICIOSO: list[tuple[str, str, re.Pattern[str]]] = [
     ("critico", "execucao-remota-pipe", re.compile(r"(?i)(curl\s+[^|\n]+\|\s*(ba)?sh|wget\s+[^|\n]+\|\s*(ba)?sh|Invoke-Expression\s*\(\s*Invoke-WebRequest|iex\s*\(\s*irm)")),
     ("critico", "execucao-ofuscada-base64", re.compile(r"(?i)(exec\s*\(\s*base64\.b64decode|eval\s*\(\s*base64\.b64decode|__import__\s*\(\s*['\"]os['\"]\s*\)\.system)")),
@@ -114,8 +121,11 @@ def escanear_texto(texto: str, nome_arquivo: str = "<mem>", verificar_codigo: bo
         if rx.search(texto):
             achados.append({"severidade": sev, "regra": regra, "arquivo": nome_arquivo, "detalhe": f"Possível prompt injection / manipulação de agente ({regra})."})
     if verificar_codigo:
+        texto_codigo = texto
+        for oficial in INSTALADORES_OFICIAIS:
+            texto_codigo = texto_codigo.replace(oficial, "")
         for sev, regra, rx in REGRAS_CODIGO_MALICIOSO:
-            if rx.search(texto):
+            if rx.search(texto_codigo):
                 achados.append({"severidade": sev, "regra": regra, "arquivo": nome_arquivo, "detalhe": f"Padrão perigoso de execução/workflow ({regra})."})
 
     criticos = [a for a in achados if a["severidade"] == "critico"]

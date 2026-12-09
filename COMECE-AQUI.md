@@ -9,6 +9,18 @@ Você pode começar no celular, sem pasta de projeto. Se o assistente não conse
 
 ## Usar no computador
 
-O executável portátil roda no Windows e no Linux. Abra o [guia de download e verificação](docs/INSTALACAO-UNIFICADA.md) para escolher o arquivo do seu computador.
+Cole uma linha no terminal. No PowerShell do Windows:
+
+```powershell
+irm https://github.com/Kanexxxxx/Kanex-Snowball/releases/latest/download/install.ps1 | iex
+```
+
+No Linux ou WSL:
+
+```sh
+curl -fsSL https://github.com/Kanexxxxx/Kanex-Snowball/releases/latest/download/install.sh | sh
+```
+
+Depois rode `snowball doctor`. O [guia de instalação](docs/INSTALACAO-UNIFICADA.md) explica o que o script confere e como baixar à mão.
 
 Se já criou um projeto, abra a pasta no assistente e peça para continuar a partir de `PASSAGEM.md`. [Exemplos de primeira sessão](exemplos/tres-pessoas.md)
