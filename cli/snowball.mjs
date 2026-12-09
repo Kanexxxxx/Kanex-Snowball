@@ -166,6 +166,8 @@ class Source {
     // em CGNAT o limite costuma estar esgotado): Git por HTTP + pacote .tar.gz da revisão.
     this.gitBase = (process.env.SNOWBALL_GIT_BASE ?? "https://github.com/Kanexxxxx/Kanex-Snowball").replace(/\/+$/, "");
     this.codeloadBase = (process.env.SNOWBALL_CODELOAD_BASE ?? "https://codeload.github.com/Kanexxxxx/Kanex-Snowball/tar.gz").replace(/\/+$/, "");
+    const idle = Number(process.env.SNOWBALL_HTTP_IDLE_MS);
+    this.idleMs = Number.isFinite(idle) && idle >= 200 && idle <= 600_000 ? idle : 25_000;
     this._tree = null;
   }
 
@@ -192,7 +194,16 @@ class Source {
     if (!existsSync(marker)) {
       if (this.offline) throw new Error("Modo --offline sem cópia da biblioteca em cache.");
       if (!this.codeloadBase) throw new Error("caminho alternativo desativado");
-      const gz = await this.httpGetLimited(`${this.codeloadBase}/${rev}`, 64_000_000);
+      // O codeload às vezes não responde; uma segunda tentativa resolve. Erro 4xx não se repete.
+      let gz;
+      for (let tentativa = 1; ; tentativa += 1) {
+        try {
+          gz = await this.httpGetLimited(`${this.codeloadBase}/${rev}`, 64_000_000);
+          break;
+        } catch (err) {
+          if (tentativa >= 2 || /HTTP 4\d\d|excedeu limite/.test(String(err?.message))) throw err;
+        }
+      }
       const tar = gunzipSync(gz, { maxOutputLength: 400_000_000 });
       mkdirSync(dirname(dest), { recursive: true });
       const tmp = mkdtempSync(join(dirname(dest), `${rev.slice(0, 12)}-tmp-`));
@@ -245,21 +256,50 @@ class Source {
     this._tree = null;
   }
 
-  async httpGetLimited(url, limit) {
+  // Tempo de espera por inatividade (renovado a cada pedaço recebido) e teto total:
+  // um pacote de 20 MB numa conexão lenta não é cortado, mas um servidor parado é.
+  // O limite de bytes vale durante o download, não depois de tudo na memória.
+  async httpGetLimited(url, limit, { idleMs = this.idleMs, totalMs = 300_000 } = {}) {
     if (this.offline) throw new Error(`Modo --offline ativo: acesso bloqueado a ${url}`);
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 25_000);
+    const stop = (msg) => () => ctrl.abort(new Error(msg));
+    let idle = setTimeout(stop(`sem resposta por ${idleMs / 1000} s ao consultar ${url}`), idleMs);
+    const total = setTimeout(stop(`tempo total de ${totalMs / 1000} s esgotado ao consultar ${url}`), totalMs);
+    const touch = () => {
+      clearTimeout(idle);
+      idle = setTimeout(stop(`download parado por ${idleMs / 1000} s: ${url}`), idleMs);
+    };
     try {
       const resp = await fetch(url, {
         headers: { "User-Agent": `Kanex-Snowball-CLI/${VERSION}` },
         signal: ctrl.signal,
       });
-      if (!resp.ok) throw new Error(`HTTP ${resp.status} ao consultar ${url}`);
-      const buf = Buffer.from(await resp.arrayBuffer());
-      if (buf.length > limit) throw new Error(`Download excedeu limite de ${limit} bytes: ${url}`);
-      return buf;
+      if (!resp.ok) {
+        try { await resp.body?.cancel(); } catch {}
+        throw new Error(`HTTP ${resp.status} ao consultar ${url}`);
+      }
+      if (!resp.body) return Buffer.alloc(0);
+      const reader = resp.body.getReader();
+      const chunks = [];
+      let size = 0;
+      for (;;) {
+        touch();
+        const { done, value } = await reader.read();
+        if (done) break;
+        size += value.length;
+        if (size > limit) {
+          try { await reader.cancel(); } catch {}
+          throw new Error(`Download excedeu limite de ${limit} bytes: ${url}`);
+        }
+        chunks.push(value);
+      }
+      return Buffer.concat(chunks, size);
+    } catch (err) {
+      if (ctrl.signal.aborted && ctrl.signal.reason instanceof Error) throw ctrl.signal.reason;
+      throw err;
     } finally {
-      clearTimeout(timer);
+      clearTimeout(idle);
+      clearTimeout(total);
     }
   }
 

@@ -11,6 +11,7 @@ import tarfile
 import tempfile
 import time
 import unicodedata
+import urllib.error
 import urllib.request
 import uuid
 from datetime import datetime, timezone
@@ -153,6 +154,11 @@ class Source:
         # em CGNAT o limite costuma estar esgotado): Git por HTTP + pacote .tar.gz da revisão.
         self.git_base = os.environ.get("SNOWBALL_GIT_BASE", "https://github.com/Kanexxxxx/Kanex-Snowball").rstrip("/")
         self.codeload_base = os.environ.get("SNOWBALL_CODELOAD_BASE", "https://codeload.github.com/Kanexxxxx/Kanex-Snowball/tar.gz").rstrip("/")
+        try:
+            ocioso = float(os.environ.get("SNOWBALL_HTTP_IDLE_MS", ""))
+        except ValueError:
+            ocioso = 0.0
+        self.idle_s = ocioso / 1000 if 200 <= ocioso <= 600_000 else 25.0
         self._tree: dict[str, dict] | None = None
 
     def _revision_via_git(self) -> str:
@@ -182,7 +188,16 @@ class Source:
                 raise ValueError("Modo --offline sem cópia da biblioteca em cache.")
             if not self.codeload_base:
                 raise ValueError("caminho alternativo desativado")
-            pacote = self._http_get_limited(f"{self.codeload_base}/{rev}", 64_000_000)
+            # O codeload às vezes não responde; uma segunda tentativa resolve. Erro HTTP não se repete.
+            for tentativa in (1, 2):
+                try:
+                    pacote = self._http_get_limited(f"{self.codeload_base}/{rev}", 64_000_000)
+                    break
+                except urllib.error.HTTPError:
+                    raise
+                except (OSError, TimeoutError):
+                    if tentativa == 2:
+                        raise
             destino.parent.mkdir(parents=True, exist_ok=True)
             tmp = Path(tempfile.mkdtemp(prefix=rev[:12] + "-tmp-", dir=destino.parent))
             try:
@@ -222,15 +237,26 @@ class Source:
         self.revision = rev
         self._tree = None
 
-    def _http_get_limited(self, url: str, limit: int) -> bytes:
+    def _http_get_limited(self, url: str, limit: int, total_s: float = 300.0) -> bytes:
+        """Baixa com limite de bytes, espera máxima sem dados (idle_s) e teto total."""
         if self.offline:
             raise ValueError(f"Modo --offline ativo: acesso bloqueado a {url}")
         req = urllib.request.Request(url, headers={"User-Agent": f"Kanex-Snowball-CLI/{VERSION}"})
-        with urllib.request.urlopen(req, timeout=25) as resp:
-            data = resp.read(limit + 1)
-        if len(data) > limit:
-            raise ValueError(f"Download excedeu limite de {limit} bytes: {url}")
-        return data
+        inicio = time.monotonic()
+        partes: list[bytes] = []
+        tamanho = 0
+        with urllib.request.urlopen(req, timeout=self.idle_s) as resp:
+            while True:
+                bloco = resp.read(min(1 << 16, limit + 1 - tamanho))
+                if not bloco:
+                    break
+                partes.append(bloco)
+                tamanho += len(bloco)
+                if tamanho > limit:
+                    raise ValueError(f"Download excedeu limite de {limit} bytes: {url}")
+                if time.monotonic() - inicio > total_s:
+                    raise TimeoutError(f"tempo total de {total_s:.0f} s esgotado ao consultar {url}")
+        return b"".join(partes)
 
     def resolve_revision(self) -> str:
         if self.local_root:

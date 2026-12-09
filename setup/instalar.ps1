@@ -31,7 +31,11 @@ try {
 
 $ApiBase = if ($env:SNOWBALL_API_BASE) { $env:SNOWBALL_API_BASE.TrimEnd("/") } else { "https://api.github.com/repos/Kanexxxxx/Kanex-Snowball" }
 $RawBase = if ($env:SNOWBALL_RAW_BASE) { $env:SNOWBALL_RAW_BASE.TrimEnd("/") } else { "https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball" }
-$UserAgent = "Kanex-Snowball-Installer/2.3"
+# Caminhos sem a API REST (que aceita so 60 consultas por hora por IP sem login):
+# a pagina de Releases e o Git por HTTP.
+$ReleasesUrl = if ($env:SNOWBALL_RELEASES_URL) { $env:SNOWBALL_RELEASES_URL.TrimEnd("/") } else { "https://github.com/Kanexxxxx/Kanex-Snowball/releases" }
+$GitBase = if ($env:SNOWBALL_GIT_BASE) { $env:SNOWBALL_GIT_BASE.TrimEnd("/") } else { "https://github.com/Kanexxxxx/Kanex-Snowball" }
+$UserAgent = "Kanex-Snowball-Installer/2.4"
 $MaxScriptBytes = 2500000
 $MaxReleaseBytes = 26214400
 
@@ -144,6 +148,73 @@ function Invoke-DownloadLimited {
     }
 }
 
+function Get-TextLimited {
+    param([string]$Uri, [int]$MaxBytes)
+    $req = [System.Net.HttpWebRequest]::Create($Uri)
+    $req.UserAgent = $UserAgent
+    $req.Timeout = 15000
+    $req.ReadWriteTimeout = 15000
+    $resp = $req.GetResponse()
+    try {
+        if ([int]$resp.StatusCode -ne 200) {
+            throw "HTTP $([int]$resp.StatusCode) inesperado ao consultar $Uri"
+        }
+        $stream = $resp.GetResponseStream()
+        $ms = New-Object System.IO.MemoryStream
+        try {
+            $buf = New-Object byte[] 16384
+            while (($n = $stream.Read($buf, 0, $buf.Length)) -gt 0) {
+                if (($ms.Length + $n) -gt $MaxBytes) {
+                    throw "Resposta acima do limite seguro de $MaxBytes bytes: $Uri"
+                }
+                $ms.Write($buf, 0, $n)
+            }
+            return [System.Text.Encoding]::UTF8.GetString($ms.ToArray())
+        } finally {
+            $ms.Dispose()
+            $stream.Dispose()
+        }
+    } finally {
+        $resp.Dispose()
+    }
+}
+
+function Get-LatestReleaseTag {
+    # /releases/latest redireciona para /releases/tag/<versao>: le so o endereco, sem seguir.
+    $req = [System.Net.HttpWebRequest]::Create("$ReleasesUrl/latest")
+    $req.UserAgent = $UserAgent
+    $req.AllowAutoRedirect = $false
+    $req.Timeout = 15000
+    $req.ReadWriteTimeout = 15000
+    try {
+        $resp = $req.GetResponse()
+    } catch [System.Net.WebException] {
+        $resp = $_.Exception.Response
+        if (-not $resp) { throw }
+    }
+    try {
+        $code = [int]$resp.StatusCode
+        $loc = [string]$resp.Headers["Location"]
+    } finally {
+        $resp.Dispose()
+    }
+    if ($code -lt 300 -or $code -ge 400 -or -not $loc) { return $null }
+    if ($loc -match "/releases/tag/([^/?#]+)$") {
+        $tag = $Matches[1]
+        if ($tag -cmatch "^v[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$") { return $tag }
+    }
+    return $null
+}
+
+function Get-MainRevisionViaGit {
+    # Anuncio de refs do Git por HTTP (o mesmo que o `git clone` le), sem a API REST.
+    $advert = Get-TextLimited -Uri "$GitBase/info/refs?service=git-upload-pack" -MaxBytes 1000000
+    foreach ($line in ($advert -split "`n")) {
+        if ($line -cmatch "([0-9a-f]{40}) refs/heads/main(`0.*)?$") { return $Matches[1] }
+    }
+    throw "refs/heads/main nao encontrada na resposta do Git."
+}
+
 function Get-GitBlobSha1 {
     param([byte[]]$Bytes)
     $header = [System.Text.Encoding]::ASCII.GetBytes("blob $($Bytes.Length)`0")
@@ -190,18 +261,34 @@ $releaseSumsUrl = $null
 $releasePkgName = "snowball-windows-$arch.zip"
 $releaseTag = $null
 if (-not $ModoScript -and -not $Revisao) {
+    # 1a. Pagina de Releases: funciona mesmo quando a API recusa por limite de consultas.
     try {
-        $rel = Invoke-RestMethod -Uri "$ApiBase/releases/latest" -Headers @{ "User-Agent" = $UserAgent } -TimeoutSec 15
-        if ($rel -and $rel.assets) {
-            $pkgAsset = $rel.assets | Where-Object { $_.name -eq $releasePkgName } | Select-Object -First 1
-            $sumAsset = $rel.assets | Where-Object { $_.name -eq "SHA256SUMS.txt" } | Select-Object -First 1
-            if ($pkgAsset -and $sumAsset) {
-                $releasePkgUrl = $pkgAsset.browser_download_url
-                $releaseSumsUrl = $sumAsset.browser_download_url
-                $releaseTag = $rel.tag_name
+        $tag = Get-LatestReleaseTag
+        if ($tag) {
+            $tagBase = "$ReleasesUrl/download/$tag"
+            $sums = Get-TextLimited -Uri "$tagBase/SHA256SUMS.txt" -MaxBytes 262144
+            if ($sums -match "(?m)^[0-9a-fA-F]{64}\s+\*?$([regex]::Escape($releasePkgName))\s*$") {
+                $releasePkgUrl = "$tagBase/$releasePkgName"
+                $releaseSumsUrl = "$tagBase/SHA256SUMS.txt"
+                $releaseTag = $tag
             }
         }
     } catch {}
+    # 1b. API REST, como segunda opcao.
+    if (-not $releasePkgUrl) {
+        try {
+            $rel = Invoke-RestMethod -Uri "$ApiBase/releases/latest" -Headers @{ "User-Agent" = $UserAgent } -TimeoutSec 15
+            if ($rel -and $rel.assets) {
+                $pkgAsset = $rel.assets | Where-Object { $_.name -eq $releasePkgName } | Select-Object -First 1
+                $sumAsset = $rel.assets | Where-Object { $_.name -eq "SHA256SUMS.txt" } | Select-Object -First 1
+                if ($pkgAsset -and $sumAsset) {
+                    $releasePkgUrl = $pkgAsset.browser_download_url
+                    $releaseSumsUrl = $sumAsset.browser_download_url
+                    $releaseTag = $rel.tag_name
+                }
+            }
+        } catch {}
+    }
 }
 
 $modo = ""
@@ -229,8 +316,11 @@ if ($modo -ne "native-release") {
         if ($Revisao -notmatch "^[0-9a-f]{40}$") { throw "Parametro -Revisao invalido (esperado SHA de 40 hex)." }
         $sha = $Revisao
     } else {
-        $refResp = Invoke-RestMethod -Uri "$ApiBase/git/ref/heads/main" -Headers @{ "User-Agent" = $UserAgent } -TimeoutSec 25
-        $sha = $refResp.object.sha
+        try {
+            $refResp = Invoke-RestMethod -Uri "$ApiBase/git/ref/heads/main" -Headers @{ "User-Agent" = $UserAgent } -TimeoutSec 25
+            $sha = [string]$refResp.object.sha
+        } catch {}
+        if ($sha -notmatch "^[0-9a-f]{40}$") { $sha = Get-MainRevisionViaGit }
         if ($sha -notmatch "^[0-9a-f]{40}$") { throw "Revisao invalida recebida do GitHub." }
     }
 }
@@ -332,16 +422,26 @@ try {
         Move-Item -LiteralPath $stagedReceipt -Destination $binReceipt -Force
         Write-Host "  Binario nativo verificado (SHA-256: $actualHash) instalado em $finalBin" -ForegroundColor Green
     } else {
-        $meta = Invoke-RestMethod -Uri "$ApiBase/contents/${targetRelPath}?ref=$sha" -Headers @{ "User-Agent" = $UserAgent } -TimeoutSec 25
-        if ($meta.type -ne "file" -or $meta.sha -notmatch "^[0-9a-f]{40}$" -or [int]$meta.size -le 0 -or [int]$meta.size -gt $MaxScriptBytes) {
-            throw "Metadados invalidos ou tamanho fora do limite para $targetRelPath."
-        }
+        $meta = $null
+        try {
+            $meta = Invoke-RestMethod -Uri "$ApiBase/contents/${targetRelPath}?ref=$sha" -Headers @{ "User-Agent" = $UserAgent } -TimeoutSec 25
+        } catch {}
         $stagedFile = Join-Path $stageDir "cli-payload"
-        $downloaded = Invoke-DownloadLimited -Uri "$RawBase/$sha/$targetRelPath" -OutFile $stagedFile -MaxBytes ([int]$meta.size)
+        if ($meta) {
+            if ($meta.type -ne "file" -or $meta.sha -notmatch "^[0-9a-f]{40}$" -or [int]$meta.size -le 0 -or [int]$meta.size -gt $MaxScriptBytes) {
+                throw "Metadados invalidos ou tamanho fora do limite para $targetRelPath."
+            }
+            $downloaded = Invoke-DownloadLimited -Uri "$RawBase/$sha/$targetRelPath" -OutFile $stagedFile -MaxBytes ([int]$meta.size)
+        } else {
+            # A API recusou (limite por IP): baixa da revisao fixada, com o teto de tamanho.
+            $downloaded = Invoke-DownloadLimited -Uri "$RawBase/$sha/$targetRelPath" -OutFile $stagedFile -MaxBytes $MaxScriptBytes
+            Write-Host "  Aviso: a API do GitHub nao respondeu, entao o blob SHA-1 nao foi comparado com ela." -ForegroundColor Yellow
+            Write-Host "         A revisao continua fixada e o download veio por HTTPS. Para conferir o arquivo, use -Sha256Esperado." -ForegroundColor Yellow
+        }
         $bytes = [System.IO.File]::ReadAllBytes($stagedFile)
         $blobSha1 = Get-GitBlobSha1 -Bytes $bytes
         $sha256 = Get-BytesSha256 -Bytes $bytes
-        if ($downloaded -ne [int]$meta.size -or $blobSha1 -ne $meta.sha) {
+        if ($meta -and ($downloaded -ne [int]$meta.size -or $blobSha1 -ne $meta.sha)) {
             throw "Falha de integridade: tamanho ou blob SHA-1 divergente ($blobSha1 != $($meta.sha))."
         }
         if ($Sha256Esperado -and ($sha256 -ne $Sha256Esperado.ToLowerInvariant())) {
@@ -368,8 +468,10 @@ try {
         Assert-InsideRoot -RootDir $InstallRoot -CandidatePath $wrapperPath
         Move-Item -LiteralPath $stagedWrap -Destination $wrapperPath -Force
 
-        Write-Host "  Verificado: Git blob SHA-1 = $blobSha1" -ForegroundColor Green
-        Write-Host "  Verificado: SHA-256        = $sha256" -ForegroundColor Green
+        $blobRotulo = if ($meta) { "Verificado: Git blob SHA-1" } else { "Calculado:  Git blob SHA-1" }
+        Write-Host "  $blobRotulo = $blobSha1" -ForegroundColor Green
+        $shaRotulo = if ($meta -or $Sha256Esperado) { "Verificado: SHA-256       " } else { "Calculado:  SHA-256       " }
+        Write-Host "  $shaRotulo = $sha256" -ForegroundColor Green
     }
 } finally {
     if (Test-Path -LiteralPath $stageDir) {

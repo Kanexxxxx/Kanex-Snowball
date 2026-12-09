@@ -7,7 +7,9 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"strings"
+	"sync/atomic"
 	"testing"
+	"time"
 )
 
 func makeTarGz(t *testing.T, files map[string]string, extra func(tw *tar.Writer)) []byte {
@@ -113,5 +115,34 @@ func TestSnapshotRejectsTraversal(t *testing.T) {
 	}
 	if src.hasSnapshot(sha) {
 		t.Fatal("cópia recusada não pode ficar marcada como válida")
+	}
+}
+
+// O codeload às vezes não responde: a segunda tentativa precisa resolver.
+func TestSnapshotRetriesWhenServerStalls(t *testing.T) {
+	sha := strings.Repeat("f", 40)
+	pkg := makeTarGz(t, map[string]string{"ok.txt": "ok"}, nil)
+	var hits int32
+	release := make(chan struct{})
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if atomic.AddInt32(&hits, 1) == 1 {
+			select {
+			case <-release:
+			case <-r.Context().Done():
+			}
+			return
+		}
+		_, _ = w.Write(pkg)
+	}))
+	defer srv.Close()
+	defer close(release)
+	client := srv.Client()
+	client.Transport.(*http.Transport).ResponseHeaderTimeout = 300 * time.Millisecond
+	src := &Source{CodeloadBase: srv.URL, CacheDir: t.TempDir(), Client: client}
+	if _, err := src.ensureSnapshot(sha); err != nil {
+		t.Fatalf("a segunda tentativa deveria funcionar: %v", err)
+	}
+	if got := atomic.LoadInt32(&hits); got != 2 {
+		t.Fatalf("esperados 2 pedidos ao codeload, houve %d", got)
 	}
 }

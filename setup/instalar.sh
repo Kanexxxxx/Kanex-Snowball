@@ -9,7 +9,11 @@ set -eu
 
 API_BASE="${SNOWBALL_API_BASE:-https://api.github.com/repos/Kanexxxxx/Kanex-Snowball}"
 RAW_BASE="${SNOWBALL_RAW_BASE:-https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball}"
-USER_AGENT="Kanex-Snowball-Installer/2.3"
+# Caminhos sem a API REST (que aceita só 60 consultas por hora por IP sem login):
+# a página de Releases e o Git por HTTP.
+RELEASES_URL="${SNOWBALL_RELEASES_URL:-https://github.com/Kanexxxxx/Kanex-Snowball/releases}"
+GIT_BASE="${SNOWBALL_GIT_BASE:-https://github.com/Kanexxxxx/Kanex-Snowball}"
+USER_AGENT="Kanex-Snowball-Installer/2.4"
 INSTALL_ROOT="${SNOWBALL_INSTALL_ROOT:-${HOME}/.local/share/kanex-snowball}"
 BIN_DIR="${SNOWBALL_BIN_DIR:-${HOME}/.local/bin}"
 MAX_SCRIPT_BYTES=2500000
@@ -153,14 +157,31 @@ TARGET_REL=""
 SHA=""
 RELEASE_PKG_URL=""
 RELEASE_SUMS_URL=""
+RELEASE_TAG=""
 RELEASE_PKG_NAME="snowball-${OS_NAME}-${ARCH_NAME}.tar.gz"
 
 if [ "$MODO_SCRIPT" -eq 0 ] && [ -z "$REVISAO" ] && [ -n "$ARCH_NAME" ]; then
   if [ "$OS_NAME" = "linux" ] || [ "$OS_NAME" = "darwin" ]; then
-    REL_JSON="$(curl -fsSL -H "User-Agent: $USER_AGENT" --max-time 15 "${API_BASE}/releases/latest" 2>/dev/null || true)"
-    if printf '%s' "$REL_JSON" | grep -q "$RELEASE_PKG_NAME" && printf '%s' "$REL_JSON" | grep -q "SHA256SUMS.txt"; then
-      RELEASE_PKG_URL="$(printf '%s' "$REL_JSON" | grep -oE "https://[^\"]+${RELEASE_PKG_NAME}" | head -n 1)"
-      RELEASE_SUMS_URL="$(printf '%s' "$REL_JSON" | grep -oE 'https://[^"]+SHA256SUMS\.txt' | head -n 1)"
+    # 1. Página de Releases: /releases/latest redireciona para /releases/tag/<versão>.
+    #    Funciona mesmo quando a API recusa por limite de consultas.
+    LOC="$(curl -sS -o /dev/null -w '%{redirect_url}' -H "User-Agent: $USER_AGENT" --max-time 15 "${RELEASES_URL}/latest" 2>/dev/null || true)"
+    TAG="$(printf '%s' "$LOC" | sed -n 's|^.*/releases/tag/\([^/?#]*\)$|\1|p')"
+    if printf '%s' "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$'; then
+      SUMS="$(curl -fsSL -H "User-Agent: $USER_AGENT" --max-time 15 --max-filesize 262144 "${RELEASES_URL}/download/${TAG}/SHA256SUMS.txt" 2>/dev/null || true)"
+      if printf '%s\n' "$SUMS" | grep -Eq "^[0-9a-fA-F]{64}[[:space:]]+\*?${RELEASE_PKG_NAME}[[:space:]]*\$"; then
+        RELEASE_PKG_URL="${RELEASES_URL}/download/${TAG}/${RELEASE_PKG_NAME}"
+        RELEASE_SUMS_URL="${RELEASES_URL}/download/${TAG}/SHA256SUMS.txt"
+        RELEASE_TAG="$TAG"
+      fi
+    fi
+    # 2. API REST, como segunda opção.
+    if [ -z "$RELEASE_PKG_URL" ]; then
+      REL_JSON="$(curl -fsSL -H "User-Agent: $USER_AGENT" --max-time 15 "${API_BASE}/releases/latest" 2>/dev/null || true)"
+      if printf '%s' "$REL_JSON" | grep -q "$RELEASE_PKG_NAME" && printf '%s' "$REL_JSON" | grep -q "SHA256SUMS.txt"; then
+        RELEASE_PKG_URL="$(printf '%s' "$REL_JSON" | grep -oE "https://[^\"]+${RELEASE_PKG_NAME}" | head -n 1 || true)"
+        RELEASE_SUMS_URL="$(printf '%s' "$REL_JSON" | grep -oE 'https://[^"]+SHA256SUMS\.txt' | head -n 1 || true)"
+        RELEASE_TAG="$(printf '%s' "$REL_JSON" | grep -oE '"tag_name"[[:space:]]*:[[:space:]]*"[^"]+"' | head -n 1 | sed 's/.*"\([^"]*\)"$/\1/' || true)"
+      fi
     fi
   fi
 fi
@@ -185,14 +206,21 @@ if [ "$MODO" != "native-release" ]; then
     printf '%s' "$REVISAO" | grep -qE '^[0-9a-f]{40}$' || fail "--revisao inválido (esperado SHA de 40 hex)."
     SHA="$REVISAO"
   else
-    SHA="$(curl -fsSL -H "User-Agent: $USER_AGENT" --max-time 25 "${API_BASE}/git/ref/heads/main" | grep -oE '[0-9a-f]{40}' | head -n 1)"
-    [ -n "$SHA" ] || fail "Não foi possível resolver a revisão oficial do GitHub."
+    SHA="$(curl -fsSL -H "User-Agent: $USER_AGENT" --max-time 25 "${API_BASE}/git/ref/heads/main" 2>/dev/null | grep -oE '[0-9a-f]{40}' | head -n 1 || true)"
+    if [ -z "$SHA" ]; then
+      # Anúncio de refs do Git por HTTP (o mesmo que o `git clone` lê), sem a API REST.
+      SHA="$(curl -fsSL -H "User-Agent: $USER_AGENT" --max-time 25 --max-filesize 1000000 "${GIT_BASE}/info/refs?service=git-upload-pack" 2>/dev/null \
+        | tr '\000' '\n' | grep -oE '[0-9a-f]{40} refs/heads/main$' | head -n 1 | cut -c1-40 || true)"
+    fi
+    printf '%s' "$SHA" | grep -qE '^[0-9a-f]{40}$' || fail "Não foi possível resolver a revisão oficial do GitHub."
   fi
 fi
 
 printf '\n  Modo escolhido : %s\n' "$MODO"
 printf '  Destino local  : %s (sem sudo)\n' "$BIN_DIR/snowball"
-if [ "$MODO" != "native-release" ]; then
+if [ "$MODO" = "native-release" ]; then
+  printf '  Release oficial: %s (%s + SHA256SUMS.txt)\n' "${RELEASE_TAG:-latest}" "$RELEASE_PKG_NAME"
+else
   printf '  Revisão fixada : %s (%s)\n' "$SHA" "$TARGET_REL"
   printf '  Nota honesta   : Git blob SHA-1 + SHA-256 validam integridade contra o GitHub, mas não substituem assinatura PGP/SSH offline.\n'
 fi
@@ -251,18 +279,26 @@ if [ "$MODO" = "native-release" ]; then
   mv "$STAGE_DIR/receipt" "$RECEIPT"
   printf '  Binário nativo verificado (SHA-256: %s) instalado em %s\n' "$ACTUAL_HASH" "$BIN_DIR/snowball"
 else
-  META_JSON="$(curl -fsSL -H "User-Agent: $USER_AGENT" --max-time 25 "${API_BASE}/contents/${TARGET_REL}?ref=${SHA}")"
-  META_SHA="$(printf '%s' "$META_JSON" | grep -oE '"sha"[[:space:]]*:[[:space:]]*"[0-9a-f]{40}"' | head -n 1 | grep -oE '[0-9a-f]{40}')"
-  META_SIZE="$(printf '%s' "$META_JSON" | grep -oE '"size"[[:space:]]*:[[:space:]]*[0-9]+' | head -n 1 | grep -oE '[0-9]+')"
-  if [ -z "$META_SHA" ] || [ -z "$META_SIZE" ] || [ "$META_SIZE" -le 0 ] || [ "$META_SIZE" -gt "$MAX_SCRIPT_BYTES" ]; then
-    fail "Metadados inválidos ou tamanho fora do limite para ${TARGET_REL}."
+  META_JSON="$(curl -fsSL -H "User-Agent: $USER_AGENT" --max-time 25 "${API_BASE}/contents/${TARGET_REL}?ref=${SHA}" 2>/dev/null || true)"
+  META_SHA=""
+  META_SIZE=""
+  if [ -n "$META_JSON" ]; then
+    META_SHA="$(printf '%s' "$META_JSON" | grep -oE '"sha"[[:space:]]*:[[:space:]]*"[0-9a-f]{40}"' | head -n 1 | grep -oE '[0-9a-f]{40}' || true)"
+    META_SIZE="$(printf '%s' "$META_JSON" | grep -oE '"size"[[:space:]]*:[[:space:]]*[0-9]+' | head -n 1 | grep -oE '[0-9]+' || true)"
+    if [ -z "$META_SHA" ] || [ -z "$META_SIZE" ] || [ "$META_SIZE" -le 0 ] || [ "$META_SIZE" -gt "$MAX_SCRIPT_BYTES" ]; then
+      fail "Metadados inválidos ou tamanho fora do limite para ${TARGET_REL}."
+    fi
+    download_limited "${RAW_BASE}/${SHA}/${TARGET_REL}" "$STAGE_DIR/cli-payload" "$META_SIZE"
+  else
+    # A API recusou (limite por IP): baixa da revisão fixada, com o teto de tamanho.
+    download_limited "${RAW_BASE}/${SHA}/${TARGET_REL}" "$STAGE_DIR/cli-payload" "$MAX_SCRIPT_BYTES"
+    printf '  Aviso: a API do GitHub não respondeu, então o blob SHA-1 não foi comparado com ela.\n'
+    printf '         A revisão continua fixada e o download veio por HTTPS. Para conferir o arquivo, use --sha256.\n'
   fi
-
-  download_limited "${RAW_BASE}/${SHA}/${TARGET_REL}" "$STAGE_DIR/cli-payload" "$META_SIZE"
   ACTUAL_SIZE="$(wc -c < "$STAGE_DIR/cli-payload" | tr -d '[:space:]')"
   ACTUAL_BLOB="$(git_blob_sha1_file "$STAGE_DIR/cli-payload")"
   ACTUAL_SHA256="$(sha256_file "$STAGE_DIR/cli-payload")"
-  if [ "$ACTUAL_SIZE" -ne "$META_SIZE" ] || [ "$ACTUAL_BLOB" != "$META_SHA" ]; then
+  if [ -n "$META_SHA" ] && { [ "$ACTUAL_SIZE" -ne "$META_SIZE" ] || [ "$ACTUAL_BLOB" != "$META_SHA" ]; }; then
     fail "Falha de integridade: tamanho ou blob SHA-1 divergente (${ACTUAL_BLOB} != ${META_SHA})."
   fi
   if [ -n "$SHA256_ESPERADO" ] && [ "$ACTUAL_SHA256" != "$SHA256_ESPERADO" ]; then
@@ -294,8 +330,10 @@ ${EXEC_LINE}
 EOF
   chmod +x "$STAGE_DIR/snowball"
   mv "$STAGE_DIR/snowball" "$BIN_DIR/snowball"
-  printf '  Verificado: Git blob SHA-1 = %s\n' "$ACTUAL_BLOB"
-  printf '  Verificado: SHA-256        = %s\n' "$ACTUAL_SHA256"
+  if [ -n "$META_SHA" ]; then ROTULO_BLOB="Verificado"; else ROTULO_BLOB="Calculado "; fi
+  if [ -n "$META_SHA" ] || [ -n "$SHA256_ESPERADO" ]; then ROTULO_SHA="Verificado"; else ROTULO_SHA="Calculado "; fi
+  printf '  %s: Git blob SHA-1 = %s\n' "$ROTULO_BLOB" "$ACTUAL_BLOB"
+  printf '  %s: SHA-256        = %s\n' "$ROTULO_SHA" "$ACTUAL_SHA256"
 fi
 
 case ":${PATH}:" in

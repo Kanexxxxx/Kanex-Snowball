@@ -19,6 +19,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"net"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -122,6 +123,11 @@ func (s *Source) ensureSnapshot(rev string) (string, error) {
 	}
 	req.Header.Set("User-Agent", userUA)
 	resp, err := s.Client.Do(req)
+	var ne net.Error
+	if err != nil && errors.As(err, &ne) && ne.Timeout() {
+		// O codeload às vezes não responde; uma segunda tentativa resolve.
+		resp, err = s.Client.Do(req)
+	}
 	if err != nil {
 		return "", err
 	}
