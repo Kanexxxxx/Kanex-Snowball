@@ -53,7 +53,12 @@ type Source struct {
 	Offline   bool
 	Client    *http.Client
 
+	// Caminho sem a API REST (ver fallback.go). Vazio desativa.
+	GitBase      string
+	CodeloadBase string
+
 	treeCache map[string]TreeEntry
+	snapshot  bool
 }
 
 func defaultCacheDir() string {
@@ -87,7 +92,17 @@ func newSource(localRoot, cacheDir, revision string, offline bool) *Source {
 		Revision:  revision,
 		Offline:   offline,
 		Client:    &http.Client{Timeout: 25 * time.Second},
+
+		GitBase:      envOr("SNOWBALL_GIT_BASE", defaultGitBase),
+		CodeloadBase: envOr("SNOWBALL_CODELOAD_BASE", defaultCodeloadBase),
 	}
+}
+
+func envOr(key, def string) string {
+	if v := strings.TrimRight(strings.TrimSpace(os.Getenv(key)), "/"); v != "" {
+		return v
+	}
+	return def
 }
 
 func gitBlobSHA1(data []byte) string {
@@ -208,13 +223,16 @@ func (s *Source) httpGetLimited(u string, limit int64) ([]byte, error) {
 		return nil, err
 	}
 	req.Header.Set("User-Agent", userUA)
+	if tok := githubToken(); tok != "" && strings.HasPrefix(u, "https://api.github.com/") {
+		req.Header.Set("Authorization", "Bearer "+tok)
+	}
 	resp, err := s.Client.Do(req)
 	if err != nil {
 		return nil, err
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode != 200 {
-		return nil, fmt.Errorf("HTTP %d ao consultar %s", resp.StatusCode, u)
+		return nil, &httpStatusError{Code: resp.StatusCode, URL: u}
 	}
 	data, err := io.ReadAll(io.LimitReader(resp.Body, limit+1))
 	if err != nil {
@@ -255,6 +273,21 @@ func (s *Source) ResolveRevision() (string, error) {
 	if s.Offline {
 		return "", errors.New("modo --offline sem revisão em cache; conecte-se uma vez ou use --fonte-local")
 	}
+	sha, err := s.resolveRevisionViaAPI()
+	if err != nil {
+		alt, altErr := s.resolveRevisionViaGit()
+		if altErr != nil {
+			return "", fmt.Errorf("%v; caminho alternativo também falhou: %v", err, altErr)
+		}
+		sha = alt
+	}
+	s.Revision = sha
+	meta, _ := json.Marshal(map[string]any{"sha": s.Revision, "ts": time.Now().Unix()})
+	_ = writeFileAtomic(cacheFile, meta, 0o644)
+	return s.Revision, nil
+}
+
+func (s *Source) resolveRevisionViaAPI() (string, error) {
 	data, err := s.httpGetLimited(s.RepoAPI+"/git/ref/heads/main", 256*1024)
 	if err != nil {
 		return "", err
@@ -270,10 +303,7 @@ func (s *Source) ResolveRevision() (string, error) {
 	if !reSHA40.MatchString(payload.Object.SHA) {
 		return "", fmt.Errorf("revisão inválida retornada pelo GitHub: %q", payload.Object.SHA)
 	}
-	s.Revision = payload.Object.SHA
-	meta, _ := json.Marshal(map[string]any{"sha": s.Revision, "ts": time.Now().Unix()})
-	_ = writeFileAtomic(cacheFile, meta, 0o644)
-	return s.Revision, nil
+	return payload.Object.SHA, nil
 }
 
 func (s *Source) loadTree() (map[string]TreeEntry, error) {
@@ -297,7 +327,7 @@ func (s *Source) loadTree() (map[string]TreeEntry, error) {
 			if d.Type()&os.ModeSymlink != 0 {
 				return fmt.Errorf("link simbólico encontrado na fonte local: %s", p)
 			}
-			if d.IsDir() {
+			if d.IsDir() || name == snapshotMarker {
 				return nil
 			}
 			relOS, err := filepath.Rel(rootAbs, p)
@@ -332,10 +362,18 @@ func (s *Source) loadTree() (map[string]TreeEntry, error) {
 	var data []byte
 	if b, err := os.ReadFile(treeFile); err == nil {
 		data = b
+	} else if s.hasSnapshot(rev) {
+		if err := s.useSnapshot(rev); err != nil {
+			return nil, err
+		}
+		return s.loadTree()
 	} else {
 		data, err = s.httpGetLimited(fmt.Sprintf("%s/git/trees/%s?recursive=1", s.RepoAPI, rev), maxTreeBytes)
 		if err != nil {
-			return nil, err
+			if snapErr := s.useSnapshot(rev); snapErr != nil {
+				return nil, fmt.Errorf("%v; caminho alternativo também falhou: %v", err, snapErr)
+			}
+			return s.loadTree()
 		}
 		_ = writeFileAtomic(treeFile, data, 0o644)
 	}
