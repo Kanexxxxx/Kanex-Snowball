@@ -3,11 +3,11 @@
 ## 9 de dezembro de 2026: instalação de uma linha e nova abertura (branch `claude/instalacao-curta`, PR #15 em rascunho)
 
 - **Instalação de uma linha.** `irm https://github.com/Kanexxxxx/Kanex-Snowball/releases/latest/download/install.ps1 | iex` (Windows) e `curl -fsSL …/install.sh | sh` (Linux/WSL/Termux). O `instalar.ps1` é ASCII puro: o BOM e os acentos quebravam o `irm | iex` no PowerShell 5.1 e no 7. O workflow de release anexa `install.ps1` e `install.sh` e põe os dois no `SHA256SUMS.txt`. Testado com uma release simulada em PS 5.1 e 7.
-- **Busca sem a API do GitHub.** A CLI em Go faz fallback para git com snapshot pelo codeload quando a API responde 403 ou 429. `go test` passou na CI em Linux e Windows.
+- **Busca sem a API do GitHub.** As três CLIs (Go, Python e Node) fazem fallback quando a API responde 403 ou 429. Elas leem a revisão pelo Git por HTTP e extraem o `.tar.gz` da revisão uma vez em `cache/snapshots/<rev>`, com limites de tamanho e recusa de caminhos fora da raiz. Testes: `tests/test_fallback_limite_api.py` (Python e Node) e `go test` na CI.
 - **Abertura do README.** Nova animação original em `modelos/projetos/bola_de_neve.py`, com saídas `assets/brand/bola-de-neve.{gif,mp4,jpg}`. A `ponte.gif` antiga continua guardada. Detalhes em `docs/35-prova-blender.md`.
-- **Testes.** `python -m unittest discover -s tests` passa os 71 (o pytest não está instalado).
+- **Testes.** `python -m unittest discover -s tests` passa os 75 (o pytest não está instalado).
 - **Para as linhas de instalação funcionarem, o fundador precisa:** fazer o merge do PR #15, criar a tag `v2.1.0` (o workflow de release publica tudo) e reexecutar o Pages.
-- **Próximos passos.** Conferir a CI do PR #15, adicionar o fallback de limite de API às CLIs Node e Python, revisar a qualidade do portal e decidir a logo.
+- **Próximos passos.** Conferir a CI do commit `5f1c6e8` no PR #15. Depois da release, testar as duas linhas num PC limpo, revisar a qualidade do portal e decidir a logo.
 - **Backup.** A pasta do projeto sincroniza com o Google Drive. Guarde tudo dentro dela e faça commits frequentes.
 
 ## Recuperação iniciada a partir da main de 7 de dezembro
