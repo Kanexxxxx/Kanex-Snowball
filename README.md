@@ -10,8 +10,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/brand/ponte-fonte.jpg">
-    <img src="assets/brand/ponte.gif" width="560" alt="Uma dobra de papel vira um arco, depois uma ponte. Outra pessoa pode começar pelo arco que já aprendemos a fazer.">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/brand/bola-de-neve.jpg">
+    <img src="assets/brand/bola-de-neve.gif" width="640" alt="Numa noite de neve, uma bola pequena rola, cresce e deixa um fio dourado no chão. Dois rastros mais antigos, de quem passou antes, se juntam ao caminho dela.">
   </picture>
 </p>
 

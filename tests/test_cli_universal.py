@@ -177,12 +177,15 @@ class PortalESvgTest(unittest.TestCase):
         # README deve ser conciso e usar mídia real 3D em vez de cards SVG genéricos
         self.assertLessEqual(len(readme.splitlines()), 160, "README voltou a ficar excessivamente longo")
         for rel in (
-            "assets/brand/ponte.gif",
-            "assets/brand/ponte-fonte.jpg",
+            "assets/brand/bola-de-neve.gif",
+            "assets/brand/bola-de-neve.jpg",
         ):
             self.assertIn(rel, readme, f"Midia visual ausente no README: {rel}")
             path = RAIZ / rel
             self.assertTrue(path.exists() and path.stat().st_size > 10_000, f"Midia invalida ou ausente: {rel}")
+        # A animação do README é renderizada por um script versionado, e a anterior continua guardada.
+        for rel in ("assets/brand/bola-de-neve.mp4", "assets/brand/ponte.gif", "modelos/projetos/bola_de_neve.py"):
+            self.assertTrue((RAIZ / rel).exists(), f"Arquivo ausente: {rel}")
 
         # Portal deve ter vídeo real (WebM + MP4) + pôster + 3 cenas 3D e 5 itens no menu principal
         for rel in (
