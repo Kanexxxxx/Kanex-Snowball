@@ -1,6 +1,15 @@
 # Passagem do Kanex Snowball
 
-## 9 de dezembro de 2026: instalação de uma linha e nova abertura (branch `claude/instalacao-curta`, PR #15 em rascunho)
+## 9 de dezembro de 2026, tarde: portal e proposta de marca (branch `claude/portal-rastro`, PR #16 em rascunho)
+
+- **PR #15 integrado** pelo fundador (merge `9099508`), com a CI da main verde. Ainda não existe release, e o Pages continua servindo `b4ea7b5`.
+- **Abertura do portal.** `site/index.html` usa a animação da bola de neve: `site/media/bola-de-neve.{webm,mp4,webp}`. O `.gitignore` ignora `*.mp4`, por isso o MP4 entrou com `git add -f`. A `ponte` continua guardada.
+- **Proposta Rastro.** Bola de neve no fim de um rastro dourado: `assets/brand/rastro{,-claro,-transparente}.svg`, exibida em `site/direcoes.html#proposta-rastro`. Banner 1280×640 em `assets/brand/banner-rastro.jpg`, regenerado com `python -I ferramentas/gerar_banner_rastro.py`. A Dobra e `logo-fundador-slot.svg` não mudaram.
+- **Testes.** 75 passando, e o pacote da CLI Python confere. O teste do portal agora cobre as mídias novas e a Rastro.
+- **Decisões do fundador:** merge do PR #16, criar a release `v2.1.0` (workflow `release-cli.yml` na main ou push da tag), reexecutar o Pages, escolher entre Dobra e Rastro e, se aprovar, enviar o banner em Settings → Social preview.
+- **Próximo passo.** Depois da release, testar as duas linhas de instalação num PC limpo e conferir o portal publicado.
+
+## 9 de dezembro de 2026: instalação de uma linha e nova abertura (branch `claude/instalacao-curta`, PR #15 integrado)
 
 - **Instalação de uma linha.** `irm https://github.com/Kanexxxxx/Kanex-Snowball/releases/latest/download/install.ps1 | iex` (Windows) e `curl -fsSL …/install.sh | sh` (Linux/WSL/Termux). O `instalar.ps1` é ASCII puro: o BOM e os acentos quebravam o `irm | iex` no PowerShell 5.1 e no 7. O workflow de release anexa `install.ps1` e `install.sh` e põe os dois no `SHA256SUMS.txt`. Testado com uma release simulada em PS 5.1 e 7.
 - **Busca sem a API do GitHub.** As três CLIs (Go, Python e Node) fazem fallback quando a API responde 403 ou 429. Elas leem a revisão pelo Git por HTTP e extraem o `.tar.gz` da revisão uma vez em `cache/snapshots/<rev>`, com limites de tamanho e recusa de caminhos fora da raiz. Testes: `tests/test_fallback_limite_api.py` (Python e Node) e `go test` na CI.
