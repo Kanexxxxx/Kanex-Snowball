@@ -20,6 +20,7 @@ import {
 import { arch, cpus, homedir, platform, totalmem } from "node:os";
 import { dirname, isAbsolute, join, posix, relative, resolve, sep } from "node:path";
 import { spawnSync } from "node:child_process";
+import { gunzipSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
 
 const VERSION = "2.1.0";
@@ -161,6 +162,86 @@ class Source {
     this.offline = Boolean(offline);
     this.repoApi = (process.env.SNOWBALL_API_BASE || "https://api.github.com/repos/Kanexxxxx/Kanex-Snowball").replace(/\/+$/, "");
     this.rawBase = (process.env.SNOWBALL_RAW_BASE || "https://raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball").replace(/\/+$/, "");
+    // Caminho alternativo quando a API REST recusa (60 consultas/h por IP sem login;
+    // em CGNAT o limite costuma estar esgotado): Git por HTTP + pacote .tar.gz da revisão.
+    this.gitBase = (process.env.SNOWBALL_GIT_BASE ?? "https://github.com/Kanexxxxx/Kanex-Snowball").replace(/\/+$/, "");
+    this.codeloadBase = (process.env.SNOWBALL_CODELOAD_BASE ?? "https://codeload.github.com/Kanexxxxx/Kanex-Snowball/tar.gz").replace(/\/+$/, "");
+    this._tree = null;
+  }
+
+  async revisionViaGit() {
+    if (!this.gitBase) throw new Error("caminho alternativo desativado");
+    const advert = (await this.httpGetLimited(`${this.gitBase}/info/refs?service=git-upload-pack`, 1_000_000)).toString("utf8");
+    const ref = " refs/heads/main";
+    for (const line of advert.split("\n")) {
+      const i = line.indexOf(ref);
+      if (i < 40) continue;
+      const rest = line.slice(i + ref.length);
+      if (rest && rest[0] !== "\0") continue; // ex.: refs/heads/main-antiga
+      const cand = line.slice(i - 40, i);
+      if (RE_SHA40.test(cand)) return cand;
+    }
+    throw new Error("refs/heads/main não encontrada na resposta do Git");
+  }
+
+  // Extrai o pacote da revisão uma única vez no cache e passa a ler dele.
+  async useSnapshot(rev) {
+    if (!RE_SHA40.test(rev)) throw new Error(`Revisão inválida para o pacote: ${rev}`);
+    const dest = join(this.cacheDir, "snapshots", rev);
+    const marker = join(dest, ".snowball-snapshot-ok");
+    if (!existsSync(marker)) {
+      if (this.offline) throw new Error("Modo --offline sem cópia da biblioteca em cache.");
+      if (!this.codeloadBase) throw new Error("caminho alternativo desativado");
+      const gz = await this.httpGetLimited(`${this.codeloadBase}/${rev}`, 64_000_000);
+      const tar = gunzipSync(gz, { maxOutputLength: 400_000_000 });
+      mkdirSync(dirname(dest), { recursive: true });
+      const tmp = mkdtempSync(join(dirname(dest), `${rev.slice(0, 12)}-tmp-`));
+      try {
+        let files = 0;
+        let total = 0;
+        let paxPath = "";
+        for (let off = 0; off + 512 <= tar.length; ) {
+          const hdr = tar.subarray(off, off + 512);
+          if (hdr.every((b) => b === 0)) break;
+          const field = (a, b) => hdr.subarray(a, b).toString("utf8").replace(/\0.*$/s, "");
+          const size = parseInt(field(124, 136).trim() || "0", 8);
+          const type = String.fromCharCode(hdr[156] || 48);
+          const body = tar.subarray(off + 512, off + 512 + size);
+          if (Number.isNaN(size) || size < 0 || body.length !== size) throw new Error("Pacote da biblioteca incompleto ou inválido.");
+          off += 512 + Math.ceil(size / 512) * 512;
+          if (type === "x") {
+            const m = /(?:^|\n)\d+ path=([^\n]*)\n/.exec(body.toString("utf8"));
+            paxPath = m ? m[1] : "";
+            continue;
+          }
+          if (type === "g") continue;
+          const prefix = field(345, 500);
+          const name = paxPath || (prefix ? `${prefix}/${field(0, 100)}` : field(0, 100));
+          paxPath = "";
+          if (type !== "0" || !name.includes("/")) continue; // diretórios são recriados; links ficam de fora
+          const rel = name.slice(name.indexOf("/") + 1);
+          if (!rel) continue;
+          validateRelPosix(rel);
+          if (size > MAX_FILE_BYTES) continue; // mídia grande não é lida pela CLI
+          files += 1;
+          total += size;
+          if (files > 40_000 || total > 200_000_000) throw new Error("Pacote da biblioteca excede os limites de segurança.");
+          const target = join(tmp, ...rel.split("/"));
+          const relCheck = relative(tmp, target);
+          if (!relCheck || relCheck.startsWith("..") || isAbsolute(relCheck)) throw new Error(`Caminho fora da raiz no pacote: ${rel}`);
+          mkdirSync(dirname(target), { recursive: true });
+          writeFileSync(target, body, { flag: "wx" });
+        }
+        if (files === 0) throw new Error("Pacote da biblioteca vazio.");
+        writeFileSync(join(tmp, ".snowball-snapshot-ok"), `${rev}\n`);
+        rmSync(dest, { recursive: true, force: true });
+        renameSync(tmp, dest);
+      } finally {
+        rmSync(tmp, { recursive: true, force: true });
+      }
+    }
+    this.localRoot = resolve(dest);
+    this.revision = rev;
     this._tree = null;
   }
 
@@ -201,8 +282,17 @@ class Source {
     if (this.offline) {
       throw new Error("Modo --offline sem revisão em cache; conecte-se uma vez ou use --fonte-local.");
     }
-    const raw = await this.httpGetLimited(`${this.repoApi}/git/ref/heads/main`, 256 * 1024);
-    const sha = JSON.parse(raw.toString("utf8"))?.object?.sha || "";
+    let sha;
+    try {
+      const raw = await this.httpGetLimited(`${this.repoApi}/git/ref/heads/main`, 256 * 1024);
+      sha = JSON.parse(raw.toString("utf8"))?.object?.sha || "";
+    } catch (errApi) {
+      try {
+        sha = await this.revisionViaGit();
+      } catch (errGit) {
+        throw new Error(`${errApi.message}; caminho alternativo também falhou: ${errGit.message}`);
+      }
+    }
     if (!RE_SHA40.test(sha)) throw new Error(`Revisão inválida retornada pelo GitHub: ${sha}`);
     this.revision = sha;
     writeFileAtomic(headFile, JSON.stringify({ sha, ts: Date.now() }));
@@ -237,8 +327,20 @@ class Source {
     let raw;
     if (existsSync(treeFile)) {
       raw = readFileSync(treeFile);
+    } else if (existsSync(join(this.cacheDir, "snapshots", rev, ".snowball-snapshot-ok"))) {
+      await this.useSnapshot(rev);
+      return this.loadTree();
     } else {
-      raw = await this.httpGetLimited(`${this.repoApi}/git/trees/${rev}?recursive=1`, MAX_TREE_BYTES);
+      try {
+        raw = await this.httpGetLimited(`${this.repoApi}/git/trees/${rev}?recursive=1`, MAX_TREE_BYTES);
+      } catch (errApi) {
+        try {
+          await this.useSnapshot(rev);
+        } catch (errPack) {
+          throw new Error(`${errApi.message}; caminho alternativo também falhou: ${errPack.message}`);
+        }
+        return this.loadTree();
+      }
       writeFileAtomic(treeFile, raw);
     }
     const doc = JSON.parse(raw.toString("utf8"));

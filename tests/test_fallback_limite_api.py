@@ -116,5 +116,51 @@ class FallbackLimiteApiTest(unittest.TestCase):
         self.assertFalse((cache / "fora.txt").exists())
 
 
+NODE = __import__("shutil").which("node")
+
+
+@unittest.skipUnless(NODE, "Node não instalado")
+class FallbackLimiteApiNodeTest(FallbackLimiteApiTest):
+    """A CLI Node (cli/snowball.mjs) segue o mesmo caminho alternativo."""
+
+    def rodar(self, cache: Path, *args: str):
+        # Cópia fora do repositório: sem recursos/ ao lado, a CLI usa a fonte remota.
+        pasta = Path(tempfile.mkdtemp())
+        self.addCleanup(lambda: __import__("shutil").rmtree(pasta, ignore_errors=True))
+        (pasta / "cli").mkdir()
+        (pasta / "cli" / "snowball.mjs").write_bytes((RAIZ / "cli" / "snowball.mjs").read_bytes())
+        return __import__("subprocess").run(
+            [NODE, str(pasta / "cli" / "snowball.mjs"), *args],
+            env={**os.environ, "SNOWBALL_CACHE": str(cache)},
+            capture_output=True, encoding="utf-8", timeout=60,
+        )
+
+    def test_api_403_usa_git_e_pacote_da_revisao(self):
+        arquivos = {"pacotes/descoberta.txt": b"skill:a\n", "pacotes/sites.txt": b"skill:b\n", "README.md": b"# ok\n"}
+        srv, cache = self.preparar(pacote(arquivos))
+        r = self.rodar(cache, "list", "packs")
+        self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
+        self.assertEqual(r.stdout.split(), ["descoberta", "sites"])
+        self.assertTrue((cache / "snapshots" / REV / ".snowball-snapshot-ok").exists())
+        antes = len([p for p in srv.pedidos if p.startswith("/codeload/")])
+        r2 = self.rodar(cache, "list", "packs")
+        self.assertEqual(r2.returncode, 0, r2.stderr + r2.stdout)
+        self.assertEqual(antes, len([p for p in srv.pedidos if p.startswith("/codeload/")]))
+
+    def test_pacote_com_caminho_fora_da_raiz_e_recusado(self):
+        def ruim(tar):
+            info = tarfile.TarInfo(f"Kanex-Snowball-{REV}/../fora.txt")
+            info.size = 1
+            tar.addfile(info, io.BytesIO(b"x"))
+
+        _, cache = self.preparar(pacote({"pacotes/a.txt": b"ok"}, extra=ruim))
+        r = self.rodar(cache, "list", "packs")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("fora.txt", r.stderr + r.stdout)
+        self.assertFalse((cache / "snapshots" / REV / ".snowball-snapshot-ok").exists())
+        self.assertFalse((cache / "fora.txt").exists())
+        self.assertFalse((cache / "snapshots" / "fora.txt").exists())
+
+
 if __name__ == "__main__":
     unittest.main()
