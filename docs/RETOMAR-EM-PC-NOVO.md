@@ -28,16 +28,15 @@ No Ubuntu ou Debian (inclusive Codespaces e a maioria dos PCs em nuvem):
 sudo apt-get update && sudo apt-get install -y git gh python3 nodejs ffmpeg
 ```
 
-## 2. Clone e entre na branch de trabalho
+## 2. Clone o repositório
 
 ```sh
 gh auth login
 gh repo clone Kanexxxxx/Kanex-Snowball
 cd Kanex-Snowball
-git switch claude/portal-rastro
 ```
 
-Enquanto o PR #16 estiver aberto, o trabalho mais recente está nessa branch. Depois do merge, use `git switch main && git pull` e crie uma branch nova para a próxima tarefa. Para saber em que pé está, rode `gh pr list` e `gh pr view 16`.
+O clone já vem na `main`, que tem todo o trabalho até a `v2.1.1`. Para a próxima tarefa, crie uma branch nova (`git switch -c nome-da-tarefa`). Para ver se há algo pendente, rode `gh pr list`.
 
 No Codespaces, abra o repositório no GitHub, clique em **Code → Codespaces** e crie um. O terminal já vem com Git, `gh` e Python. Instale o que faltar com o comando do Ubuntu acima.
 
@@ -79,5 +78,5 @@ As instruções pessoais da IA do fundador (regras globais, hooks e memória) n�
 ## 6. Primeira mensagem para a IA na máquina nova
 
 ```text
-Leia AGENTE.md, PASSAGEM.md e docs/RETOMAR-EM-PC-NOVO.md. Confira o estado do PR #16 com gh pr view 16 e rode os testes da seção 3. Depois me diga o que está pronto, o que depende de mim e qual é o próximo passo.
+Leia AGENTE.md, PASSAGEM.md e docs/RETOMAR-EM-PC-NOVO.md. Confira os PRs abertos com gh pr list e rode os testes da seção 3. Depois me diga o que está pronto, o que depende de mim e qual é o próximo passo.
 ```
