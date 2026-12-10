@@ -2,6 +2,16 @@
 
 Trechos antigos de `PASSAGEM.md`, guardados aqui para a nota principal caber em 40 linhas.
 
+## 9 de dezembro de 2026, noite: release publicada e retomada em máquina nova (branch `claude/portal-rastro`, PR #16 aberto)
+
+- **Release `v2.1.0` publicada** com autorização do fundador. O Pages serve `9099508`.
+- **Falha achada no instalador publicado.** O `install.ps1` e o `install.sh` da `v2.1.0` dependem da API do GitHub para achar a release e conferir o script. Quando a API limita (403 ou 429), a instalação falha.
+- **Correção no PR #16** (commit `caea738`). Os instaladores acham a release pelo redirecionamento de `releases/latest` e a revisão pelo Git. Com a API fora, baixam pelo raw com limite de tamanho e continuam exigindo o SHA-256 informado.
+- **CLIs mais resistentes.** Go, Python e Node desistem de uma conexão parada em 25 s (`SNOWBALL_HTTP_IDLE_MS`) e tentam o codeload mais uma vez.
+- **Teste pós-publicação do Pages** agora pede a raiz com barra (`e43783b`).
+- **Máquina nova.** O guia [RETOMAR-EM-PC-NOVO.md](RETOMAR-EM-PC-NOVO.md) e as entradas da `v2.1.0` e da `v2.1.1` no `CHANGELOG.md`.
+- **Decisões que ficaram com o fundador:** merge do PR #16, release `v2.1.1`, Pages, Dobra ou Rastro e o banner. As três primeiras foram feitas na mesma noite.
+
 ## 9 de dezembro de 2026, tarde: portal e proposta de marca (branch `claude/portal-rastro`, PR #16 em rascunho)
 
 - **PR #15 integrado** pelo fundador (merge `9099508`), com a CI da main verde. Ainda não existe release, e o Pages continua servindo `b4ea7b5`.

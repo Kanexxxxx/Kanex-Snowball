@@ -1,6 +1,6 @@
 # Histórico de versões — Kanex Snowball
 
-## v2.1.1, preparada e ainda não lançada (PR #16)
+## v2.1.1 (2026-12-09)
 
 - O portal abre com a animação da bola de neve. A proposta de marca Rastro aparece em `site/direcoes.html`; a Dobra continua sendo a marca em uso até a decisão do fundador.
 - Os instaladores encontram a release e a revisão da `main` sem a API do GitHub. Com a API limitada (403 ou 429), baixam o script pelo raw com limite de tamanho e continuam exigindo o SHA-256 quando ele é informado.
