@@ -1,12 +1,14 @@
 # Passagem do Kanex Snowball
 
-## 9 de dezembro de 2026, 22h: marca Rastro (branch `claude/marca-rastro`)
+## 9 de dezembro de 2026, 22h: marca Rastro (PR #18 mesclado, `main` em `9c6ae38`)
+
+- **Pausa.** O fundador mesclou o PR #18 e pediu para salvar o projeto e parar aqui. A pasta está sincronizada com o Drive.
 
 - **Marca escolhida.** O fundador autorizou a escolha, e a Rastro substituiu a Dobra. Ela aparece no logo do README (transparente no tema escuro, com fundo escuro no claro), no ícone das páginas do portal, no cabeçalho (`site/styles.css`) e em `site/direcoes.html`, que agora chama a Dobra de marca anterior. Os arquivos da Dobra continuam em `assets/brand/`.
 - **Prévia social no ar.** `assets/brand/banner-rastro.jpg` foi enviado em Settings → Social preview. A API do GitHub confirma `usesCustomOpenGraphImage: true`.
 - **Licença.** `docs/LICENCIAMENTO-MULTIPLO.md` ganhou a linha da Rastro e do banner.
 - **Teste.** `tests/test_cli_universal.py` confere o ícone de cada página, o cabeçalho e o logo do README. A suíte passa os 79, e o scanner não bloqueia nenhuma pasta.
-- **Falta.** O merge do PR desta branch, que é do fundador. Depois, rodar o workflow `pages-portal.yml` para o portal mostrar o ícone novo.
+- **Falta.** Rodar o workflow `pages-portal.yml`, só com autorização do fundador. Até lá, o portal publicado continua com o ícone da Dobra.
 - **Próximo passo.** No PC novo, rodar a linha de instalação do README (Windows e Linux ou WSL) e conferir `snowball doctor`. Para continuar noutra máquina, siga [docs/RETOMAR-EM-PC-NOVO.md](docs/RETOMAR-EM-PC-NOVO.md).
 
 ## 9 de dezembro de 2026, 21h: v2.1.1 publicada e portal no ar
