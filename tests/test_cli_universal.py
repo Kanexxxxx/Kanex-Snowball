@@ -210,10 +210,16 @@ class PortalESvgTest(unittest.TestCase):
         for rel in ("media/bola-de-neve.webm", "media/bola-de-neve.mp4", "media/bola-de-neve.webp"):
             self.assertIn(rel, portal, f"Abertura do portal sem {rel}")
 
-        # A proposta Rastro fica guardada em três versões e aparece na página de direções.
+        # A Rastro é a marca em uso: três versões, ícone de todas as páginas do portal e logo do README.
         for rel in ("assets/brand/rastro.svg", "assets/brand/rastro-claro.svg", "assets/brand/rastro-transparente.svg", "site/assets/rastro.svg", "ferramentas/gerar_banner_rastro.py"):
             self.assertTrue((RAIZ / rel).exists(), f"Arquivo ausente: {rel}")
         self.assertIn("assets/rastro.svg", (RAIZ / "site/direcoes.html").read_text(encoding="utf-8"))
+        for pagina in sorted((RAIZ / "site").glob("*.html")):
+            html = pagina.read_text(encoding="utf-8")
+            if 'rel="icon"' in html:
+                self.assertIn('<link rel="icon" href="assets/rastro.svg"', html, f"Ícone fora da marca em {pagina.name}")
+        self.assertIn('url("assets/rastro.svg")', (RAIZ / "site/styles.css").read_text(encoding="utf-8"))
+        self.assertIn("assets/brand/rastro", (RAIZ / "README.md").read_text(encoding="utf-8").split("</h1>")[0])
 
         # SVGs remanescentes em assets/brand/ continuam sendo XML válidos
         for svg in sorted((RAIZ / "assets/brand").glob("*.svg")):
