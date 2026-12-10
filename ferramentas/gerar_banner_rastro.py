@@ -1,4 +1,4 @@
-"""Gera o banner 1280x640 (prévia social do GitHub) da proposta de marca Rastro.
+"""Gera o banner 1280x640 (prévia social do GitHub) da marca Rastro.
 
 Fundo: último quadro da animação `modelos/projetos/bola_de_neve.py`
 (`assets/brand/bola-de-neve.jpg`). Texto: a frase de coragem e o lema do projeto.

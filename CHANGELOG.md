@@ -1,5 +1,9 @@
 # Histórico de versões — Kanex Snowball
 
+## Próxima versão
+
+- A Rastro virou a marca do projeto, com aprovação do fundador. Ela aparece no README, no ícone e no cabeçalho do portal e na prévia social do repositório (`assets/brand/banner-rastro.jpg`). Os arquivos da Dobra continuam em `assets/brand/`.
+
 ## v2.1.1 (2026-12-09)
 
 - O portal abre com a animação da bola de neve. A proposta de marca Rastro aparece em `site/direcoes.html`; a Dobra continua sendo a marca em uso até a decisão do fundador.

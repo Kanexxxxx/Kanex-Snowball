@@ -1,7 +1,7 @@
 <h1 align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/dobra-escuro.svg">
-    <img src="assets/brand/dobra-claro.svg" width="38" height="38" alt="">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/rastro-transparente.svg">
+    <img src="assets/brand/rastro.svg" width="38" height="38" alt="">
   </picture>
   Kanex Snowball
 </h1>
