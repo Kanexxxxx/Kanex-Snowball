@@ -50,9 +50,11 @@ class SegurancaInstaladoresTest(unittest.TestCase):
         class Handler(http.server.BaseHTTPRequestHandler):
             def do_GET(self):
                 base = f"http://127.0.0.1:{self.server.server_port}"
+                # Data fixa no zip: com a hora atual, o pacote e o SHA256SUMS.txt pedidos em
+                # segundos diferentes saíam com bytes diferentes e o hash não batia (falha intermitente).
                 with io.BytesIO() as arquivo:
                     with zipfile.ZipFile(arquivo, "w") as pacote:
-                        pacote.writestr(binary_entry, payload)
+                        pacote.writestr(zipfile.ZipInfo(binary_entry, date_time=(2026, 1, 1, 0, 0, 0)), payload)
                     zip_bytes = arquivo.getvalue()
                 sums = f"{hashlib.sha256(zip_bytes).hexdigest()}  {pkg_name}\n".encode()
                 if self.path.startswith("/api/") and via["modo"] == "web":
