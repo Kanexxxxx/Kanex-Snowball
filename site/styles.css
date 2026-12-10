@@ -451,8 +451,8 @@ a.glass-card { text-decoration: none; color: inherit; }
 .brand-crystal { background: url("assets/dobra.svg") center / contain no-repeat; border: 0; border-radius: 0; }
 .hero-quote { font: normal clamp(1.65rem, 3vw, 2.75rem)/1.16 Georgia, serif; letter-spacing: -.025em; max-width: 24ch; margin: 0 0 1.4rem; }
 .hero-editorial h1 { font: 600 .98rem/1.3 var(--font-body); color: var(--accent-strong); margin: 0 0 .85rem; }
-.hero-media-stage { border-radius: 4px; background: #211c19; }
-.hero-video { aspect-ratio: 3/2; object-fit: contain; background: #211c19; }
+.hero-media-stage { border-radius: 4px; background: #0d121c; }
+.hero-video { aspect-ratio: 16/9; object-fit: cover; background: #0a0f1a; }
 .hero-media-stage figcaption { padding: .8rem 1rem; color: #eadfc8; font: 1rem/1.45 Georgia, serif; }
 @media (max-width: 600px) { .hero { padding: 2.3rem 0; } }
 

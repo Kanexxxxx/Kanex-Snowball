@@ -91,11 +91,19 @@ func newSource(localRoot, cacheDir, revision string, offline bool) *Source {
 		CacheDir:  cacheDir,
 		Revision:  revision,
 		Offline:   offline,
-		Client:    &http.Client{Timeout: 25 * time.Second},
+		Client:    newHTTPClient(),
 
 		GitBase:      envOr("SNOWBALL_GIT_BASE", defaultGitBase),
 		CodeloadBase: envOr("SNOWBALL_CODELOAD_BASE", defaultCodeloadBase),
 	}
+}
+
+// newHTTPClient espera pouco pelo cabeçalho (servidor parado) e deixa o corpo
+// correr até 5 minutos, para o pacote de ~20 MB não ser cortado numa conexão lenta.
+func newHTTPClient() *http.Client {
+	tr := http.DefaultTransport.(*http.Transport).Clone()
+	tr.ResponseHeaderTimeout = 25 * time.Second
+	return &http.Client{Timeout: 5 * time.Minute, Transport: tr}
 }
 
 func envOr(key, def string) string {

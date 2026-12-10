@@ -197,9 +197,23 @@ class PortalESvgTest(unittest.TestCase):
             "site/media/cena-mundo-3d.png",
             "site/media/cena-interface.png",
             "site/media/cena-convergencia.png",
+            "site/media/bola-de-neve.mp4",
+            "site/media/bola-de-neve.webm",
+            "site/media/bola-de-neve.webp",
+            "site/media/banner-rastro.jpg",
         ):
             path = RAIZ / rel
             self.assertTrue(path.exists() and path.stat().st_size > 10_000, f"Midia do portal ausente: {rel}")
+
+        # A abertura do portal usa a mesma animação da bola de neve que abre o README.
+        portal = (RAIZ / "site/index.html").read_text(encoding="utf-8")
+        for rel in ("media/bola-de-neve.webm", "media/bola-de-neve.mp4", "media/bola-de-neve.webp"):
+            self.assertIn(rel, portal, f"Abertura do portal sem {rel}")
+
+        # A proposta Rastro fica guardada em três versões e aparece na página de direções.
+        for rel in ("assets/brand/rastro.svg", "assets/brand/rastro-claro.svg", "assets/brand/rastro-transparente.svg", "site/assets/rastro.svg", "ferramentas/gerar_banner_rastro.py"):
+            self.assertTrue((RAIZ / rel).exists(), f"Arquivo ausente: {rel}")
+        self.assertIn("assets/rastro.svg", (RAIZ / "site/direcoes.html").read_text(encoding="utf-8"))
 
         # SVGs remanescentes em assets/brand/ continuam sendo XML válidos
         for svg in sorted((RAIZ / "assets/brand").glob("*.svg")):

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Bola de neve no fim de um rastro dourado, onde um segundo rastro se junta ao primeiro">
+  <title>Kanex Snowball · proposta Rastro (fundo transparente)</title>
+  <defs>
+    <radialGradient id="neve" cx=".36" cy=".3" r=".8">
+      <stop offset="0" stop-color="#f6f8fb"/>
+      <stop offset=".62" stop-color="#bccadb"/>
+      <stop offset="1" stop-color="#5f6f86"/>
+    </radialGradient>
+  </defs>
+  <path d="M5 38C13 38 16 47 25 47" fill="none" stroke="#d6b272" stroke-opacity=".5" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M5 56C14 56 16 47 26 47H38" fill="none" stroke="#edd3a2" stroke-width="4.4" stroke-linecap="round"/>
+  <circle cx="41" cy="30.5" r="16.5" fill="url(#neve)"/>
+</svg>

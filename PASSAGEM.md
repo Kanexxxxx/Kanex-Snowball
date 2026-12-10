@@ -1,26 +1,20 @@
 # Passagem do Kanex Snowball
 
-## 9 de dezembro de 2026: instalação de uma linha e nova abertura (branch `claude/instalacao-curta`, PR #15 em rascunho)
+## 9 de dezembro de 2026, noite: release publicada e retomada em máquina nova (branch `claude/portal-rastro`, PR #16 aberto)
 
-- **Instalação de uma linha.** `irm https://github.com/Kanexxxxx/Kanex-Snowball/releases/latest/download/install.ps1 | iex` (Windows) e `curl -fsSL …/install.sh | sh` (Linux/WSL/Termux). O `instalar.ps1` é ASCII puro: o BOM e os acentos quebravam o `irm | iex` no PowerShell 5.1 e no 7. O workflow de release anexa `install.ps1` e `install.sh` e põe os dois no `SHA256SUMS.txt`. Testado com uma release simulada em PS 5.1 e 7.
-- **Busca sem a API do GitHub.** As três CLIs (Go, Python e Node) fazem fallback quando a API responde 403 ou 429. Elas leem a revisão pelo Git por HTTP e extraem o `.tar.gz` da revisão uma vez em `cache/snapshots/<rev>`, com limites de tamanho e recusa de caminhos fora da raiz. Testes: `tests/test_fallback_limite_api.py` (Python e Node) e `go test` na CI.
-- **Abertura do README.** Nova animação original em `modelos/projetos/bola_de_neve.py`, com saídas `assets/brand/bola-de-neve.{gif,mp4,jpg}`. A `ponte.gif` antiga continua guardada. Detalhes em `docs/35-prova-blender.md`.
-- **Testes.** `python -m unittest discover -s tests` passa os 75 (o pytest não está instalado).
-- **Para as linhas de instalação funcionarem, o fundador precisa:** fazer o merge do PR #15, criar a tag `v2.1.0` (o workflow de release publica tudo) e reexecutar o Pages.
-- **Próximos passos.** Conferir a CI do commit `5f1c6e8` no PR #15. Depois da release, testar as duas linhas num PC limpo, revisar a qualidade do portal e decidir a logo.
-- **Backup.** A pasta do projeto sincroniza com o Google Drive. Guarde tudo dentro dela e faça commits frequentes.
+- **Release `v2.1.0` publicada** com autorização do fundador. O Pages serve `9099508`.
+- **Falha achada no instalador publicado.** O `install.ps1` e o `install.sh` da `v2.1.0` dependem da API do GitHub para achar a release e conferir o script. Quando a API limita (403 ou 429), a instalação falha.
+- **Correção no PR #16** (commit `caea738`). Os instaladores acham a release pelo redirecionamento de `releases/latest` e a revisão pelo Git. Com a API fora, baixam pelo raw com limite de tamanho e continuam exigindo o SHA-256 informado. A linha de instalação só recebe a correção quando sair uma release nova.
+- **CLIs mais resistentes.** Go, Python e Node desistem de uma conexão parada em 25 s (`SNOWBALL_HTTP_IDLE_MS`) e tentam o codeload mais uma vez.
+- **Teste pós-publicação do Pages** agora pede a raiz com barra (`e43783b`).
+- **Testes.** `python -m unittest discover -s tests` passa os 79, e `python -I setup/empacotar_cli_python.py --conferir` confere o pacote. Na CI do PR, o `go test` (com o teste novo do codeload parado) passou no Ubuntu e no Windows.
+- **Máquina nova.** O guia [docs/RETOMAR-EM-PC-NOVO.md](docs/RETOMAR-EM-PC-NOVO.md) traz ferramentas, clone, testes, mapa dos arquivos, regras e a primeira mensagem para a IA. O `CHANGELOG.md` ganhou as entradas da `v2.1.0` e do PR #16.
+- **Decisões do fundador:**
+  1. Merge do PR #16. A proteção exige revisão do dono do código; só o fundador pode ignorar a regra, na própria caixa de merge do PR.
+  2. Release `v2.1.1`, para o instalador corrigido chegar à linha de instalação. O código já diz `2.1.1` (Go, Node, Python e o padrão do workflow). Basta o push da tag `v2.1.1` na `main`, ou **Actions → release-cli.yml → Run workflow** na `main`, com `publicar_release` marcado, `tag` igual a `v2.1.1` e `rascunho` desmarcado.
+  3. Reexecutar o Pages depois do merge.
+  4. Escolher entre Dobra e Rastro e, se aprovar, enviar `assets/brand/banner-rastro.jpg` em Settings → Social preview.
+- **Próximo passo.** Depois do merge e da `v2.1.1`, testar as duas linhas de instalação num PC limpo (o PC novo serve) e conferir o portal publicado.
+- **Backup.** Todo o trabalho está no GitHub, na branch e no PR #16. A pasta local guardava só caches e configuração do editor.
 
-## Recuperação iniciada a partir da main de 7 de dezembro
-
-A recuperação de 7 e 8 de dezembro de 2026 usa `codex/recuperacao-snowball`, baseada em `40d34ae`, com os PRs #1 a #13 integrados e três regras de proteção ativas. A primeira ativação do próprio Snowball usou a biblioteca fixada nessa revisão. A branch contém a proposta editorial e a animação da ponte, o início simplificado, a distribuição portátil, a seleção por intenção da IA anfitriã e a revisão das aprovações estritas.
-
-- O histórico de Agente preserva o diretor de projetos, a biblioteca por objetivo e a curadoria. A revisão `f240648` devolve a frase de coragem e o lema ao primeiro contato. A sequência de `7ccb10e` e `cde674b` preserva a ativação universal e os adaptadores. As revisões de `c0574a6` a `40d34ae` preservam a CLI portátil, o catálogo, a validação por plataforma e o portal. A recuperação aplica os padrões locais de continuidade e pesquisa, com aprendizados privados mantidos nas fontes autorizadas.
-- O portal em revisão foi empacotado e conferido no Chrome em 14 páginas, a 320, 390 e 1280 px. Busca, filtros, foco, cópia de comando e mídia foram exercitados. A publicação de referência continua em `b4ea7b5`. [Portal e publicação](docs/SITE-OFICIAL.md)
-- A instalação passou em PowerShell 5.1 e 7 com executável Windows AMD64 sem runtimes, com Node isolado e com Python isolado. A distribuição integrada tem quatro pacotes com SHA-256 conferidos. Os testes no Linux AMD64 da base rodaram na CI e o shell MSYS foi usado para a prova POSIX local. [Instalação](docs/INSTALACAO-UNIFICADA.md)
-- O [piloto de agenda](exemplos/agenda-oficinas/README.md) tratou uma necessidade fora do catálogo com ferramentas locais, sem custo e com relatório offline. Na comparação, a resposta com Snowball passou em 7 de 7 cenários e a convencional em 5 de 7. A primeira demorou mais e usou mais contexto nesta rodada. O jogo Arquivo da maré passou por vitória, derrota e reinício.
-- A fila de vídeo registrou falha por item, validou a saída completa e preservou seu hash na retomada. A prévia narrada de oficinas foi montada e decodificada, com checagem de legendas e quadros. A prova Blender anterior ficou preservada e a animação 3D foi adiada pelo fundador.
-- O [inventário de licenças](docs/LICENCIAMENTO-MULTIPLO.md) registra os avisos e procedências conferidos, incluindo arquivos auxiliares das 36 skills importadas. A curadoria local da agenda inspecionou o código da proposta e registrou seu SHA. A proposta ficou em revisão e o índice recuperou apenas o aprendizado oficial de continuidade. [Fluxo comunitário](docs/34-curadoria-comunitaria.md)
-- A retomada no cliente Claude retornou limite semanal, e o Antigravity atingiu tempo e depois quota no teste portátil. Os cinco formatos passaram na conferência de arquivos e recibos. [Matriz de compatibilidade](docs/38-compatibilidade-multi-ia-real.md)
-- A aprovação da identidade, o merge, o acionamento de Pages e a primeira release continuam no fluxo do fundador. Para retomar, verifique primeiro os checks da revisão candidata no PR. A publicação deve servir o SHA escolhido pelo fundador e será conferida pelo workflow.
-
-Registro anterior da auditoria pós-PR #9: [docs/HISTORICO-PASSAGEM.md](docs/HISTORICO-PASSAGEM.md)
+Seções anteriores: [docs/HISTORICO-PASSAGEM.md](docs/HISTORICO-PASSAGEM.md)

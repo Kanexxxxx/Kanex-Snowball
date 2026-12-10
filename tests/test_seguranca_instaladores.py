@@ -43,6 +43,10 @@ class SegurancaInstaladoresTest(unittest.TestCase):
         binary_entry = "snowball.exe"
         pkg_name = "snowball-windows-amd64.zip"
 
+        # via "web": a API REST recusa (limite de 60/h esgotado) e a release vem pelo
+        # redirecionamento de /releases/latest. via "api": o caminho web some e a API responde.
+        via = {"modo": "web"}
+
         class Handler(http.server.BaseHTTPRequestHandler):
             def do_GET(self):
                 base = f"http://127.0.0.1:{self.server.server_port}"
@@ -50,15 +54,29 @@ class SegurancaInstaladoresTest(unittest.TestCase):
                     with zipfile.ZipFile(arquivo, "w") as pacote:
                         pacote.writestr(binary_entry, payload)
                     zip_bytes = arquivo.getvalue()
+                sums = f"{hashlib.sha256(zip_bytes).hexdigest()}  {pkg_name}\n".encode()
+                if self.path.startswith("/api/") and via["modo"] == "web":
+                    self.send_response(403)
+                    self.send_header("Content-Type", "application/json")
+                    self.end_headers()
+                    self.wfile.write(b'{"message":"API rate limit exceeded"}')
+                    return
+                if self.path == "/gh/releases/latest" and via["modo"] == "web":
+                    self.send_response(302)
+                    self.send_header("Location", f"{base}/gh/releases/tag/v2.1.0")
+                    self.end_headers()
+                    return
                 responses = {
-                    "/releases/latest": json.dumps(
+                    "/api/releases/latest": json.dumps(
                         {"tag_name": "v2.1.0", "assets": [
-                            {"name": name, "browser_download_url": f"{base}/{name}"}
+                            {"name": name, "browser_download_url": f"{base}/dl/{name}"}
                             for name in (pkg_name, "SHA256SUMS.txt")
                         ]}
                     ).encode(),
-                    f"/{pkg_name}": zip_bytes,
-                    "/SHA256SUMS.txt": f"{hashlib.sha256(zip_bytes).hexdigest()}  {pkg_name}\n".encode(),
+                    f"/dl/{pkg_name}": zip_bytes,
+                    "/dl/SHA256SUMS.txt": sums,
+                    f"/gh/releases/download/v2.1.0/{pkg_name}": zip_bytes,
+                    "/gh/releases/download/v2.1.0/SHA256SUMS.txt": sums,
                 }
                 body = responses.get(self.path)
                 self.send_response(200 if body else 404)
@@ -77,7 +95,10 @@ class SegurancaInstaladoresTest(unittest.TestCase):
             env = {
                 **os.environ, "PATH": str(system32), "PROCESSOR_ARCHITECTURE": "AMD64",
                 "PSModulePath": str(system32 / "WindowsPowerShell/v1.0/Modules"),
-                "SNOWBALL_API_BASE": f"http://127.0.0.1:{srv.server_port}",
+                "SNOWBALL_API_BASE": f"http://127.0.0.1:{srv.server_port}/api",
+                "SNOWBALL_RELEASES_URL": f"http://127.0.0.1:{srv.server_port}/gh/releases",
+                "SNOWBALL_RAW_BASE": f"http://127.0.0.1:{srv.server_port}/raw",
+                "SNOWBALL_GIT_BASE": f"http://127.0.0.1:{srv.server_port}/git",
             }
             root = Path(tmp) / "Áudio com espaço"
             exe = root / "bin" / "snowball.exe"
@@ -86,16 +107,21 @@ class SegurancaInstaladoresTest(unittest.TestCase):
                 "-File", str(RAIZ / "setup/instalar.ps1"), "-InstallRoot", str(root), "-Sim",
             ]
             try:
+                # API recusada: instala pela release web, com SHA256SUMS.txt conferido.
                 first = subprocess.run(cmd, env=env, cwd=system32, capture_output=True, timeout=35)
                 self.assertEqual(first.returncode, 0, first.stderr)
+                self.assertIn(b"v2.1.0", first.stdout)
                 self.assertEqual(exe.read_bytes(), payload)
                 receipt = exe.with_suffix(".exe.sha256")
                 self.assertIn(hashlib.sha256(payload).hexdigest().upper(), receipt.read_text())
 
+                # Caminho web indisponível: a API continua servindo de alternativa.
+                via["modo"] = "api"
                 payload = b"binario da compilacao B"
                 update = subprocess.run(cmd, env=env, cwd=system32, capture_output=True, timeout=35)
                 self.assertEqual(update.returncode, 0, update.stderr)
                 self.assertEqual(exe.read_bytes(), payload)
+                via["modo"] = "web"
 
                 binary_entry = "README.md"
                 incomplete = subprocess.run(cmd, env=env, cwd=system32, capture_output=True, timeout=35)
@@ -202,6 +228,138 @@ class SegurancaInstaladoresTest(unittest.TestCase):
             )
             self.assertNotEqual(r_prot.returncode, 0)
             self.assertIn("outro programa", (inst_protect / "bin/snowball.cmd").read_text(encoding="utf-8"))
+
+
+    @unittest.skipUnless(os.name == "nt" and shutil.which("powershell"), "Teste executável do instalar.ps1 requer PowerShell no Windows")
+    def test_instalar_ps1_modo_script_sem_api_usa_git_e_raw(self):
+        """API esgotada (403): revisão pelo Git por HTTP, arquivo pelo raw fixado e -Sha256Esperado valendo."""
+        rev = "d" * 40
+        payload = b"#!/usr/bin/env node\nconsole.log('snowball ok');\n"
+        good_sha256 = hashlib.sha256(payload).hexdigest()
+        mode = {"tamper": False}
+
+        class Handler(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                if self.path.startswith("/api/"):
+                    self.send_response(403)
+                    self.send_header("Content-Type", "application/json")
+                    self.end_headers()
+                    self.wfile.write(b'{"message":"API rate limit exceeded"}')
+                    return
+                if self.path == "/git/info/refs?service=git-upload-pack":
+                    self.send_response(200)
+                    self.end_headers()
+                    self.wfile.write(f"001e# service=git-upload-pack\n0000003f{'e' * 40} refs/heads/main-antiga\n003f{rev} refs/heads/main\n0000".encode())
+                    return
+                if self.path.startswith(f"/raw/{rev}/"):
+                    self.send_response(200)
+                    self.end_headers()
+                    self.wfile.write(b"#!/usr/bin/env node\nconsole.log('HACKED!!!');\n" if mode["tamper"] else payload)
+                    return
+                self.send_response(404)
+                self.end_headers()
+
+            def log_message(self, fmt, *args):
+                pass
+
+        srv = http.server.HTTPServer(("127.0.0.1", 0), Handler)
+        th = threading.Thread(target=srv.serve_forever, daemon=True)
+        th.start()
+        self.addCleanup(srv.server_close)
+        self.addCleanup(srv.shutdown)
+        base_url = f"http://127.0.0.1:{srv.server_port}"
+        env = {
+            **os.environ,
+            "SNOWBALL_API_BASE": f"{base_url}/api",
+            "SNOWBALL_RAW_BASE": f"{base_url}/raw",
+            "SNOWBALL_GIT_BASE": f"{base_url}/git",
+            "SNOWBALL_RELEASES_URL": f"{base_url}/gh/releases",
+        }
+        ps1 = str(RAIZ / "setup/instalar.ps1")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            inst_ok = base / "inst-ok"
+            r_ok = subprocess.run(
+                ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ps1, "-InstallRoot", str(inst_ok), "-Sha256Esperado", good_sha256, "-Sim", "-ModoScript"],
+                env=env, capture_output=True, text=True, timeout=30,
+            )
+            self.assertEqual(r_ok.returncode, 0, r_ok.stderr + r_ok.stdout)
+            self.assertIn("nao foi comparado", r_ok.stdout)
+            self.assertIn(f"rev={rev}", (inst_ok / "bin/snowball.cmd").read_text(encoding="utf-8"))
+
+            mode["tamper"] = True
+            inst_bad = base / "inst-bad"
+            r_bad = subprocess.run(
+                ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ps1, "-InstallRoot", str(inst_bad), "-Sha256Esperado", good_sha256, "-Sim", "-ModoScript"],
+                env=env, capture_output=True, text=True, timeout=30,
+            )
+            self.assertNotEqual(r_bad.returncode, 0, "Instalador aceitou payload adulterado sem a API!")
+            self.assertFalse((inst_bad / "bin/snowball.cmd").exists())
+
+
+    @unittest.skipUnless(shutil.which("sh") and shutil.which("curl") and shutil.which("node"), "Requer sh, curl e Node")
+    def test_instalar_sh_modo_script_sem_api_usa_git_e_raw(self):
+        """O instalar.sh segue o mesmo caminho do .ps1 quando a API recusa."""
+        rev = "d" * 40
+        payload = b"#!/usr/bin/env node\nconsole.log('snowball ok');\n"
+        good_sha256 = hashlib.sha256(payload).hexdigest()
+        mode = {"tamper": False}
+
+        class Handler(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                if self.path.startswith("/api/"):
+                    self.send_response(403)
+                    self.end_headers()
+                    self.wfile.write(b'{"message":"API rate limit exceeded"}')
+                    return
+                if self.path == "/git/info/refs?service=git-upload-pack":
+                    self.send_response(200)
+                    self.end_headers()
+                    self.wfile.write(f"001e# service=git-upload-pack\n0000003f{'e' * 40} refs/heads/main-antiga\n003f{rev} refs/heads/main\n0000".encode())
+                    return
+                if self.path.startswith(f"/raw/{rev}/"):
+                    self.send_response(200)
+                    self.end_headers()
+                    self.wfile.write(b"#!/usr/bin/env node\nconsole.log('HACKED!!!');\n" if mode["tamper"] else payload)
+                    return
+                self.send_response(404)
+                self.end_headers()
+
+            def log_message(self, fmt, *args):
+                pass
+
+        srv = http.server.HTTPServer(("127.0.0.1", 0), Handler)
+        th = threading.Thread(target=srv.serve_forever, daemon=True)
+        th.start()
+        self.addCleanup(srv.server_close)
+        self.addCleanup(srv.shutdown)
+        base_url = f"http://127.0.0.1:{srv.server_port}"
+        script = str(RAIZ / "setup/instalar.sh").replace("\\", "/")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            def rodar(pasta: str):
+                # Caminhos relativos à pasta temporária: no Git Bash, "C:/..." não começa com "/".
+                env = {
+                    **os.environ, "HOME": tmp,
+                    "SNOWBALL_INSTALL_ROOT": pasta, "SNOWBALL_BIN_DIR": f"{pasta}/bin",
+                    "SNOWBALL_API_BASE": f"{base_url}/api", "SNOWBALL_RAW_BASE": f"{base_url}/raw",
+                    "SNOWBALL_GIT_BASE": f"{base_url}/git", "SNOWBALL_RELEASES_URL": f"{base_url}/gh/releases",
+                }
+                return subprocess.run(
+                    [shutil.which("sh"), script, "--modo-script", "--sim", "--sha256", good_sha256],
+                    env=env, cwd=tmp, capture_output=True, encoding="utf-8", errors="replace", timeout=60,
+                )
+
+            r_ok = rodar("inst-ok")
+            self.assertEqual(r_ok.returncode, 0, r_ok.stderr + r_ok.stdout)
+            self.assertIn("foi comparado", r_ok.stdout)
+            self.assertIn(f"rev={rev}", (Path(tmp) / "inst-ok/bin/snowball").read_text(encoding="utf-8"))
+
+            mode["tamper"] = True
+            r_bad = rodar("inst-bad")
+            self.assertNotEqual(r_bad.returncode, 0, "instalar.sh aceitou payload adulterado sem a API!")
+            self.assertFalse((Path(tmp) / "inst-bad/bin/snowball").exists())
 
 
 class ScannerPipeRemotoTest(unittest.TestCase):

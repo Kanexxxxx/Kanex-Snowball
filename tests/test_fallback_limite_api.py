@@ -34,10 +34,14 @@ def pacote(arquivos: dict[str, bytes], extra=None) -> bytes:
 
 
 class Servidor:
-    def __init__(self, tar_bytes: bytes):
+    def __init__(self, tar_bytes: bytes, travar_primeiro: bool = False):
         tar_ = tar_bytes
         self.pedidos: list[str] = []
         pedidos = self.pedidos
+        # travar_primeiro: o primeiro pedido do pacote fica sem resposta (como o codeload às vezes faz).
+        self.liberar = threading.Event()
+        liberar = self.liberar
+        travados: list[int] = []
 
         class H(BaseHTTPRequestHandler):
             def log_message(self, *a):
@@ -57,6 +61,10 @@ class Servidor:
                     self.end_headers()
                     self.wfile.write(corpo)
                 elif self.path == f"/codeload/{REV}":
+                    if travar_primeiro and not travados:
+                        travados.append(1)
+                        liberar.wait(5)
+                        return
                     self.send_response(200)
                     self.end_headers()
                     self.wfile.write(tar_)
@@ -69,22 +77,29 @@ class Servidor:
         threading.Thread(target=self.httpd.serve_forever, daemon=True).start()
 
     def fechar(self):
+        self.liberar.set()
         self.httpd.shutdown()
         self.httpd.server_close()
 
 
 class FallbackLimiteApiTest(unittest.TestCase):
-    def preparar(self, tar_bytes: bytes):
-        srv = Servidor(tar_bytes)
+    def preparar(self, tar_bytes: bytes, travar_primeiro: bool = False):
+        srv = Servidor(tar_bytes, travar_primeiro)
         self.addCleanup(srv.fechar)
         ambiente = {
             "SNOWBALL_API_BASE": f"{srv.base}/api",
             "SNOWBALL_RAW_BASE": f"{srv.base}/raw",
             "SNOWBALL_GIT_BASE": f"{srv.base}/git",
             "SNOWBALL_CODELOAD_BASE": f"{srv.base}/codeload",
+            # Espera curta só no teste de servidor parado; nos demais, o padrão.
+            "SNOWBALL_HTTP_IDLE_MS": "600" if travar_primeiro else None,
         }
         antigos = {k: os.environ.get(k) for k in ambiente}
-        os.environ.update(ambiente)
+        for k, v in ambiente.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
         self.addCleanup(lambda: [os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v) for k, v in antigos.items()])
         cache = Path(tempfile.mkdtemp())
         self.addCleanup(lambda: __import__("shutil").rmtree(cache, ignore_errors=True))
@@ -101,6 +116,11 @@ class FallbackLimiteApiTest(unittest.TestCase):
         motor.Source(cache_dir=cache).load_tree()
         depois = len([p for p in srv.pedidos if p.startswith("/codeload/")])
         self.assertEqual(antes, depois)
+
+    def test_codeload_parado_tenta_de_novo(self):
+        srv, cache = self.preparar(pacote({"catalogo.json": b"{}"}), travar_primeiro=True)
+        self.assertIn("catalogo.json", motor.Source(cache_dir=cache).load_tree())
+        self.assertEqual(len([p for p in srv.pedidos if p.startswith("/codeload/")]), 2)
 
     def test_pacote_com_caminho_fora_da_raiz_e_recusado(self):
         def ruim(tar):
@@ -146,6 +166,13 @@ class FallbackLimiteApiNodeTest(FallbackLimiteApiTest):
         r2 = self.rodar(cache, "list", "packs")
         self.assertEqual(r2.returncode, 0, r2.stderr + r2.stdout)
         self.assertEqual(antes, len([p for p in srv.pedidos if p.startswith("/codeload/")]))
+
+    def test_codeload_parado_tenta_de_novo(self):
+        srv, cache = self.preparar(pacote({"pacotes/a.txt": b"skill:a\n"}), travar_primeiro=True)
+        r = self.rodar(cache, "list", "packs")
+        self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
+        self.assertEqual(r.stdout.split(), ["a"])
+        self.assertEqual(len([p for p in srv.pedidos if p.startswith("/codeload/")]), 2)
 
     def test_pacote_com_caminho_fora_da_raiz_e_recusado(self):
         def ruim(tar):
