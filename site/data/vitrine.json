@@ -1,9 +1,9 @@
 {
  "gerado_por": "ferramentas/gerar_vitrine.py",
  "totais": {
-  "itens": 810,
+  "itens": 815,
   "externos": 665,
-  "proprios": 145,
+  "proprios": 150,
   "setores": 24
  },
  "setores": [
@@ -17,7 +17,7 @@
     "chefe de produção",
     "planejador"
    ],
-   "total": 38
+   "total": 40
   },
   {
    "id": "produto-design",
@@ -75,7 +75,7 @@
     "auditor",
     "revisor"
    ],
-   "total": 58
+   "total": 61
   },
   {
    "id": "ti-infra",
@@ -1845,6 +1845,36 @@
    "icone": "",
    "origem": "kanex-snowball",
    "snowball": "snowball install agent estrategista-faceless"
+  },
+  {
+   "id": "kanex-integracao-aws",
+   "nome": "integracao-aws",
+   "tipo": "skill",
+   "setor": "direcao",
+   "custo": "grátis",
+   "licenca": "ver pasta",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/integracao-aws/SKILL.md",
+   "instalar": "snowball install skill integracao-aws",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Usar a AWS com segurança e sem susto na fatura: MFA, alerta de gastos, usuário SSO, região e serviço certo.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill integracao-aws"
+  },
+  {
+   "id": "kanex-integracao-mercado-pago",
+   "nome": "integracao-mercado-pago",
+   "tipo": "skill",
+   "setor": "direcao",
+   "custo": "grátis",
+   "licenca": "ver pasta",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/integracao-mercado-pago/SKILL.md",
+   "instalar": "snowball install skill integracao-mercado-pago",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Receber Pix, cartão e boleto pelo Mercado Pago: link sem código, Checkout Pro, webhook e ida para produção.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill integracao-mercado-pago"
   },
   {
    "id": "kanex-pesquisa-de-ferramenta",
@@ -10740,6 +10770,51 @@
    "icone": "",
    "origem": "kanex-snowball",
    "snowball": "snowball install skill ideia-em-uma-frase"
+  },
+  {
+   "id": "kanex-integracao-google",
+   "nome": "integracao-google",
+   "tipo": "skill",
+   "setor": "ti-testes",
+   "custo": "grátis",
+   "licenca": "ver pasta",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/integracao-google/SKILL.md",
+   "instalar": "snowball install skill integracao-google",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Conectar aos serviços do Google: login, Maps, Sheets, Drive e YouTube com OAuth, chaves restritas e verificação.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill integracao-google"
+  },
+  {
+   "id": "kanex-integracao-meta",
+   "nome": "integracao-meta",
+   "tipo": "skill",
+   "setor": "ti-testes",
+   "custo": "grátis",
+   "licenca": "ver pasta",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/integracao-meta/SKILL.md",
+   "instalar": "snowball install skill integracao-meta",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Conectar Instagram e Facebook pela API oficial: conta profissional, portfólio, permissões, revisão do app e verificação.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill integracao-meta"
+  },
+  {
+   "id": "kanex-integracao-whatsapp",
+   "nome": "integracao-whatsapp",
+   "tipo": "skill",
+   "setor": "ti-testes",
+   "custo": "grátis",
+   "licenca": "ver pasta",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/integracao-whatsapp/SKILL.md",
+   "instalar": "snowball install skill integracao-whatsapp",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Conectar ao WhatsApp oficial (Cloud API): cadastro na Meta, número, token permanente, webhook, modelos e verificação.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill integracao-whatsapp"
   },
   {
    "id": "kanex-orientador-de-ideias",
