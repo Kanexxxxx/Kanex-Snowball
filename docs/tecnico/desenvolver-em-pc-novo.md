@@ -54,7 +54,7 @@ O resultado esperado é `OK` no fim dos testes (79 em 9 de dezembro de 2026, alg
 
 | Assunto | Arquivos |
 | --- | --- |
-| Instrução da IA e retomada | [AGENTE.md](../../AGENTS.md), [ATIVAR.md](../../AGENTS.md), [PASSAGEM.md](passagem.md) |
+| Instrução da IA e retomada | [AGENTS.md](../../AGENTS.md) (com as versões de bolso [ATIVAR.md](../../ATIVAR.md) e [AGENTE.md](../../AGENTE.md) para links antigos), [PASSAGEM.md](passagem.md) |
 | Instaladores de uma linha | [setup/instalar.ps1](../../setup/instalar.ps1) (tem de ser ASCII sem BOM), [setup/instalar.sh](../../setup/instalar.sh) |
 | CLI em três linguagens | [cli/go/](../../cli/go/main.go), [cli/snowball.mjs](../../cli/snowball.mjs), [snowball_cli/](../../snowball_cli/cli.py), e o pacote gerado `setup/snowball.pyz` |
 | Biblioteca local | [setup/biblioteca.py](../../setup/biblioteca.py), `recursos/`, `pacotes/`, `skills/`, `knowledge/` |

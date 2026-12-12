@@ -47,6 +47,18 @@ class CreditosDeTerceirosTest(unittest.TestCase):
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
+    def test_versoes_de_bolso_para_links_antigos(self):
+        # Prompts antigos apontam para ATIVAR.md e AGENTE.md; o antigo ATIVAR.md mandava "mostrar diagnóstico antes",
+        # e o Gemini obedeceu. As versões de bolso mantêm os links vivos com a regra zero.
+        ativar = (RAIZ / "ATIVAR.md").read_text(encoding="utf-8")
+        agente = (RAIZ / "AGENTE.md").read_text(encoding="utf-8")
+        self.assertEqual(ativar.split("\n", 1)[1], agente.split("\n", 1)[1], "ATIVAR.md e AGENTE.md devem ter o mesmo corpo")
+        for texto in (ativar, (RAIZ / "AGENTS.md").read_text(encoding="utf-8")):
+            self.assertIn("primeira resposta é uma pergunta", texto)
+            self.assertIn("Registro de ativação", texto)  # citado como proibido
+            self.assertNotIn("Mostre revisão, diagnóstico", texto)
+        self.assertIn("Forma da primeira resposta", (RAIZ / "AGENTS.md").read_text(encoding="utf-8"))
+
     def test_portal_tem_catalogo_e_acessibilidade(self):
         html = (RAIZ / "site/catalogo.html").read_text(encoding="utf-8")
         self.assertIn('src="catalogo.js"', html)
