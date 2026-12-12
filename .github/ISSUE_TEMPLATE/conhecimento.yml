@@ -1,52 +1,88 @@
-name: "Compartilhar conhecimento"
-description: "Contribua voluntariamente com uma descoberta, experiência ou técnica reutilizável."
+name: "🧠 Contar como foi"
+description: "Terminou (ou quase) um projeto com o Kanex Snowball? Conte o que funcionou, onde travou e o que a IA fez."
 title: "[Conhecimento] "
+labels: ["conhecimento"]
 body:
   - type: markdown
     attributes:
-      value: "Este formulário é público. Não envie credenciais, dados pessoais, conversas privadas ou vulnerabilidades. Para segurança, consulte SECURITY.md."
+      value: |
+        Obrigado por compartilhar. Este formulário é **público**.
+        **Não envie** senhas, chaves de API, tokens, arquivos `.env`, CPF, endereço, telefone, dados de clientes ou de pagamento.
+        Falha de segurança? Use o SECURITY.md, não este formulário.
   - type: input
-    id: objetivo
+    id: ideia
     attributes:
-      label: "Qual problema você enfrentou?"
+      label: "Qual era a ideia?"
+      description: "Uma frase. Ex.: loja de bolo de pote pelo Instagram; jogo de plataforma para o meu sobrinho."
+    validations:
+      required: true
+  - type: dropdown
+    id: etapa
+    attributes:
+      label: "Até onde chegou?"
+      options:
+        - "1. Faísca (a ideia ficou clara)"
+        - "2. Primeira prova (algo mínimo funcionando)"
+        - "3. Mostrei para alguém"
+        - "4. Ajustei com a opinião recebida"
+        - "5. Publicado / no ar / à venda"
+        - "6. Sei o próximo passo sozinho"
     validations:
       required: true
   - type: textarea
-    id: contexto
+    id: ferramentas
     attributes:
-      label: "Contexto, intenção e tentativas"
-      description: "Explique o que queria alcançar, o que tentou e o ambiente relevante."
+      label: "Ferramentas, custos e equipamento"
+      description: "Quais usou, se eram grátis ou pagas, em que computador ou celular. Qual você trocaria e por quê?"
     validations:
       required: true
   - type: textarea
-    id: aprendizado
+    id: ia
     attributes:
-      label: "Resultado e aprendizado reutilizável"
-      description: "O que funcionou ou falhou? Como outras pessoas poderiam aplicar?"
+      label: "Como a IA respondeu e pensou"
+      description: "Qual IA usou? Onde acertou de primeira, onde enrolou, onde precisou ser corrigida? Um prompt que funcionou bem (sem dados pessoais)."
     validations:
       required: true
   - type: textarea
-    id: evidencias
+    id: travou
     attributes:
-      label: "Evidências, fontes e limitações"
-      description: "Diferencie observações, hipóteses e testes reais. Use material autorizado."
-    validations:
-      required: true
+      label: "Onde travou e o que fez continuar"
+      description: "O momento em que quase desistiu, e o que ajudou (ou o que teria ajudado)."
+  - type: textarea
+    id: resultado
+    attributes:
+      label: "Resultado"
+      description: "Link, print ou descrição do que ficou pronto. Opcional."
   - type: textarea
     id: origem
     attributes:
-      label: "Autoria, origem e licença"
-      description: "Indique material próprio ou de terceiros e os direitos aplicáveis."
+      label: "Material de terceiros"
+      description: "Se o relato inclui imagens, código, músicas ou textos de outras pessoas, diga de onde vieram e a licença. Se é tudo seu, escreva 'tudo meu'."
     validations:
       required: true
+  - type: dropdown
+    id: credito
+    attributes:
+      label: "Como quer o crédito?"
+      options:
+        - "Pelo nome (escrevo abaixo)"
+        - "Por um codinome (escrevo abaixo)"
+        - "Anônimo"
+    validations:
+      required: true
+  - type: input
+    id: nome_credito
+    attributes:
+      label: "Nome ou codinome para o crédito"
+      description: "Deixe em branco se escolheu anônimo."
   - type: checkboxes
-    id: consentimento
+    id: confirmacoes
     attributes:
       label: "Confirmações"
       options:
-        - label: "Revisei o conteúdo público e removi dados privados e credenciais."
+        - label: "Revisei o texto e não há senhas, chaves, tokens nem dados pessoais meus ou de outras pessoas."
           required: true
-        - label: "Tenho direito de compartilhar o conteúdo e identifiquei as fontes e licenças."
+        - label: "Tenho direito de compartilhar o que enviei e indiquei a origem de material de terceiros."
           required: true
-        - label: "Entendo que a contribuição é voluntária e a decisão oficial pertence ao fundador."
+        - label: "Entendo que a contribuição é voluntária, será revisada e pode ser recusada com explicação."
           required: true

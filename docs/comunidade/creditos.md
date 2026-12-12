@@ -17,3 +17,9 @@ Consulte [skills/ORIGENS.md](../../skills/ORIGENS.md) e [LICENCAS.md](../legal/l
 
 ## Contribuições comunitárias aprovadas (Geração 2+)
 *(Novas entradas são registradas aqui exclusivamente após revisão independente e aprovação explícita do fundador.)*
+
+Formato de cada entrada (a pessoa escolhe como aparece):
+
+| Crédito | Projeto | Contribuição | Data | Issue |
+|---|---|---|---|---|
+| *nome, codinome ou "Contribuição anônima"* | *a ideia em uma frase* | *o aprendizado principal* | *AAAA-MM* | *#número* |

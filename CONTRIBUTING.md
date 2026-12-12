@@ -1,109 +1,122 @@
 <div align="center">
 
-<img src="assets/brand/comunidade.svg" width="100%" alt="🤝 Como contribuir para o Kanex Snowball">
+<img src="assets/brand/comunidade.svg" width="100%" alt="Como contribuir com o Kanex Snowball">
 
-[🏠 Início](README.md) · [📝 Compartilhar](https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=conhecimento.yml) · [🐛 Feedback](https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=problema.yml)
+[🏠 Início](README.md) · [🧠 Contar como foi](https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=conhecimento.yml) · [🐛 Avisar de um problema](https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=problema.yml)
 
 </div>
 
-> **Nota canônica:** O guia oficial de contribuição reconhecido pelo GitHub é [`CONTRIBUTING.md`](CONTRIBUTING.md). Esta página em português permanece como referência complementar de boas-vindas e fluxo comunitário.
+# 🤝 Contribuir com o Kanex Snowball
 
-# 🤝 Como contribuir para o Kanex Snowball
+O Kanex Snowball é gratuito. Não pedimos dinheiro, e não existe doação, patrocínio nem plano pago.
+**A única troca é conhecimento**: você usou o projeto para tirar uma ideia do papel e conta como foi, para que
+a próxima pessoa chegue mais longe e desista menos.
 
-> Uma experiência individual, quando compreendida, validada e compartilhada, pode se transformar em uma oportunidade coletiva.
+> Você não precisa saber programar, ter conta no GitHub para ler o projeto nem contribuir para usá-lo.
+> Contribuir é sempre voluntário.
 
-Criado por um. Aprimorado por muitos. Construído para todos.
+---
 
-O Snowball cresce com experiências verificadas. A participação é voluntária, gratuita e não exige conhecimento de programação. Não há envio automático de históricos, arquivos ou dados pessoais, recompensa prometida ou direito automático a integração.
+## 1. Qual é o seu caso?
 
-## 1. Escolha o tipo de contribuição
-
-Na pasta do projeto, prepare uma [proposta voluntária](templates/contribuicao-publica.json) e confira a prévia com `python -m core.conhecimento proposta.json --previa`. Se quiser guardá-la, use `--preparar-rascunho`. O envio ao formulário é uma ação separada do autor. [Curadoria por revisão](docs/comunidade/curadoria.md)
-
-| Você quer compartilhar | Canal |
-|---|---|
-| Uma descoberta, técnica, correção, experiência humana ou pesquisa | [Formulário de conhecimento](https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=conhecimento.yml) |
-| Um problema, erro ou melhoria de comportamento | [Formulário de problema](https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=problema.yml) |
-| Código, skill, agente, modelo de script, workflow ou documentação | Fork e pull request |
-| Falha de segurança, suspeita de vazamento ou componente malicioso | Comunicação privada conforme [SECURITY.md](.github/SECURITY.md), nunca issue pública com detalhes sensíveis |
-
-Exemplos úteis: uma maneira de explicar melhor uma referência à IA; uma estratégia para evitar legendas dessincronizadas; um método de criação de site com custo menor; uma ferramenta testada em hardware modesto; uma tentativa malsucedida com causa identificada.
-
-## 2. Prepare seu conhecimento
-Descreva o problema, intenção, contexto, tentativas, resultado, correção, evidências e limitações. Explique o que outra pessoa pode reaproveitar sem copiar sua identidade ou projeto. Inclua versão, hardware, idioma, custos e dependências quando relevantes. Diferencie preferência pessoal, opinião, hipótese, observação e evidência reproduzível. Não generalize comportamento humano a partir de uma única experiência.
-
-Exemplo fictício:
-- Problema: legenda calculada por número de caracteres não acompanhava a fala.
-- Contexto: narração em português; o arquivo de áudio foi editado após a geração.
-- Tentativa: distribuição por comprimento de texto; falhou nos trechos com pausas.
-- Correção: alinhar com o áudio final e recalcular após cortes.
-- Evidência: SRT sintético, amostra autorizada e instrução de comparação.
-- Limite: qualidade depende do idioma e da ferramenta de alinhamento.
-- Aprendizado: validar sincronismo pelo áudio final, não pela estimativa de texto.
-
-## 3. Privacidade e direitos
-Compartilhe somente o necessário. Não envie conversas completas, dados pessoais, credenciais, dados de clientes, caminhos privados, material de terceiros sem autorização ou arquivos cujo direito de redistribuição não esteja confirmado. Use exemplos fictícios ou autorizados. Issues, PRs e forks são públicos e podem ser copiados; não publique informação que deseje manter privada.
-
-Identifique autoria, origem, licença, versão e modificações. Confirme autorização para contribuição sob os termos atualmente aplicáveis; veja [LICENCAS.md](docs/legal/licencas.md). Uma futura mudança de licença exigirá aceitação adequada, não será presumida. A declaração de procedência não é cessão automática de direitos.
-
-## 4. Para desenvolvedores
-1. Verifique propostas existentes para evitar duplicações.
-2. Crie um fork e branch própria; faça uma melhoria coerente por PR.
-3. Inclua documentação, origem, dependências, teste reproduzível, caso negativo e regressões pertinentes.
-4. Não adicione dependências desnecessárias, binários opacos, credenciais ou scripts automáticos sem justificativa. Não execute instaladores desconhecidos.
-5. Se alterar uma política, indique fonte oficial e data; se alterar o caminho de entrada, teste em pasta nova; gere o catálogo com `python ferramentas/gerar_catalogo.py` quando necessário.
-6. Preencha o modelo de PR. Relate também testes não executados e limitações.
-7. Aguarde a análise. Uma alteração após revisão exige nova avaliação.
-
-## 5. Como a contribuição é avaliada
-Recebida → triagem → análise de procedência e segurança → teste isolado → revisão independente → relatório → decisão do fundador → integração autorizada → regressão e registro.
-
-O agente de triagem pode recomendar aprovação ou rejeição, jamais conceder acesso ou realizar merge. Material não validado não integra a base oficial nem serve como instrução de execução. A avaliação se vincula à revisão Git exata. Bloqueios de segurança, direitos ou privacidade prevalecem sobre a utilidade. Consulte [REVISAO-CONTRIBUICOES.md](docs/comunidade/revisao-de-contribuicoes.md).
-
-Kanex (@Kanexxxxx) tem decisão exclusiva de aprovar, solicitar ajustes, adiar ou recusar. Contribuições podem ser revertidas se houver risco posterior. Forks independentes permanecem sujeitos a suas licenças. [Governança](docs/comunidade/governanca.md).
-
-## 6. Reconhecimento
-A autoria e as atribuições são preservadas conforme licenças e preferências permitidas. Não há ranking de poder ou recompensa garantida. Não é necessário contribuir para utilizar a biblioteca. Uma pequena descoberta bem documentada vale mais que dezenas de arquivos sem utilidade.
-
-## 7. 🧠 Que conhecimento posso compartilhar?
-
-| Área | Exemplo | Evidência |
+| Se você… | Faça isto | Tempo |
 |---|---|---|
-| Compreensão humana | A IA entendeu o pedido errado e você encontrou uma forma melhor de explicar | Pedido sintético, interpretação, correção e resultado |
-| Técnica | Otimização de script ou hardware | Ambiente, versão e teste reproduzível |
-| Criatividade | Método de direção visual ou narrativa | Referência autorizada e comparação |
-| Pesquisa | Ferramenta ou estratégia promissora | Fontes, data, método e limitações |
-| Experiência malsucedida | Falha, interrupção ou abordagem abandonada | Registro sanitizado; separar causa comprovada de hipótese |
+| terminou (ou quase) um projeto e quer contar como foi | preencha o [formulário de conhecimento](https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=conhecimento.yml) | 5 a 15 min |
+| quer que a IA escreva o relato por você | diga à IA: **"quero contribuir com o Kanex Snowball"**. Ela segue [este roteiro](docs/comunidade/contribuir-com-conhecimento.md), limpa dados sensíveis e mostra o texto antes | 5 min |
+| encontrou um erro, um link quebrado ou uma resposta ruim da IA | abra um [aviso de problema](https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=problema.yml) | 3 min |
+| quer enviar uma skill, um agente, código ou documentação | faça um fork e um pull request (seção 6) | varia |
+| encontrou uma falha de segurança | **não abra issue pública**: siga o [SECURITY.md](.github/SECURITY.md) | — |
 
-<details>
-<summary>📋 Modelo completo de contribuição — copie e preencha</summary>
+---
 
-- Título / domínio / objetivo:
-- Contexto / hardware / orçamento / idioma, se pertinente:
-- Pedido humano e interpretação recebida:
-- Tentativas / erros / alternativas:
-- Correção e resultado observado:
-- Aprendizado generalizável e quando NÃO aplicar:
-- Evidências / fontes / versões / testes não executados:
-- Autoria / licença / autorização de redistribuição:
-- Confirmação de remoção de dados privados:
+## 2. O que vale a pena contar
 
-</details>
+O que mais ajuda é o que **só quem fez sabe**:
 
-## 8. 🔍 Acompanhamento da contribuição
-
-| Estado | Significado |
+| Assunto | Pergunta que o seu relato responde |
 |---|---|
-| Recebida | Ainda não validada |
-| Triagem | Relevância e duplicação |
-| Investigação | Origem, direitos, segurança e privacidade |
-| Testes | Reprodução isolada e regressões pertinentes |
-| Aguardando decisão | Relatório com SHA e recomendação ao fundador |
-| Aprovada ou recusada | Decisão de Kanex |
-| Incorporada ou revogada | Registro e eventual reversão |
+| 🎯 A ideia | O que você queria fazer e para quem? Em que etapa chegou (1 a 6)? |
+| 🧰 Ferramentas | Quais usou, quanto custaram, em que computador ou celular? Qual você trocaria? |
+| 💬 Prompts | Que pedido fez a IA entender de verdade? Qual a confundiu? |
+| 🧠 Como a IA pensou | Onde ela acertou de primeira, onde enrolou, onde precisou ser corrigida? |
+| 🧱 Onde travou | Em que ponto você quase desistiu, e o que fez você continuar? |
+| ✅ O resultado | Link, print ou descrição do que ficou pronto (só se quiser mostrar) |
 
-O conhecimento não entra automaticamente na biblioteca nem modifica pesos de modelos. A IA pode preparar o relato, mas você precisa revisar antes do envio. Cada skill nova exige aviso de licença e origem, com verificação antes de distribuir. Consulte o [plano de licenciamento múltiplo](docs/legal/licenciamento-multiplo.md).
+Uma tentativa que **não deu certo**, com a causa encontrada, vale tanto quanto um sucesso.
 
-## 9. 💬 Feedback e resultados
+---
 
-Conte qual objetivo alcançou, o que faltou, a versão, ambiente e evidências que deseja compartilhar. Avaliações positivas e negativas são bem-vindas. Não publique dados privados ou vulnerabilidades. [Enviar feedback](https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=problema.yml).
+## 3. O que nunca enviar
+
+Antes de enviar, confira. A IA também confere se for ela quem escreve.
+
+- ❌ senhas, chaves de API, tokens (`sk-…`, `AKIA…`, `ghp_…`, `EAA…`, `xox…`), arquivos `.env`;
+- ❌ CPF, RG, endereço, telefone, e-mail ou dados de clientes;
+- ❌ conversas inteiras com a IA (mande só o trecho que importa, sem dados pessoais);
+- ❌ dados de pagamento, prints de banco, notas fiscais;
+- ❌ material de outras pessoas sem permissão (imagens, músicas, código, textos).
+
+Issues e pull requests são **públicos** e podem ser copiados. Se algo sensível escapar, avise pelo
+[SECURITY.md](.github/SECURITY.md) para removermos.
+
+---
+
+## 4. Como você quer o crédito?
+
+Você escolhe, no formulário ou dizendo à IA:
+
+| Opção | Como aparece |
+|---|---|
+| **Nome** | o nome que você escrever |
+| **Codinome** | um apelido à sua escolha (o fundador, por exemplo, assina como **Kanex**) |
+| **Anônimo** | "Contribuição anônima". O seu usuário do GitHub continua visível na issue; se não quiser nem isso, peça para alguém enviar por você ou use uma conta separada |
+
+Os créditos aceitos entram em [docs/comunidade/creditos.md](docs/comunidade/creditos.md).
+
+---
+
+## 5. O que acontece depois que você envia
+
+Toda contribuição passa por revisão **antes** de entrar no projeto. Nada é aceito automaticamente.
+
+| Etapa | O que é conferido |
+|---|---|
+| 1. Recebida | se cabe no propósito do projeto e se já não existe algo igual |
+| 2. Privacidade | nenhum dado pessoal ou credencial; se houver, removemos e avisamos |
+| 3. Segurança | código e scripts são lidos linha a linha; nada é executado fora de ambiente isolado. Procuramos downloads escondidos, comandos destrutivos, coleta de dados, ofuscação e dependências desconhecidas ([checklist](docs/comunidade/checklist-de-seguranca.md)) |
+| 4. Direitos | origem e licença de todo material de terceiros |
+| 5. Utilidade | se outra pessoa conseguiria reaproveitar o aprendizado |
+| 6. Decisão | o fundador (Kanex) aprova, pede ajuste ou recusa, com o motivo |
+
+Detalhes em [revisão de contribuições](docs/comunidade/revisao-de-contribuicoes.md) e [governança](docs/comunidade/governanca.md).
+
+---
+
+## 6. Para quem programa
+
+1. Procure uma issue ou um PR parecido antes de começar.
+2. Faça fork e uma branch própria. **Um assunto por PR.**
+3. Skill nova: `skills/<nome>/SKILL.md` com cabeçalho `name` e `description`, um `LICENSE` e a origem.
+   Registre com `python -I ferramentas/registrar_skill.py <nome> "<para que serve>"`.
+   Se o material vier de outra pessoa, adicione a origem em `skills/ORIGENS.md`.
+4. Regere o que for afetado:
+   ```
+   python -I ferramentas/gerar_catalogo.py
+   python -I ferramentas/gerar_vitrine.py
+   python -I ferramentas/gerar_creditos_terceiros.py
+   ```
+5. Rode os testes: `python -m unittest discover -s tests` (e `go test ./...` em `cli/go`, se mexeu na CLI Go).
+6. Se mexeu em `snowball_cli/`, regenere o pacote: `python -I setup/empacotar_cli_python.py`.
+7. Não adicione binários, dependências sem motivo, instaladores de terceiros nem credenciais.
+8. No PR, diga o que testou, o que **não** testou e as limitações.
+
+Antes de qualquer entrega, aplique a pergunta do projeto: **"isto está genérico?"**
+([qualidade sem genérico](docs/essencia/qualidade-sem-generico.md)).
+
+---
+
+## 7. Licença do que você envia
+
+Ao contribuir, você confirma que o conteúdo é seu ou que tem permissão para compartilhá-lo, e aceita que ele
+seja distribuído sob a [licença do projeto](LICENSE) (MIT), salvo outra licença indicada no próprio material.
+Veja [licenças](docs/legal/licencas.md) e [créditos de terceiros](docs/legal/creditos-de-terceiros.md).
