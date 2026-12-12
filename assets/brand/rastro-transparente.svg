@@ -1,13 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Bola de neve no fim de um rastro dourado, onde um segundo rastro se junta ao primeiro">
-  <title>Kanex Snowball · Rastro (fundo transparente)</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Bola de neve descendo uma encosta à noite, sob estrelas, deixando um sulco que engrossa até ela">
+  <title>Kanex Snowball (para fundo escuro)</title>
   <defs>
-    <radialGradient id="neve" cx=".36" cy=".3" r=".8">
-      <stop offset="0" stop-color="#f6f8fb"/>
-      <stop offset=".62" stop-color="#bccadb"/>
-      <stop offset="1" stop-color="#5f6f86"/>
-    </radialGradient>
+    <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1622"/>
+      <stop offset=".7" stop-color="#16304a"/>
+    </linearGradient>
+    <linearGradient id="encosta" x1="0" y1="0" x2=".3" y2="1">
+      <stop offset="0" stop-color="#f1f6fb"/>
+      <stop offset="1" stop-color="#d3e0ed"/>
+    </linearGradient>
+    <clipPath id="ladrilho"><rect width="64" height="64" rx="12"/></clipPath>
+    <clipPath id="bola"><path d="M44.34 44.52C42.45 44.73 40.25 44.45 38.49 43.75C36.73 43.05 35.11 41.69 33.76 40.32C32.42 38.94 31.03 37.27 30.42 35.48C29.81 33.69 29.80 31.48 30.08 29.58C30.37 27.68 31.10 25.70 32.13 24.09C33.17 22.48 34.66 20.88 36.30 19.92C37.94 18.96 40.04 18.51 41.95 18.35C43.87 18.19 45.97 18.33 47.77 18.96C49.57 19.59 51.44 20.74 52.75 22.12C54.06 23.51 55.04 25.44 55.62 27.26C56.20 29.09 56.49 31.21 56.25 33.10C56.01 34.99 55.25 37.04 54.18 38.61C53.11 40.17 51.46 41.51 49.82 42.50C48.18 43.48 46.23 44.31 44.34 44.52Z"/></clipPath>
   </defs>
-  <path d="M5 38C13 38 16 47 25 47" fill="none" stroke="#d6b272" stroke-opacity=".5" stroke-width="2.6" stroke-linecap="round"/>
-  <path d="M5 56C14 56 16 47 26 47H38" fill="none" stroke="#edd3a2" stroke-width="4.4" stroke-linecap="round"/>
-  <circle cx="41" cy="30.5" r="16.5" fill="url(#neve)"/>
+  <g clip-path="url(#ladrilho)">
+    <rect width="64" height="64" fill="url(#ceu)"/>
+    <g fill="#fdf6e3"><path d="M11 7.4Q11 10 13.6 10Q11 10 11 12.6Q11 10 8.4 10Q11 10 11 7.4Z"/><path d="M29 4.7Q29 6.5 30.8 6.5Q29 6.5 29 8.3Q29 6.5 27.2 6.5Q29 6.5 29 4.7Z"/><path d="M52 6.2Q52 8.5 54.3 8.5Q52 8.5 52 10.8Q52 8.5 49.7 8.5Q52 8.5 52 6.2Z"/><path d="M6 19.1Q6 20.5 7.4 20.5Q6 20.5 6 21.9Q6 20.5 4.6 20.5Q6 20.5 6 19.1Z"/><path d="M60.5 19.7Q60.5 21 61.8 21Q60.5 21 60.5 22.3Q60.5 21 59.2 21Q60.5 21 60.5 19.7Z"/></g>
+    <g fill="#ffffff" opacity=".75"><circle cx="19" cy="15" r="0.6"/><circle cx="36" cy="11.5" r="0.55"/><circle cx="45.5" cy="4.5" r="0.6"/><circle cx="23.5" cy="22" r="0.5"/><circle cx="58" cy="3.8" r="0.5"/><circle cx="14" cy="27" r="0.45"/><circle cx="3.5" cy="8" r="0.5"/></g>
+    <path d="M0 29.00L64 50.12V64H0Z" fill="url(#encosta)"/>
+    <path d="M3.00 30.44 L6.29 31.53 L9.58 32.61 L12.88 33.70 L16.17 34.79 L19.46 35.87 L22.75 36.96 L26.04 38.04 L29.33 39.13 L32.62 40.22 L35.92 41.30 L39.21 42.39 L42.50 43.48 L42.50 43.48 L39.21 46.06 L35.92 44.84 L32.62 43.38 L29.33 41.93 L26.04 40.49 L22.75 39.06 L19.46 37.65 L16.17 36.25 L12.88 34.87 L9.58 33.52 L6.29 32.20 L3.00 30.94Z" fill="#9cb3cc"/>
+    <path d="M3.00 30.79 L6.29 31.88 L9.58 32.96 L12.88 34.05 L16.17 35.14 L19.46 36.22 L22.75 37.31 L26.04 38.39 L29.33 39.48 L32.62 40.57 L35.92 41.65 L39.21 42.74 L42.50 43.83" fill="none" stroke="#7690ae" stroke-width=".9" stroke-linecap="round"/>
+    <path d="M3.00 31.49 L6.29 32.75 L9.58 34.07 L12.88 35.42 L16.17 36.80 L19.46 38.20 L22.75 39.61 L26.04 41.04 L29.33 42.48 L32.62 43.93 L35.92 45.39" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round"/>
+    <ellipse cx="40.00" cy="44.80" rx="7" ry="1.6" fill="#8fa8c3" opacity=".8" transform="rotate(18.3 40.00 44.80)"/>
+    <g fill="#ffffff"><circle cx="33.4" cy="39.6" r="0.9"/><circle cx="31" cy="37.4" r="0.6"/><circle cx="35.4" cy="36.8" r="0.5"/><circle cx="28.8" cy="39.6" r="0.45"/><circle cx="27" cy="36.8" r="0.35"/><circle cx="30.2" cy="34.9" r="0.3"/></g>
+    <path d="M44.34 44.52C42.45 44.73 40.25 44.45 38.49 43.75C36.73 43.05 35.11 41.69 33.76 40.32C32.42 38.94 31.03 37.27 30.42 35.48C29.81 33.69 29.80 31.48 30.08 29.58C30.37 27.68 31.10 25.70 32.13 24.09C33.17 22.48 34.66 20.88 36.30 19.92C37.94 18.96 40.04 18.51 41.95 18.35C43.87 18.19 45.97 18.33 47.77 18.96C49.57 19.59 51.44 20.74 52.75 22.12C54.06 23.51 55.04 25.44 55.62 27.26C56.20 29.09 56.49 31.21 56.25 33.10C56.01 34.99 55.25 37.04 54.18 38.61C53.11 40.17 51.46 41.51 49.82 42.50C48.18 43.48 46.23 44.31 44.34 44.52Z" fill="#c3d2e3"/>
+    <g clip-path="url(#bola)">
+      <circle cx="41.02" cy="28.96" r="12.54" fill="#f8fafd"/>
+      <ellipse cx="47.10" cy="44.53" rx="11.22" ry="3.96" fill="#8fa6bf" opacity=".5"/>
+      <circle cx="49.08" cy="31.99" r="1.19" fill="#c3d2e3" opacity=".7"/>
+      <circle cx="45.51" cy="37.93" r="0.92" fill="#c3d2e3" opacity=".7"/>
+      <circle cx="36.54" cy="35.03" r="0.79" fill="#c3d2e3" opacity=".7"/>
+      <circle cx="39.44" cy="25.39" r="1.85" fill="#ffffff"/>
+      <path d="M50.40 23.15A13.20 13.20 0 0 1 56.07 30.67" fill="none" stroke="#ffffff" stroke-width=".8" stroke-linecap="round" opacity=".7"/>
+    </g>
+  </g>
 </svg>

@@ -1,6 +1,7 @@
 # Propostas de logo (em escolha)
 
-Estas são **propostas**, não a marca oficial. A marca em uso continua sendo `assets/brand/rastro.svg` até o Kanex escolher.
+**Escolhida: a proposta 1 (Rolando).** O Kanex pediu mais estrelas e um sulco melhor. A versão refinada virou a marca oficial em
+`assets/brand/rastro.svg` e é desenhada por `assets/brand/gerar_marca.py`. As outras ficam aqui como registro.
 
 | Arquivo | Ideia |
 |---|---|

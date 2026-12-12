@@ -21,7 +21,7 @@
   - rodar `pages-portal.yml` (sem isso, o comando universal e as páginas novas não estão no ar);
   - gerar uma nova release com o binário Android;
   - preencher o computador em `site/sobre.html`;
-  - escolher uma das cinco propostas de logo.
+  - logo escolhida (proposta 1, Rolando), já oficial em `assets/brand/rastro.svg`; falta só refazer o banner social e o GIF com a bola nova, se o fundador quiser.
 - **Falta de trabalho:**
   - expandir as 44 skills curtas restantes, citadas por até dois pacotes (para ordenar, conte quantos `pacotes/*.txt` citam cada uma), e os demais documentos curtos (lista: `for f in $(git ls-files '*.md'); do [ $(wc -l < $f) -le 10 ] && echo $f; done`);
   - importar o material com licença do acervo `Kanexxxxx/grok`, onde 1.674 skills não têm LICENSE e por isso só podem ser citadas como referência.
