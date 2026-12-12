@@ -4,14 +4,16 @@ Estas são **propostas**, não a marca oficial. A marca em uso continua sendo `a
 
 | Arquivo | Ideia |
 |---|---|
-| `1-camadas.svg` | círculos que nascem do mesmo ponto no chão; o ponto laranja é a primeira decisão |
-| `2-monograma-k.svg` | o K de Kanex com a perna de baixo virando ladeira e a bola no pé |
-| `3-mapa.svg` | o X marca o começo e a trilha tracejada vai até a bola cheia |
-| `4-rastro-refinado.svg` | a Rastro atual sem degradê, mais legível em 16 px |
-| `5-reticencias.svg` | três pontinhos que crescem até virar ponto final (Lei 4: termine) |
+| `1-rolando.svg` | a bola desce a encosta e o sulco atrás dela engrossa |
+| `2-neve-compactada.svg` | uma bola de neve feita à mão, com calombos e grumos |
+| `3-espiral.svg` | a bola vista de lado, com a espiral das camadas que juntou rolando |
+| `4-crescendo.svg` | três bolas de neve descendo, cada uma maior que a anterior |
+| `5-floco.svg` | refino da Rastro: bola de neve de verdade, com floco marcado e rastro dourado |
 
-`prancha.png` mostra todas lado a lado, em 48, 32 e 16 px e com o nome ao lado. Para refazer a prancha, abra
-`prancha.html` no navegador. Depois da escolha, a proposta vencedora substitui `rastro.svg` e as outras saem daqui
+Esta é a segunda rodada. Na primeira, as formas eram abstratas demais e não pareciam bola de neve. O histórico do Git guarda a primeira rodada.
+
+`prancha.png` mostra todas lado a lado, em 48, 32 e 16 px e com o nome ao lado. Os SVGs saem de `gerar.py`
+(`python3 gerar.py`, que apaga e recria os SVGs desta pasta). Para ver a prancha, abra `prancha.html` no navegador. Depois da escolha, a proposta vencedora substitui `rastro.svg` e as outras saem daqui
 (ficam no histórico do Git).
 
 Todas foram desenhadas do zero para este projeto, com formas geométricas simples, e não usam material de terceiros.

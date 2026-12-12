@@ -10,14 +10,14 @@ h1{font:700 26px "Bitstream Charter",serif;margin:0 0 4px}p.sub{margin:0 0 26px;
 .lk b{font-size:19px;letter-spacing:-.01em}.lk span{display:block;font-size:11px;opacity:.7;font-weight:400}
 .d{font-size:13px;line-height:1.45;color:#3d3a35;margin:0}
 </style><body><h1>Kanex Snowball · 5 propostas de logo</h1>
-<p class="sub">1 a 3: caminhos diferentes entre si · 4: refino da Rastro atual · 5: conceito novo. Tamanhos 48, 32 e 16 px para conferir se aguenta pequeno.</p>
+<p class="sub">Segunda rodada: todas são bolas de neve, cada uma contando o nome de um jeito. Tamanhos 48, 32 e 16 px para conferir se aguenta pequeno.</p>
 <div class="grid" id="g"></div><script>
 const L=[
-["1","Camadas","1-camadas.svg","#14202e","#f3eee4","Charter","Cada círculo nasce do mesmo ponto no chão: a bola cresce a partir de onde encosta. O ponto laranja é a primeira decisão."],
-["2","Monograma K","2-monograma-k.svg","#f1ead8","#12372a","DejaVu Sans","O K de Kanex: a perna de baixo vira ladeira e a bola chega ao pé dela. Funciona como selo e como ícone de app."],
-["3","Mapa","3-mapa.svg","#1b1a17","#f6efe0","Charter","O X de Kanex marca onde a ideia começa; a trilha tracejada vai até a bola cheia. A jornada até o fim, como mapa de tesouro."],
-["4","Rastro refinado","4-rastro-refinado.svg","#edd3a2","#0b111b","DejaVu Sans","A atual, mais limpa: sem degradê, rastro que engrossa até a bola, sombra em meia-lua. Lê melhor em 16 px."],
-["5","Reticências → ponto final","5-reticencias.svg","#141210","#f2c230","JetBrains Mono","Três pontinhos (o que ficou pela metade) crescem até virar um ponto final. É a Lei 4 desenhada: termine."]];
+["1","Rolando","1-rolando.svg","#e9f0f7","#10202f","Charter","A bola desce a encosta e o sulco atrás dela engrossa: dá para ver que ela começou pequena."],
+["2","Neve compactada","2-neve-compactada.svg","#ffffff","#e4572e","DejaVu Sans","Uma bola de neve feita à mão, com calombos e grumos. É a mais direta e funciona até em 16 px."],
+["3","Espiral","3-espiral.svg","#e9f0f7","#14382c","Charter","A bola vista de lado mostra a espiral das camadas que ela juntou rolando: cada volta é uma decisão."],
+["4","Crescendo","4-crescendo.svg","#1d1a14","#f0a531","DejaVu Sans","Três bolas de neve descendo ao pôr do sol, cada uma maior que a anterior. É a história do nome."],
+["5","Floco","5-floco.svg","#edd3a2","#0b111b","JetBrains Mono","Refino da Rastro: a bola agora é de neve de verdade, com um floco marcado e o rastro dourado embaixo."]];
 document.getElementById('g').innerHTML=L.map(([n,t,f,fg,bg,font,d])=>`<div class="c"><div class="n">PROPOSTA ${n}</div><div class="t">${t}</div>
 <img class="big" src="${f}"><div class="s"><img src="${f}"><img src="${f}"><img src="${f}"></div>
 <div class="lk" style="background:${bg};color:${fg}"><img src="${f}"><b style="font-family:'${font}'">Kanex Snowball<span>da ideia até o fim</span></b></div><p class="d">${d}</p></div>`).join('');
