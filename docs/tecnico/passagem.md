@@ -12,15 +12,18 @@
 - **Portal.** `site/catalogo.html`, `site/sobre.html`, menu de acessibilidade (Aa, contraste), VLibras e fontes Atkinson Hyperlegible e Bricolage Grotesque.
 - **Painel de tokens local** em `ferramentas/painel-tokens/`.
 - **CLI.** `--help` nos subcomandos não executa mais o comando.
-- **Testes.** 86 em Python (5 pulados), mais `go test`, todos passando.
+- **Teste do Gemini (CRM pessoal).** Ele abriu com um diagnóstico porque o `ATIVAR.md` antigo da `main` mandava fazer isso. O `AGENTS.md` foi reforçado (no máximo 5 linhas e uma pergunta, sem jargão nem tecnologia antes do público), e `ATIVAR.md` e `AGENTE.md` viraram versões de bolso. A correção só vale para quem usa a `main` depois do merge.
+- **Especialistas e skills.** Os 36 especialistas de `recursos/agentes/` seguem o formato completo: roteiro, se/então, entrega e não faça. As 13 skills mais usadas pelos pacotes também foram reescritas.
+- **Logo.** Há cinco propostas em `assets/brand/propostas-logo/`, com `prancha.png`. A `rastro.svg` continua oficial até a escolha.
+- **Testes.** 87 em Python (5 pulados), mais `go test`, todos passando.
 - **Falta, por decisão do fundador:**
   - abrir e mesclar o PR;
   - rodar `pages-portal.yml` (sem isso, o comando universal e as páginas novas não estão no ar);
   - gerar uma nova release com o binário Android;
   - preencher o computador em `site/sobre.html`;
-  - escolher a direção da logo.
+  - escolher uma das cinco propostas de logo.
 - **Falta de trabalho:**
-  - expandir cerca de 105 documentos curtos (lista: `for f in $(git ls-files '*.md'); do [ $(wc -l < $f) -le 10 ] && echo $f; done`);
+  - expandir as 44 skills curtas restantes, citadas por até dois pacotes (para ordenar, conte quantos `pacotes/*.txt` citam cada uma), e os demais documentos curtos (lista: `for f in $(git ls-files '*.md'); do [ $(wc -l < $f) -le 10 ] && echo $f; done`);
   - importar o material com licença do acervo `Kanexxxxx/grok`, onde 1.674 skills não têm LICENSE e por isso só podem ser citadas como referência.
 
 ## 9 de dezembro de 2026, 22h: marca Rastro (PR #18 mesclado, `main` em `9c6ae38`)
