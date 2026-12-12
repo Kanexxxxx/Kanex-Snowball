@@ -5,15 +5,17 @@
   const REPO_WEB = "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/";
 
   const NAV_ITEMS = [
+    ["catalogo.html", "Catálogo", ["catalogo.html"]],
     ["skills.html", "Biblioteca", ["skills.html", "agentes.html", "modelos.html", "pacotes.html", "ferramentas.html", "conhecimento.html"]],
     ["instalar.html", "Instalação", ["instalar.html"]],
     ["documentacao.html", "Documentação", ["documentacao.html"]],
     ["comunidade.html", "Comunidade", ["comunidade.html"]],
-    ["atualizacoes.html", "Sobre", ["atualizacoes.html", "seguranca.html", "licencas.html", "direcoes.html"]],
+    ["sobre.html", "Quem fez", ["sobre.html", "atualizacoes.html", "seguranca.html", "licencas.html", "direcoes.html"]],
   ];
 
   const SUBNAV_GROUPS = {
     biblioteca: [
+      ["catalogo.html", "Catálogo completo"],
       ["skills.html", "Skills"],
       ["agentes.html", "Especialistas"],
       ["modelos.html", "Modelos IA"],
@@ -22,6 +24,7 @@
       ["conhecimento.html", "Conhecimento"],
     ],
     sobre: [
+      ["sobre.html", "Quem fez e como"],
       ["atualizacoes.html", "Status & Visão"],
       ["seguranca.html", "Segurança"],
       ["licencas.html", "Licenças"],
@@ -92,6 +95,93 @@
   }
 
   /* 1. Shell compartilhado (Header + Footer + Tema + Menu Mobile) */
+  /* Acessibilidade: tamanho da letra, contraste alto e VLibras (tradução para Libras do governo federal). */
+  function buildA11yMenu() {
+    const root = document.documentElement;
+    const fonte = localStorage.getItem("snowball-fonte") || "";
+    const contraste = localStorage.getItem("snowball-contraste") || "";
+    if (fonte) root.setAttribute("data-fonte", fonte);
+    if (contraste) root.setAttribute("data-contraste", contraste);
+
+    const wrap = document.createElement("div");
+    wrap.className = "a11y-menu";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn btn-ghost btn-sm";
+    btn.textContent = "Aa";
+    btn.setAttribute("aria-label", "Acessibilidade: tamanho da letra e contraste");
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", "a11y-panel");
+    const panel = document.createElement("div");
+    panel.className = "a11y-panel";
+    panel.id = "a11y-panel";
+    panel.hidden = true;
+
+    function grupo(titulo, opcoes, chave, attr) {
+      const t = document.createElement("p");
+      t.textContent = titulo;
+      const row = document.createElement("div");
+      row.className = "a11y-row";
+      row.setAttribute("role", "group");
+      row.setAttribute("aria-label", titulo);
+      opcoes.forEach(([valor, rotulo]) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn btn-ghost btn-sm";
+        b.textContent = rotulo;
+        const sync = () => b.setAttribute("aria-pressed", String((root.getAttribute(attr) || "") === valor));
+        sync();
+        b.addEventListener("click", () => {
+          if (valor) root.setAttribute(attr, valor); else root.removeAttribute(attr);
+          localStorage.setItem(chave, valor);
+          row.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        });
+        row.appendChild(b);
+      });
+      panel.append(t, row);
+    }
+    grupo("Tamanho da letra", [["", "Normal"], ["g", "Grande"], ["gg", "Maior"]], "snowball-fonte", "data-fonte");
+    grupo("Contraste", [["", "Padrão"], ["alto", "Alto"]], "snowball-contraste", "data-contraste");
+    const nota = document.createElement("p");
+    nota.textContent = "Libras: use o botão azul do VLibras no canto da tela.";
+    panel.appendChild(nota);
+
+    btn.addEventListener("click", () => {
+      panel.hidden = !panel.hidden;
+      btn.setAttribute("aria-expanded", String(!panel.hidden));
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !panel.hidden) { panel.hidden = true; btn.setAttribute("aria-expanded", "false"); btn.focus(); }
+    });
+    document.addEventListener("click", (e) => {
+      if (!panel.hidden && !wrap.contains(e.target)) { panel.hidden = true; btn.setAttribute("aria-expanded", "false"); }
+    });
+    wrap.append(btn, panel);
+    return wrap;
+  }
+
+  function mountVLibras() {
+    if (document.querySelector("[vw]")) return;
+    const box = document.createElement("div");
+    box.setAttribute("vw", "");
+    box.className = "enabled";
+    const access = document.createElement("div");
+    access.setAttribute("vw-access-button", "");
+    access.className = "active";
+    const wrapper = document.createElement("div");
+    wrapper.setAttribute("vw-plugin-wrapper", "");
+    const top = document.createElement("div");
+    top.className = "vw-plugin-top-wrapper";
+    wrapper.appendChild(top);
+    box.append(access, wrapper);
+    document.body.appendChild(box);
+    const sc = document.createElement("script");
+    sc.src = "https://vlibras.gov.br/app/vlibras-plugin.js";
+    sc.async = true;
+    sc.onload = () => { try { new window.VLibras.Widget("https://vlibras.gov.br/app"); } catch (e) { /* VLibras indisponível */ } };
+    document.body.appendChild(sc);
+  }
+
   function mountShell() {
     const page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
     const headerSlot = document.getElementById("site-header");
@@ -151,7 +241,7 @@
         }
       });
 
-      actions.append(themeBtn, menuBtn);
+      actions.append(buildA11yMenu(), themeBtn, menuBtn);
       wrap.append(brand, nav, actions);
       header.appendChild(wrap);
 
@@ -1081,6 +1171,7 @@
     });
   }
   mountShell();
+  mountVLibras();
   bindInteractiveChrome();
   initHeroVideo();
   initNucleusCanvas();

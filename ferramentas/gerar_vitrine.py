@@ -38,6 +38,7 @@ GENERICO = re.compile(r"\b(inovador|inovadora|revolucion|solução completa|expe
 
 # Setor de cada skill/agente próprio, por palavra-chave no nome ou no uso (o primeiro que casar vence).
 REGRAS_SETOR = [
+    ("integracoes", r"^integracao|whatsapp|instagram|mercado.pago|webhook"),
     ("juridico-direitos", r"licen|direito|origem|credito|crédito"),
     ("ti-testes", r"teste|qa\b|revis|auditor|verifica|lint|checagem|critica|crítica"),
     ("jogos-3d", r"jogo|game|blender|3d|godot|nivel|nível|unity"),
@@ -52,7 +53,7 @@ REGRAS_SETOR = [
     ("automacao", r"automa|fila|lote|e-mail|email"),
     ("ia-ferramentas", r"modelo|ia\b|agente|plugin|contexto|obsidian"),
     ("conteudo", r"roteiro|texto|documenta|briefing|escrita|plano|plans|defuddle|markdown"),
-    ("produto-design", r"design|arte|gosto|referencia|referência|estilo"),
+    ("produto-design", r"design|arte|\bart\b|gosto|referencia|referência|estilo"),
     ("direcao", r"ideia|projeto|direcao|direção|retomada|passagem|diretor|orientador"),
 ]
 
@@ -123,12 +124,21 @@ def itens_proprios(indice: list[dict]) -> list[dict]:
             tipo, cmd = "agente", f"snowball install agent {it['nome']}"
         else:
             continue
+        fonte = RAIZ / it["fonte"]
+        if fonte.is_dir():
+            fonte = fonte / "SKILL.md"
+        nome = it["nome"]
+        if fonte.is_file():
+            corpo = re.sub(r"^---\n.*?\n---\n", "", fonte.read_text(encoding="utf-8"), count=1, flags=re.S)
+            titulo = re.search(r"^#\s+(.+)$", corpo, flags=re.M)
+            if titulo and len(titulo.group(1)) <= 70:
+                nome = titulo.group(1).strip().strip("*`")
         saida.append({
-            "id": f"kanex-{it['nome']}", "nome": it["nome"], "tipo": tipo,
+            "id": f"kanex-{it['nome']}", "nome": nome, "tipo": tipo,
             "setor": setor_por_texto(it["nome"] + " " + it.get("uso", "")),
-            "custo": "grátis", "licenca": "ver pasta", "site": f"https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/{it['fonte']}",
+            "custo": "grátis", "licenca": it.get("licenca") or "MIT", "site": f"https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/{it['fonte']}",
             "instalar": cmd, "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-            "descricao": it.get("uso", ""), "icone": "", "origem": "kanex-snowball", "snowball": cmd,
+            "descricao": it.get("uso", ""), "icone": "", "origem": "kanex-snowball", "snowball": cmd, "slug": it["nome"],
         })
     return saida
 

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo por setores — Kanex Snowball</title>
+  <meta name="description" content="Mais de 800 ferramentas, skills, agentes, APIs e modelos de IA organizados como uma empresa, com custo, licença, requisitos, comando oficial e comando Snowball.">
+  <link rel="icon" href="assets/rastro.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
+  <div id="site-header"></div>
+
+  <main id="conteudo">
+    <section class="page-hero">
+      <div class="container">
+        <span class="badge" id="cat-total">Catálogo por setores</span>
+        <h1>Monte a sua empresa de uma pessoa só</h1>
+        <p class="lead">Cada setor responde a uma pergunta que o seu projeto vai fazer. Procure pelo problema
+          (<em>"vender pelo WhatsApp"</em>, <em>"narrar vídeo de graça"</em>), não pelo nome da ferramenta da moda.
+          Cada item mostra custo, licença, o que precisa e dois comandos: o oficial e o do Snowball.</p>
+      </div>
+    </section>
+
+    <section class="section cat-section">
+      <div class="container">
+        <form class="cat-tools" role="search" aria-label="Filtrar catálogo" onsubmit="return false">
+          <label class="cat-search">
+            <span class="sr-only">Procurar no catálogo</span>
+            <input id="cat-q" type="search" placeholder="O que você precisa? Ex.: loja instagram, voz, jogo 2d" autocomplete="off">
+          </label>
+          <label>
+            <span class="sr-only">Custo</span>
+            <select id="cat-custo">
+              <option value="">Qualquer custo</option>
+              <option value="grátis">Grátis</option>
+              <option value="grátis com limite">Grátis com limite</option>
+              <option value="pago">Pago</option>
+            </select>
+          </label>
+          <label>
+            <span class="sr-only">Tipo</span>
+            <select id="cat-tipo"><option value="">Qualquer tipo</option></select>
+          </label>
+          <label class="cat-check">
+            <input id="cat-proprio" type="checkbox"> Só do Kanex Snowball
+          </label>
+        </form>
+
+        <div class="cat-layout">
+          <nav class="cat-rail" aria-label="Setores">
+            <ul id="cat-setores"></ul>
+          </nav>
+          <div>
+            <p id="cat-status" class="muted" role="status" aria-live="polite">Carregando o catálogo…</p>
+            <div id="cat-lista"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="app.js" defer></script>
+  <script src="catalogo.js" defer></script>
+</body>
+</html>

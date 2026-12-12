@@ -22,3 +22,14 @@ Qualquer conteúdo voluntariamente publicado em um repositório público do GitH
 
 ## Ferramenta de apoio
 Use `python ferramentas/contribuir.py` e `python security/scanner.py` antes de publicar para detectar automaticamente caminhos pessoais, e-mails, tokens e segredos acidentais.
+
+## O que o portal carrega de terceiros
+O portal (GitHub Pages) não tem login, cookies de rastreamento nem análise de audiência. Ele faz só três tipos de pedido a terceiros:
+
+| Serviço | Para quê | O que o serviço vê |
+|---|---|---|
+| GitHub Pages | hospedar as páginas | o endereço IP e a página pedida, como qualquer site |
+| Google Fonts | as fontes Atkinson Hyperlegible, Bricolage Grotesque e JetBrains Mono | o endereço IP ao baixar a fonte |
+| VLibras (gov.br) | traduzir o conteúdo para Libras | o endereço IP; o texto só é enviado quando você usa o tradutor |
+
+As preferências de tema, tamanho de letra e contraste ficam no `localStorage` do seu navegador e não saem dele.

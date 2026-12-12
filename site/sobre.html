@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quem fez e como — Kanex Snowball</title>
+  <meta name="description" content="Quem é o Kanex, por que o Kanex Snowball existe, com que ferramentas e em que computador ele foi feito.">
+  <link rel="icon" href="assets/rastro.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
+  <div id="site-header"></div>
+
+  <main id="conteudo">
+    <section class="page-hero">
+      <div class="container founder">
+        <div>
+          <span class="badge">Fundador</span>
+          <p class="founder-name">Kanex</p>
+          <p class="lead">Codinome de quem começou o projeto. Passou por canal de vídeo, animação 3D, loja, CRM, jogo
+            em Roblox, bot e simulação de estratégia. Vários ficaram pelo caminho, quase sempre no mesmo ponto: depois
+            da empolgação e antes do primeiro resultado.</p>
+          <p>O Kanex Snowball é o que sobrou de útil dessas tentativas, escrito para que a sua IA não deixe você parar
+            ali também.</p>
+        </div>
+        <div class="founder-card">
+          <h2>Por que existe</h2>
+          <p>Quase todo kit de IA ensina a <em>fazer mais coisas</em>. Faltava um que ensinasse a IA a
+            <strong>terminar uma coisa com você</strong>: perguntar antes, recusar o genérico, cortar o passo seguinte
+            até caber em 20 minutos e lembrar o que já está pronto quando bate o "depois eu vejo".</p>
+          <p class="muted">Ele é gratuito e não aceita dinheiro. A única troca é conhecimento:
+            <a href="comunidade.html">conte como foi o seu projeto</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <h2>Como foi feito</h2>
+        <p class="lead">Cada skill nasceu de um tropeço real. Alguns exemplos, sem dados privados:</p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th scope="col">Projeto</th><th scope="col">O tropeço</th><th scope="col">O que virou</th></tr></thead>
+            <tbody>
+              <tr><td>Canal de vídeo editorial</td><td>A piada funcionava no roteiro e sumia na tela pequena</td><td>Revisar o corte no celular, sem som, antes de publicar</td></tr>
+              <tr><td>Série com personagens gerados</td><td>O personagem mudava de cara a cada clipe, e cada nova tentativa custava</td><td>Ficha de continuidade e o corte mais difícil testado primeiro</td></tr>
+              <tr><td>Loop 3D infantil</td><td>Textura escondia pose ruim, e o render longo atrasava tudo</td><td>Três poses com material simples para avaliar a silhueta</td></tr>
+              <tr><td><a href="https://github.com/Kanexxxxx/Velkor_3" target="_blank" rel="noopener noreferrer">Velkor</a> (loja)</td><td>Catálogo bonito que não levava ao fim da compra</td><td>Filtro, carrinho e checkout em modo de teste antes do visual</td></tr>
+              <tr><td><a href="https://github.com/Kanexxxxx/souls-roblox" target="_blank" rel="noopener noreferrer">RPG em Roblox</a></td><td>Mecânica "pronta" que ninguém tinha jogado até perder</td><td>Uma mecânica por vez, testada por outra pessoa, incluindo derrota e reinício</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><a href="https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/docs/essencia/historia-do-fundador.md">Ler a história completa</a></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container founder">
+        <div>
+          <h2>Com o quê</h2>
+          <table class="spec-table">
+            <tbody>
+              <tr><th scope="row">IA principal</th><td>Claude (plano Pro) no Claude Code, pelo terminal e pelo navegador</td></tr>
+              <tr><th scope="row">Outras IAs testadas</th><td>ChatGPT, Gemini, Codex, Antigravity e DeepSeek. O AGENTS.md foi escrito para funcionar em todas</td></tr>
+              <tr><th scope="row">Código</th><td>Go (CLI nativa), Python e Node.js (CLIs alternativas), HTML, CSS e JavaScript sem framework (este site)</td></tr>
+              <tr><th scope="row">Publicação</th><td>GitHub, GitHub Releases e GitHub Pages, tudo gratuito</td></tr>
+              <tr><th scope="row">Controle de gasto</th><td>Painel local de tokens, que não envia dados a ninguém (<code>ferramentas/painel-tokens</code>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h2>Em que computador</h2>
+          <table class="spec-table" aria-describedby="pc-nota">
+            <tbody>
+              <tr><th scope="row">Sistema</th><td class="pendente">a preencher pelo Kanex</td></tr>
+              <tr><th scope="row">Processador</th><td class="pendente">a preencher pelo Kanex</td></tr>
+              <tr><th scope="row">Memória</th><td class="pendente">a preencher pelo Kanex</td></tr>
+              <tr><th scope="row">Placa de vídeo</th><td class="pendente">a preencher pelo Kanex</td></tr>
+              <tr><th scope="row">Onde</th><td>Brasil</td></tr>
+            </tbody>
+          </table>
+          <p id="pc-nota" class="muted">Mostramos a configuração real para você comparar com a sua. O projeto foi
+            pensado para rodar também em computador modesto e no celular.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

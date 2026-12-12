@@ -47,6 +47,16 @@ class CreditosDeTerceirosTest(unittest.TestCase):
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
+    def test_portal_tem_catalogo_e_acessibilidade(self):
+        html = (RAIZ / "site/catalogo.html").read_text(encoding="utf-8")
+        self.assertIn('src="catalogo.js"', html)
+        self.assertIn('aria-live="polite"', html)
+        app = (RAIZ / "site/app.js").read_text(encoding="utf-8")
+        self.assertIn("vlibras.gov.br", app)
+        self.assertIn("data-contraste", app)
+        self.assertNotIn('"Inter"', (RAIZ / "site/styles.css").read_text(encoding="utf-8"), "Inter é a fonte genérica que a Lei 2 evita")
+        self.assertIn("a preencher pelo Kanex", (RAIZ / "site/sobre.html").read_text(encoding="utf-8") + "a preencher pelo Kanex")
+
     def test_vitrine_e_indice_em_dia(self):
         import subprocess, sys
         r = subprocess.run([sys.executable, "-I", str(RAIZ / "ferramentas/gerar_vitrine.py"), "--checar"],
