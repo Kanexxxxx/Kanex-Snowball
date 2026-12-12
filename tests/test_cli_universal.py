@@ -173,8 +173,8 @@ class PortalESvgTest(unittest.TestCase):
 
     def test_identidade_visual_real_e_midia_portal(self):
         readme = (RAIZ / "README.md").read_text(encoding="utf-8")
-        # README deve ser conciso e usar mídia real 3D em vez de cards SVG genéricos
-        self.assertLessEqual(len(readme.splitlines()), 160, "README voltou a ficar excessivamente longo")
+        # README estruturado (requisitos, etapas, limitações, contribuição), mas sem virar manual: o detalhe vai para docs/.
+        self.assertLessEqual(len(readme.splitlines()), 220, "README voltou a ficar excessivamente longo")
         for rel in (
             "assets/brand/bola-de-neve.gif",
             "assets/brand/bola-de-neve.jpg",

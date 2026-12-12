@@ -6,7 +6,7 @@
   Kanex Snowball
 </h1>
 
-<p align="center"><strong>Coragem é colocar uma ideia à prova e aprender antes que o medo decida por você.</strong></p>
+<p align="center"><strong>Sua ideia, do papel até o ar. De graça, uma decisão por vez, com a IA que você já usa.</strong></p>
 
 <p align="center">
   <picture>
@@ -15,42 +15,155 @@
   </picture>
 </p>
 
-<p align="center"><a href="https://kanexxxxx.github.io/Kanex-Snowball/">Portal</a> · <a href="docs/comecar/comece-aqui.md">Começar</a> · <a href="recursos/README.md">Biblioteca</a> · <a href="docs/README.md">Documentação</a></p>
+<p align="center">
+  <a href="https://kanexxxxx.github.io/Kanex-Snowball/">🌐 Portal</a> ·
+  <a href="docs/comecar/comece-aqui.md">🚀 Começar</a> ·
+  <a href="https://kanexxxxx.github.io/Kanex-Snowball/catalogo.html">🗂️ Catálogo</a> ·
+  <a href="docs/README.md">📚 Documentação</a> ·
+  <a href="CONTRIBUTING.md">🤝 Contribuir</a>
+</p>
 
-Você conserta coisas em casa e quer mostrar, pelo celular, como ajustar uma porta que raspa no chão. O Snowball ajuda a sua IA a preparar um primeiro teste com o que você tem. Neste caso, pode bastar gravar a porta antes, mostrar o ajuste e terminar com o som dela fechando. Você vê se alguém consegue repetir o conserto antes de investir num canal inteiro.
+<p align="center">
+  <img alt="Licença MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-2b6cb0">
+  <img alt="Windows, Linux e Android" src="https://img.shields.io/badge/roda%20em-Windows%20%C2%B7%20Linux%20%C2%B7%20Android-444">
+  <img alt="Qualquer IA" src="https://img.shields.io/badge/funciona%20com-qualquer%20IA-6b46c1">
+</p>
 
-A biblioteca reúne experiências de quem já tentou, recursos para fazer o trabalho e maneiras de conferir o resultado. Sua IA consulta o que cabe na sua ideia, no seu equipamento e no seu orçamento. Quando alguém descobre um caminho melhor, pode compartilhar o que aprendeu. Depois da revisão, outra pessoa consegue começar desse ponto.
+---
 
-## Começar agora
+## 🧭 Para que serve
 
-**No chat ou celular**, cole esta mensagem na IA que você já usa e complete a última frase.
+A maioria das ideias não morre por falta de técnica. Morre entre 40% e 60% do caminho, quando a novidade acabou
+e o resultado ainda não apareceu.
+
+O Kanex Snowball é um conjunto de instruções, skills e um catálogo que **ensina a sua IA a te levar até o fim**:
+ela pergunta antes de construir, recusa resposta genérica, divide o trabalho em passos de 20 minutos e lembra o
+que você já conquistou quando bate a vontade de parar.
+
+> Exemplo: você faz bolo de pote e quer vender pelo Instagram. Em vez de "10 dicas para empreender", a IA pergunta
+> se você já vende para alguém hoje. Depois monta o cardápio, o botão do WhatsApp e o primeiro post, e só então
+> fala de anúncio.
+
+---
+
+## 🚀 Começar em 1 minuto
+
+**📱 No celular ou no chat** (ChatGPT, Claude, Gemini, Copilot, DeepSeek, Grok…). Cole na conversa:
 
 ```text
-ATIVAR SNOWBALL. Leia o protocolo em https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/AGENTS.md e me ajude a testar esta ideia com o que tenho hoje. Minha ideia é…
+Leia e siga: raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/AGENTS.md
+Não descreva o arquivo. Comece me perguntando sobre a minha ideia.
 ```
 
-Se o chat não abrir o link, anexe [ATIVAR.md](AGENTS.md) e [AGENTE.md](AGENTS.md). Uma conversa pode produzir um roteiro ou revisar uma ideia. Para criar e testar arquivos, a IA precisa de acesso à pasta do projeto.
+**💻 No computador.** Uma linha no terminal. Baixa da Release oficial, confere o SHA-256 e não pede administrador.
 
-**No computador**, cole uma linha no terminal. O instalador baixa o programa da Release oficial, confere o SHA-256 e deixa o comando `snowball` pronto, sem administrador.
+Windows (PowerShell):
 
 ```powershell
 irm https://github.com/Kanexxxxx/Kanex-Snowball/releases/latest/download/install.ps1 | iex
 ```
 
+Linux, WSL ou Android (Termux):
+
 ```sh
 curl -fsSL https://github.com/Kanexxxxx/Kanex-Snowball/releases/latest/download/install.sh | sh
 ```
 
-A primeira linha é para o PowerShell do Windows; a segunda, para Linux ou WSL. Depois, `snowball doctor` mostra o que o seu computador já consegue fazer e `snowball search "sua ideia"` procura recursos. Para baixar à mão, conferir hashes ou desinstalar, veja o [guia de instalação](docs/comecar/instalacao.md).
+Depois: `snowball init MinhaIdeia` cria a pasta do projeto, e a sua IA de terminal (Claude Code, Codex, Gemini CLI,
+Cursor…) passa a seguir o método. Para baixar à mão, conferir hashes, usar um comando único para todos os sistemas
+ou desinstalar, veja o [guia de instalação](docs/comecar/instalacao.md).
 
-## Dentro da biblioteca
+---
 
-Uma **skill** ensina uma tarefa, como revisar o movimento de uma animação. Um **especialista** dá à IA um papel e critérios para avaliar aquele trabalho. Os **pacotes** reúnem os recursos de um projeto. As **fichas de modelos** ajudam a verificar o que cabe no seu computador. Descrever a sua ideia já é suficiente para começar a busca. [Explorar a biblioteca](recursos/README.md)
+## 🪜 O caminho até o fim
 
-Se um método funcionou bem numa máquina simples, conte qual era o equipamento, o que você tentou e o que deu certo. Você escolhe o que deseja compartilhar. A comunidade revisa a contribuição antes de incorporá-la ao acervo. [Compartilhar conhecimento](CONTRIBUTING.md)
+A IA diz em que etapa você está. As etapas 3 e 4 são a zona de perigo: é onde a maioria desiste, e é onde o método
+mais aperta.
 
-> O conhecimento que compartilhamos gratuitamente deve servir para construir oportunidades, não para transformar a generosidade coletiva em propriedade comercial de terceiros.
+| Etapa | Nome | Termina quando… |
+|:---:|---|---|
+| 1 | ✨ Faísca | a ideia cabe numa frase, com público e sinal de sucesso |
+| 2 | 🧪 Primeira prova | existe algo mínimo funcionando: página, mecânica, vídeo de 15 s |
+| 3 | 👀 Mostrar para alguém | uma pessoa de fora usou e opinou |
+| 4 | 🔧 Ajustar | o principal problema apontado foi corrigido |
+| 5 | 🌍 Publicar | está no ar, à venda ou publicado, com link |
+| 6 | ❄️ Bola de neve | você sabe o próximo passo sozinho |
 
-O código original tem licença MIT. Recursos de terceiros seguem os termos de seus autores. [Licenças](docs/legal/licencas.md) · [Créditos](docs/comunidade/creditos.md) · [Segurança](.github/SECURITY.md) · [Atualizações](CHANGELOG.md)
+As regras que a IA segue estão em [AGENTS.md](AGENTS.md): **pergunte antes de construir**, **nada genérico**,
+**nunca repita a mesma resposta** e **termine**.
 
-**Criado por um. Aprimorado por muitos. Construído para todos.**
+---
+
+## 🗂️ O que vem dentro
+
+| | Quantidade | O que é |
+|---|---:|---|
+| 🧩 **Skills** | 110 | ensinam uma tarefa à IA: revisar animação, montar loja, conectar ao WhatsApp oficial |
+| 🧑‍💼 **Especialistas** | 41 | dão à IA um papel com critérios, como diretor de arte, revisor de direitos ou QA de jogo |
+| 📦 **Pacotes** | 44 | combinações prontas por tipo de projeto: canal, loja, jogo, IA local |
+| 🏢 **Catálogo** | 815 itens em 24 setores | ferramentas, APIs e modelos organizados como uma empresa, de "TI › Back-end" a "Jurídico e direitos" |
+| 🧠 **Fichas de modelos** | 14 | IA local com requisitos de placa de vídeo, memória, disco e licença |
+
+Integrações que costumam travar iniciantes já têm guia passo a passo: WhatsApp Cloud API, Instagram e Facebook,
+AWS, Mercado Pago e Google (OAuth, Maps, Sheets). Cada guia diz o que você precisa ter antes, como CNPJ, cartão ou
+verificação.
+
+```sh
+snowball search "loja instagram whatsapp"     # procura no catálogo inteiro
+snowball install skill integracao-whatsapp    # instala no projeto
+```
+
+---
+
+## 🖥️ Requisitos
+
+| | Mínimo | Recomendado |
+|---|---|---|
+| **Só chat** | qualquer celular com navegador | — |
+| **Sistema** | Windows 10 (1809+), Linux, Android 7+ com Termux | Windows 11, Ubuntu 22.04+ |
+| **Memória** | 2 GB | 8 GB, ou 16 GB para IA local |
+| **Disco** | 50 MB (a CLI) | 2 GB ou mais com skills e modelos |
+| **Programas** | nenhum: a CLI é um executável único | Git, Node.js 18+ ou Python 3.9+ |
+
+**O que a sua placa de vídeo roda localmente**, de graça (detalhes em [models/](models/README.md)):
+
+| VRAM | Dá para rodar |
+|---|---|
+| sem GPU | OCR (Tesseract), modelos na nuvem pelo navegador |
+| 2–4 GB | voz Kokoro-82M, transcrição Faster-Whisper, separação de áudio Demucs |
+| 6–8 GB | chat Qwen 2.5 7B, imagem FLUX.1-schnell, música ACE-Step, 3D TripoSR |
+| 12 GB+ | vídeo Wan 2.1 |
+
+---
+
+## ⚠️ Limitações, sem enfeite
+
+- O método depende da IA que você usa. Uma IA fraca ou com pouco contexto segue pior as regras.
+- No chat do celular, a IA não cria arquivos no seu aparelho. Ela entrega o texto e o código para você copiar.
+- O catálogo aponta para ferramentas de terceiros. Preços e termos mudam, e cada item traz o link oficial para conferir.
+- Integrações como WhatsApp e Meta exigem cadastro e, às vezes, CNPJ e verificação. Isso nenhum kit pula por você.
+- macOS não é testado oficialmente.
+
+---
+
+## 🤝 Contribuir
+
+O projeto é gratuito e **não aceita dinheiro**. A troca é conhecimento: terminou um projeto? Conte como foi, quais
+ferramentas usou, que prompt funcionou, onde a IA enrolou e onde você quase desistiu. Você assina com seu nome, um
+codinome ou fica anônimo, e nunca enviamos nem pedimos credenciais. Toda contribuição passa por revisão de
+privacidade, segurança e direitos antes de entrar.
+
+👉 [Contar como foi](https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=conhecimento.yml) ·
+[Guia de contribuição](CONTRIBUTING.md)
+
+---
+
+## ⚖️ Licença e créditos
+
+Código e textos originais sob [MIT](LICENSE). Skills de terceiros mantêm a licença de seus autores, listadas em
+[créditos de terceiros](docs/legal/creditos-de-terceiros.md). O catálogo externo só aponta links oficiais e não
+copia nada. Ícones de marcas: [Simple Icons](https://simpleicons.org) (CC0).
+
+[Licenças](docs/legal/licencas.md) · [Créditos](docs/comunidade/creditos.md) · [Segurança](.github/SECURITY.md) · [Mudanças](CHANGELOG.md)
+
+<p align="center"><sub>Criado por <strong>Kanex</strong>. Aprimorado por quem chegou até o fim e contou como foi.</sub></p>
