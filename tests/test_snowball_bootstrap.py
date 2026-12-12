@@ -16,6 +16,7 @@ snowball = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(snowball)
 REV = "a" * 40
 OFICIAL_PS1 = "irm https://github.com/Kanexxxxx/Kanex-Snowball/releases/latest/download/install.ps1 | iex"
+UNIVERSAL = 'set x "\\";irm kanexxxxx.github.io/Kanex-Snowball/w.txt|iex;#";curl -fsSL kanexxxxx.github.io/Kanex-Snowball/l.txt|sh'
 OFICIAL_SH = "curl -fsSL https://github.com/Kanexxxxx/Kanex-Snowball/releases/latest/download/install.sh | sh"
 
 
@@ -36,12 +37,18 @@ class BootstrapTest(unittest.TestCase):
             self.assertNotIn("python -I -c \"import hashlib", texto, f"Comando inline legado ainda presente em {caminho}")
             # Só a Release oficial pode ser canalizada ao shell: o script fica anexado à própria
             # Release (imutável por tag) e confere o SHA-256 do binário antes de instalar.
-            for oficial in (OFICIAL_PS1, OFICIAL_SH):
+            for oficial in (UNIVERSAL, OFICIAL_PS1, OFICIAL_SH):
                 texto = texto.replace(oficial, "")
             self.assertNotIn("| sh", texto, f"Remote pipe fora da Release oficial em {caminho}")
             self.assertNotIn("| iex", texto, f"Remote pipe fora da Release oficial em {caminho}")
         self.assertTrue((RAIZ / "setup/instalar.ps1").is_file())
         self.assertTrue((RAIZ / "setup/instalar.sh").is_file())
+        # Os atalhos do comando universal só repassam para a Release oficial.
+        for atalho, oficial in (("site/l.txt", OFICIAL_SH), ("site/w.txt", "releases/latest/download/install.ps1")):
+            corpo = (RAIZ / atalho).read_text(encoding="utf-8")
+            self.assertIn(oficial, corpo)
+            self.assertLess(len(corpo.splitlines()), 12, f"{atalho} deve continuar curto e auditável")
+        self.assertIn(UNIVERSAL, (RAIZ / "docs/comecar/comece-aqui.md").read_text(encoding="utf-8"))
         self.assertFalse((RAIZ / "site/instalar.ps1").exists(), "site/instalar.ps1 não deve duplicar setup/instalar.ps1")
         self.assertFalse((RAIZ / "site/instalar.sh").exists(), "site/instalar.sh não deve duplicar setup/instalar.sh")
 

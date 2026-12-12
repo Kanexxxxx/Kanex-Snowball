@@ -66,7 +66,8 @@ function Assert-NoSymlinkChain {
 
 function Assert-InsideRoot {
     param([string]$RootDir, [string]$CandidatePath)
-    $r = ([System.IO.Path]::GetFullPath($RootDir)).TrimEnd("\") + "\"
+    $sep = [System.IO.Path]::DirectorySeparatorChar
+    $r = ([System.IO.Path]::GetFullPath($RootDir)).TrimEnd($sep) + $sep
     $c = [System.IO.Path]::GetFullPath($CandidatePath)
     if (-not $c.StartsWith($r, [System.StringComparison]::OrdinalIgnoreCase)) {
         throw "Tentativa de path traversal bloqueada: $CandidatePath fora de $RootDir"

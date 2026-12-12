@@ -1,26 +1,73 @@
-# Comece pelo que você quer fazer
+# Comece aqui
 
-No seu chat de IA, envie esta mensagem com uma frase sobre a sua ideia.
+Escolha onde você está agora. As duas formas levam ao mesmo lugar: uma IA que **pergunta sobre a sua ideia**
+e te acompanha até ela estar pronta.
 
-> Ative o Kanex Snowball. Minha ideia é …
-> https://github.com/Kanexxxxx/Kanex-Snowball
+| Onde você está | O que fazer | Tempo |
+|---|---|---|
+| 📱 **No celular**, ou sem instalar nada | colar uma mensagem no chat da IA | 10 segundos |
+| 💻 **No computador** (Windows ou Linux) | colar um comando no terminal | 1 a 2 minutos |
+| 🤖 **No Android, com terminal** (Termux) | colar o mesmo comando do computador | 1 a 3 minutos |
 
-Você pode começar no celular, sem pasta de projeto. Se o assistente não conseguir abrir o repositório, anexe [ATIVAR.md](../../AGENTS.md) e [AGENTE.md](../../AGENTS.md). Conte o que você já tem e a primeira coisa que gostaria de experimentar.
+---
 
-## Usar no computador
+## 📱 No celular ou em qualquer chat de IA
 
-Cole uma linha no terminal. No PowerShell do Windows:
+Abra o ChatGPT, Claude, Gemini, Copilot, DeepSeek ou outro e cole:
 
-```powershell
-irm https://github.com/Kanexxxxx/Kanex-Snowball/releases/latest/download/install.ps1 | iex
+```text
+Leia e siga: raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/AGENTS.md
+Não descreva o arquivo. Comece me perguntando sobre a minha ideia.
 ```
 
-No Linux ou WSL:
+Se você já sabe o que quer, acrescente uma terceira linha: `Minha ideia: …`.
+
+**O que deve acontecer:** a primeira resposta é uma pergunta sobre a sua ideia, e não uma explicação do projeto.
+Se a IA começar a descrever pastas, recursos ou "o que ela pode fazer", responda **"pergunta primeiro"**.
+
+**Se a IA disser que não consegue abrir links:** baixe o [AGENTS.md](../../AGENTS.md) (no GitHub, botão
+"Download raw file") e anexe na conversa com a mesma mensagem.
+
+---
+
+## 💻 No computador: um comando para Windows e Linux
+
+Abra o terminal e cole **esta mesma linha**, seja qual for o sistema:
+
+```text
+set x "\";irm kanexxxxx.github.io/Kanex-Snowball/w.txt|iex;#";curl -fsSL kanexxxxx.github.io/Kanex-Snowball/l.txt|sh
+```
+
+- **Windows:** abra o **Terminal** ou o **PowerShell** (menu Iniciar, digite "PowerShell"). Não use o Prompt de Comando antigo (cmd).
+- **Linux:** qualquer terminal (bash, zsh, sh ou fish).
+- **Android:** instale o Termux pela F-Droid, rode `pkg install -y curl` e cole a linha.
+
+Depois, abra um terminal novo e rode `snowball doctor` para conferir.
+
+**Por que a mesma linha funciona nos dois:** o começo, `set x "…"`, faz o PowerShell executar a parte do Windows
+e tratar o resto como comentário. Já o bash e o sh guardam esse começo como texto sem efeito e executam a parte do Linux.
+Nos dois casos, o atalho baixa o instalador oficial da Release do GitHub, que confere o SHA-256 antes de instalar.
+Detalhes e alternativas em [instalação](instalacao.md).
+
+---
+
+## Depois de instalar
+
+Na pasta onde você quer o projeto:
 
 ```sh
-curl -fsSL https://github.com/Kanexxxxx/Kanex-Snowball/releases/latest/download/install.sh | sh
+snowball init MinhaIdeia
 ```
 
-Depois rode `snowball doctor`. O [guia de instalação](instalacao.md) explica o que o script confere e como baixar à mão.
+Abra a pasta `MinhaIdeia` no assistente que você usa (Claude Code, Codex, Gemini CLI, Cursor, Antigravity ou outro)
+e diga **"vamos começar"**. A IA vai ler o `AGENTS.md` do projeto e perguntar sobre a sua ideia.
 
-Se já criou um projeto, abra a pasta no assistente e peça para continuar a partir de `PASSAGEM.md`. [Exemplos de primeira sessão](../../exemplos/tres-pessoas.md)
+**Voltando a um projeto?** Abra a mesma pasta e diga **"continuar"**. A IA lê o `PASSAGEM.md` e retoma de onde parou.
+
+---
+
+## Precisa de ajuda?
+
+- [Primeira conversa: exemplos de como a IA deve se comportar](primeira-conversa.md)
+- [Glossário: o que significa cada termo](glossario.md)
+- [Abrir uma dúvida ou relatar um problema](https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=problema.yml)

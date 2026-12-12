@@ -1,0 +1,77 @@
+name: Instalação universal (um comando para Windows e Linux)
+
+# Cola o comando universal, literalmente, em cada shell suportado e confere que a CLI ficou instalada.
+# Os atalhos site/l.txt e site/w.txt são servidos localmente (como o GitHub Pages serviria) e
+# baixam o instalador real da última Release, que confere o SHA-256.
+
+on:
+  push:
+    paths:
+      - "site/l.txt"
+      - "site/w.txt"
+      - "setup/instalar.sh"
+      - "setup/instalar.ps1"
+      - ".github/workflows/instalacao-universal.yml"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: instalacao-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    name: Linux (${{ matrix.shell }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [bash, sh]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Servir site/ como o Pages serviria
+        run: |
+          nohup python3 -m http.server 8799 --bind 127.0.0.1 -d site >/dev/null 2>&1 &
+          sleep 2
+      - name: Colar o comando universal
+        shell: ${{ matrix.shell }} {0}
+        run: |
+          set x "\";irm 127.0.0.1:8799/w.txt|iex;#";curl -fsSL 127.0.0.1:8799/l.txt|sh
+      - name: Conferir
+        run: |
+          "$HOME/.local/bin/snowball" version
+          "$HOME/.local/bin/snowball" doctor
+
+  windows:
+    name: Windows (${{ matrix.shell }})
+    runs-on: windows-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [powershell, pwsh]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Servir site/ como o Pages serviria
+        shell: pwsh
+        run: |
+          Start-Process python -ArgumentList '-m','http.server','8799','--bind','127.0.0.1','-d','site' -WindowStyle Hidden
+          Start-Sleep -Seconds 3
+      - name: Colar o comando universal
+        shell: ${{ matrix.shell }}
+        run: |
+          set x "\";irm 127.0.0.1:8799/w.txt|iex;#";curl -fsSL 127.0.0.1:8799/l.txt|sh
+      - name: Conferir
+        shell: ${{ matrix.shell }}
+        run: |
+          $PSVersionTable.PSVersion
+          & "$env:LOCALAPPDATA\KanexSnowball\bin\snowball.exe" version
+          & "$env:LOCALAPPDATA\KanexSnowball\bin\snowball.exe" doctor

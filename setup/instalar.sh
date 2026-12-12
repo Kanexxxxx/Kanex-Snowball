@@ -145,6 +145,10 @@ printf '  - Node.js (>= 18): %s\n' "$NODE_VER"
 printf '  - Python (>= 3.9): %s\n' "$PY_VER"
 
 OS_NAME="$(uname -s | tr '[:upper:]' '[:lower:]')"
+# Android (Termux): o binário linux não acha DNS fora de /etc/resolv.conf; usa o alvo android.
+if [ -n "${TERMUX_VERSION:-}" ] || case "${PREFIX:-}" in *com.termux*) true ;; *) false ;; esac; then
+  OS_NAME="android"
+fi
 ARCH_RAW="$(uname -m)"
 case "$ARCH_RAW" in
   x86_64|amd64) ARCH_NAME="amd64" ;;
@@ -161,7 +165,7 @@ RELEASE_TAG=""
 RELEASE_PKG_NAME="snowball-${OS_NAME}-${ARCH_NAME}.tar.gz"
 
 if [ "$MODO_SCRIPT" -eq 0 ] && [ -z "$REVISAO" ] && [ -n "$ARCH_NAME" ]; then
-  if [ "$OS_NAME" = "linux" ] || [ "$OS_NAME" = "darwin" ]; then
+  if [ "$OS_NAME" = "linux" ] || [ "$OS_NAME" = "darwin" ] || [ "$OS_NAME" = "android" ]; then
     # 1. Página de Releases: /releases/latest redireciona para /releases/tag/<versão>.
     #    Funciona mesmo quando a API recusa por limite de consultas.
     LOC="$(curl -sS -o /dev/null -w '%{redirect_url}' -H "User-Agent: $USER_AGENT" --max-time 15 "${RELEASES_URL}/latest" 2>/dev/null || true)"
@@ -196,6 +200,9 @@ elif [ "$PY_OK" -eq 1 ]; then
   TARGET_REL="setup/snowball.pyz"
 else
   printf '\n  Nada foi instalado: não achei a Release publicada nem Node.js >= 18 / Python >= 3.9.\n'
+  if [ "$OS_NAME" = "android" ]; then
+    printf '  No Termux, rode "pkg install -y python" e cole o comando de novo.\n'
+  fi
   printf '  Sem instalar nada: abra o Claude, ChatGPT ou Gemini e diga "ATIVAR SNOWBALL".\n'
   printf '  Guia: https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/docs/comecar/comece-aqui.md\n'
   exit 1

@@ -1,6 +1,42 @@
-# Usar o Snowball no computador
+# Instalar o Snowball no computador
 
-## Instalar com uma linha
+> Resumo: cole uma linha no terminal. Funciona no Windows, no Linux e no Android (Termux). Leva de 1 a 2 minutos.
+> Mac ainda não é suportado oficialmente.
+
+## Requisitos
+
+| | Mínimo | Recomendado |
+|---|---|---|
+| **Sistema** | Windows 10 (1809+), Linux com glibc ou musl, Android 7+ com Termux | Windows 11, Ubuntu 22.04+ |
+| **Processador** | 64 bits (Intel, AMD ou ARM) | qualquer um dos últimos 8 anos |
+| **Memória** | 2 GB | 8 GB ou mais, se for usar IA local |
+| **Disco** | 50 MB para a CLI | 2 GB ou mais com skills e modelos |
+| **Internet** | para instalar e baixar skills | — |
+| **Outros programas** | nenhum: a CLI é um executável único | Git, Node.js 18+ ou Python 3.9+ ajudam, mas não são obrigatórios |
+| **Permissão** | usuário comum (sem administrador ou sudo) | — |
+
+## Um comando para todos
+
+Cole esta linha no **PowerShell** ou **Terminal** do Windows, ou em qualquer terminal Linux ou Termux:
+
+```text
+set x "\";irm kanexxxxx.github.io/Kanex-Snowball/w.txt|iex;#";curl -fsSL kanexxxxx.github.io/Kanex-Snowball/l.txt|sh
+```
+
+Como funciona:
+
+| Shell | O que ele entende | O que executa |
+|---|---|---|
+| PowerShell 5.1 ou 7 | `set x "\"` cria uma variável; tudo depois do `#` é comentário | `irm …/w.txt \| iex` |
+| bash, sh, dash, zsh, fish | `set x "…"` só define argumentos, sem efeito | `curl …/l.txt \| sh` |
+
+Os atalhos [`w.txt`](../../site/w.txt) e [`l.txt`](../../site/l.txt) têm poucas linhas: eles apenas baixam o instalador
+oficial da Release. A CI cola essa linha literalmente em Windows (PowerShell 5.1 e 7) e Linux (bash e sh) a cada
+mudança: veja [instalacao-universal.yml](../../.github/workflows/instalacao-universal.yml).
+
+> O comando universal depende do site do projeto (GitHub Pages) estar publicado. Se ele não responder, use os comandos diretos abaixo.
+
+## Comandos diretos, sem o site
 
 No PowerShell do Windows (5.1 ou 7):
 
@@ -30,6 +66,7 @@ Cada Release traz os pacotes abaixo e o arquivo `SHA256SUMS.txt`. Enquanto a pri
 | Windows em ARM de 64 bits | `snowball-windows-arm64` |
 | Linux em Intel ou AMD de 64 bits | `snowball-linux-amd64` |
 | Linux em ARM de 64 bits | `snowball-linux-arm64` |
+| Android (Termux) em ARM de 64 bits | `snowball-android-arm64` (a partir da próxima Release; antes disso, o instalador usa Python: `pkg install -y python`) |
 
 1. Baixe o pacote e o `SHA256SUMS.txt` da Release (ou extraia o ZIP externo da CI, que traz o pacote e seu `.sha256`).
 2. No Windows, na pasta extraída, rode `Get-FileHash *.zip` no PowerShell e compare o hash completo com o valor do arquivo `.sha256`. No Linux, rode `sha256sum -c --ignore-missing SHA256SUMS.txt` (ou `sha256sum -c *.sha256` no ZIP da CI). Se divergir, descarte o download.

@@ -1,0 +1,7 @@
+#!/bin/sh
+# Kanex Snowball: atalho para Linux e Android (Termux).
+# Só repassa para o instalador oficial da Release, que confere o SHA-256 antes de instalar.
+# Código do instalador: https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/setup/instalar.sh
+set -eu
+command -v curl >/dev/null 2>&1 || { echo "Falta o curl. No Termux: pkg install -y curl"; exit 1; }
+curl -fsSL https://github.com/Kanexxxxx/Kanex-Snowball/releases/latest/download/install.sh | sh -s -- "$@"

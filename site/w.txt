@@ -1,0 +1,8 @@
+# Kanex Snowball: atalho para Windows (PowerShell 5.1 ou 7).
+# Só repassa para o instalador oficial da Release, que confere o SHA-256 antes de instalar.
+# Código do instalador: https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/setup/instalar.ps1
+$ErrorActionPreference = 'Stop'
+try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12 } catch {}
+$kanexUrl = 'https://github.com/Kanexxxxx/Kanex-Snowball/releases/latest/download/install.ps1'
+$kanexScript = (New-Object System.Net.WebClient).DownloadString($kanexUrl)
+Invoke-Expression $kanexScript
