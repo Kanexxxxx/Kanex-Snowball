@@ -50,8 +50,8 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
-/* O conteúdo das páginas fica na neve por padrão; "Escuro" no topo devolve a noite. */
-:root:not([data-theme="dark"]) {
+/* A noite é o padrão; "Claro" no topo leva o conteúdo para a neve. */
+:root[data-theme="light"] {
   --bg: #eef3f8;
   --bg-alt: #e2eaf2;
   --surface: rgba(255, 255, 255, 0.94);
@@ -767,8 +767,8 @@ html[data-contraste="alto"] a { text-decoration: underline; }
    ====================================================================== */
 /* a cor do chão das páginas, guardada antes de o topo trocar as cores para a noite */
 :root { --chao: #eef3f8; }
-[data-theme="dark"] { --chao: #0b1622; }
-[data-theme="dark"] .page-hero::before { background: #2a4a6b; }
+:root:not([data-theme="light"]) { --chao: #0b1622; }
+:root:not([data-theme="light"]) .page-hero::before { background: #2a4a6b; }
 .topbar, .page-hero, .footer, .abertura, .anoitecer {
   --bg: #0b1622; --bg-alt: #10213a;
   --surface: rgba(20, 40, 62, 0.72); --surface-solid: #13263b; --surface-hover: rgba(28, 54, 82, 0.9);
@@ -838,18 +838,155 @@ html[data-contraste="alto"] a { text-decoration: underline; }
 }
 .glass-card::before { display: none; }
 .glass-card:hover { transform: none; background: var(--surface-solid); border-top-color: var(--sulco-fundo); }
-:root:not([data-theme="dark"]) .glass-card { background: #f8fbfd; box-shadow: 0 1px 0 rgba(118, 144, 174, .25); }
+:root[data-theme="light"] .glass-card { background: #f8fbfd; box-shadow: 0 1px 0 rgba(118, 144, 174, .25); }
 .badge, .badge-emerald, .badge-amber, .badge-indigo {
   display: inline-block; padding: 0; border: 0; border-radius: 0; background: none;
   font-size: .8rem; font-weight: 700; letter-spacing: 0; text-transform: none;
   color: var(--sulco-fundo);
 }
-[data-theme="dark"] .badge, [data-theme="dark"] .badge-emerald, [data-theme="dark"] .badge-amber, [data-theme="dark"] .badge-indigo { color: var(--sulco); }
+:root:not([data-theme="light"]) .badge, :root:not([data-theme="light"]) .badge-emerald, :root:not([data-theme="light"]) .badge-amber, :root:not([data-theme="light"]) .badge-indigo { color: var(--sulco); }
 .badge-amber { color: #8a4b12; }
-[data-theme="dark"] .badge-amber { color: var(--estrela); }
+:root:not([data-theme="light"]) .badge-amber { color: var(--estrela); }
 .badge-row { gap: .2rem .9rem; }
 
 /* No celular o céu fica acima do título, sem passar por trás das letras */
 @media (max-width: 700px) {
   .page-hero > .container::before { top: -2.2rem; width: 46%; height: 70px; opacity: .8; }
+}
+
+/* ======================================================================
+   Topo da noite: o cabeçalho é um pedaço do céu. Um sulco corre na base e
+   uma bola de neve rola por ele conforme a página desce. Os links ganham o
+   mesmo gesto: ao passar o mouse, a bola rola e deixa o rastro embaixo.
+   ====================================================================== */
+.page-hero { background: linear-gradient(180deg, #060d17 0%, #0b1a2b 58%, #132c45 100%); }
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background:
+    radial-gradient(circle at 12% 30%, rgba(253,246,227,.55) 0 .8px, transparent 1.4px),
+    radial-gradient(circle at 37% 72%, rgba(253,246,227,.35) 0 .7px, transparent 1.3px),
+    radial-gradient(circle at 58% 22%, rgba(253,246,227,.5) 0 .8px, transparent 1.4px),
+    radial-gradient(circle at 81% 64%, rgba(253,246,227,.4) 0 .7px, transparent 1.3px),
+    radial-gradient(circle at 93% 26%, rgba(253,246,227,.55) 0 .9px, transparent 1.5px),
+    linear-gradient(180deg, #050b14, #08121f);
+  backdrop-filter: none; border-bottom: 0;
+  view-transition-name: topo;
+  transition: background-color .4s var(--ease-out), box-shadow .4s var(--ease-out);
+}
+.topbar-inner { padding: .9rem 0; transition: padding .35s var(--ease-out); }
+.topbar.rolando { box-shadow: 0 10px 30px -18px rgba(0, 0, 0, .9); }
+.topbar.rolando .topbar-inner { padding: .55rem 0; }
+/* o sulco na base do topo e a bola que mostra quanto da página já passou */
+.topbar::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--sulco-fundo), var(--sulco) 70%, var(--estrela)) 0 0 / calc(var(--progresso, 0) * 100%) 100% no-repeat,
+    rgba(156, 179, 204, .14);
+}
+.topbar::before {
+  content: ""; position: absolute; bottom: -4px; z-index: 1; pointer-events: none;
+  left: calc(var(--progresso, 0) * (100% - 10px)); width: 10px; height: 10px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 30%, #d3dfeb 70%, #9cb3cc);
+  box-shadow: 0 0 10px rgba(238, 243, 248, .55);
+  opacity: calc(var(--progresso, 0) * 40); /* só aparece depois que a página começa a descer */
+}
+.brand { color: #f3f7fb; }
+.brand-crystal { transition: transform .6s var(--ease-out); }
+.brand:hover .brand-crystal, .brand:focus-visible .brand-crystal { transform: rotate(-20deg) scale(1.08); }
+
+/* links: sem pílula; a bola rola por baixo e deixa o sulco */
+.nav a, .subnav a {
+  position: relative; background: transparent !important; border-radius: 0;
+  color: #a9b8ca; transition: color .25s var(--ease-out);
+}
+.nav a::after, .subnav a::after {
+  content: ""; position: absolute; left: .72rem; right: .72rem; bottom: .12rem; height: 2px; border-radius: 2px;
+  background: var(--sulco); transform: scaleX(0); transform-origin: left;
+  transition: transform .45s var(--ease-out), background .3s;
+}
+.nav a::before, .subnav a::before {
+  content: ""; position: absolute; bottom: calc(.12rem - 2px); left: .72rem; width: 6px; height: 6px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 35%, #c9d5e3); opacity: 0;
+  transition: left .45s var(--ease-out), opacity .2s, transform .45s var(--ease-out);
+}
+.nav a:hover, .nav a:focus-visible, .subnav a:hover, .subnav a:focus-visible { color: #fff; }
+.nav a:hover::after, .nav a:focus-visible::after, .subnav a:hover::after, .subnav a:focus-visible::after { transform: scaleX(1); }
+.nav a:hover::before, .nav a:focus-visible::before, .subnav a:hover::before, .subnav a:focus-visible::before {
+  left: calc(100% - .72rem - 3px); opacity: 1; transform: rotate(360deg);
+}
+.nav a.active, .subnav a.active { color: var(--estrela); font-weight: 600; }
+.nav a.active::after, .subnav a.active::after { transform: scaleX(1); background: var(--estrela); }
+.nav a.active::before, .subnav a.active::before { left: calc(100% - .72rem - 3px); opacity: 1; background: radial-gradient(circle at 35% 30%, #fff 0 35%, var(--estrela)); }
+.subnav { background: rgba(5, 11, 20, .6); border-top: 1px solid rgba(156, 179, 204, .1); }
+.subnav a { padding: .3rem .72rem .45rem; }
+.topbar .btn { background: transparent; border-color: rgba(156, 179, 204, .26); color: #dfe8f1; }
+.topbar .btn:hover, .topbar .btn:focus-visible { border-color: var(--estrela); background: rgba(244, 223, 176, .08); }
+
+/* página inicial: o topo flutua sobre o vídeo e só ganha o céu quando a página desce */
+.inicio .topbar { position: fixed; background: transparent; }
+.inicio .topbar.rolando {
+  background:
+    radial-gradient(circle at 12% 30%, rgba(253,246,227,.55) 0 .8px, transparent 1.4px),
+    radial-gradient(circle at 58% 22%, rgba(253,246,227,.5) 0 .8px, transparent 1.4px),
+    radial-gradient(circle at 93% 26%, rgba(253,246,227,.55) 0 .9px, transparent 1.5px),
+    linear-gradient(180deg, rgba(5, 11, 20, .96), rgba(8, 18, 31, .92));
+}
+.inicio .topbar:not(.rolando)::after { opacity: 0; }
+
+@media (max-width: 780px) {
+  .nav { border-top-color: rgba(156, 179, 204, .16); }
+  .nav a::after, .nav a::before { display: none; }
+  .nav a.active { box-shadow: inset 3px 0 0 var(--estrela); }
+  .inicio .topbar { background: #08121f; }
+}
+
+/* entrada: o título sobe da encosta; os blocos aparecem quando chegam na tela */
+@keyframes subir { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes cintilar { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+.page-hero h1 { animation: subir .8s var(--ease-out) both; }
+.page-hero .lead, .page-hero .hero-contagem { animation: subir .8s .12s var(--ease-out) both; }
+.page-hero > .container::before { animation: cintilar 5s ease-in-out infinite; }
+.revela .surge { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); transition-delay: var(--atraso, 0ms); }
+.revela .surge.visto { opacity: 1; transform: none; }
+
+/* troca de página: o topo fica parado, o conteúdo desce a encosta */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: .28s var(--ease-io) both sair; }
+::view-transition-new(root) { animation: .42s var(--ease-out) both entrar; }
+@keyframes sair { to { opacity: 0; transform: translateY(-10px); } }
+@keyframes entrar { from { opacity: 0; transform: translateY(14px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .revela .surge { opacity: 1; transform: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  .topbar::before { display: none; }
+}
+
+/* Página inicial à noite (padrão): a neve do vídeo escurece até a noite e o
+   caminho das seis etapas fica como neve sob o luar. "Claro" devolve o dia. */
+:root:not([data-theme="light"]) .abertura::after { height: 26%; background: linear-gradient(180deg, rgba(11, 22, 34, 0), #0b1622 88%); }
+:root:not([data-theme="light"]) .encosta { background: #0b1622; color: #eef3f8; }
+:root:not([data-theme="light"]) .encosta h2, :root:not([data-theme="light"]) .comecar h2,
+:root:not([data-theme="light"]) .trilha h3, :root:not([data-theme="light"]) .comecar h3 { color: #f3f7fb; }
+:root:not([data-theme="light"]) .encosta-intro, :root:not([data-theme="light"]) .trilha p,
+:root:not([data-theme="light"]) .comecar p { color: #a9b8ca; }
+:root:not([data-theme="light"]) .trilha li.perigo h3 { color: #f0b868; }
+:root:not([data-theme="light"]) .trilha-aviso { background: rgba(197, 138, 58, .12); color: #e9dcc5; }
+:root:not([data-theme="light"]) .trilha-aviso strong { color: #f0b868; }
+:root:not([data-theme="light"]) .bola { box-shadow: 0 0 22px rgba(238, 243, 248, .14); }
+:root:not([data-theme="light"]) .comecar { background: linear-gradient(180deg, #0b1622 0%, #0e1d30 100%); color: #eef3f8; }
+:root:not([data-theme="light"]) .comecar-codigo { background: #050b14; box-shadow: inset 0 0 0 1px rgba(156, 179, 204, .18); }
+:root:not([data-theme="light"]) .btn-ghost-escuro { color: #eef3f8; border-color: rgba(238, 243, 248, .7); }
+:root:not([data-theme="light"]) .btn-ghost-escuro:hover, :root:not([data-theme="light"]) .btn-ghost-escuro:focus-visible { background: #eef3f8; color: #0b1622; }
+:root:not([data-theme="light"]) .anoitecer { background: linear-gradient(180deg, #0e1d30 0%, #050b14 75%); }
+:root:not([data-theme="light"]) .inicio .footer { background: #050b14; }
+.inicio .topbar.rolando { background-color: #060d17; }
+@media (max-width: 780px) { .inicio .topbar, .inicio .topbar.rolando { background: #08121f; } }
+/* celular: marca e botões numa linha só, para o topo não comer a tela */
+@media (max-width: 780px) {
+  .brand { font-size: .84rem; gap: .4rem; }
+  .brand-crystal { width: 24px; height: 24px; }
+  .topbar .btn-sm { padding: .34rem .55rem; font-size: .78rem; min-height: 36px; }
+  .topbar-actions { gap: .3rem; }
+  .topbar-inner { padding: .6rem 0; }
 }

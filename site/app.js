@@ -316,14 +316,14 @@
     const tBtn = document.getElementById("theme-toggle");
     const syncLabel = () => {
       if (!tBtn) return;
-      const dark = root.getAttribute("data-theme") === "dark";
+      const dark = root.getAttribute("data-theme") !== "light";
       tBtn.textContent = dark ? "Claro" : "Escuro";
       tBtn.setAttribute("aria-label", dark ? "Ativar tema claro" : "Ativar tema escuro");
     };
     syncLabel();
     if (tBtn) {
       tBtn.addEventListener("click", () => {
-        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        const next = root.getAttribute("data-theme") !== "light" ? "light" : "dark";
         root.setAttribute("data-theme", next);
         localStorage.setItem("snowball-theme", next);
         syncLabel();
@@ -383,6 +383,47 @@
   /* 3. A animação de fundo da abertura: toca sozinha, descansa no último quadro,
         some devagar e recomeça. Para fora da tela, com a aba escondida, com o botão de pausa
         ou quando a pessoa pediu menos movimento no sistema (aí fica só a imagem final). */
+  /* O topo acompanha a descida: a bola rola no sulco e o topo fica mais compacto. */
+  function initTopo() {
+    const topo = document.querySelector(".topbar");
+    if (!topo) return;
+    let pedido = 0;
+    const medir = () => {
+      pedido = 0;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const y = scrollY;
+      topo.style.setProperty("--progresso", max > 0 ? Math.min(1, y / max).toFixed(4) : "0");
+      const limite = document.body.classList.contains("inicio") ? innerHeight * 0.55 : 8;
+      topo.classList.toggle("rolando", y > limite);
+    };
+    addEventListener("scroll", () => { if (!pedido) pedido = requestAnimationFrame(medir); }, { passive: true });
+    addEventListener("resize", medir);
+    medir();
+  }
+
+  /* Blocos que aparecem ao chegar na tela. Sem JS ou com movimento reduzido, tudo já está visível. */
+  function initRevela() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    const alvos = [...document.querySelectorAll(
+      "main > section:not(.page-hero):not(.abertura) h2, main > section:not(.page-hero):not(.abertura) .lead, main .glass-card, main .trilha-area, main blockquote, main .comecar-grade > *"
+    )].slice(0, 90);
+    if (!alvos.length) return;
+    const vistos = new IntersectionObserver((entradas) => {
+      entradas.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("visto");
+        vistos.unobserve(e.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    alvos.forEach((el) => {
+      const irmaos = el.parentElement ? [...el.parentElement.children].filter((c) => alvos.includes(c)) : [];
+      el.style.setProperty("--atraso", Math.min(irmaos.indexOf(el), 5) * 90 + "ms");
+      el.classList.add("surge");
+      vistos.observe(el);
+    });
+    document.documentElement.classList.add("revela");
+  }
+
   function initHeroVideo() {
     const video = document.getElementById("abertura-video");
     const botao = document.getElementById("abertura-pausa");
@@ -1261,6 +1302,8 @@
   bindInteractiveChrome();
   initHeroVideo();
   initTrilha();
+  initTopo();
+  initRevela();
   initNucleusCanvas();
   initDirectionsDemo();
   initSkillsPage();
