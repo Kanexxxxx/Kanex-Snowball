@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de tokens — Kanex Snowball</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-0: #f4f4f2; --surface-1: #ffffff; --line: #e2e2de; --grid: #ececea;
+  --text-primary: #191919; --text-secondary: #5f5f5f;
+  --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --series-4: #f2a600;
+  --good: #008a17; --warn: #b26b00; --info: #257de0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-0: #101010; --surface-1: #191919; --line: #2c2c2c; --grid: #242424;
+    --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05;
+    --good: #0aac23; --warn: #e2a33a; --info: #338ced;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --surface-0: #101010; --surface-1: #191919; --line: #2c2c2c; --grid: #242424;
+  --text-primary: #efefef; --text-secondary: #9c9c9c;
+  --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05;
+  --good: #0aac23; --warn: #e2a33a; --info: #338ced;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.viz-root { background: var(--surface-0); color: var(--text-primary); min-height: 100vh;
+  font: 16px/1.5 "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 1.6rem 1.2rem 3rem; }
+header.top { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
+h1 { margin: 0; font-size: 1.6rem; letter-spacing: -.02em; }
+h2 { font-size: 1.05rem; margin: 0 0 .8rem; }
+.sub { color: var(--text-secondary); margin: .2rem 0 0; font-size: .92rem; }
+button { font: inherit; color: var(--text-primary); background: var(--surface-1); border: 1px solid var(--line); border-radius: 8px; padding: .4rem .8rem; cursor: pointer; }
+button:focus-visible, summary:focus-visible { outline: 3px solid var(--series-1); outline-offset: 2px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .8rem; margin-bottom: 1rem; }
+.kpi, .card { background: var(--surface-1); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; }
+.kpi .v { font-size: 1.7rem; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.kpi .k { color: var(--text-secondary); font-size: .85rem; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1rem; margin-bottom: 1rem; }
+.card { margin-bottom: 1rem; }
+.grid2 .card { margin-bottom: 0; }
+.legend { display: flex; gap: 1rem; flex-wrap: wrap; font-size: .85rem; color: var(--text-secondary); margin-bottom: .5rem; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: .35rem; vertical-align: -1px; }
+svg text { fill: var(--text-secondary); font-size: 11px; }
+.tip { position: fixed; pointer-events: none; background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--line);
+  border-radius: 8px; padding: .5rem .65rem; font-size: .82rem; box-shadow: 0 8px 24px rgba(0,0,0,.18); z-index: 9; display: none; }
+.tip b { display: block; margin-bottom: .2rem; }
+.hbar { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) 4.5rem; gap: .5rem; align-items: center; font-size: .86rem; margin: .3rem 0; }
+.hbar .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hbar .tr { height: 10px; background: var(--grid); border-radius: 4px; overflow: hidden; }
+.hbar .fl { height: 100%; background: var(--series-1); border-radius: 0 4px 4px 0; }
+.hbar .vl { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+th, td { text-align: left; padding: .45rem .4rem; border-bottom: 1px solid var(--line); }
+th { color: var(--text-secondary); font-weight: 400; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.recs { display: grid; gap: .6rem; }
+.rec { border-left: 4px solid var(--info); padding: .55rem .8rem; background: var(--surface-1); border-radius: 0 10px 10px 0; border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.rec.atencao { border-left-color: var(--warn); }
+.rec.bom { border-left-color: var(--good); }
+.rec strong::before { margin-right: .4rem; }
+.rec.atencao strong::before { content: "⚠"; }
+.rec.bom strong::before { content: "✓"; }
+.rec.info strong::before { content: "ℹ"; }
+.rec p { margin: .2rem 0 0; color: var(--text-secondary); font-size: .9rem; }
+details summary { cursor: pointer; color: var(--text-secondary); font-size: .85rem; margin-top: .6rem; }
+.three { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+.three .card { margin: 0; }
+.empty { color: var(--text-secondary); font-size: .88rem; }
+footer { color: var(--text-secondary); font-size: .82rem; margin-top: 1.5rem; }
+@media (max-width: 820px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+@media (forced-colors: active) { .hbar .fl, rect.bar { forced-color-adjust: none; } }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Painel de tokens</h1>
+      <p class="sub" id="sub"></p>
+    </div>
+    <button type="button" id="tema" aria-label="Alternar tema claro e escuro">Tema</button>
+  </header>
+
+  <section class="kpis" id="kpis" aria-label="Resumo"></section>
+
+  <section class="card" aria-labelledby="h-rec">
+    <h2 id="h-rec">O que dá para melhorar</h2>
+    <div class="recs" id="recs"></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card" aria-labelledby="h-dia">
+      <h2 id="h-dia">Tokens por dia</h2>
+      <div class="legend" id="leg"></div>
+      <svg id="dias" role="img" aria-labelledby="h-dia" width="100%" height="240"></svg>
+      <details><summary>Ver como tabela</summary><div id="tab-dias"></div></details>
+    </section>
+    <section class="card" aria-labelledby="h-mod">
+      <h2 id="h-mod">Custo estimado por modelo</h2>
+      <div id="modelos"></div>
+      <h2 style="margin-top:1.2rem" id="h-hora">Horário de uso</h2>
+      <svg id="horas" role="img" aria-labelledby="h-hora" width="100%" height="110"></svg>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="h-ses">
+    <h2 id="h-ses">Sessões mais caras</h2>
+    <div style="overflow-x:auto"><table id="sessoes"></table></div>
+  </section>
+
+  <div class="three">
+    <section class="card" aria-labelledby="h-fer"><h2 id="h-fer">Ferramentas</h2><div id="ferramentas"></div></section>
+    <section class="card" aria-labelledby="h-mcp"><h2 id="h-mcp">Servidores MCP</h2><div id="mcp"></div></section>
+    <section class="card" aria-labelledby="h-sk"><h2 id="h-sk">Skills</h2><div id="skills"></div></section>
+  </div>
+
+  <footer id="rodape"></footer>
+</div>
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+</div>
+<script>
+(function () {
+  "use strict";
+  const D = /*__DADOS__*/null;
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n) => n >= 1e9 ? (n / 1e9).toFixed(1) + " bi" : n >= 1e6 ? (n / 1e6).toFixed(1) + " mi" : n >= 1e3 ? (n / 1e3).toFixed(1) + " mil" : String(Math.round(n));
+  const usd = (n) => "US$ " + (n || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const SERIES = [["entrada", "Entrada nova", "--series-1"], ["cache_escrita", "Gravado no cache", "--series-2"], ["cache_leitura", "Lido do cache", "--series-3"], ["saida", "Saída", "--series-4"]];
+  const tip = $("tip");
+  const mostrar = (e, html) => { tip.innerHTML = html; tip.style.display = "block"; tip.style.left = Math.min(e.clientX + 14, innerWidth - 260) + "px"; tip.style.top = (e.clientY + 14) + "px"; };
+  const esconder = () => { tip.style.display = "none"; };
+
+  const root = document.documentElement;
+  const salvo = localStorage.getItem("painel-tema");
+  if (salvo) root.setAttribute("data-theme", salvo);
+  $("tema").addEventListener("click", () => {
+    const escuro = root.getAttribute("data-theme") ? root.getAttribute("data-theme") === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    const novo = escuro ? "light" : "dark";
+    root.setAttribute("data-theme", novo); localStorage.setItem("painel-tema", novo);
+  });
+
+  const t = D.totais || {};
+  $("sub").textContent = `Últimos ${D.dias} dias · gerado em ${D.gerado_em} · os dados não saem deste computador`;
+  const lido = (t.entrada || 0) + (t.cache_escrita || 0) + (t.cache_leitura || 0);
+  [
+    [usd(t.custo), "custo se fosse pela API"],
+    [fmt(lido), "tokens de entrada (com cache)"],
+    [fmt(t.saida || 0), "tokens de saída"],
+    [lido ? Math.round(100 * (t.cache_leitura || 0) / lido) + "%" : "—", "da entrada veio do cache"],
+    [String(D.sessoes_total), "sessões"],
+    [fmt(t.respostas || 0), "respostas da IA"],
+  ].forEach(([v, k]) => { $("kpis").insertAdjacentHTML("beforeend", `<div class="kpi"><div class="v">${esc(v)}</div><div class="k">${esc(k)}</div></div>`); });
+
+  (D.recomendacoes || []).forEach((r) => {
+    $("recs").insertAdjacentHTML("beforeend", `<div class="rec ${esc(r.nivel)}"><strong>${esc(r.titulo)}</strong><p>${esc(r.texto)}</p></div>`);
+  });
+
+  SERIES.forEach(([, nome, cor]) => $("leg").insertAdjacentHTML("beforeend", `<span><i style="background:var(${cor})"></i>${nome}</span>`));
+
+  function barrasDias() {
+    const svg = $("dias"); const W = svg.clientWidth || 640, H = 240, pad = { l: 46, r: 6, t: 8, b: 22 };
+    const serie = D.serie; const tot = serie.map((d) => SERIES.reduce((s, [k]) => s + d[k], 0));
+    const max = Math.max(1, ...tot); const bw = (W - pad.l - pad.r) / serie.length;
+    const y = (v) => pad.t + (H - pad.t - pad.b) * (1 - v / max);
+    let h = "";
+    [0, .5, 1].forEach((f) => { const yy = y(max * f); h += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${yy}" y2="${yy}" stroke="var(--grid)"/><text x="${pad.l - 6}" y="${yy + 4}" text-anchor="end">${fmt(max * f)}</text>`; });
+    serie.forEach((d, i) => {
+      const x = pad.l + i * bw + 1, w = Math.max(bw - 2, 1); let acc = 0;
+      SERIES.forEach(([k, , cor], j) => {
+        if (!d[k]) return;
+        const y0 = y(acc), y1 = y(acc + d[k]); acc += d[k];
+        const topo = SERIES.slice(j + 1).every(([kk]) => !d[kk]);
+        const gap = topo ? 0 : 1;
+        h += `<rect class="bar" x="${x}" y="${y1 + gap}" width="${w}" height="${Math.max(y0 - y1 - gap, 0.5)}" fill="var(${cor})" ${topo ? 'rx="2"' : ""}/>`;
+      });
+      h += `<rect x="${pad.l + i * bw}" y="${pad.t}" width="${bw}" height="${H - pad.t - pad.b}" fill="transparent" data-i="${i}"/>`;
+      if (i % Math.ceil(serie.length / 8) === 0) h += `<text x="${x + w / 2}" y="${H - 6}" text-anchor="middle">${d.dia.slice(5)}</text>`;
+    });
+    svg.innerHTML = h;
+    svg.querySelectorAll("rect[data-i]").forEach((r) => {
+      r.addEventListener("mousemove", (e) => { const d = serie[+r.dataset.i]; mostrar(e, `<b>${d.dia}</b>` + SERIES.map(([k, n]) => `${n}: ${fmt(d[k])}`).join("<br>") + `<br>Custo: ${usd(d.custo)}`); });
+      r.addEventListener("mouseleave", esconder);
+    });
+  }
+  barrasDias();
+  addEventListener("resize", barrasDias);
+  $("tab-dias").innerHTML = "<table><tr><th>Dia</th>" + SERIES.map(([, n]) => `<th class="n">${n}</th>`).join("") + '<th class="n">Custo</th></tr>' +
+    D.serie.filter((d) => d.custo).map((d) => `<tr><td>${d.dia}</td>` + SERIES.map(([k]) => `<td class="n">${fmt(d[k])}</td>`).join("") + `<td class="n">${usd(d.custo)}</td></tr>`).join("") + "</table>";
+
+  function barrasH(alvo, itens, valor, rotulo) {
+    const el = $(alvo);
+    if (!itens.length) { el.innerHTML = '<p class="empty">Nada registrado no período.</p>'; return; }
+    const max = Math.max(...itens.map(valor), 1e-9);
+    el.innerHTML = itens.map((i) => `<div class="hbar"><span class="nm" title="${esc(i.nome)}">${esc(i.nome)}</span><span class="tr"><span class="fl" style="display:block;width:${(100 * valor(i) / max).toFixed(1)}%"></span></span><span class="vl">${rotulo(i)}</span></div>`).join("");
+  }
+  barrasH("modelos", D.modelos, (m) => m.custo, (m) => usd(m.custo));
+  barrasH("ferramentas", D.ferramentas, (i) => i.n, (i) => i.n + "×");
+  barrasH("mcp", D.mcp, (i) => i.n, (i) => i.n + "×");
+  barrasH("skills", D.skills, (i) => i.n, (i) => i.n + "×");
+
+  (function horas() {
+    const svg = $("horas"); const W = svg.clientWidth || 360, H = 110; const max = Math.max(1, ...D.por_hora); const bw = W / 24;
+    svg.innerHTML = D.por_hora.map((v, h) => {
+      const hh = (H - 18) * v / max;
+      return `<rect class="bar" x="${h * bw + 1}" y="${H - 16 - hh}" width="${bw - 2}" height="${Math.max(hh, v ? 1 : 0)}" rx="2" fill="var(--series-1)" data-h="${h}"><title>${h}h: ${fmt(v)} tokens</title></rect>` +
+        (h % 6 === 0 ? `<text x="${h * bw + bw / 2}" y="${H - 3}" text-anchor="middle">${h}h</text>` : "");
+    }).join("");
+  })();
+
+  $("sessoes").innerHTML = '<tr><th>Início</th><th>Projeto</th><th class="n">Pedidos</th><th class="n">Respostas</th><th class="n">Maior contexto</th><th class="n">Minutos</th><th>Modelos</th><th class="n">Custo</th></tr>' +
+    (D.sessoes.length ? D.sessoes.map((s) => `<tr><td>${esc(s.inicio)}</td><td>${esc(s.projeto)}</td><td class="n">${s.pedidos}</td><td class="n">${s.respostas}</td><td class="n">${fmt(s.contexto_max)}</td><td class="n">${s.minutos}</td><td>${esc(s.modelos.join(", "))}</td><td class="n">${usd(s.custo)}</td></tr>`).join("")
+      : '<tr><td colspan="8" class="empty">Nenhuma sessão no período.</td></tr>');
+
+  $("rodape").textContent = `Custo estimado com preços da API conferidos em ${D.precos_conferidos_em} (edite precos.json). No plano Pro ou Max você paga a assinatura, não estes valores: eles servem para comparar sessões e achar desperdício.`;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "_leia": "Preços da API Anthropic em US$ por 1 milhão de tokens. Confira em https://www.anthropic.com/pricing e edite quando mudar. 'cache_escrita_5m' = 1,25x a entrada; 'cache_escrita_1h' = 2x; 'cache_leitura' conforme a tabela oficial. O painel usa estes valores só para estimar quanto seria pago pela API: no plano Pro ou Max você paga a assinatura, não por token.",
+  "conferido_em": "2026-11-03",
+  "modelos": {
+    "claude-fable-5-2":  {"entrada": 8.00,  "saida": 40.00, "cache_leitura": 0.20},
+    "claude-fable-5-1":  {"entrada": 10.00, "saida": 50.00, "cache_leitura": 1.00},
+    "claude-fable-5":    {"entrada": 10.00, "saida": 50.00, "cache_leitura": 1.00},
+    "claude-opus-5-5":   {"entrada": 4.00,  "saida": 20.00, "cache_leitura": 0.20},
+    "claude-opus-5":     {"entrada": 5.00,  "saida": 25.00, "cache_leitura": 0.50},
+    "claude-opus-4-8":   {"entrada": 5.00,  "saida": 25.00, "cache_leitura": 0.50},
+    "claude-opus-4-7":   {"entrada": 5.00,  "saida": 25.00, "cache_leitura": 0.50},
+    "claude-opus-4-6":   {"entrada": 5.00,  "saida": 25.00, "cache_leitura": 0.50},
+    "claude-sonnet-5-5": {"entrada": 2.00,  "saida": 10.00, "cache_leitura": 0.10},
+    "claude-sonnet-5":   {"entrada": 2.00,  "saida": 10.00, "cache_leitura": 0.20},
+    "claude-sonnet-4-6": {"entrada": 3.00,  "saida": 15.00, "cache_leitura": 0.30},
+    "claude-haiku-5-5":  {"entrada": 0.10,  "saida": 0.50,  "cache_leitura": 0.01},
+    "claude-haiku-4-5":  {"entrada": 1.00,  "saida": 5.00,  "cache_leitura": 0.10}
+  },
+  "padrao": "claude-sonnet-4-6"
+}
