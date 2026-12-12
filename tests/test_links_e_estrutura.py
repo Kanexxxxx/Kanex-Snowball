@@ -40,5 +40,19 @@ class LinksEEstruturaTest(unittest.TestCase):
         self.assertEqual(quebrados, [], f"Links relativos quebrados encontrados: {quebrados}")
 
 
+class CreditosDeTerceirosTest(unittest.TestCase):
+    def test_toda_skill_tem_licenca_e_terceiros_tem_origem(self):
+        import subprocess, sys
+        r = subprocess.run([sys.executable, "-I", str(RAIZ / "ferramentas/gerar_creditos_terceiros.py"), "--checar"],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_agents_md_comeca_perguntando(self):
+        texto = (RAIZ / "AGENTS.md").read_text(encoding="utf-8")
+        self.assertIn("A sua primeira resposta é uma pergunta", texto)
+        for proibido in ("doação", "patrocín", "Stripe", "sponsors"):
+            self.assertNotIn(proibido.lower(), texto.lower().replace("não mencione doação, patrocínio", ""))
+
+
 if __name__ == "__main__":
     unittest.main()

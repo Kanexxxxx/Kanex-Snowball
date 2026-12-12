@@ -1,6 +1,6 @@
 # Diretor do canal
 
-@AGENTE.md
+@AGENTS.md
 
 Ao receber um pedido de vídeo-teste, confira a ativação e use `docs/guias/video-piloto.md` antes de analisar a referência. Planeje o trecho por tempo com `templates/referencia-audiovisual.md` e registre a amostra de voz. Use `ferramentas/piloto_gate.py` no fluxo editorial. Um MP4 que decodifica ainda precisa passar por revisão de atuação, legibilidade e som.
 
