@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mapa de papel: um X marca o ponto de partida e uma trilha tracejada leva até uma bola cheia">
+  <title>Kanex Snowball · Proposta 3 · Mapa</title>
+  <rect width="64" height="64" rx="12" fill="#f6efe0"/>
+  <path d="M10 10l9 9M19 10l-9 9" stroke="#1b1a17" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M21 22C42 20 12 38 28 44C33 46 35 46 37 45.5" fill="none" stroke="#b5462c" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.1 6.2"/>
+  <circle cx="47" cy="45" r="9.5" fill="#1b1a17"/>
+</svg>
