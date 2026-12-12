@@ -4,7 +4,7 @@
 
 Em 9 de dezembro de 2026, a animação do topo do README foi refeita no Blender 5.2.2 LTS. A versão anterior (`assets/brand/ponte.gif`) era um movimento de câmera sobre uma foto parada e continua guardada no repositório.
 
-A cena nova conta a ideia do projeto. Numa noite de neve, uma bola pequena rola da esquerda para a direita. Ela cresce a cada volta, recolhe pontos dourados e deixa no chão um sulco com um fio dourado. Dois rastros mais antigos, de quem passou antes, chegam do fundo e se juntam ao caminho dela. Geometria, materiais e luz são criados pelo próprio script, sem ativos de terceiros.
+A abertura atual do README e do portal é a animação 2D da marca, gerada por `ferramentas/animacao-marca/gerar.mjs`. Esta cena em Blender é a versão 3D anterior, guardada como exemplo de cena feita só com código. Ela conta a ideia do projeto. Numa noite de neve, uma bola pequena rola da esquerda para a direita. Ela cresce a cada volta, recolhe pontos dourados e deixa no chão um sulco com um fio dourado. Dois rastros mais antigos, de quem passou antes, chegam do fundo e se juntam ao caminho dela. Geometria, materiais e luz são criados pelo próprio script, sem ativos de terceiros.
 
 ```text
 blender -b --factory-startup --python-exit-code 2 --python modelos/projetos/bola_de_neve.py -- MinhaAbertura --previa

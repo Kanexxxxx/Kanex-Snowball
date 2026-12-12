@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>Kanex Snowball · animação da marca</title>
+<!--
+  Cena da animação de abertura, no mesmo desenho da marca (assets/brand/gerar_marca.py):
+  à noite, sob estrelas, uma bola de neve pequena desce a encosta, cresce e deixa um sulco
+  que engrossa junto com ela. Tudo é geometria feita aqui, sem ativos de terceiros.
+
+  Abra no navegador para ver tocando. O gerador (gerar.mjs) chama window.desenhar(quadro)
+  e fotografa cada quadro.
+-->
+<style>
+  html, body { margin: 0; background: #0b1622; }
+  svg { display: block; width: 100vw; height: auto; }
+</style>
+<body>
+<svg id="cena" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+// ?banner desenha o quadro final em 1280x640, com a encosta mais baixa e o texto no céu.
+const BANNER = new URLSearchParams(location.search).has("banner");
+const W = 1280, H = BANNER ? 640 : 720;
+const X0 = BANNER ? 520 : 70, DX = BANNER ? 520 : 800;
+const QUADROS = 150;          // 6,25 s a 24 quadros por segundo
+const FIM_MOVIMENTO = 118;    // depois disso a bola para e a cena respira
+const INCLINACAO = BANNER ? 0.1 : 0.33;
+const chao = x => (BANNER ? 432 : 268) + x * INCLINACAO;
+const ANG = Math.atan(INCLINACAO);
+
+// Números pseudoaleatórios estáveis: a mesma cena em toda renderização.
+function aleatorio(semente) {
+  const s = Math.sin(semente * 127.1 + 311.7) * 43758.5453;
+  return s - Math.floor(s);
+}
+const suave = t => t * t * (3 - 2 * t);
+const progresso = q => suave(Math.min(1, Math.max(0, q / FIM_MOVIMENTO)));
+const contatoX = p => X0 + DX * p;
+const raio = p => 7 + 90 * Math.pow(p, 1.3);
+
+function centro(p) {
+  const r = raio(p), x = contatoX(p);
+  const afunda = r * 0.13;
+  return { x: x + r * Math.sin(ANG), y: chao(x) - r * Math.cos(ANG) + afunda, r, contato: x };
+}
+
+// Giro acumulado: distância percorrida dividida pelo raio de cada momento.
+const giro = [0];
+for (let q = 1; q < QUADROS; q++) {
+  const a = centro(progresso(q - 1)), b = centro(progresso(q));
+  giro[q] = giro[q - 1] + Math.hypot(b.x - a.x, b.y - a.y) / b.r;
+}
+
+function contorno(cx, cy, r, rot) {
+  const n = 14, amp = 0.018, semente = 4, pts = [];
+  for (let i = 0; i < n; i++) {
+    const a = 2 * Math.PI * i / n + semente * 0.37 + rot;
+    const k = 1 + amp * Math.sin(i * 2.3 + semente * 1.7) * (0.6 + 0.4 * Math.cos(i * 1.1 + semente));
+    pts.push([cx + r * k * Math.cos(a), cy + r * k * Math.sin(a)]);
+  }
+  let d = `M${pts[0][0].toFixed(2)} ${pts[0][1].toFixed(2)}`;
+  for (let i = 0; i < n; i++) {
+    const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += `C${c1[0].toFixed(2)} ${c1[1].toFixed(2)} ${c2[0].toFixed(2)} ${c2[1].toFixed(2)} ${p2[0].toFixed(2)} ${p2[1].toFixed(2)}`;
+  }
+  return d + "Z";
+}
+
+const estrela = (x, y, s) =>
+  `M${x} ${y - s}Q${x} ${y} ${x + s} ${y}Q${x} ${y} ${x} ${y + s}Q${x} ${y} ${x - s} ${y}Q${x} ${y} ${x} ${y - s}Z`;
+
+const BRILHOS = [[150,110,22],[420,64,14],[760,96,18],[1030,70,24],[1190,170,13],[70,220,11],[600,190,10],[905,215,9],[300,250,8]];
+const PONTOS = Array.from({ length: 70 }, (_, i) => {
+  const x = aleatorio(i + 1) * W, y = aleatorio(i + 101) * 300;
+  return [x, y, 0.8 + aleatorio(i + 201) * 1.8, aleatorio(i + 301) * 6.28];
+}).filter(([x, y]) => y < chao(x) - 30 && !(BANNER && x < 720 && y > 60));
+const FLOCOS = Array.from({ length: 80 }, (_, i) => [aleatorio(i + 401) * W, aleatorio(i + 501) * H, 0.6 + aleatorio(i + 601) * 1.4, 1 + aleatorio(i + 701) * 2.2, aleatorio(i + 801) * 6.28]);
+
+function desenhar(q) {
+  const p = progresso(q);
+  const b = centro(p);
+  const parts = [];
+
+  parts.push(`<defs>
+    <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1622"/><stop offset=".75" stop-color="#18334f"/></linearGradient>
+    <linearGradient id="encosta" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#f1f6fb"/><stop offset="1" stop-color="#cfdcea"/></linearGradient>
+    <clipPath id="bola"><path d="${contorno(b.x, b.y, b.r, giro[q])}"/></clipPath>
+  </defs>`);
+  parts.push(`<rect width="${W}" height="${H}" fill="url(#ceu)"/>`);
+
+  // Céu: pontinhos que piscam e brilhos de quatro pontas.
+  parts.push(`<g fill="#ffffff">` + PONTOS.map(([x, y, s, f]) =>
+    `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${s.toFixed(2)}" opacity="${(0.45 + 0.4 * Math.sin(q * 0.11 + f)).toFixed(2)}"/>`).join("") + `</g>`);
+  parts.push(`<g fill="#fdf6e3">` + BRILHOS.filter(([x, y]) => !(BANNER && x < 720 && y > 50)).map(([x, y, s], i) => {
+    const pulso = 0.85 + 0.15 * Math.sin(q * 0.09 + i * 1.7);
+    return `<path d="${estrela(x, y, s * pulso)}" opacity="${(0.7 + 0.3 * pulso).toFixed(2)}"/>`;
+  }).join("") + `</g>`);
+
+  // Montanhas ao fundo, com neve nos picos.
+  const picos = [[0,430],[110,372],[215,405],[370,312],[505,385],[640,338],[790,408],[950,330],[1095,398],[1205,352],[1280,378]].map(([x, y]) => [x, y + (BANNER ? 118 : 0)]);
+  parts.push(`<path d="M${picos.map(([x, y]) => `${x} ${y}`).join(" L")} V${H} H0Z" fill="#1c3652"/>`);
+  const capas = [];
+  for (let i = 1; i < picos.length - 1; i++) {
+    const [x, y] = picos[i], [ax, ay] = picos[i - 1], [bx, by] = picos[i + 1];
+    if (y > ay || y > by) continue; // só nos picos
+    const t = 0.3, e = [x + (ax - x) * t, y + (ay - y) * t], d = [x + (bx - x) * t, y + (by - y) * t];
+    capas.push(`<path d="M${x} ${y}L${e[0].toFixed(1)} ${e[1].toFixed(1)}L${(x + e[0]) / 2} ${(e[1] - 4).toFixed(1)}L${x} ${(Math.max(e[1], d[1]) + 3).toFixed(1)}L${(x + d[0]) / 2} ${(d[1] - 4).toFixed(1)}L${d[0].toFixed(1)} ${d[1].toFixed(1)}Z"/>`);
+  }
+  parts.push(`<g fill="#c9d8e8" opacity=".6">${capas.join("")}</g>`);
+
+  // Encosta.
+  parts.push(`<path d="M0 ${chao(0)}L${W} ${chao(W)}V${H}H0Z" fill="url(#encosta)"/>`);
+
+  // Sulco: a largura em cada ponto é a do tamanho que a bola tinha quando passou ali.
+  const x0 = X0 - 30, xc = b.contato, x1 = xc + b.r * 0.35;
+  if (xc > x0 + 2) {
+    const topo = [], fundo = [];
+    for (let i = 0; i <= 60; i++) {
+      const x = x0 + (x1 - x0) * i / 60;
+      const px = Math.min(1, Math.max(0, (Math.min(x, xc) - X0) / DX));
+      const fecha = x <= xc ? 1 : Math.max(0, 1 - (x - xc) / (x1 - xc));
+      const w = (1.5 + 0.34 * raio(px)) * fecha * Math.min(1, (x - x0) / 30);
+      topo.push([x, chao(x) + 1]); fundo.push([x, chao(x) + 1 + w]);
+    }
+    const linha = pts => pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(" L");
+    parts.push(`<path d="M${linha(topo.concat(fundo.slice().reverse()))}Z" fill="#9cb3cc"/>`);
+    parts.push(`<path d="M${linha(topo.map(([x, y]) => [x, y + 1.6]))}" fill="none" stroke="#7690ae" stroke-width="3" stroke-linecap="round"/>`);
+    const beira = fundo.filter(([x]) => x <= xc - b.r * 0.6);
+    if (beira.length > 1) parts.push(`<path d="M${linha(beira.map(([x, y]) => [x, y + 2]))}" fill="none" stroke="#ffffff" stroke-width="${(2.5 + b.r * 0.04).toFixed(1)}" stroke-linecap="round"/>`);
+  }
+
+  // Sombra de contato.
+  const sx = b.contato + b.r * 0.1, sy = chao(sx) + b.r * 0.2;
+  parts.push(`<ellipse cx="${sx}" cy="${sy}" rx="${b.r * 0.55}" ry="${b.r * 0.12 + 1}" fill="#8fa8c3" opacity=".8" transform="rotate(${(ANG * 180 / Math.PI).toFixed(1)} ${sx} ${sy})"/>`);
+
+  // Neve espirrada para trás enquanto a bola rola.
+  const vel = q <= FIM_MOVIMENTO ? (progresso(q) - progresso(q - 1)) * 800 : 0;
+  const espirro = [];
+  for (let e = Math.max(1, q - 16); e <= Math.min(q, FIM_MOVIMENTO); e++) {
+    const pe = progresso(e), be = centro(pe), forca = (pe - progresso(e - 1)) * 800;
+    for (let k = 0; k < 4; k++) {
+      const s = e * 13 + k, idade = q - e;
+      const vx = -(0.8 + aleatorio(s) * 2.4) * (0.6 + forca * 0.35);
+      const vy = -(1.5 + aleatorio(s + 50) * 3) * (0.5 + be.r / 45);
+      const x = be.contato - be.r * 0.25 + vx * idade;
+      const y = chao(be.contato) - be.r * 0.05 + vy * idade + 0.32 * idade * idade;
+      if (y > chao(x) + 4) continue;
+      const tam = (1 + aleatorio(s + 90) * 1.8) * (0.6 + be.r / 55);
+      espirro.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${tam.toFixed(2)}" opacity="${Math.max(0, 1 - idade / 16).toFixed(2)}"/>`);
+    }
+  }
+  parts.push(`<g fill="#ffffff">${espirro.join("")}</g>`);
+
+  // A bola: luz parada, superfície girando.
+  const r = b.r, rot = giro[q];
+  const gira = (dx, dy) => [b.x + (dx * Math.cos(rot) - dy * Math.sin(rot)) * r, b.y + (dx * Math.sin(rot) + dy * Math.cos(rot)) * r];
+  const grumos = [[.45, .05, .09], [.18, .5, .07], [-.5, .28, .06], [-.2, -.55, .05], [.4, -.45, .06], [-.6, -.2, .05]]
+    .map(([dx, dy, s]) => { const [x, y] = gira(dx, dy); return `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${(s * r).toFixed(2)}" fill="#c3d2e3" opacity=".7"/>`; }).join("");
+  parts.push(`<path d="${contorno(b.x, b.y, r, rot)}" fill="#c3d2e3"/>`);
+  parts.push(`<g clip-path="url(#bola)">
+    <circle cx="${b.x - r * .16}" cy="${b.y - r * .18}" r="${r * .95}" fill="#f8fafd"/>
+    <ellipse cx="${b.x + r * .3}" cy="${b.y + r}" rx="${r * .85}" ry="${r * .3}" fill="#8fa6bf" opacity=".5"/>
+    ${grumos}
+    <circle cx="${b.x - r * .28}" cy="${b.y - r * .45}" r="${r * .14}" fill="#ffffff"/>
+    <path d="M${b.x + r * .55} ${b.y - r * .62}A${r} ${r} 0 0 1 ${b.x + r * .98} ${b.y - r * .05}" fill="none" stroke="#ffffff" stroke-width="${Math.max(1, r * .06)}" stroke-linecap="round" opacity=".7"/>
+  </g>`);
+
+  // Neve caindo devagar, na frente de tudo.
+  if (!BANNER) parts.push(`<g fill="#ffffff">` + FLOCOS.map(([x, y, s, v, f]) => {
+    const yy = (y + v * q) % H, xx = x + Math.sin(q * 0.05 + f) * 12;
+    return `<circle cx="${xx.toFixed(1)}" cy="${yy.toFixed(1)}" r="${s.toFixed(2)}" opacity=".7"/>`;
+  }).join("") + `</g>`);
+
+  if (BANNER) {
+    const frase = ["Coragem é colocar uma ideia", "à prova e aprender antes", "que o medo decida por você."];
+    parts.push(`<text x="88" y="132" fill="#edd3a2" font-family="DejaVu Sans, Segoe UI, sans-serif" font-weight="700" font-size="22" letter-spacing="3">KANEX SNOWBALL</text>`);
+    parts.push(frase.map((l, i) => `<text x="88" y="${206 + i * 62}" fill="#eef3f8" font-family="Bitstream Charter, Charter, Georgia, serif" font-size="50">${l}</text>`).join(""));
+    parts.push(`<rect x="88" y="364" width="72" height="3" fill="#edd3a2"/>`);
+    parts.push(`<text x="88" y="408" fill="#b0bccc" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="24">Criado por um. Aprimorado por muitos. Construído para todos.</text>`);
+  }
+  document.getElementById("cena").innerHTML = parts.join("\n");
+}
+document.getElementById("cena").setAttribute("viewBox", `0 0 ${W} ${H}`);
+window.desenhar = desenhar;
+window.QUADROS = QUADROS;
+
+// Aberta direto no navegador, a cena toca em loop.
+if (!new URLSearchParams(location.search).has("parado")) {
+  let q = 0;
+  setInterval(() => { desenhar(q); q = (q + 1) % QUADROS; }, 1000 / 24);
+} else {
+  desenhar(0);
+}
+</script>
+</body>
+</html>

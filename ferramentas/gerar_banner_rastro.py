@@ -1,11 +1,11 @@
 """Gera o banner 1280x640 (prévia social do GitHub) da marca Rastro.
 
-Fundo: último quadro da animação `modelos/projetos/bola_de_neve.py`
-(`assets/brand/bola-de-neve.jpg`). Texto: a frase de coragem e o lema do projeto.
+Fundo: último quadro da animação da marca (`assets/brand/bola-de-neve.jpg`). Texto: a frase de coragem e o lema do projeto.
 
 Uso: python -I ferramentas/gerar_banner_rastro.py [saida.jpg]
-Fontes: Georgia e Segoe UI (Windows). Em outro sistema, aponte SNOWBALL_FONTES
-para uma pasta com georgia.ttf, segoeui.ttf e segoeuib.ttf.
+O fundo é o último quadro de `ferramentas/animacao-marca/gerar.mjs`; rode a animação antes.
+Fontes: Georgia e Segoe UI (Windows). Sem elas, usa DejaVu Serif e DejaVu Sans, comuns no Linux.
+Para outras fontes, aponte SNOWBALL_FONTES para uma pasta com georgia.ttf, segoeui.ttf e segoeuib.ttf.
 """
 import os
 import sys
@@ -31,7 +31,10 @@ LEMA = "Criado por um. Aprimorado por muitos. Construído para todos."
 def fonte(nome: str, tamanho: int) -> ImageFont.FreeTypeFont:
     caminho = FONTES / nome
     if not caminho.is_file():
-        sys.exit(f"Fonte ausente: {caminho}. Defina SNOWBALL_FONTES.")
+        reserva = {"georgia.ttf": "DejaVuSerif.ttf", "segoeui.ttf": "DejaVuSans.ttf", "segoeuib.ttf": "DejaVuSans-Bold.ttf"}
+        caminho = Path("/usr/share/fonts/truetype/dejavu") / reserva.get(nome, nome)
+    if not caminho.is_file():
+        sys.exit(f"Fonte ausente: {nome}. Defina SNOWBALL_FONTES.")
     return ImageFont.truetype(str(caminho), tamanho)
 
 

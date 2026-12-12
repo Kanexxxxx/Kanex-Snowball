@@ -11,7 +11,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/brand/bola-de-neve.jpg">
-    <img src="assets/brand/bola-de-neve.gif" width="640" alt="Numa noite de neve, uma bola pequena rola, cresce e deixa um fio dourado no chão. Dois rastros mais antigos, de quem passou antes, se juntam ao caminho dela.">
+    <img src="assets/brand/bola-de-neve.gif" width="640" alt="Numa noite estrelada, uma bola de neve pequena desce a encosta, cresce e deixa na neve um sulco que engrossa junto com ela.">
   </picture>
 </p>
 
