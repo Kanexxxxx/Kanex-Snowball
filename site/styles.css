@@ -50,7 +50,8 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
-[data-theme="light"] {
+/* O conteúdo das páginas fica na neve por padrão; "Escuro" no topo devolve a noite. */
+:root:not([data-theme="dark"]) {
   --bg: #eef3f8;
   --bg-alt: #e2eaf2;
   --surface: rgba(255, 255, 255, 0.94);
@@ -757,4 +758,98 @@ html[data-contraste="alto"] a { text-decoration: underline; }
 
 @media (prefers-reduced-motion: reduce) {
   .abertura-video { transition: none; }
+}
+
+
+/* ======================================================================
+   Páginas internas: o topo é o céu da noite e termina numa encosta;
+   o conteúdo fica na neve (ou na noite, com o tema escuro).
+   ====================================================================== */
+/* a cor do chão das páginas, guardada antes de o topo trocar as cores para a noite */
+:root { --chao: #eef3f8; }
+[data-theme="dark"] { --chao: #0b1622; }
+[data-theme="dark"] .page-hero::before { background: #2a4a6b; }
+.topbar, .page-hero, .footer, .abertura, .anoitecer {
+  --bg: #0b1622; --bg-alt: #10213a;
+  --surface: rgba(20, 40, 62, 0.72); --surface-solid: #13263b; --surface-hover: rgba(28, 54, 82, 0.9);
+  --border: rgba(156, 179, 204, 0.18); --border-strong: rgba(237, 211, 162, 0.4);
+  --text: #eef3f8; --muted: #a9b8ca;
+  --accent: #d6b272; --accent-strong: #edd3a2; --accent-ink: #080b10;
+  color: var(--text);
+}
+.topbar { background: color-mix(in srgb, #0b1622 90%, transparent); }
+.footer { background: var(--noite); margin-top: 0; }
+.page-hero {
+  position: relative; border-bottom: 0;
+  background: linear-gradient(180deg, #091320 0%, #11263c 60%, #1b3a58 100%);
+  padding: clamp(2.6rem, 6vw, 4.2rem) 0 clamp(5.5rem, 10vw, 8rem);
+}
+.page-hero h1 { color: #f7fafd; font-size: clamp(1.9rem, 4.4vw, 3.3rem); letter-spacing: -.04em; max-width: 22ch; }
+.page-hero .lead { color: #c9d5e3; }
+.page-hero a { color: var(--estrela); }
+/* a encosta: neve na cor do conteúdo, com o sulco da bola na borda */
+.page-hero::before, .page-hero::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: clamp(3rem, 7vw, 5.5rem); pointer-events: none;
+}
+.page-hero::before { background: var(--sulco); clip-path: polygon(0 34%, 100% 88%, 100% 100%, 0 100%); }
+.page-hero::after { background: var(--chao); clip-path: polygon(0 40%, 100% 97%, 100% 100%, 0 100%); }
+.hero-contagem { margin: 0 0 .6rem; color: var(--estrela); font-weight: 600; font-size: .95rem; }
+/* estrelas do céu do topo, as mesmas quatro pontas da marca */
+.page-hero .container { position: relative; z-index: 1; }
+.page-hero::selection { background: var(--estrela); }
+.page-hero > .container::before {
+  content: ""; position: absolute; right: 0; top: -1.5rem; width: min(30%, 400px); height: 150px; pointer-events: none; z-index: -1;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 150'%3E%3Cg fill='%23fdf6e3'%3E%3Cpath d='M486 20Q486 34 500 34Q486 34 486 48Q486 34 472 34Q486 34 486 20Z'/%3E%3Cpath d='M410 78Q410 88 420 88Q410 88 410 98Q410 88 400 88Q410 88 410 78Z' opacity='.8'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat,
+    radial-gradient(circle at 32.4% 15.1%, rgba(253,246,227,0.45) 0 0.9px, transparent 1.7px),
+    radial-gradient(circle at 82.1% 9.4%, rgba(253,246,227,0.6) 0 0.9px, transparent 1.7px),
+    radial-gradient(circle at 3.7% 43.4%, rgba(253,246,227,0.6) 0 0.9px, transparent 1.7px),
+    radial-gradient(circle at 9.1% 42.5%, rgba(253,246,227,0.6) 0 0.9px, transparent 1.7px),
+    radial-gradient(circle at 63.1% 58.3%, rgba(253,246,227,1) 0 0.9px, transparent 1.7px),
+    radial-gradient(circle at 5.0% 22.1%, rgba(253,246,227,0.8) 0 1.1px, transparent 1.9px),
+    radial-gradient(circle at 41.9% 54.1%, rgba(253,246,227,0.6) 0 1.3px, transparent 2.1px),
+    radial-gradient(circle at 10.3% 57.1%, rgba(253,246,227,0.8) 0 1.1px, transparent 1.9px),
+    radial-gradient(circle at 9.7% 71.2%, rgba(253,246,227,0.6) 0 0.9px, transparent 1.7px),
+    radial-gradient(circle at 49.6% 53.2%, rgba(253,246,227,1) 0 1.3px, transparent 2.1px),
+    radial-gradient(circle at 58.6% 45.3%, rgba(253,246,227,0.6) 0 1.3px, transparent 2.1px),
+    radial-gradient(circle at 79.4% 69.9%, rgba(253,246,227,0.45) 0 1.1px, transparent 1.9px),
+    radial-gradient(circle at 57.4% 52.5%, rgba(253,246,227,1) 0 1.3px, transparent 2.1px),
+    radial-gradient(circle at 28.8% 98.0%, rgba(253,246,227,1) 0 0.9px, transparent 1.7px),
+    radial-gradient(circle at 16.5% 34.2%, rgba(253,246,227,1) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 3.9% 66.8%, rgba(253,246,227,0.8) 0 1.3px, transparent 2.1px),
+    radial-gradient(circle at 69.5% 59.4%, rgba(253,246,227,0.45) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 84.0% 94.5%, rgba(253,246,227,0.45) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 6.1% 70.1%, rgba(253,246,227,0.8) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 71.7% 88.7%, rgba(253,246,227,0.45) 0 1.3px, transparent 2.1px),
+    radial-gradient(circle at 94.1% 35.5%, rgba(253,246,227,1) 0 0.9px, transparent 1.7px),
+    radial-gradient(circle at 5.9% 76.8%, rgba(253,246,227,0.6) 0 1.1px, transparent 1.9px),
+    radial-gradient(circle at 39.8% 91.7%, rgba(253,246,227,0.45) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 16.6% 40.2%, rgba(253,246,227,0.6) 0 1.3px, transparent 2.1px),
+    radial-gradient(circle at 81.9% 86.4%, rgba(253,246,227,1) 0 1.3px, transparent 2.1px),
+    radial-gradient(circle at 98.6% 68.3%, rgba(253,246,227,0.6) 0 1.6px, transparent 2.4px);
+}
+
+/* Cards e etiquetas sem cara de modelo pronto: o card é um trecho de neve com a
+   borda do sulco em cima, e a etiqueta vira uma linha de texto discreta. */
+.glass-card {
+  background: var(--surface-solid); border: 0; border-top: 3px solid var(--sulco);
+  border-radius: 0 0 10px 10px; box-shadow: 0 1px 0 var(--border);
+  transition: border-color .2s var(--ease-out);
+}
+.glass-card::before { display: none; }
+.glass-card:hover { transform: none; background: var(--surface-solid); border-top-color: var(--sulco-fundo); }
+:root:not([data-theme="dark"]) .glass-card { background: #f8fbfd; box-shadow: 0 1px 0 rgba(118, 144, 174, .25); }
+.badge, .badge-emerald, .badge-amber, .badge-indigo {
+  display: inline-block; padding: 0; border: 0; border-radius: 0; background: none;
+  font-size: .8rem; font-weight: 700; letter-spacing: 0; text-transform: none;
+  color: var(--sulco-fundo);
+}
+[data-theme="dark"] .badge, [data-theme="dark"] .badge-emerald, [data-theme="dark"] .badge-amber, [data-theme="dark"] .badge-indigo { color: var(--sulco); }
+.badge-amber { color: #8a4b12; }
+[data-theme="dark"] .badge-amber { color: var(--estrela); }
+.badge-row { gap: .2rem .9rem; }
+
+/* No celular o céu fica acima do título, sem passar por trás das letras */
+@media (max-width: 700px) {
+  .page-hero > .container::before { top: -2.2rem; width: 46%; height: 70px; opacity: .8; }
 }

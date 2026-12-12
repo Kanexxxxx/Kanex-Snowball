@@ -316,14 +316,14 @@
     const tBtn = document.getElementById("theme-toggle");
     const syncLabel = () => {
       if (!tBtn) return;
-      const dark = root.getAttribute("data-theme") !== "light";
+      const dark = root.getAttribute("data-theme") === "dark";
       tBtn.textContent = dark ? "Claro" : "Escuro";
       tBtn.setAttribute("aria-label", dark ? "Ativar tema claro" : "Ativar tema escuro");
     };
     syncLabel();
     if (tBtn) {
       tBtn.addEventListener("click", () => {
-        const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
         root.setAttribute("data-theme", next);
         localStorage.setItem("snowball-theme", next);
         syncLabel();
