@@ -604,7 +604,7 @@
   },
   {
    "id": "kanex-designer-de-automacao",
-   "nome": "designer-de-automacao",
+   "nome": "Designer de automação",
    "tipo": "agente",
    "setor": "automacao",
    "custo": "grátis",
@@ -923,7 +923,7 @@
   },
   {
    "id": "kanex-documentador-de-processos",
-   "nome": "documentador-de-processos",
+   "nome": "Documentador de processos",
    "tipo": "agente",
    "setor": "conteudo",
    "custo": "grátis",
@@ -1767,7 +1767,7 @@
   },
   {
    "id": "kanex-analista-de-metricas",
-   "nome": "analista-de-metricas",
+   "nome": "Analista de métricas",
    "tipo": "agente",
    "setor": "direcao",
    "custo": "grátis",
@@ -1783,7 +1783,7 @@
   },
   {
    "id": "kanex-analista-de-publico",
-   "nome": "analista-de-publico",
+   "nome": "Analista de público",
    "tipo": "agente",
    "setor": "direcao",
    "custo": "grátis",
@@ -1799,7 +1799,7 @@
   },
   {
    "id": "kanex-curador-de-conhecimento-coletivo",
-   "nome": "curador-de-conhecimento-coletivo",
+   "nome": "Curador de conhecimento coletivo",
    "tipo": "agente",
    "setor": "direcao",
    "custo": "grátis",
@@ -1847,7 +1847,7 @@
   },
   {
    "id": "kanex-estrategista-faceless",
-   "nome": "estrategista-faceless",
+   "nome": "Estrategista sem rosto",
    "tipo": "agente",
    "setor": "direcao",
    "custo": "grátis",
@@ -1879,7 +1879,7 @@
   },
   {
    "id": "kanex-pesquisador-de-ferramentas",
-   "nome": "pesquisador-de-ferramentas",
+   "nome": "Pesquisador de ferramentas",
    "tipo": "agente",
    "setor": "direcao",
    "custo": "grátis",
@@ -1895,7 +1895,7 @@
   },
   {
    "id": "kanex-planejador-de-recursos",
-   "nome": "planejador-de-recursos",
+   "nome": "Planejador de recursos",
    "tipo": "agente",
    "setor": "direcao",
    "custo": "grátis",
@@ -3060,7 +3060,7 @@
   },
   {
    "id": "kanex-analista-de-canal",
-   "nome": "analista-de-canal",
+   "nome": "Analista de canal",
    "tipo": "agente",
    "setor": "ia-ferramentas",
    "custo": "grátis",
@@ -3092,7 +3092,7 @@
   },
   {
    "id": "kanex-curador-de-modelos",
-   "nome": "curador-de-modelos",
+   "nome": "Curador de modelos",
    "tipo": "agente",
    "setor": "ia-ferramentas",
    "custo": "grátis",
@@ -3124,7 +3124,7 @@
   },
   {
    "id": "kanex-especialista-de-checkout",
-   "nome": "especialista-de-checkout",
+   "nome": "Especialista de checkout",
    "tipo": "agente",
    "setor": "ia-ferramentas",
    "custo": "grátis",
@@ -3220,7 +3220,7 @@
   },
   {
    "id": "kanex-otimizador-de-contexto",
-   "nome": "otimizador-de-contexto",
+   "nome": "Otimizador de contexto",
    "tipo": "agente",
    "setor": "ia-ferramentas",
    "custo": "grátis",
@@ -3236,7 +3236,7 @@
   },
   {
    "id": "kanex-produtor",
-   "nome": "produtor",
+   "nome": "Produtor",
    "tipo": "agente",
    "setor": "ia-ferramentas",
    "custo": "grátis",
@@ -5698,7 +5698,7 @@
   },
   {
    "id": "kanex-designer-de-jogos",
-   "nome": "designer-de-jogos",
+   "nome": "Designer de jogos",
    "tipo": "agente",
    "setor": "jogos-3d",
    "custo": "grátis",
@@ -6565,7 +6565,7 @@
   },
   {
    "id": "kanex-analista-de-plataformas",
-   "nome": "analista-de-plataformas",
+   "nome": "Analista de plataformas",
    "tipo": "agente",
    "setor": "juridico-direitos",
    "custo": "grátis",
@@ -6578,6 +6578,22 @@
    "origem": "kanex-snowball",
    "snowball": "snowball install agent analista-de-plataformas",
    "slug": "analista-de-plataformas"
+  },
+  {
+   "id": "kanex-auditor-de-seguranca-comunitaria",
+   "nome": "Auditor de segurança comunitária",
+   "tipo": "agente",
+   "setor": "juridico-direitos",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/recursos/agentes/auditor-de-seguranca-comunitaria.md",
+   "instalar": "snowball install agent auditor-de-seguranca-comunitaria",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Inspecionar propostas em quarentena para detectar exposição de dados, problemas de direitos e execução imprevista.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install agent auditor-de-seguranca-comunitaria",
+   "slug": "auditor-de-seguranca-comunitaria"
   },
   {
    "id": "kanex-auditor-de-dependencias",
@@ -6596,24 +6612,8 @@
    "slug": "auditor-de-dependencias"
   },
   {
-   "id": "kanex-auditor-de-seguranca-comunitaria",
-   "nome": "auditor-de-seguranca-comunitaria",
-   "tipo": "agente",
-   "setor": "juridico-direitos",
-   "custo": "grátis",
-   "licenca": "MIT",
-   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/recursos/agentes/auditor-de-seguranca-comunitaria.md",
-   "instalar": "snowball install agent auditor-de-seguranca-comunitaria",
-   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "Inspecionar propostas em quarentena para detectar exposição de dados, problemas de direitos e execução imprevista.",
-   "icone": "",
-   "origem": "kanex-snowball",
-   "snowball": "snowball install agent auditor-de-seguranca-comunitaria",
-   "slug": "auditor-de-seguranca-comunitaria"
-  },
-  {
    "id": "kanex-curador-visual",
-   "nome": "curador-visual",
+   "nome": "Curador visual",
    "tipo": "agente",
    "setor": "juridico-direitos",
    "custo": "grátis",
@@ -6629,7 +6629,7 @@
   },
   {
    "id": "kanex-pesquisador-de-nicho",
-   "nome": "pesquisador-de-nicho",
+   "nome": "Pesquisador de nicho",
    "tipo": "agente",
    "setor": "juridico-direitos",
    "custo": "grátis",
@@ -6693,7 +6693,7 @@
   },
   {
    "id": "kanex-seo-titulos",
-   "nome": "seo-titulos",
+   "nome": "Títulos e descrição",
    "tipo": "agente",
    "setor": "juridico-direitos",
    "custo": "grátis",
@@ -6966,7 +6966,7 @@
   },
   {
    "id": "kanex-estrategista-de-marketing",
-   "nome": "estrategista-de-marketing",
+   "nome": "Estrategista de marketing",
    "tipo": "agente",
    "setor": "marketing",
    "custo": "grátis",
@@ -7782,7 +7782,7 @@
   },
   {
    "id": "kanex-arquiteto-de-api",
-   "nome": "arquiteto-de-api",
+   "nome": "Arquiteto de API",
    "tipo": "agente",
    "setor": "ti-backend",
    "custo": "grátis",
@@ -8789,7 +8789,7 @@
   },
   {
    "id": "kanex-arquiteto-de-site",
-   "nome": "arquiteto-de-site",
+   "nome": "Arquiteto de site",
    "tipo": "agente",
    "setor": "ti-frontend",
    "custo": "grátis",
@@ -10707,7 +10707,7 @@
   },
   {
    "id": "kanex-analista-de-comentarios",
-   "nome": "analista-de-comentarios",
+   "nome": "Analista de comentários",
    "tipo": "agente",
    "setor": "ti-testes",
    "custo": "grátis",
@@ -10723,7 +10723,7 @@
   },
   {
    "id": "kanex-avaliador-de-contribuicoes",
-   "nome": "avaliador-de-contribuicoes",
+   "nome": "Avaliador de contribuições",
    "tipo": "agente",
    "setor": "ti-testes",
    "custo": "grátis",
@@ -10851,7 +10851,7 @@
   },
   {
    "id": "kanex-diretor-de-humor",
-   "nome": "diretor-de-humor",
+   "nome": "Diretor de humor",
    "tipo": "agente",
    "setor": "ti-testes",
    "custo": "grátis",
@@ -11011,7 +11011,7 @@
   },
   {
    "id": "kanex-revisor-de-continuidade",
-   "nome": "revisor-de-continuidade",
+   "nome": "Revisor de continuidade",
    "tipo": "agente",
    "setor": "ti-testes",
    "custo": "grátis",
@@ -11027,7 +11027,7 @@
   },
   {
    "id": "kanex-revisor-de-documentos",
-   "nome": "revisor-de-documentos",
+   "nome": "Revisor de documentos",
    "tipo": "agente",
    "setor": "ti-testes",
    "custo": "grátis",
@@ -11043,7 +11043,7 @@
   },
   {
    "id": "kanex-revisor-de-linguagem",
-   "nome": "revisor-de-linguagem",
+   "nome": "Revisor de linguagem",
    "tipo": "agente",
    "setor": "ti-testes",
    "custo": "grátis",
@@ -11059,7 +11059,7 @@
   },
   {
    "id": "kanex-revisor-de-sincronia",
-   "nome": "revisor-de-sincronia",
+   "nome": "Revisor de sincronia",
    "tipo": "agente",
    "setor": "ti-testes",
    "custo": "grátis",
@@ -11075,7 +11075,7 @@
   },
   {
    "id": "kanex-revisor-de-video",
-   "nome": "revisor-de-video",
+   "nome": "Revisor de vídeo",
    "tipo": "agente",
    "setor": "ti-testes",
    "custo": "grátis",
@@ -12053,7 +12053,7 @@
   },
   {
    "id": "kanex-especialista-de-posts",
-   "nome": "especialista-de-posts",
+   "nome": "Especialista de posts",
    "tipo": "agente",
    "setor": "video-motion",
    "custo": "grátis",
@@ -12069,7 +12069,7 @@
   },
   {
    "id": "kanex-especialista-em-edicao",
-   "nome": "especialista-em-edicao",
+   "nome": "Especialista em edição",
    "tipo": "agente",
    "setor": "video-motion",
    "custo": "grátis",
@@ -12165,7 +12165,7 @@
   },
   {
    "id": "kanex-roteirista",
-   "nome": "roteirista",
+   "nome": "Roteirista",
    "tipo": "agente",
    "setor": "video-motion",
    "custo": "grátis",
