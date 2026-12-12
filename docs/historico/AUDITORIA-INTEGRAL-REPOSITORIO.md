@@ -41,7 +41,7 @@ Esta auditoria classifica cada conjunto funcional e cada arquivo da raiz sem apa
 | `CHECKLIST-SEGURANCA.md`, `REVISAO-CONTRIBUICOES.md` | **Manter** | Checklists operacionais usados na triagem de PRs e quarentena. |
 | `LICENSE`, `LICENCAS.md`, `ACKNOWLEDGMENTS.md` | **Manter** | Licenciamento MIT vigente e atribuições legais (intocáveis sem autorização). |
 | `PROPOSTA-LICENCA.md` | **Manter (rascunho)** | Rascunho não vigente; permanece claramente rotulado até revisão jurídica e decisão do fundador. |
-| `APOIE.md` | **Manter** | Transparência de apoio voluntário sem paywall. |
+| `APOIE.md` | **Removido (12/12/2026)** | O projeto não aceita dinheiro; a contribuição é só conhecimento. |
 | `IDENTIDADE.md` | **Melhorar** | Atualizar junto ao PR de identidade visual após decisão expressa do fundador sobre direção e logo. |
 | `CHANGELOG.md`, `PASSAGEM.md` | **Manter** | Histórico de versões e continuidade entre sessões. |
 | `pyproject.toml`, `.gitignore` | **Manter** | Empacotamento Python (`uvx`/`pipx`) e higiene do Git. |

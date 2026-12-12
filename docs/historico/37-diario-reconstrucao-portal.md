@@ -30,7 +30,7 @@ Este documento registra, com rastreabilidade concreta (§3 e §24–§25), como 
 
 ## 3. Defeitos reais encontrados pela verificação no navegador e corrigidos
 
-1. **Barra superior desktop (`1440px`):** inicialmente 2 links (`Status`, `Apoie`) quebravam para uma segunda linha e o botão `Menu` aparecia no desktop por cascata CSS (`.btn` sobrescrevendo `.nav-toggle`). **Corrigido e revalidado:** todos os 11 links na mesma linha (`y=12`) e `menuBtnVisible: false`.
+1. **Barra superior desktop (`1440px`):** inicialmente 2 links (`Status` e um link hoje removido) quebravam para uma segunda linha e o botão `Menu` aparecia no desktop por cascata CSS (`.btn` sobrescrevendo `.nav-toggle`). **Corrigido e revalidado:** todos os 11 links na mesma linha (`y=12`) e `menuBtnVisible: false`.
 2. **Botão `Copiar` no comando Windows:** inicialmente o botão posicionado absolutamente sobrepunha o final do comando longo. **Corrigido e revalidado:** espaçamento superior dedicado com folga vertical de `5,03 px` e zero sobreposição.
 3. **Menu mobile aberto (`390px`):** inicialmente `.topbar-inner` não quebrava linha, empurrando `<nav class="nav open">` para fora da borda direita. **Corrigido e revalidado:** `flex-wrap: wrap` + `flex-basis: 100%`, abrindo em largura total (`352,5 px`) sem recorte nem overflow horizontal (`body.width = 375 px`).
 4. **Higiene de segurança (`security/scanner.py`):** o próprio scanner do Snowball bloqueou o padrão de execução remota via pipe (`execucao-remota-pipe`). Substituímos em todos os arquivos pelo padrão seguro **baixar-e-executar sem pipe**, zerando achados críticos e altos em todas as pastas (`knowledge`, `models`, `site`, `cli`, `core`, `setup`, `snowball_cli`, `docs`).
