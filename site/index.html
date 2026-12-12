@@ -23,12 +23,14 @@
       <p class="sr-only">Ao fundo, numa noite estrelada, um floco de neve pousa no alto da encosta e vira uma bolinha. Ela desce, junta os montinhos de neve do caminho, cresce e para no plano, deixando um sulco.</p>
 
       <div class="container abertura-texto">
+        <div class="abertura-bloco">
         <h1 id="abertura-titulo"><span>Kanex</span> <span>Snowball</span></h1>
         <p class="abertura-frase">Sua ideia, do papel até o ar.</p>
         <p class="abertura-apoio">Você conta a ideia para a IA que já usa. Ela pergunta antes de construir, faz com você uma versão pequena que funciona e não deixa o projeto parar no meio. De graça.</p>
         <div class="abertura-acoes">
           <a class="btn btn-primary" href="#comecar">Começar com a minha ideia</a>
           <a class="abertura-link" href="catalogo.html">Ver as 815 ferramentas do catálogo</a>
+        </div>
         </div>
       </div>
 
@@ -41,11 +43,8 @@
         <p class="encosta-intro">Toda ideia passa por seis etapas. A maioria das pessoas para entre a terceira e a quarta, quando a novidade acabou e o resultado ainda não apareceu. É ali que a IA, com o Snowball, mais trabalha por você.</p>
 
         <div class="trilha-area">
-          <svg class="trilha-sulco" viewBox="0 0 600 290" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <polygon points="0,62 600,266 600,288 0,66" fill="#9cb3cc"/>
-            <polyline points="0,64 600,270" fill="none" stroke="#7690ae" stroke-width="3" vector-effect="non-scaling-stroke"/>
-            <polyline points="0,67 600,289" fill="none" stroke="#ffffff" stroke-width="3" vector-effect="non-scaling-stroke"/>
-          </svg>
+          <!-- O sulco é desenhado pelo app.js passando pela base de cada bola; sem JavaScript ele não aparece. -->
+          <svg class="trilha-sulco" aria-hidden="true" focusable="false"></svg>
           <ol class="trilha">
             <li style="--i:0; --d:14px">
               <span class="bola" aria-hidden="true"></span>

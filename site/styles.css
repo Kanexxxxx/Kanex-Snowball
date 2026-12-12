@@ -627,15 +627,14 @@ html[data-contraste="alto"] a { text-decoration: underline; }
   background: linear-gradient(180deg, rgba(238, 243, 248, 0), var(--neve) 92%);
   pointer-events: none;
 }
-.abertura-texto {
-  display: flex; flex-direction: column; align-items: flex-start;
-  padding-top: clamp(6.5rem, 15vh, 9.5rem);
-  padding-left: clamp(0rem, 47%, 40rem);
-}
+/* O texto fica no céu à direita, preso à mesma margem do menu; a bola termina à esquerda.
+   Os tamanhos seguem também a altura da tela, para o texto não descer até a encosta. */
+.abertura-texto { display: flex; justify-content: flex-end; padding-top: clamp(5.2rem, 13vh, 9rem); }
+.abertura-bloco { width: min(37rem, 50%); display: flex; flex-direction: column; align-items: flex-start; }
 .abertura h1 {
   display: flex; flex-direction: column;
   font-family: var(--font-display); font-weight: 700;
-  font-size: clamp(2.6rem, 6.2vw, 5.6rem); line-height: .92; letter-spacing: -.045em;
+  font-size: clamp(2.4rem, min(5.6vw, 10.5vh), 5.4rem); line-height: .92; letter-spacing: -.045em;
   margin: 0 0 1.1rem; color: #f7fafd;
   text-shadow: 0 2px 30px rgba(9, 19, 32, .55);
 }
@@ -644,7 +643,7 @@ html[data-contraste="alto"] a { text-decoration: underline; }
   font-family: var(--font-display); font-weight: 400; font-size: clamp(1.05rem, 1.7vw, 1.4rem);
   letter-spacing: -.01em; color: var(--estrela); margin: 0 0 1rem;
 }
-.abertura-apoio { max-width: 40ch; font-size: 1.08rem; line-height: 1.6; color: #d3deea; margin: 0 0 1.6rem; }
+.abertura-apoio { max-width: 44ch; font-size: clamp(.98rem, 2.2vh, 1.08rem); line-height: 1.6; color: #d3deea; margin: 0 0 1.6rem; }
 .abertura-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.4rem; }
 .abertura .btn-primary { background: var(--estrela); color: var(--noite); border-radius: 999px; padding: .8rem 1.4rem; font-size: 1rem; }
 .abertura .btn-primary:hover, .abertura .btn-primary:focus-visible { background: #fff; color: var(--noite); }
@@ -660,7 +659,8 @@ html[data-contraste="alto"] a { text-decoration: underline; }
 
 @media (max-width: 860px) {
   .abertura { flex-direction: column; min-height: 0; }
-  .abertura-texto { padding: 6.2rem 0 0; order: 1; position: relative; z-index: 1; }
+  .abertura-texto { padding: 6.2rem 0 0; order: 1; position: relative; z-index: 1; justify-content: flex-start; }
+  .abertura-bloco { width: 100%; }
   /* no celular a cena fica inteira, abaixo do texto, e o céu dela se mistura ao céu da página */
   .abertura-video {
     position: relative; order: 2; height: auto; aspect-ratio: 16 / 9; margin-top: -1rem;
@@ -677,15 +677,16 @@ html[data-contraste="alto"] a { text-decoration: underline; }
 .encosta h2, .comecar h2 { color: var(--noite); font-size: clamp(1.7rem, 3.4vw, 2.6rem); letter-spacing: -.035em; margin-bottom: .8rem; }
 .encosta-intro { max-width: 62ch; font-size: 1.1rem; line-height: 1.65; color: #34465c; margin: 0 0 2.6rem; }
 .trilha-area { position: relative; margin-top: -1.2rem; }
-.trilha-sulco { position: absolute; left: 0; top: 0; width: 100%; height: 290px; }
+.trilha-sulco { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .trilha {
   position: relative; list-style: none; margin: 0; padding: 0;
   display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 1.1rem;
 }
-.trilha li { padding-top: calc(80px + var(--i) * 34px - var(--d)); }
+.trilha li { padding-top: calc(80px + var(--i) * 34px - var(--d)); position: relative; }
 .bola {
   display: block; width: var(--d); height: var(--d); border-radius: 50%;
-  margin: 0 auto 1.3rem; position: relative; top: 3px;
+  /* a bola fica no começo da coluna, alinhada com o texto; o texto começa abaixo do sulco */
+  margin: 0 0 calc(34px + 1.4rem) 0; position: relative; z-index: 1;
   background:
     radial-gradient(circle at 34% 28%, #fff 0 9%, transparent 10%),
     radial-gradient(circle at 42% 38%, #f8fafd 0 52%, #dfe8f2 70%, #c3d2e3 86%);
@@ -696,8 +697,10 @@ html[data-contraste="alto"] a { text-decoration: underline; }
 .trilha p { margin: 0; font-size: .95rem; line-height: 1.5; color: #3d5068; }
 .trilha li.perigo h3 { color: #8a4b12; }
 .trilha-aviso {
-  max-width: 36rem; margin: 2.4rem 0 0 calc((100% + 1.1rem) / 6 * 2);
-  padding: .9rem 1.1rem; border-left: 4px solid #c58a3a; background: #f8efe0;
+  /* fica exatamente sob as etapas 3 e 4, com um traço que as abraça */
+  width: calc((100% - 5 * 1.1rem) / 6 * 2 + 1.1rem);
+  margin: 2rem 0 0 calc((100% - 5 * 1.1rem) / 6 * 2 + 2 * 1.1rem);
+  padding: .9rem 1.1rem; border-top: 4px solid #c58a3a; border-radius: 0 0 8px 8px; background: #f8efe0;
   color: #4a3416; font-size: .98rem; line-height: 1.55;
 }
 .trilha-aviso strong { color: #8a4b12; }
@@ -712,10 +715,10 @@ html[data-contraste="alto"] a { text-decoration: underline; }
   .trilha li {
     padding-top: 0; display: grid; grid-template-columns: 78px minmax(0, 1fr); column-gap: 1rem; align-items: center;
   }
-  .trilha li .bola { grid-row: span 2; margin: 0 auto; top: 0; }
+  .trilha li .bola { grid-row: span 2; margin: 0 auto; }
   .trilha li h3 { align-self: end; }
   .trilha li p { align-self: start; }
-  .trilha-aviso { margin-left: 0; }
+  .trilha-aviso { margin-left: 0; width: auto; border-top: 0; border-left: 4px solid #c58a3a; border-radius: 0; }
 }
 
 /* Começar: ainda na neve, um pouco mais funda. */

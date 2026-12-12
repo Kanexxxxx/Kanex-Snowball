@@ -442,6 +442,44 @@
     tocar();
   }
 
+  /* 3a. O sulco do caminho de seis etapas: uma reta que passa pela base de cada bola
+         (ajuste por mínimos quadrados), mais grossa à medida que a bola cresce.
+         Redesenha quando a largura muda; abaixo de 960 px o CSS esconde o desenho. */
+  function initTrilha() {
+    const area = document.querySelector(".trilha-area");
+    const svg = area && area.querySelector(".trilha-sulco");
+    if (!svg) return;
+    const NS = "http://www.w3.org/2000/svg";
+    function desenhar() {
+      const caixa = area.getBoundingClientRect();
+      const elementos = [...area.querySelectorAll(".trilha .bola")];
+      elementos.forEach((b) => { b.style.transform = ""; });
+      const bolas = elementos.map((b) => {
+        const r = b.getBoundingClientRect();
+        return [r.left - caixa.left + r.width / 2, r.bottom - caixa.top - 1];
+      });
+      svg.replaceChildren();
+      if (bolas.length < 2 || caixa.width < 10 || getComputedStyle(svg).display === "none") return;
+      const n = bolas.length;
+      const mx = bolas.reduce((s, p) => s + p[0], 0) / n, my = bolas.reduce((s, p) => s + p[1], 0) / n;
+      const inc = bolas.reduce((s, p) => s + (p[0] - mx) * (p[1] - my), 0) / bolas.reduce((s, p) => s + (p[0] - mx) ** 2, 0);
+      const y = (x) => my + inc * (x - mx);
+      const w = caixa.width;
+      // cada bola assenta exatamente na reta (afunda 2 px na neve)
+      elementos.forEach((b, i) => { b.style.transform = `translateY(${(y(bolas[i][0]) - bolas[i][1] + 2).toFixed(1)}px)`; });
+      svg.setAttribute("viewBox", `0 0 ${w} ${caixa.height}`);
+      const forma = (nome, attrs) => { const el = document.createElementNS(NS, nome); Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v)); svg.appendChild(el); };
+      const g0 = 3, g1 = 20;   // espessura no começo e no fim
+      forma("polygon", { points: `0,${y(0)} ${w},${y(w)} ${w},${y(w) + g1} 0,${y(0) + g0}`, fill: "#9cb3cc" });
+      forma("line", { x1: 0, y1: y(0) + 1.2, x2: w, y2: y(w) + 2, stroke: "#7690ae", "stroke-width": 2.5 });
+      forma("line", { x1: 0, y1: y(0) + g0 + 1, x2: w, y2: y(w) + g1 + 1, stroke: "#ffffff", "stroke-width": 2.5 });
+    }
+    desenhar();
+    if ("ResizeObserver" in window) new ResizeObserver(desenhar).observe(area);
+    else window.addEventListener("resize", desenhar);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(desenhar);
+  }
+
   /* 3b. Animação do Núcleo Snowball (princípios rossark-motion-skill: seeded(i), fora de fase, pausa fora da tela, reduced-motion = estático) */
   function initNucleusCanvas() {
     const canvas = document.getElementById("snowball-nucleus");
@@ -1222,6 +1260,7 @@
   mountVLibras();
   bindInteractiveChrome();
   initHeroVideo();
+  initTrilha();
   initNucleusCanvas();
   initDirectionsDemo();
   initSkillsPage();
