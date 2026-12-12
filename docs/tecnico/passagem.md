@@ -1,5 +1,28 @@
 # Passagem do Kanex Snowball
 
+## 12 de dezembro de 2026: reorganização pela essência (branch `claude/pensive-cannon-k1qr59`, sem PR)
+
+- **Essência.** `AGENTS.md` novo e universal, com a regra zero (a primeira resposta é uma pergunta sobre a ideia), quatro leis, árvore de decisão, entrevista, seis etapas e contra a desistência. `CLAUDE.md` só importa o `AGENTS.md`.
+- **Raiz limpa e `docs/` por assunto:** comecar, essencia, guias, comunidade, legal, tecnico e historico.
+- **Sem dinheiro.** Doações, Sponsors e "apoie" foram removidos. A contribuição é só de conhecimento: `CONTRIBUTING.md` e o formulário `conhecimento.yml`, com crédito por nome, codinome ou anônimo.
+- **Instalação.** Comando universal de uma linha (`site/l.txt` e `site/w.txt`) e pacote Android/Termux na release. O CI `instalacao-universal.yml` passou em bash, sh, PowerShell 5.1 e pwsh.
+- **Catálogo.** 815 itens em 24 setores (`catalogo/`), gerados por `ferramentas/gerar_vitrine.py` para `site/data/vitrine.json` e `recursos/catalogo-externo.json`. A busca das três CLIs também lê o catálogo externo.
+- **Skills novas** de integração: WhatsApp, Meta, AWS, Mercado Pago e Google. Para registrar skills, use `ferramentas/registrar_skill.py`.
+- **Créditos de terceiros** gerados por `ferramentas/gerar_creditos_terceiros.py` (com `--checar`).
+- **Portal.** `site/catalogo.html`, `site/sobre.html`, menu de acessibilidade (Aa, contraste), VLibras e fontes Atkinson Hyperlegible e Bricolage Grotesque.
+- **Painel de tokens local** em `ferramentas/painel-tokens/`.
+- **CLI.** `--help` nos subcomandos não executa mais o comando.
+- **Testes.** 86 em Python (5 pulados), mais `go test`, todos passando.
+- **Falta, por decisão do fundador:**
+  - abrir e mesclar o PR;
+  - rodar `pages-portal.yml` (sem isso, o comando universal e as páginas novas não estão no ar);
+  - gerar uma nova release com o binário Android;
+  - preencher o computador em `site/sobre.html`;
+  - escolher a direção da logo.
+- **Falta de trabalho:**
+  - expandir cerca de 105 documentos curtos (lista: `for f in $(git ls-files '*.md'); do [ $(wc -l < $f) -le 10 ] && echo $f; done`);
+  - importar o material com licença do acervo `Kanexxxxx/grok`, onde 1.674 skills não têm LICENSE e por isso só podem ser citadas como referência.
+
 ## 9 de dezembro de 2026, 22h: marca Rastro (PR #18 mesclado, `main` em `9c6ae38`)
 
 - **Pausa.** O fundador mesclou o PR #18 e pediu para salvar o projeto e parar aqui. A pasta está sincronizada com o Drive.
