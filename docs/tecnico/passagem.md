@@ -9,7 +9,7 @@
 - **Catálogo.** 815 itens em 24 setores (`catalogo/`), gerados por `ferramentas/gerar_vitrine.py` para `site/data/vitrine.json` e `recursos/catalogo-externo.json`. A busca das três CLIs também lê o catálogo externo.
 - **Skills novas** de integração: WhatsApp, Meta, AWS, Mercado Pago e Google. Para registrar skills, use `ferramentas/registrar_skill.py`.
 - **Créditos de terceiros** gerados por `ferramentas/gerar_creditos_terceiros.py` (com `--checar`).
-- **Portal.** `site/catalogo.html`, `site/sobre.html`, menu de acessibilidade (Aa, contraste), VLibras e fontes Atkinson Hyperlegible e Bricolage Grotesque.
+- **Portal.** `site/catalogo.html`, `site/sobre.html`, menu de acessibilidade (Aa, contraste), VLibras e fontes Atkinson Hyperlegible (texto) e Fraunces (títulos, servida pelo próprio site).
 - **Painel de tokens local** em `ferramentas/painel-tokens/`.
 - **CLI.** `--help` nos subcomandos não executa mais o comando.
 - **Teste do Gemini (CRM pessoal).** Ele abriu com um diagnóstico porque o `ATIVAR.md` antigo da `main` mandava fazer isso. O `AGENTS.md` foi reforçado (no máximo 5 linhas e uma pergunta, sem jargão nem tecnologia antes do público), e `ATIVAR.md` e `AGENTE.md` viraram versões de bolso. A correção só vale para quem usa a `main` depois do merge.

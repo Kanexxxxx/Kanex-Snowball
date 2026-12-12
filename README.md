@@ -11,7 +11,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/brand/bola-de-neve.jpg">
-    <img src="assets/brand/bola-de-neve.gif" width="640" alt="Numa noite estrelada, uma bola de neve pequena desce a encosta, cresce e deixa na neve um sulco que engrossa junto com ela.">
+    <img src="assets/brand/bola-de-neve.gif" width="640" alt="Numa noite estrelada, um floco de neve pousa no alto da encosta e vira uma bolinha. Ela desce, junta os montinhos de neve do caminho, cresce, deixa um sulco e para no plano, onde aparece o nome Kanex Snowball.">
   </picture>
 </p>
 

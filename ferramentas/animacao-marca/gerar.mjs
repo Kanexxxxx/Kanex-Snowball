@@ -2,7 +2,8 @@
 //
 // Uso: node ferramentas/animacao-marca/gerar.mjs [--previa]
 // Precisa de: Node 18+, o pacote playwright com Chromium e ffmpeg no PATH.
-// --previa fotografa só os quadros 0, 60, 118 e 149 (em PREVIA_DIR ou na pasta temporária) para conferir antes.
+// --previa fotografa oito quadros espalhados e o banner (em PREVIA_DIR ou na pasta temporária) para conferir antes.
+// A fonte do título vem de assets/fonts/Fraunces-variavel.ttf (OFL); o Chromium abre com acesso a arquivos locais para lê-la.
 //
 // Saídas:
 //   assets/brand/bola-de-neve.mp4, .gif (README) e .jpg (último quadro, também fundo do banner)
@@ -23,11 +24,13 @@ const previa = process.argv.includes("--previa");
 const ff = (...a) => execFileSync("ffmpeg", ["-y", "-loglevel", "error", ...a], { stdio: "inherit" });
 
 const pasta = mkdtempSync(join(tmpdir(), "bola-de-neve-"));
-const navegador = await chromium.launch();
+const abrir = () => chromium.launch({ args: ["--allow-file-access-from-files"] });
+const navegador = await abrir();
 const pagina = await navegador.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
 await pagina.goto(pathToFileURL(join(AQUI, "cena.html")).href + "?parado");
+await pagina.evaluate(() => window.pronto);
 const total = await pagina.evaluate(() => window.QUADROS);
-const lista = previa ? [0, 60, 118, total - 1] : [...Array(total).keys()];
+const lista = previa ? [0, .12, .18, .3, .45, .6, .78, 1].map(f => Math.round(f * (total - 1))) : [...Array(total).keys()];
 for (const q of lista) {
   await pagina.evaluate(n => window.desenhar(n), q);
   await pagina.screenshot({ path: join(pasta, `q${String(q).padStart(4, "0")}.png`) });
@@ -38,27 +41,33 @@ if (previa) {
   const destino = process.env.PREVIA_DIR || join(tmpdir(), "bola-de-neve-previa");
   mkdirSync(destino, { recursive: true });
   for (const q of lista) copyFileSync(join(pasta, `q${String(q).padStart(4, "0")}.png`), join(destino, `previa-${q}.png`));
+  await fazerBanner(join(destino, "previa-banner.png"));
   console.log(`Prévia em ${destino}`);
 } else {
   const entrada = ["-framerate", "24", "-i", join(pasta, "q%04d.png")];
   const brand = join(RAIZ, "assets/brand"), media = join(RAIZ, "site/media");
   ff(...entrada, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "22", "-preset", "slow", "-movflags", "+faststart", join(brand, "bola-de-neve.mp4"));
   copyFileSync(join(brand, "bola-de-neve.mp4"), join(media, "bola-de-neve.mp4"));
-  ff(...entrada, "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "36", "-row-mt", "1", join(media, "bola-de-neve.webm"));
+  ff(...entrada, "-c:v", "libvpx-vp9", "-pix_fmt", "yuv420p", "-b:v", "0", "-crf", "36", "-threads", "2", join(media, "bola-de-neve.webm"));
   // GIF do README: 640 px, 12 quadros por segundo e paleta própria da cena.
   ff(...entrada, "-vf", "fps=12,scale=640:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];[b][p]paletteuse=dither=sierra2_4a", join(brand, "bola-de-neve.gif"));
   const ultimo = join(pasta, `q${String(total - 1).padStart(4, "0")}.png`);
   ff("-i", ultimo, "-q:v", "3", join(brand, "bola-de-neve.jpg"));
   ff("-i", ultimo, "-vf", "scale=960:-1", "-quality", "82", join(media, "bola-de-neve.webp"));
   // Banner social do GitHub (1280x640): o quadro final em versão larga, com a frase no céu.
-  const nav2 = await chromium.launch();
-  const p2 = await nav2.newPage({ viewport: { width: 1280, height: 640 }, deviceScaleFactor: 1 });
-  await p2.goto(pathToFileURL(join(AQUI, "cena.html")).href + "?parado&banner");
-  await p2.evaluate(n => window.desenhar(n), total - 1);
-  await p2.screenshot({ path: join(pasta, "banner.png") });
-  await nav2.close();
+  await fazerBanner(join(pasta, "banner.png"));
   ff("-i", join(pasta, "banner.png"), "-q:v", "2", join(brand, "banner-rastro.jpg"));
   copyFileSync(join(brand, "banner-rastro.jpg"), join(media, "banner-rastro.jpg"));
   console.log("Animação e banner gerados em assets/brand/ e site/media/.");
 }
 rmSync(pasta, { recursive: true, force: true });
+
+async function fazerBanner(arquivo) {
+  const nav = await abrir();
+  const p = await nav.newPage({ viewport: { width: 1280, height: 640 }, deviceScaleFactor: 1 });
+  await p.goto(pathToFileURL(join(AQUI, "cena.html")).href + "?parado&banner");
+  await p.evaluate(() => window.pronto);
+  await p.evaluate(n => window.desenhar(n), total - 1);
+  await p.screenshot({ path: arquivo });
+  await nav.close();
+}

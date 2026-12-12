@@ -29,7 +29,7 @@ O portal (GitHub Pages) não tem login, cookies de rastreamento nem análise de 
 | Serviço | Para quê | O que o serviço vê |
 |---|---|---|
 | GitHub Pages | hospedar as páginas | o endereço IP e a página pedida, como qualquer site |
-| Google Fonts | as fontes Atkinson Hyperlegible, Bricolage Grotesque e JetBrains Mono | o endereço IP ao baixar a fonte |
+| Google Fonts | as fontes Atkinson Hyperlegible e JetBrains Mono (a Fraunces dos títulos vem do próprio site) | o endereço IP ao baixar a fonte |
 | VLibras (gov.br) | traduzir o conteúdo para Libras | o endereço IP; o texto só é enviado quando você usa o tradutor |
 
 As preferências de tema, tamanho de letra e contraste ficam no `localStorage` do seu navegador e não saem dele.
