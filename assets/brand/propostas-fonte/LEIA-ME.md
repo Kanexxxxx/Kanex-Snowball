@@ -12,7 +12,7 @@ oficial do Google Fonts:
 | D | Instrument Serif | editorial e fina |
 | E | Young Serif | clássica, de livro |
 
-**Em uso: A, Fraunces.** Ela está nos títulos do portal, no nome que aparece no fim da animação e no banner.
+**Em uso: C, Unbounded**, escolhida pelo fundador. Ela está nos títulos do portal, no nome que aparece no fim da animação e no banner.
 Para trocar, substitua os arquivos em `assets/fonts/` e `site/fonts/`, ajuste o `@font-face` de `site/styles.css`
 e rode `node ferramentas/animacao-marca/gerar.mjs`. Registre o crédito da fonte nova em
 `ferramentas/gerar_creditos_terceiros.py`.

@@ -3,7 +3,7 @@
 // Uso: node ferramentas/animacao-marca/gerar.mjs [--previa]
 // Precisa de: Node 18+, o pacote playwright com Chromium e ffmpeg no PATH.
 // --previa fotografa oito quadros espalhados e o banner (em PREVIA_DIR ou na pasta temporária) para conferir antes.
-// A fonte do título vem de assets/fonts/Fraunces-variavel.ttf (OFL); o Chromium abre com acesso a arquivos locais para lê-la.
+// A fonte do título vem de assets/fonts/Unbounded-variavel.ttf (OFL); o Chromium abre com acesso a arquivos locais para lê-la.
 //
 // Saídas:
 //   assets/brand/bola-de-neve.mp4, .gif (README) e .jpg (último quadro, também fundo do banner)

@@ -13,7 +13,7 @@
 
   A câmera acompanha a bola e se afasta conforme ela cresce. Estrelas, montanhas, morros e
   flocos andam em velocidades diferentes, para dar profundidade. Tudo é geometria feita aqui;
-  a única coisa de fora é a fonte do título, de licença livre (ver docs/legal/creditos-de-terceiros.md).
+  a única coisa de fora é a fonte do título (Unbounded), de licença livre (ver docs/legal/creditos-de-terceiros.md).
 
   Parâmetros na URL:
     ?parado  não toca sozinha (o gerador chama window.desenhar(quadro) e fotografa)
@@ -29,13 +29,13 @@
 <script>
 const PARAM = new URLSearchParams(location.search);
 const BANNER = PARAM.has("banner");
-const FONTE = PARAM.get("fonte") || "../../assets/fonts/Fraunces-variavel.ttf";
+const FONTE = PARAM.get("fonte") || "../../assets/fonts/Unbounded-variavel.ttf";
 const W = 1280, H = BANNER ? 640 : 720;
 const QUADROS = 240;                 // 10 s a 24 quadros por segundo
 const Q_POUSO = 34, Q_BOLA = 42, Q_PARTIDA = 50, Q_CHEGADA = 186, Q_TITULO = 198;
 const X_INICIO = 200, X_FIM = 2060;  // onde a bola nasce e onde para (coordenadas do mundo)
 
-const fonte = new FontFace("Titulo", `url("${FONTE}")`);
+const fonte = new FontFace("Titulo", `url("${FONTE}")`, { weight: "200 900" });
 fonte.load().then(f => { document.fonts.add(f); }).catch(() => {});
 
 // ---------- utilidades ----------
@@ -401,21 +401,21 @@ function desenhar(q) {
   partes.push(`<rect width="${W}" height="${H}" fill="url(#vinheta)"/>`);
 
   // o nome, que surge no céu depois que a bola para
-  const titulo = `font-family="Titulo, Georgia, serif" style="font-variation-settings:'SOFT' 100,'WONK' 1,'opsz' 144"`;
+  const titulo = `font-family="Titulo, sans-serif"`;
   if (!BANNER && q >= Q_TITULO) {
     const t1 = passo(Q_TITULO, Q_TITULO + 18, q), t2 = passo(Q_TITULO + 10, Q_TITULO + 28, q), t3 = passo(Q_TITULO + 4, Q_TITULO + 26, q);
     const cx = W * 0.7, y = H * 0.36;
-    partes.push(`<text x="${cx}" y="${f1(y + 14 * (1 - t1))}" text-anchor="middle" fill="#f3f7fb" opacity="${f2(t1)}" font-size="84" font-weight="600" letter-spacing="-1" ${titulo}>Kanex Snowball</text>`);
+    partes.push(`<text x="${cx}" y="${f1(y + 14 * (1 - t1))}" text-anchor="middle" fill="#f3f7fb" opacity="${f2(t1)}" font-size="60" font-weight="600" letter-spacing="-1.5" ${titulo}>Kanex Snowball</text>`);
     partes.push(`<rect x="${f1(cx - 36 * t3)}" y="${f1(y + 34)}" width="${f1(72 * t3)}" height="3" rx="1.5" fill="#edd3a2"/>`);
-    partes.push(`<text x="${cx}" y="${f1(y + 84 + 10 * (1 - t2))}" text-anchor="middle" fill="#c8d4e2" opacity="${f2(t2)}" font-size="30" font-family="Titulo, Georgia, serif" style="font-variation-settings:'SOFT' 100,'WONK' 0,'opsz' 30">Sua ideia, do papel até o ar.</text>`);
+    partes.push(`<text x="${cx}" y="${f1(y + 80 + 10 * (1 - t2))}" text-anchor="middle" fill="#c8d4e2" opacity="${f2(t2)}" font-size="22" font-weight="300" ${titulo}>Sua ideia, do papel até o ar.</text>`);
   }
   if (BANNER) {
     const x = W * 0.5;
-    partes.push(`<text x="${x}" y="112" fill="#edd3a2" font-family="Titulo, Georgia, serif" font-weight="600" font-size="22" letter-spacing="4">KANEX SNOWBALL</text>`);
+    partes.push(`<text x="${x}" y="112" fill="#edd3a2" font-family="Titulo, sans-serif" font-weight="700" font-size="18" letter-spacing="3">KANEX SNOWBALL</text>`);
     ["Coragem é colocar uma ideia", "à prova e aprender antes", "que o medo decida por você."].forEach((l, i) =>
-      partes.push(`<text x="${x}" y="${182 + i * 56}" fill="#f3f7fb" font-size="46" font-weight="500" ${titulo}>${l}</text>`));
+      partes.push(`<text x="${x}" y="${182 + i * 56}" fill="#f3f7fb" font-size="33" font-weight="500" letter-spacing="-0.5" ${titulo}>${l}</text>`));
     partes.push(`<rect x="${x}" y="320" width="72" height="3" rx="1.5" fill="#edd3a2"/>`);
-    partes.push(`<text x="${x}" y="362" fill="#b9c6d6" font-size="21" font-weight="400" ${titulo}>Criado por um. Aprimorado por muitos. Construído para todos.</text>`);
+    partes.push(`<text x="${x}" y="362" fill="#b9c6d6" font-size="17" font-weight="400" letter-spacing="-0.3" ${titulo}>Criado por um. Aprimorado por muitos. Construído para todos.</text>`);
   }
   document.getElementById("cena").innerHTML = partes.join("\n");
 }
