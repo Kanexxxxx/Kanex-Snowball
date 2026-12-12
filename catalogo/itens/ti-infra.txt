@@ -1,0 +1,44 @@
+# TI · Hospedagem e infraestrutura
+githubpages ¦ GitHub Pages ¦ servico ¦ g ¦ proprietária ¦ https://pages.github.com ¦ ativar em Settings → Pages ¦ conta GitHub; repositório público (grátis) ¦ Hospeda um site estático de graça, com HTTPS; é onde fica a vitrine deste projeto.
+netlify ¦ Netlify ¦ servico ¦ gl ¦ proprietária ¦ https://www.netlify.com ¦ npm install -g netlify-cli ¦ conta ¦ Publica um site arrastando a pasta (Netlify Drop) ou a cada commit.
+vercel ¦ Vercel ¦ servico ¦ gl ¦ proprietária ¦ https://vercel.com ¦ npm i -g vercel ¦ conta ¦ Hospedagem pensada para Next.js, com prévia a cada mudança.
+cloudflare ¦ Cloudflare (Pages, Workers, DNS) ¦ servico ¦ gl ¦ proprietária ¦ https://www.cloudflare.com ¦ npm install -g wrangler ¦ conta ¦ DNS grátis, proteção contra ataques, sites e funções na borda.
+render ¦ Render ¦ servico ¦ gl ¦ proprietária ¦ https://render.com ¦ site oficial ¦ conta ¦ Sobe back-end, banco e tarefas agendadas a partir do GitHub.
+railway ¦ Railway ¦ servico ¦ gl ¦ proprietária ¦ https://railway.com ¦ npm i -g @railway/cli ¦ conta; cartão após o teste ¦ Coloca app e banco no ar em minutos, cobra pelo uso.
+flydotio ¦ Fly.io ¦ servico ¦ p ¦ proprietária ¦ https://fly.io ¦ curl -L https://fly.io/install.sh | sh ¦ conta; cartão ¦ Roda containers perto dos usuários, em várias regiões.
+amazonwebservices ¦ AWS ¦ servico ¦ gl ¦ proprietária ¦ https://aws.amazon.com ¦ site oficial (AWS CLI) ¦ conta; cartão de crédito; verificação por telefone ¦ A maior nuvem: servidores, arquivos, banco, IA. Configure alerta de gastos no primeiro dia.
+googlecloud ¦ Google Cloud ¦ servico ¦ gl ¦ proprietária ¦ https://cloud.google.com ¦ site oficial (gcloud) ¦ conta Google; cartão ¦ Nuvem do Google, com créditos iniciais e IA (Vertex).
+microsoftazure@microsoftazure ¦ Microsoft Azure ¦ servico ¦ gl ¦ proprietária ¦ https://azure.microsoft.com ¦ site oficial (az cli) ¦ conta Microsoft; cartão ¦ Nuvem da Microsoft, forte em empresas e IA (Azure OpenAI).
+oracle ¦ Oracle Cloud Free Tier ¦ servico ¦ g ¦ proprietária ¦ https://www.oracle.com/cloud/free ¦ site oficial ¦ conta; cartão para verificação ¦ VPS ARM gratuita para sempre com até 24 GB de RAM (sujeita a disponibilidade).
+digitalocean ¦ DigitalOcean ¦ servico ¦ p ¦ proprietária ¦ https://www.digitalocean.com ¦ site oficial ¦ conta; cartão ¦ VPS simples a partir de poucos dólares por mês.
+hetzner ¦ Hetzner ¦ servico ¦ p ¦ proprietária ¦ https://www.hetzner.com ¦ site oficial ¦ conta; documento ¦ VPS e servidores dedicados com ótimo preço na Europa e EUA.
+vultr ¦ Vultr ¦ servico ¦ p ¦ proprietária ¦ https://www.vultr.com ¦ site oficial ¦ conta; cartão ¦ VPS com data center em São Paulo, baixa latência no Brasil.
+hostinger ¦ Hostinger ¦ servico ¦ p ¦ proprietária ¦ https://www.hostinger.com.br ¦ site oficial ¦ conta ¦ Hospedagem compartilhada e VPS baratos, painel em português.
+registrobr@registrobr ¦ Registro.br ¦ servico ¦ p ¦ — ¦ https://registro.br ¦ site oficial ¦ CPF ou CNPJ ¦ Onde se registra domínio .com.br (cerca de R$ 40 por ano).
+docker ¦ Docker ¦ programa ¦ g ¦ Apache-2.0 (Desktop: proprietária) ¦ https://www.docker.com ¦ site oficial (Docker Desktop ou Engine) ¦ Windows com WSL2, macOS, Linux; 4 GB RAM ¦ Empacota o app com tudo de que ele precisa, para rodar igual em qualquer máquina.
+podman ¦ Podman ¦ programa ¦ g ¦ Apache-2.0 ¦ https://podman.io ¦ sudo apt install podman ¦ Linux, Windows, macOS ¦ Alternativa ao Docker sem serviço rodando como administrador.
+kubernetes ¦ Kubernetes ¦ plataforma ¦ g ¦ Apache-2.0 ¦ https://kubernetes.io ¦ site oficial ¦ vários servidores ou k3s ¦ Orquestra muitos containers; só vale a pena em escala grande.
+k3s ¦ k3s ¦ programa ¦ g ¦ Apache-2.0 ¦ https://k3s.io ¦ curl -sfL https://get.k3s.io | sh - ¦ Linux; 512 MB RAM ¦ Kubernetes leve para uma VPS ou Raspberry Pi.
+coolify@coolify ¦ Coolify ¦ plataforma ¦ g ¦ Apache-2.0 ¦ https://coolify.io ¦ curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash ¦ VPS Linux com 2 GB RAM ¦ Seu próprio "Vercel" numa VPS barata: sobe apps e bancos com cliques.
+dokploy@dokploy ¦ Dokploy ¦ plataforma ¦ g ¦ Apache-2.0 ¦ https://dokploy.com ¦ curl -sSL https://dokploy.com/install.sh | sh ¦ VPS Linux com 2 GB RAM ¦ Painel de deploy auto-hospedado com Docker e domínios.
+caprover@caprover ¦ CapRover ¦ plataforma ¦ g ¦ Apache-2.0 ¦ https://caprover.com ¦ site oficial ¦ VPS com Docker ¦ PaaS simples para a sua própria VPS.
+githubactions ¦ GitHub Actions ¦ servico ¦ gl ¦ proprietária ¦ https://docs.github.com/actions ¦ arquivo em .github/workflows ¦ conta GitHub ¦ Roda testes e publica a cada mudança, de graça em repositórios públicos.
+gitlab ¦ GitLab ¦ plataforma ¦ gl ¦ MIT (edição comunitária) ¦ https://about.gitlab.com ¦ site oficial ¦ conta ou servidor próprio ¦ Repositório, CI e gestão num lugar só; pode ser auto-hospedado.
+git ¦ Git ¦ cli ¦ g ¦ GPL-2.0 ¦ https://git-scm.com ¦ site oficial ¦ qualquer sistema ¦ Guarda cada versão do projeto; permite voltar atrás sem medo.
+github ¦ GitHub ¦ servico ¦ gl ¦ proprietária ¦ https://github.com ¦ site oficial ¦ conta ¦ Onde o código mora, com histórico, colaboração e vitrine pública.
+githubdesktop ¦ GitHub Desktop ¦ programa ¦ g ¦ MIT ¦ https://desktop.github.com ¦ site oficial ¦ Windows, macOS ¦ Git com botões, para quem não quer usar terminal.
+terraform ¦ Terraform / OpenTofu ¦ cli ¦ g ¦ BSL-1.1 / MPL-2.0 ¦ https://opentofu.org ¦ site oficial ¦ Windows, macOS, Linux ¦ Descreve servidores em arquivos, para recriar a infraestrutura igual.
+ansible ¦ Ansible ¦ cli ¦ g ¦ GPL-3.0 ¦ https://www.ansible.com ¦ pip install ansible ¦ Linux, macOS, WSL ¦ Configura vários servidores de uma vez, sem instalar agente neles.
+tailscale ¦ Tailscale ¦ servico ¦ gl ¦ BSD-3-Clause (cliente) ¦ https://tailscale.com ¦ curl -fsSL https://tailscale.com/install.sh | sh ¦ todas as plataformas ¦ Rede privada entre seus aparelhos; acesse o PC de casa pelo celular com segurança.
+cloudflaretunnel@cloudflare ¦ Cloudflare Tunnel ¦ servico ¦ g ¦ Apache-2.0 (cloudflared) ¦ https://developers.cloudflare.com/cloudflare-one/connections/connect-networks ¦ site oficial (cloudflared) ¦ conta Cloudflare e domínio ¦ Publica algo do seu PC na internet sem abrir porta no roteador.
+ngrok ¦ ngrok ¦ servico ¦ gl ¦ proprietária ¦ https://ngrok.com ¦ site oficial ¦ conta ¦ Link público temporário para mostrar algo que roda no seu PC.
+uptimekuma@uptimekuma ¦ Uptime Kuma ¦ programa ¦ g ¦ MIT ¦ https://uptime.kuma.pet ¦ docker run -d -p 3001:3001 louislam/uptime-kuma ¦ Docker ¦ Avisa no celular quando o seu site sai do ar.
+grafana ¦ Grafana ¦ programa ¦ g ¦ AGPL-3.0 ¦ https://grafana.com ¦ docker run -p 3000:3000 grafana/grafana ¦ Docker ¦ Painéis de métricas e logs do seu sistema.
+prometheus ¦ Prometheus ¦ programa ¦ g ¦ Apache-2.0 ¦ https://prometheus.io ¦ site oficial ¦ Linux, Docker ¦ Coleta métricas dos servidores e apps ao longo do tempo.
+cloudinary ¦ Cloudinary ¦ servico ¦ gl ¦ proprietária ¦ https://cloudinary.com ¦ site oficial ¦ conta ¦ Guarda e redimensiona imagens e vídeos automaticamente para o site.
+backblaze ¦ Backblaze B2 ¦ servico ¦ p ¦ proprietária ¦ https://www.backblaze.com ¦ site oficial ¦ conta ¦ Armazenamento de arquivos barato, compatível com S3, bom para backup.
+cloudflarer2@cloudflare ¦ Cloudflare R2 ¦ servico ¦ gl ¦ proprietária ¦ https://www.cloudflare.com/developer-platform/r2 ¦ site oficial ¦ conta; cartão ¦ Armazenamento estilo S3 sem taxa de saída de dados.
+rclone ¦ rclone ¦ cli ¦ g ¦ MIT ¦ https://rclone.org ¦ sudo -v ; curl https://rclone.org/install.sh | sudo bash ¦ qualquer sistema ¦ Copia e sincroniza arquivos entre o PC e mais de 70 nuvens (Drive, S3...).
+restic ¦ restic ¦ cli ¦ g ¦ BSD-2-Clause ¦ https://restic.net ¦ sudo apt install restic ¦ qualquer sistema ¦ Backup criptografado e incremental para qualquer destino.
+wsl ¦ WSL (Linux no Windows) ¦ programa ¦ g ¦ MIT ¦ https://learn.microsoft.com/windows/wsl ¦ wsl --install ¦ Windows 10 2004+ ou 11 ¦ Linux de verdade dentro do Windows; muitas ferramentas de IA rodam melhor assim.
+termux@android ¦ Termux ¦ programa ¦ g ¦ GPL-3.0 ¦ https://termux.dev ¦ instalar pela F-Droid ¦ Android 7+ ¦ Terminal Linux no celular Android; roda a CLI do Kanex Snowball.

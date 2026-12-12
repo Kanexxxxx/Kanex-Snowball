@@ -1,0 +1,40 @@
+# TI · Back-end: regras, contas, pedidos
+nodedotjs ¦ Node.js ¦ programa ¦ g ¦ MIT ¦ https://nodejs.org ¦ site oficial (versão LTS) ¦ Windows, macOS, Linux; 512 MB RAM ¦ Roda JavaScript fora do navegador; base de quase todo projeto web moderno.
+bun ¦ Bun ¦ programa ¦ g ¦ MIT ¦ https://bun.sh ¦ curl -fsSL https://bun.sh/install | bash ¦ Linux, macOS, Windows ¦ Runtime JavaScript rápido com gerenciador de pacotes e testes embutidos.
+deno ¦ Deno ¦ programa ¦ g ¦ MIT ¦ https://deno.com ¦ curl -fsSL https://deno.land/install.sh | sh ¦ Linux, macOS, Windows ¦ Runtime JavaScript/TypeScript seguro por padrão.
+python ¦ Python ¦ programa ¦ g ¦ PSF-2.0 ¦ https://www.python.org ¦ site oficial ¦ Windows, macOS, Linux ¦ Linguagem fácil de ler, ótima para automação, dados e IA.
+uv@uv ¦ uv ¦ cli ¦ g ¦ MIT / Apache-2.0 ¦ https://docs.astral.sh/uv ¦ curl -LsSf https://astral.sh/uv/install.sh | sh ¦ Linux, macOS, Windows ¦ Instala Python e bibliotecas em segundos, com ambientes isolados.
+go ¦ Go ¦ programa ¦ g ¦ BSD-3-Clause ¦ https://go.dev ¦ site oficial ¦ Windows, macOS, Linux ¦ Linguagem que gera um executável único; usada na CLI do Kanex Snowball.
+rust ¦ Rust ¦ programa ¦ g ¦ MIT / Apache-2.0 ¦ https://www.rust-lang.org ¦ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh ¦ Windows, macOS, Linux ¦ Linguagem rápida e segura para ferramentas exigentes.
+php ¦ PHP ¦ programa ¦ g ¦ PHP-3.01 ¦ https://www.php.net ¦ sudo apt install php ¦ qualquer hospedagem compartilhada ¦ Roda em praticamente toda hospedagem barata.
+laravel ¦ Laravel ¦ framework ¦ g ¦ MIT ¦ https://laravel.com ¦ composer global require laravel/installer ¦ PHP 8.2+ e Composer ¦ Framework PHP completo: login, filas, e-mail e painel.
+django ¦ Django ¦ framework ¦ g ¦ BSD-3-Clause ¦ https://www.djangoproject.com ¦ pip install django ¦ Python 3.10+ ¦ Framework Python com painel administrativo pronto.
+fastapi ¦ FastAPI ¦ framework ¦ g ¦ MIT ¦ https://fastapi.tiangolo.com ¦ pip install "fastapi[standard]" ¦ Python 3.8+ ¦ APIs em Python com documentação automática.
+flask ¦ Flask ¦ framework ¦ g ¦ BSD-3-Clause ¦ https://flask.palletsprojects.com ¦ pip install flask ¦ Python 3.9+ ¦ Servidor web mínimo em Python, bom para começar.
+express ¦ Express ¦ framework ¦ g ¦ MIT ¦ https://expressjs.com ¦ npm install express ¦ Node.js 18+ ¦ Servidor web clássico em Node.js.
+fastify ¦ Fastify ¦ framework ¦ g ¦ MIT ¦ https://fastify.dev ¦ npm install fastify ¦ Node.js 20+ ¦ Servidor Node.js rápido, com validação de dados.
+hono ¦ Hono ¦ framework ¦ g ¦ MIT ¦ https://hono.dev ¦ npm create hono@latest ¦ Node, Bun, Deno ou Cloudflare ¦ Servidor minúsculo que roda em qualquer lugar, até na borda.
+nestjs ¦ NestJS ¦ framework ¦ g ¦ MIT ¦ https://nestjs.com ¦ npm i -g @nestjs/cli ¦ Node.js 20+ ¦ Back-end Node.js organizado em módulos, estilo empresarial.
+rubyonrails ¦ Ruby on Rails ¦ framework ¦ g ¦ MIT ¦ https://rubyonrails.org ¦ gem install rails ¦ Ruby 3.2+ ¦ Do zero ao app com banco e telas muito rápido.
+spring ¦ Spring Boot ¦ framework ¦ g ¦ Apache-2.0 ¦ https://spring.io/projects/spring-boot ¦ site oficial (start.spring.io) ¦ Java 17+ ¦ Back-end Java padrão de bancos e grandes empresas.
+dotnet ¦ .NET / ASP.NET Core ¦ framework ¦ g ¦ MIT ¦ https://dotnet.microsoft.com ¦ site oficial ¦ Windows, macOS, Linux ¦ Back-end em C#, forte no ecossistema Microsoft.
+graphql ¦ GraphQL ¦ framework ¦ g ¦ MIT ¦ https://graphql.org ¦ npm install graphql ¦ — ¦ Uma API onde o app pede exatamente os dados de que precisa.
+trpc ¦ tRPC ¦ biblioteca ¦ g ¦ MIT ¦ https://trpc.io ¦ npm install @trpc/server @trpc/client ¦ TypeScript ¦ API com tipos compartilhados entre front e back, sem esquema extra.
+openapiinitiative ¦ OpenAPI ¦ framework ¦ g ¦ Apache-2.0 ¦ https://www.openapis.org ¦ arquivo openapi.yaml ¦ — ¦ Contrato da API escrito antes do código, para front e back combinarem.
+swagger ¦ Swagger UI ¦ biblioteca ¦ g ¦ Apache-2.0 ¦ https://swagger.io/tools/swagger-ui ¦ npm install swagger-ui ¦ navegador ¦ Página que mostra e testa a sua API a partir do contrato OpenAPI.
+prisma ¦ Prisma ¦ biblioteca ¦ g ¦ Apache-2.0 ¦ https://www.prisma.io ¦ npm install prisma --save-dev ¦ Node.js ¦ Acessa o banco com tipos e migrações automáticas.
+drizzle ¦ Drizzle ORM ¦ biblioteca ¦ g ¦ Apache-2.0 ¦ https://orm.drizzle.team ¦ npm install drizzle-orm ¦ Node.js ¦ ORM leve em TypeScript, perto do SQL.
+sqlalchemy ¦ SQLAlchemy ¦ biblioteca ¦ g ¦ MIT ¦ https://www.sqlalchemy.org ¦ pip install sqlalchemy ¦ Python ¦ Banco de dados em Python sem escrever SQL na mão.
+authjs ¦ Auth.js ¦ biblioteca ¦ g ¦ ISC ¦ https://authjs.dev ¦ npm install next-auth@beta ¦ Next.js, SvelteKit, Express ¦ Login com Google, GitHub e e-mail em poucas linhas.
+clerk ¦ Clerk ¦ servico ¦ gl ¦ proprietária ¦ https://clerk.com ¦ npm install @clerk/nextjs ¦ conta ¦ Login e cadastro prontos, com tela e gestão de usuários.
+keycloak ¦ Keycloak ¦ plataforma ¦ g ¦ Apache-2.0 ¦ https://www.keycloak.org ¦ docker run quay.io/keycloak/keycloak start-dev ¦ Docker; 2 GB RAM ¦ Login único para vários sistemas, auto-hospedado.
+socketdotio ¦ Socket.IO ¦ biblioteca ¦ g ¦ MIT ¦ https://socket.io ¦ npm install socket.io ¦ Node.js ¦ Mensagens em tempo real: chat, placar ao vivo, notificações.
+bullmq ¦ BullMQ ¦ biblioteca ¦ g ¦ MIT ¦ https://docs.bullmq.io ¦ npm install bullmq ¦ Node.js e Redis ¦ Fila de tarefas em segundo plano (e-mails, renders) com novas tentativas.
+celery ¦ Celery ¦ biblioteca ¦ g ¦ BSD-3-Clause ¦ https://docs.celeryq.dev ¦ pip install celery ¦ Python e Redis ou RabbitMQ ¦ Tarefas em segundo plano para projetos Python.
+rabbitmq ¦ RabbitMQ ¦ programa ¦ g ¦ MPL-2.0 ¦ https://www.rabbitmq.com ¦ docker run -p 5672:5672 rabbitmq ¦ Docker ¦ Mensageria entre serviços que não podem perder pedidos.
+nginx ¦ Nginx ¦ programa ¦ g ¦ BSD-2-Clause ¦ https://nginx.org ¦ sudo apt install nginx ¦ Linux ¦ Servidor web e proxy na frente das suas aplicações.
+caddy ¦ Caddy ¦ programa ¦ g ¦ Apache-2.0 ¦ https://caddyserver.com ¦ sudo apt install caddy ¦ Linux, Windows, macOS ¦ Servidor web com HTTPS automático, configuração de três linhas.
+pocketbase ¦ PocketBase ¦ programa ¦ g ¦ MIT ¦ https://pocketbase.io ¦ site oficial (um executável) ¦ qualquer sistema; 256 MB RAM ¦ Banco, login, arquivos e painel num único arquivo; ótimo para MVP.
+directus ¦ Directus ¦ plataforma ¦ g ¦ BSL-1.1 ¦ https://directus.io ¦ npx directus init ¦ Node.js e banco SQL ¦ Painel administrativo e API instantâneos por cima do seu banco.
+strapi ¦ Strapi ¦ plataforma ¦ g ¦ MIT (edição comunitária) ¦ https://strapi.io ¦ npx create-strapi@latest ¦ Node.js 20+ ¦ CMS para cadastrar conteúdo (posts, produtos) e servir por API.
+payload@payloadcms ¦ Payload CMS ¦ plataforma ¦ g ¦ MIT ¦ https://payloadcms.com ¦ npx create-payload-app ¦ Node.js 20+ ¦ CMS em TypeScript que vive dentro do seu app Next.js.

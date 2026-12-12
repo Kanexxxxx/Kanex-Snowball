@@ -56,6 +56,15 @@ Esta página diz **de onde cada coisa veio**, quem é o titular e qual licença 
 | `webapp-testing` | @anthropics | Apache-2.0 | [versão copiada](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing) |
 | `writing-plans` | Jesse Vincent | MIT | [versão copiada](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-plans) |
 
+## Outros materiais de terceiros
+
+| Material | Onde é usado | Titular | Licença | Origem |
+|---|---|---|---|---|
+| Ícones de marca (Simple Icons) | `site/assets/icones/` | Simple Icons e colaboradores | CC0-1.0 | [simpleicons.org](https://simpleicons.org) |
+| Nomes e descrições de ferramentas | `catalogo/itens/` | texto próprio do Kanex Snowball | MIT | sites oficiais citados em cada item |
+
+As marcas exibidas pertencem aos seus donos. A presença de uma ferramenta no catálogo não significa parceria nem endosso.
+
 ## Skills próprias do Kanex Snowball (69)
 
 Criadas no projeto, sob MIT ou licença permissiva equivalente indicada na pasta:

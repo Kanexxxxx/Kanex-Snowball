@@ -1,0 +1,23 @@
+# IA · Vídeo
+wan@alibabacloud ¦ Wan (Alibaba) ¦ modelo ¦ g ¦ Apache-2.0 ¦ https://github.com/Wan-Video ¦ via ComfyUI ¦ GPU 8 GB VRAM (1.3B, 480p); 24 GB+ para os maiores ¦ Gera vídeo a partir de texto ou imagem, aberto e rodável em casa.
+hunyuan-video@tencentqq ¦ HunyuanVideo ¦ modelo ¦ g ¦ Tencent Hunyuan Community License ¦ https://github.com/Tencent-Hunyuan ¦ via ComfyUI ¦ GPU 12 GB+ VRAM (quantizado) ¦ Vídeo aberto com bom movimento de câmera. Leia as restrições de região da licença.
+ltx-video ¦ LTX-Video ¦ modelo ¦ g ¦ LTXV Open Weights License ¦ https://github.com/Lightricks/LTX-Video ¦ via ComfyUI ¦ GPU 8 GB+ VRAM ¦ Vídeo aberto rápido, próximo do tempo real em GPU boa.
+cogvideox ¦ CogVideoX ¦ modelo ¦ g ¦ Apache-2.0 (2B) ¦ https://github.com/zai-org/CogVideo ¦ via ComfyUI ou diffusers ¦ GPU 12 GB+ VRAM ¦ Modelo aberto de texto para vídeo com versão de licença permissiva.
+animatediff ¦ AnimateDiff ¦ modelo ¦ g ¦ Apache-2.0 ¦ https://github.com/guoyww/AnimateDiff ¦ via ComfyUI ¦ GPU 8 GB+ VRAM ¦ Anima imagens do Stable Diffusion em clipes curtos com estilo consistente.
+veo@googlegemini ¦ Veo (Google) ¦ servico ¦ p ¦ proprietária ¦ https://deepmind.google/models/veo ¦ via Gemini ou Flow ¦ conta Google; plano pago ¦ Vídeo com áudio sincronizado e física realista.
+sora@openai ¦ Sora (OpenAI) ¦ servico ¦ p ¦ proprietária ¦ https://openai.com/sora ¦ site oficial ¦ conta; plano ¦ Gera e remixa cenas curtas com áudio a partir de texto.
+runway@runway ¦ Runway ¦ servico ¦ gl ¦ proprietária ¦ https://runwayml.com ¦ site oficial ¦ conta ¦ Suíte de vídeo com IA: gerar, remover objetos, trocar fundo.
+kling@kuaishou ¦ Kling ¦ servico ¦ gl ¦ proprietária ¦ https://klingai.com ¦ site oficial ¦ conta ¦ Vídeos de até alguns minutos com bom movimento humano.
+luma@luma ¦ Luma Dream Machine ¦ servico ¦ gl ¦ proprietária ¦ https://lumalabs.ai ¦ site oficial ¦ conta ¦ Vídeo a partir de imagem com câmera cinematográfica.
+pika@pika ¦ Pika ¦ servico ¦ gl ¦ proprietária ¦ https://pika.art ¦ site oficial ¦ conta ¦ Efeitos e clipes curtos estilizados para redes sociais.
+higgsfield@higgsfield ¦ Higgsfield ¦ servico ¦ gl ¦ proprietária ¦ https://higgsfield.ai ¦ site oficial ¦ conta ¦ Movimentos de câmera prontos e personagens consistentes para anúncios.
+heygen ¦ HeyGen ¦ servico ¦ p ¦ proprietária ¦ https://www.heygen.com ¦ site oficial ¦ conta ¦ Avatar falante e tradução com dublagem labial. Exige autorização de quem aparece.
+synthesia@synthesia ¦ Synthesia ¦ servico ¦ p ¦ proprietária ¦ https://www.synthesia.io ¦ site oficial ¦ conta ¦ Vídeos de treinamento com apresentador virtual.
+capcut ¦ CapCut ¦ programa ¦ gl ¦ proprietária ¦ https://www.capcut.com ¦ site oficial ¦ celular, Windows, macOS ¦ Edição rápida para Reels e TikTok com legenda automática.
+descript ¦ Descript ¦ programa ¦ gl ¦ proprietária ¦ https://www.descript.com ¦ site oficial ¦ Windows, macOS ¦ Edita vídeo e podcast editando o texto da transcrição.
+opusclip@opus ¦ OpusClip ¦ servico ¦ gl ¦ proprietária ¦ https://www.opus.pro ¦ site oficial ¦ conta ¦ Corta vídeos longos em vários curtos com legenda.
+liveportrait ¦ LivePortrait ¦ modelo ¦ g ¦ MIT ¦ https://github.com/KwaiVGI/LivePortrait ¦ via ComfyUI ¦ GPU 6 GB+ VRAM ¦ Anima o rosto de uma foto ou ilustração seguindo um vídeo de referência.
+facefusion ¦ FaceFusion ¦ programa ¦ g ¦ OpenRAIL-AS ¦ https://facefusion.io ¦ site oficial ¦ GPU 6 GB+ VRAM ¦ Troca de rosto para efeitos; só com consentimento explícito das pessoas.
+rife ¦ RIFE ¦ modelo ¦ g ¦ MIT ¦ https://github.com/hzwer/ECCV2022-RIFE ¦ via ComfyUI ou Flowframes ¦ GPU 4 GB+ ¦ Cria quadros intermediários para deixar o vídeo mais fluido (30 → 60 fps).
+video2x ¦ Video2X ¦ programa ¦ g ¦ AGPL-3.0 ¦ https://github.com/k4yt3x/video2x ¦ site oficial ¦ GPU com Vulkan ¦ Amplia resolução de vídeos e animações com IA.
+propainter ¦ ProPainter ¦ modelo ¦ g ¦ S-Lab License (não comercial) ¦ https://github.com/sczhou/ProPainter ¦ site oficial ¦ GPU 8 GB+ ¦ Remove objetos e marcas de vídeos preenchendo o fundo. Uso não comercial.

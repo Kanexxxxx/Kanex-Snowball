@@ -1,0 +1,39 @@
+# IA · Agentes de código, runtimes locais e MCP
+claude ¦ Claude Code ¦ cli ¦ gl ¦ proprietária ¦ https://claude.com/claude-code ¦ npm install -g @anthropic-ai/claude-code ¦ Node.js 18+; plano Claude ou chave de API ¦ Agente de código no terminal que lê CLAUDE.md, usa skills, subagentes e MCP.
+openai-codex@openai ¦ Codex CLI ¦ cli ¦ gl ¦ Apache-2.0 ¦ https://developers.openai.com/codex ¦ npm install -g @openai/codex ¦ Node.js; conta ChatGPT ou chave ¦ Agente de código da OpenAI no terminal; lê AGENTS.md.
+gemini-cli@googlegemini ¦ Gemini CLI ¦ cli ¦ gl ¦ Apache-2.0 ¦ https://github.com/google-gemini/gemini-cli ¦ npm install -g @google/gemini-cli ¦ Node.js 20+; conta Google ¦ Agente do Gemini no terminal com cota gratuita; lê GEMINI.md.
+cursor ¦ Cursor ¦ programa ¦ gl ¦ proprietária ¦ https://cursor.com ¦ site oficial ¦ Windows, macOS, Linux ¦ Editor de código com agente embutido; lê AGENTS.md e regras do projeto.
+windsurf ¦ Windsurf ¦ programa ¦ gl ¦ proprietária ¦ https://windsurf.com ¦ site oficial ¦ Windows, macOS, Linux ¦ Editor com agente que trabalha em vários arquivos.
+antigravity@google ¦ Google Antigravity ¦ programa ¦ gl ¦ proprietária ¦ https://antigravity.google ¦ site oficial ¦ Windows, macOS, Linux ¦ Editor com agentes do Google que controlam editor, terminal e navegador.
+cline@cline ¦ Cline ¦ extensao ¦ g ¦ Apache-2.0 ¦ https://cline.bot ¦ extensão no VS Code ¦ VS Code; chave de qualquer provedor ou modelo local ¦ Agente aberto no VS Code que funciona com modelos locais.
+continue@continue ¦ Continue ¦ extensao ¦ g ¦ Apache-2.0 ¦ https://continue.dev ¦ extensão no VS Code ou JetBrains ¦ editor; qualquer modelo ¦ Assistente de código aberto que aceita Ollama.
+aider@aider ¦ Aider ¦ cli ¦ g ¦ Apache-2.0 ¦ https://aider.chat ¦ python -m pip install aider-install && aider-install ¦ Python 3.9+ ¦ Pareia com a IA no terminal e faz commits de cada mudança.
+opencode@opencode ¦ opencode ¦ cli ¦ g ¦ MIT ¦ https://opencode.ai ¦ npm install -g opencode-ai ¦ Node.js ¦ Agente de código aberto no terminal, troca de modelo à vontade.
+vscodium@vscodium ¦ VS Code / VSCodium ¦ programa ¦ g ¦ MIT ¦ https://code.visualstudio.com ¦ site oficial ¦ Windows, macOS, Linux ¦ O editor mais usado; VSCodium é a versão sem telemetria.
+zedindustries ¦ Zed ¦ programa ¦ g ¦ GPL-3.0 ¦ https://zed.dev ¦ site oficial ¦ macOS, Linux, Windows ¦ Editor muito rápido com IA e edição colaborativa.
+ollama ¦ Ollama ¦ programa ¦ g ¦ MIT ¦ https://ollama.com ¦ curl -fsSL https://ollama.com/install.sh | sh ¦ Windows, macOS, Linux; 8 GB RAM para modelos 7–8B ¦ Roda modelos de IA no seu PC com um comando, sem enviar dados para fora.
+lmstudio@lmstudio ¦ LM Studio ¦ programa ¦ g ¦ proprietária (uso gratuito) ¦ https://lmstudio.ai ¦ site oficial ¦ Windows, macOS, Linux; 16 GB RAM recomendado ¦ Baixa e conversa com modelos locais numa interface visual.
+jan@jan ¦ Jan ¦ programa ¦ g ¦ Apache-2.0 ¦ https://jan.ai ¦ site oficial ¦ Windows, macOS, Linux ¦ "ChatGPT offline" aberto, com modelos locais.
+llamacpp@llama ¦ llama.cpp ¦ cli ¦ g ¦ MIT ¦ https://github.com/ggml-org/llama.cpp ¦ site oficial (binários da Release) ¦ qualquer CPU; GPU opcional ¦ O motor por trás de quase todo app de IA local; roda até em celular.
+vllm@vllm ¦ vLLM ¦ biblioteca ¦ g ¦ Apache-2.0 ¦ https://docs.vllm.ai ¦ pip install vllm ¦ GPU NVIDIA com 16 GB+ VRAM ¦ Servidor de modelos para muitos usuários ao mesmo tempo.
+openwebui@openwebui ¦ Open WebUI ¦ plataforma ¦ g ¦ BSD-3-Clause (com cláusula de marca) ¦ https://openwebui.com ¦ pip install open-webui ¦ Python 3.11 ou Docker ¦ Interface estilo ChatGPT para o seu Ollama, com documentos e usuários.
+anythingllm@anythingllm ¦ AnythingLLM ¦ programa ¦ g ¦ MIT ¦ https://anythingllm.com ¦ site oficial ¦ Windows, macOS, Linux ¦ Conversa com seus PDFs e documentos usando modelos locais ou na nuvem.
+comfyui@comfyui ¦ ComfyUI ¦ programa ¦ g ¦ GPL-3.0 ¦ https://www.comfy.org ¦ site oficial (instalador desktop) ¦ GPU NVIDIA 6 GB+ VRAM (8–12 GB ideal); funciona em CPU, lento ¦ Monta fluxos de geração de imagem, vídeo e áudio em blocos; padrão da IA local.
+langchain ¦ LangChain ¦ biblioteca ¦ g ¦ MIT ¦ https://www.langchain.com ¦ pip install langchain ¦ Python ou Node.js ¦ Encadeia modelos, ferramentas e documentos em aplicações de IA.
+llamaindex@llamaindex ¦ LlamaIndex ¦ biblioteca ¦ g ¦ MIT ¦ https://www.llamaindex.ai ¦ pip install llama-index ¦ Python ¦ Liga a IA aos seus documentos (RAG) com poucas linhas.
+vercelaisdk@vercel ¦ AI SDK (Vercel) ¦ biblioteca ¦ g ¦ Apache-2.0 ¦ https://ai-sdk.dev ¦ npm install ai ¦ Node.js ¦ Conversa com qualquer modelo em TypeScript, com streaming na interface.
+crewai@crewai ¦ CrewAI ¦ biblioteca ¦ g ¦ MIT ¦ https://www.crewai.com ¦ pip install crewai ¦ Python 3.10+ ¦ Equipes de agentes com papéis (pesquisador, redator, revisor).
+dify@dify ¦ Dify ¦ plataforma ¦ g ¦ Dify Open Source License ¦ https://dify.ai ¦ site oficial (Docker) ¦ Docker; 4 GB RAM ¦ Monta chatbots e fluxos de IA visualmente e publica como API.
+flowise@flowise ¦ Flowise ¦ plataforma ¦ g ¦ Apache-2.0 ¦ https://flowiseai.com ¦ npm install -g flowise ¦ Node.js 18+ ¦ Construtor visual de agentes e RAG, auto-hospedado.
+modelcontextprotocol ¦ Model Context Protocol (MCP) ¦ framework ¦ g ¦ MIT ¦ https://modelcontextprotocol.io ¦ npm install @modelcontextprotocol/sdk ¦ — ¦ Padrão para ligar qualquer IA a ferramentas e dados (arquivos, GitHub, banco).
+mcp-filesystem@modelcontextprotocol ¦ MCP · Filesystem ¦ mcp ¦ g ¦ MIT ¦ https://github.com/modelcontextprotocol/servers ¦ npx -y @modelcontextprotocol/server-filesystem <pasta> ¦ Node.js ¦ Deixa a IA ler e escrever arquivos só nas pastas que você liberar.
+mcp-github ¦ MCP · GitHub ¦ mcp ¦ g ¦ MIT ¦ https://github.com/github/github-mcp-server ¦ site oficial ¦ token do GitHub com permissão mínima ¦ IA abre issues, lê PRs e busca código no GitHub.
+mcp-playwright@playwright ¦ MCP · Playwright ¦ mcp ¦ g ¦ Apache-2.0 ¦ https://github.com/microsoft/playwright-mcp ¦ npx @playwright/mcp@latest ¦ Node.js 18+ ¦ IA navega e testa sites num navegador de verdade.
+mcp-context7@upstash ¦ MCP · Context7 ¦ mcp ¦ gl ¦ MIT ¦ https://context7.com ¦ npx -y @upstash/context7-mcp ¦ Node.js ¦ Entrega à IA a documentação atual de bibliotecas, evitando código desatualizado.
+mcp-memory@modelcontextprotocol ¦ MCP · Memory ¦ mcp ¦ g ¦ MIT ¦ https://github.com/modelcontextprotocol/servers ¦ npx -y @modelcontextprotocol/server-memory ¦ Node.js ¦ Memória persistente em grafo para a IA lembrar entre sessões.
+mcp-fetch@modelcontextprotocol ¦ MCP · Fetch ¦ mcp ¦ g ¦ MIT ¦ https://github.com/modelcontextprotocol/servers ¦ uvx mcp-server-fetch ¦ Python (uv) ¦ IA lê páginas da web convertidas em texto.
+mcp-sqlite@sqlite ¦ MCP · SQLite / Postgres ¦ mcp ¦ g ¦ MIT ¦ https://github.com/modelcontextprotocol/servers-archived ¦ uvx mcp-server-sqlite --db-path dados.db ¦ Python (uv) ¦ IA consulta um banco de dados local com SQL.
+mcp-blender@blender ¦ MCP · Blender ¦ mcp ¦ g ¦ MIT ¦ https://github.com/ahujasid/blender-mcp ¦ uvx blender-mcp ¦ Blender 3.6+; Python (uv) ¦ IA cria e altera cenas 3D dentro do Blender.
+mcp-figma@figma ¦ MCP · Figma ¦ mcp ¦ gl ¦ proprietária ¦ https://help.figma.com/hc/en-us/articles/32132100833559 ¦ site oficial ¦ conta Figma ¦ IA lê designs do Figma para transformar em código fiel.
+smithery@smithery ¦ Smithery ¦ plataforma ¦ g ¦ — ¦ https://smithery.ai ¦ abrir no navegador ¦ navegador ¦ Catálogo de servidores MCP com instruções de instalação.
+skills-anthropic@anthropic ¦ Agent Skills (padrão aberto) ¦ framework ¦ g ¦ Apache-2.0 ¦ https://github.com/anthropics/skills ¦ copiar a pasta para .claude/skills ¦ — ¦ Formato de skill (pasta com SKILL.md) que o Kanex Snowball usa e distribui.

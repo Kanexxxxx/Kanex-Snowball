@@ -1,0 +1,24 @@
+# Dados e análise
+googleanalytics ¦ Google Analytics ¦ servico ¦ g ¦ proprietária ¦ https://analytics.google.com ¦ site oficial ¦ conta Google; aviso de cookies ¦ Quantas pessoas visitam, de onde vêm e o que fazem no site.
+googlesearchconsole ¦ Google Search Console ¦ servico ¦ g ¦ proprietária ¦ https://search.google.com/search-console ¦ site oficial ¦ conta Google; domínio verificado ¦ Mostra por quais buscas o site aparece no Google e o que está quebrado.
+plausibleanalytics ¦ Plausible ¦ plataforma ¦ gl ¦ AGPL-3.0 ¦ https://plausible.io ¦ site oficial ¦ conta ou Docker ¦ Estatísticas simples e privadas, sem cookies.
+matomo ¦ Matomo ¦ plataforma ¦ g ¦ GPL-3.0 ¦ https://matomo.org ¦ site oficial ¦ PHP e MySQL ¦ Analytics completo auto-hospedado, dados ficam com você.
+posthog ¦ PostHog ¦ plataforma ¦ gl ¦ MIT ¦ https://posthog.com ¦ npm install posthog-js ¦ conta ou auto-hospedado ¦ Funil, gravação de sessão e testes A/B num lugar só.
+microsoftclarity@microsoft ¦ Microsoft Clarity ¦ servico ¦ g ¦ proprietária ¦ https://clarity.microsoft.com ¦ site oficial ¦ conta Microsoft ¦ Mapa de calor e gravações de sessão gratuitos.
+metabase ¦ Metabase ¦ plataforma ¦ g ¦ AGPL-3.0 ¦ https://www.metabase.com ¦ docker run -p 3000:3000 metabase/metabase ¦ Docker ou Java ¦ Painéis e perguntas sobre o banco sem saber SQL.
+apachesuperset ¦ Apache Superset ¦ plataforma ¦ g ¦ Apache-2.0 ¦ https://superset.apache.org ¦ site oficial (Docker) ¦ Docker; 8 GB RAM ¦ BI aberto com dezenas de tipos de gráfico.
+lookerstudio@looker ¦ Looker Studio ¦ servico ¦ g ¦ proprietária ¦ https://lookerstudio.google.com ¦ abrir no navegador ¦ conta Google ¦ Relatórios gratuitos ligados a Planilhas, Analytics e Ads.
+powerbi@powerbi ¦ Power BI ¦ programa ¦ gl ¦ proprietária ¦ https://www.microsoft.com/power-platform/products/power-bi ¦ site oficial ¦ Windows ¦ Painéis empresariais da Microsoft.
+jupyter ¦ Jupyter ¦ programa ¦ g ¦ BSD-3-Clause ¦ https://jupyter.org ¦ pip install jupyterlab ¦ Python ¦ Caderno interativo para explorar dados passo a passo.
+googlecolab ¦ Google Colab ¦ servico ¦ gl ¦ proprietária ¦ https://colab.research.google.com ¦ abrir no navegador ¦ conta Google ¦ Jupyter na nuvem com GPU gratuita limitada; bom para testar IA sem PC forte.
+kaggle ¦ Kaggle ¦ plataforma ¦ g ¦ proprietária ¦ https://www.kaggle.com ¦ abrir no navegador ¦ conta ¦ Bases de dados públicas e cadernos com GPU gratuita semanal.
+pandas ¦ pandas ¦ biblioteca ¦ g ¦ BSD-3-Clause ¦ https://pandas.pydata.org ¦ pip install pandas ¦ Python ¦ Planilhas por código: limpar, cruzar e resumir dados.
+polars ¦ Polars ¦ biblioteca ¦ g ¦ MIT ¦ https://pola.rs ¦ pip install polars ¦ Python ou Rust ¦ Como pandas, mas muito mais rápido em arquivos grandes.
+streamlit ¦ Streamlit ¦ framework ¦ g ¦ Apache-2.0 ¦ https://streamlit.io ¦ pip install streamlit ¦ Python ¦ Transforma um script Python em app de dados com botões e gráficos.
+gradio@gradio ¦ Gradio ¦ framework ¦ g ¦ Apache-2.0 ¦ https://www.gradio.app ¦ pip install gradio ¦ Python ¦ Interface web para testar um modelo de IA em minutos.
+plotly ¦ Plotly ¦ biblioteca ¦ g ¦ MIT ¦ https://plotly.com/python ¦ pip install plotly ¦ Python ou JavaScript ¦ Gráficos interativos para relatórios e painéis.
+evidence@evidence ¦ Evidence ¦ framework ¦ g ¦ MIT ¦ https://evidence.dev ¦ npx degit evidence-dev/template meu-relatorio ¦ Node.js ¦ Relatórios em Markdown com SQL, publicados como site.
+openrefine@openrefine ¦ OpenRefine ¦ programa ¦ g ¦ BSD-3-Clause ¦ https://openrefine.org ¦ site oficial ¦ Java ¦ Limpa planilhas bagunçadas (nomes repetidos, datas misturadas).
+ibge@ibge ¦ IBGE (APIs e SIDRA) ¦ servico ¦ g ¦ — ¦ https://servicodados.ibge.gov.br ¦ abrir no navegador ¦ — ¦ Dados oficiais de população, renda e municípios para estudar o seu público.
+dadosgovbr@gov ¦ dados.gov.br ¦ plataforma ¦ g ¦ licenças abertas (por base) ¦ https://dados.gov.br ¦ abrir no navegador ¦ — ¦ Portal de dados abertos do governo federal.
+googletrends@google ¦ Google Trends ¦ servico ¦ g ¦ proprietária ¦ https://trends.google.com.br ¦ abrir no navegador ¦ — ¦ Mostra o que as pessoas estão buscando e onde, para validar uma ideia.

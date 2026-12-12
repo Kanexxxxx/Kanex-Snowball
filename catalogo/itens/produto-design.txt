@@ -1,0 +1,20 @@
+# Design e produto (além das ferramentas de imagem)
+coolors@coolors ¦ Coolors ¦ servico ¦ gl ¦ proprietária ¦ https://coolors.co ¦ abrir no navegador ¦ navegador ¦ Gera e testa paletas de cores rapidamente.
+realtimecolors@realtimecolors ¦ Realtime Colors ¦ servico ¦ g ¦ — ¦ https://www.realtimecolors.com ¦ abrir no navegador ¦ navegador ¦ Mostra a paleta aplicada num site de verdade antes de decidir.
+oklch@oklch ¦ OKLCH Color Picker ¦ servico ¦ g ¦ MIT ¦ https://oklch.com ¦ abrir no navegador ¦ navegador ¦ Escolhe cores com brilho consistente (bom para acessibilidade).
+contrast@webaim ¦ WebAIM Contrast Checker ¦ servico ¦ g ¦ — ¦ https://webaim.org/resources/contrastchecker ¦ abrir no navegador ¦ navegador ¦ Confere se texto e fundo têm contraste suficiente para ler.
+fontpair@googlefonts ¦ Fontjoy ¦ servico ¦ g ¦ — ¦ https://fontjoy.com ¦ abrir no navegador ¦ navegador ¦ Sugere pares de fontes que combinam.
+typescale@typescale ¦ Type Scale ¦ servico ¦ g ¦ — ¦ https://typescale.com ¦ abrir no navegador ¦ navegador ¦ Calcula tamanhos de título e texto em proporção harmônica.
+fontshare@fontshare ¦ Fontshare ¦ plataforma ¦ g ¦ ITF Free Font License ¦ https://www.fontshare.com ¦ abrir no navegador ¦ navegador ¦ Fontes de estúdio gratuitas para uso comercial, menos batidas que as do Google.
+velvetyne@velvetyne ¦ Velvetyne ¦ plataforma ¦ g ¦ OFL ¦ https://velvetyne.fr ¦ abrir no navegador ¦ navegador ¦ Fontes livres experimentais com muita personalidade.
+collletttivo@collletttivo ¦ Collletttivo ¦ plataforma ¦ g ¦ OFL ¦ https://www.collletttivo.it ¦ abrir no navegador ¦ navegador ¦ Coletivo de fontes livres com desenho autoral.
+uiverse@uiverse ¦ Uiverse ¦ plataforma ¦ g ¦ MIT ¦ https://uiverse.io ¦ abrir no navegador ¦ navegador ¦ Botões, cards e efeitos em CSS feitos pela comunidade.
+mobbin@mobbin ¦ Mobbin ¦ servico ¦ gl ¦ proprietária ¦ https://mobbin.com ¦ site oficial ¦ conta ¦ Telas reais de apps para estudar fluxos (não para copiar).
+godly@godly ¦ Godly ¦ servico ¦ g ¦ — ¦ https://godly.website ¦ abrir no navegador ¦ navegador ¦ Galeria de sites com design autoral para buscar referência.
+awwwards ¦ Awwwards ¦ plataforma ¦ g ¦ — ¦ https://www.awwwards.com ¦ abrir no navegador ¦ navegador ¦ Premiação de sites; ótimo para ver animação e tipografia ousadas.
+dribbble ¦ Dribbble ¦ plataforma ¦ g ¦ — ¦ https://dribbble.com ¦ abrir no navegador ¦ navegador ¦ Portfólio de designers; útil para referência visual.
+behance ¦ Behance ¦ plataforma ¦ g ¦ — ¦ https://www.behance.net ¦ abrir no navegador ¦ navegador ¦ Projetos completos de identidade visual e branding.
+are-na@arena ¦ Are.na ¦ plataforma ¦ gl ¦ — ¦ https://www.are.na ¦ abrir no navegador ¦ conta ¦ Quadros de referência sem algoritmo de engajamento.
+pureref@pureref ¦ PureRef ¦ programa ¦ g ¦ proprietária (pague quanto quiser) ¦ https://www.pureref.com ¦ site oficial ¦ Windows, macOS, Linux ¦ Mural de imagens de referência sempre visível enquanto você cria.
+maze@maze ¦ Maze ¦ servico ¦ gl ¦ proprietária ¦ https://maze.co ¦ site oficial ¦ conta ¦ Testes de usabilidade com pessoas reais a partir do protótipo.
+useberry@useberry ¦ Teste de 5 segundos (método) ¦ framework ¦ g ¦ — ¦ https://www.nngroup.com/articles/5-second-test ¦ leitura ¦ — ¦ Mostre a página por 5 s e pergunte o que a pessoa lembra; revela se a mensagem está clara.

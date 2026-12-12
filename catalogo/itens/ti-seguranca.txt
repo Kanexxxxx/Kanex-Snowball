@@ -1,0 +1,23 @@
+# TI · Segurança e privacidade
+bitwarden ¦ Bitwarden ¦ programa ¦ gl ¦ GPL-3.0 ¦ https://bitwarden.com ¦ site oficial ¦ todas as plataformas ¦ Gerenciador de senhas; guarde aqui as chaves de API, nunca no código.
+keepassxc ¦ KeePassXC ¦ programa ¦ g ¦ GPL-3.0 ¦ https://keepassxc.org ¦ site oficial ¦ Windows, macOS, Linux ¦ Cofre de senhas 100% offline num arquivo seu.
+1password ¦ 1Password ¦ programa ¦ p ¦ proprietária ¦ https://1password.com ¦ site oficial ¦ todas as plataformas ¦ Senhas e segredos de desenvolvedor com integração ao terminal.
+gitleaks ¦ Gitleaks ¦ cli ¦ g ¦ MIT ¦ https://github.com/gitleaks/gitleaks ¦ site oficial (binário da Release) ¦ qualquer sistema ¦ Procura senhas e chaves esquecidas no código antes de publicar.
+trufflehog@trufflesecurity ¦ TruffleHog ¦ cli ¦ g ¦ AGPL-3.0 ¦ https://trufflesecurity.com/trufflehog ¦ site oficial ¦ qualquer sistema ¦ Encontra credenciais vazadas no histórico do Git.
+semgrep ¦ Semgrep ¦ cli ¦ gl ¦ LGPL-2.1 ¦ https://semgrep.dev ¦ pip install semgrep ¦ Python ¦ Busca padrões inseguros no código (injeção, segredos, más práticas).
+trivy ¦ Trivy ¦ cli ¦ g ¦ Apache-2.0 ¦ https://trivy.dev ¦ site oficial ¦ qualquer sistema ¦ Varre imagens Docker e dependências atrás de vulnerabilidades conhecidas.
+snyk ¦ Snyk ¦ servico ¦ gl ¦ proprietária ¦ https://snyk.io ¦ npm install -g snyk ¦ conta ¦ Aponta bibliotecas vulneráveis no seu projeto e sugere a correção.
+dependabot ¦ Dependabot ¦ servico ¦ g ¦ proprietária ¦ https://docs.github.com/code-security/dependabot ¦ arquivo .github/dependabot.yml ¦ repositório GitHub ¦ Abre pedidos de atualização quando uma dependência tem falha conhecida.
+owasp ¦ OWASP Top 10 ¦ framework ¦ g ¦ CC BY-SA 4.0 ¦ https://owasp.org/Top10 ¦ leitura ¦ — ¦ Os dez erros de segurança mais comuns em apps web, com como evitar.
+zap@owasp ¦ ZAP ¦ programa ¦ g ¦ Apache-2.0 ¦ https://www.zaproxy.org ¦ site oficial ¦ Windows, macOS, Linux; Java ¦ Ataca o seu próprio site (com permissão) para achar falhas antes dos outros.
+letsencrypt ¦ Let's Encrypt ¦ servico ¦ g ¦ — ¦ https://letsencrypt.org ¦ sudo apt install certbot ¦ servidor com domínio ¦ Certificado HTTPS gratuito e renovado automaticamente.
+crowdsec ¦ CrowdSec ¦ programa ¦ g ¦ MIT ¦ https://www.crowdsec.net ¦ curl -s https://install.crowdsec.net | sudo sh ¦ Linux ¦ Bloqueia IPs que atacam o seu servidor, com lista compartilhada.
+fail2ban ¦ Fail2ban ¦ programa ¦ g ¦ GPL-2.0 ¦ https://github.com/fail2ban/fail2ban ¦ sudo apt install fail2ban ¦ Linux ¦ Bloqueia quem erra a senha várias vezes no seu servidor.
+ufw@ubuntu ¦ UFW ¦ cli ¦ g ¦ GPL-3.0 ¦ https://help.ubuntu.com/community/UFW ¦ sudo apt install ufw ¦ Ubuntu e Debian ¦ Firewall simples: libere só as portas que o app usa.
+sops ¦ SOPS ¦ cli ¦ g ¦ MPL-2.0 ¦ https://getsops.io ¦ site oficial ¦ qualquer sistema ¦ Guarda arquivos de segredos criptografados dentro do repositório.
+dotenv@dotenv ¦ dotenv ¦ biblioteca ¦ g ¦ BSD-2-Clause ¦ https://github.com/motdotla/dotenv ¦ npm install dotenv ¦ Node.js ¦ Lê chaves de um arquivo .env que nunca vai para o Git.
+virustotal ¦ VirusTotal ¦ servico ¦ g ¦ proprietária ¦ https://www.virustotal.com ¦ abrir no navegador ¦ navegador ¦ Confere um arquivo ou link suspeito em dezenas de antivírus de uma vez.
+haveibeenpwned@haveibeenpwned ¦ Have I Been Pwned ¦ servico ¦ g ¦ proprietária ¦ https://haveibeenpwned.com ¦ abrir no navegador ¦ navegador ¦ Mostra se o seu e-mail apareceu em vazamentos conhecidos.
+lgpd ¦ Guia LGPD (ANPD) ¦ framework ¦ g ¦ — ¦ https://www.gov.br/anpd ¦ leitura ¦ — ¦ Regras brasileiras para coletar e guardar dados pessoais de clientes.
+cookieconsent ¦ CookieConsent ¦ biblioteca ¦ g ¦ MIT ¦ https://cookieconsent.orestbida.com ¦ npm install vanilla-cookieconsent ¦ navegador ¦ Aviso de cookies leve e configurável, sem serviço pago.
+umami@umami ¦ Umami ¦ plataforma ¦ g ¦ MIT ¦ https://umami.is ¦ site oficial (Docker) ¦ Docker ou Vercel ¦ Estatísticas de visitas sem cookies e sem vender dados.

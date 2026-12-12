@@ -1,0 +1,16 @@
+# Direitos, licenças e conformidade
+choosealicense@opensourceinitiative ¦ Choose a License ¦ servico ¦ g ¦ CC BY 3.0 ¦ https://choosealicense.com ¦ abrir no navegador ¦ — ¦ Explica em linguagem simples qual licença usar no seu código.
+spdx@linuxfoundation ¦ Lista de licenças SPDX ¦ framework ¦ g ¦ CC BY 3.0 ¦ https://spdx.org/licenses ¦ leitura ¦ — ¦ Nome oficial de cada licença, usado neste catálogo.
+reuse@fsfe ¦ REUSE ¦ cli ¦ g ¦ GPL-3.0 ¦ https://reuse.software ¦ pip install reuse ¦ Python ¦ Confere se cada arquivo do projeto tem licença e autoria declaradas.
+licensee@github ¦ Licensee ¦ cli ¦ g ¦ MIT ¦ https://github.com/licensee/licensee ¦ gem install licensee ¦ Ruby ¦ Detecta automaticamente qual licença um repositório usa.
+scancode@aboutcode ¦ ScanCode Toolkit ¦ cli ¦ g ¦ Apache-2.0 ¦ https://github.com/aboutcode-org/scancode-toolkit ¦ pip install scancode-toolkit ¦ Python ¦ Varre um projeto e lista todas as licenças e autorias encontradas.
+creativecommons ¦ Creative Commons ¦ framework ¦ g ¦ CC BY 4.0 ¦ https://creativecommons.org/choose ¦ abrir no navegador ¦ — ¦ Escolha como liberar seus textos, imagens e músicas (com ou sem uso comercial).
+openverse@wordpress ¦ Openverse ¦ servico ¦ g ¦ por obra ¦ https://openverse.org ¦ abrir no navegador ¦ — ¦ Busca imagens e áudios com licença livre e mostra o crédito pronto.
+wikimediacommons ¦ Wikimedia Commons ¦ plataforma ¦ g ¦ por obra ¦ https://commons.wikimedia.org ¦ abrir no navegador ¦ — ¦ Milhões de imagens livres com a licença de cada uma.
+tineye@tineye ¦ TinEye ¦ servico ¦ g ¦ proprietária ¦ https://tineye.com ¦ abrir no navegador ¦ — ¦ Descobre de onde uma imagem veio antes de usar.
+inpi@gov ¦ INPI (registro de marca) ¦ servico ¦ p ¦ — ¦ https://www.gov.br/inpi ¦ abrir no navegador ¦ CPF ou CNPJ; taxa (GRU) ¦ Pesquise se o nome já existe e registre a sua marca no Brasil.
+ecad@ecad ¦ ECAD ¦ servico ¦ p ¦ — ¦ https://www4.ecad.org.br ¦ abrir no navegador ¦ — ¦ Direitos de execução pública de música no Brasil (eventos, lojas, rádios).
+lgpd-anpd@gov ¦ ANPD (LGPD) ¦ framework ¦ g ¦ — ¦ https://www.gov.br/anpd ¦ leitura ¦ — ¦ Guias oficiais sobre consentimento, dados de clientes e incidentes.
+termly@termly ¦ Termly ¦ servico ¦ gl ¦ proprietária ¦ https://termly.io ¦ site oficial ¦ conta ¦ Gera política de privacidade e termos de uso de base (revise com advogado).
+c2pa@c2pa ¦ C2PA / Content Credentials ¦ framework ¦ g ¦ — ¦ https://c2pa.org ¦ leitura ¦ — ¦ Padrão para indicar se uma imagem ou vídeo foi feito ou editado com IA.
+ai-disclosure@youtube ¦ Aviso de conteúdo sintético (YouTube) ¦ framework ¦ g ¦ — ¦ https://support.google.com/youtube/answer/14328491 ¦ leitura ¦ conta YouTube ¦ Quando é obrigatório marcar que o vídeo usa IA realista.

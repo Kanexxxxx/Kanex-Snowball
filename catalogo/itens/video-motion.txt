@@ -1,0 +1,31 @@
+# Vídeo, motion e edição
+davinciresolve ¦ DaVinci Resolve ¦ programa ¦ g ¦ proprietária ¦ https://www.blackmagicdesign.com/products/davinciresolve ¦ site oficial ¦ GPU 4 GB+ VRAM; 16 GB RAM ¦ Edição, cor, áudio e efeitos de nível de cinema, com versão gratuita.
+kdenlive ¦ Kdenlive ¦ programa ¦ g ¦ GPL-3.0 ¦ https://kdenlive.org ¦ site oficial ¦ Windows, macOS, Linux; 8 GB RAM ¦ Editor de vídeo livre e completo, roda em PC modesto.
+shotcut ¦ Shotcut ¦ programa ¦ g ¦ GPL-3.0 ¦ https://shotcut.org ¦ site oficial ¦ Windows, macOS, Linux ¦ Editor simples e leve, bom para o primeiro vídeo.
+openshot@openshot ¦ OpenShot ¦ programa ¦ g ¦ GPL-3.0 ¦ https://www.openshot.org ¦ site oficial ¦ Windows, macOS, Linux ¦ Editor de vídeo fácil para iniciantes.
+olive@olive ¦ Olive ¦ programa ¦ g ¦ GPL-3.0 ¦ https://olivevideoeditor.org ¦ site oficial ¦ Windows, macOS, Linux ¦ Editor aberto baseado em nós, em desenvolvimento ativo.
+adobepremierepro ¦ Adobe Premiere Pro ¦ programa ¦ p ¦ proprietária ¦ https://www.adobe.com/products/premiere.html ¦ site oficial ¦ Windows, macOS; assinatura ¦ Padrão de agências e produtoras.
+adobeaftereffects ¦ Adobe After Effects ¦ programa ¦ p ¦ proprietária ¦ https://www.adobe.com/products/aftereffects.html ¦ site oficial ¦ Windows, macOS; assinatura ¦ Motion graphics e composição clássica.
+natron@natron ¦ Natron ¦ programa ¦ g ¦ GPL-2.0 ¦ https://natrongithub.github.io ¦ site oficial ¦ Windows, macOS, Linux ¦ Composição por nós, alternativa livre ao Nuke.
+remotion@remotion ¦ Remotion ¦ framework ¦ gl ¦ Remotion License (grátis para pessoas e pequenas empresas) ¦ https://www.remotion.dev ¦ npx create-video@latest ¦ Node.js 18+ ¦ Vídeos feitos com React e código, ótimos para gerar em série.
+motion-canvas@motioncanvas ¦ Motion Canvas ¦ framework ¦ g ¦ MIT ¦ https://motioncanvas.io ¦ npm init @motion-canvas@latest ¦ Node.js 18+ ¦ Animações explicativas programadas em TypeScript, com linha do tempo.
+manim@manim ¦ Manim ¦ biblioteca ¦ g ¦ MIT ¦ https://www.manim.community ¦ pip install manim ¦ Python; FFmpeg ¦ Animações matemáticas e didáticas por código (estilo 3Blue1Brown).
+hyperframes ¦ HyperFrames ¦ framework ¦ g ¦ Apache-2.0 ¦ https://github.com/heygen-com/hyperframes ¦ npx hyperframes init ¦ Node.js; Chrome ¦ Vídeo escrito em HTML e renderizado quadro a quadro; skills incluídas neste projeto.
+ffmpeg ¦ FFmpeg ¦ cli ¦ g ¦ LGPL-2.1 / GPL-2.0 ¦ https://ffmpeg.org ¦ sudo apt install ffmpeg ¦ qualquer sistema ¦ Converte, corta, junta e comprime qualquer vídeo ou áudio pelo terminal.
+handbrake ¦ HandBrake ¦ programa ¦ g ¦ GPL-2.0 ¦ https://handbrake.fr ¦ site oficial ¦ Windows, macOS, Linux ¦ Comprime vídeos grandes sem perder qualidade visível.
+obsstudio ¦ OBS Studio ¦ programa ¦ g ¦ GPL-2.0 ¦ https://obsproject.com ¦ site oficial ¦ Windows, macOS, Linux ¦ Grava a tela e faz lives com cenas, câmera e microfone.
+sharex@sharex ¦ ShareX ¦ programa ¦ g ¦ GPL-3.0 ¦ https://getsharex.com ¦ site oficial ¦ Windows ¦ Captura de tela, GIF e gravação rápida com atalhos.
+screentogif@screentogif ¦ ScreenToGif ¦ programa ¦ g ¦ MS-PL ¦ https://www.screentogif.com ¦ site oficial ¦ Windows ¦ Grava um trecho da tela direto em GIF editável.
+peek@gnome ¦ Peek / Kooha ¦ programa ¦ g ¦ GPL-3.0 ¦ https://github.com/SeaDve/Kooha ¦ flatpak install flathub io.github.seadve.Kooha ¦ Linux ¦ Gravador de tela simples para Linux.
+yt-dlp@youtube ¦ yt-dlp ¦ cli ¦ g ¦ Unlicense ¦ https://github.com/yt-dlp/yt-dlp ¦ pip install yt-dlp ¦ Python ¦ Baixa vídeos para referência e estudo; respeite direitos e termos das plataformas.
+mpv ¦ mpv ¦ programa ¦ g ¦ GPL-2.0 ¦ https://mpv.io ¦ site oficial ¦ qualquer sistema ¦ Player leve que abre tudo, quadro a quadro para revisão.
+vlcmediaplayer ¦ VLC ¦ programa ¦ g ¦ GPL-2.0 ¦ https://www.videolan.org ¦ site oficial ¦ todas as plataformas ¦ Toca qualquer formato e converte arquivos simples.
+aegisub@aegisub ¦ Aegisub ¦ programa ¦ g ¦ BSD-3-Clause ¦ https://aegisub.org ¦ site oficial ¦ Windows, macOS, Linux ¦ Legendas estilizadas com tempo preciso (karaokê, animes).
+synfig@synfig ¦ Synfig Studio ¦ programa ¦ g ¦ GPL-3.0 ¦ https://www.synfig.org ¦ site oficial ¦ Windows, macOS, Linux ¦ Animação 2D vetorial com ossos, sem desenhar quadro a quadro.
+opentoonz@opentoonz ¦ OpenToonz ¦ programa ¦ g ¦ BSD-3-Clause ¦ https://opentoonz.github.io ¦ site oficial ¦ Windows, macOS, Linux ¦ Animação 2D tradicional usada em estúdios de anime.
+pencil2d@pencil2d ¦ Pencil2D ¦ programa ¦ g ¦ GPL-2.0 ¦ https://www.pencil2d.org ¦ site oficial ¦ Windows, macOS, Linux ¦ Animação quadro a quadro simples, ótima para começar.
+cavalry@cavalry ¦ Cavalry ¦ programa ¦ gl ¦ proprietária ¦ https://cavalry.scenegroup.co ¦ site oficial ¦ Windows, macOS ¦ Motion design procedural moderno, com versão gratuita.
+jitter@jitter ¦ Jitter ¦ servico ¦ gl ¦ proprietária ¦ https://jitter.video ¦ site oficial ¦ navegador ¦ Animações de interface e redes sociais no navegador, estilo Figma.
+lottiefiles-editor@lottiefiles ¦ LottieFiles ¦ plataforma ¦ gl ¦ proprietária ¦ https://lottiefiles.com ¦ site oficial ¦ navegador ¦ Biblioteca e editor de animações Lottie para sites e apps.
+pexels ¦ Pexels ¦ plataforma ¦ g ¦ Pexels License ¦ https://www.pexels.com ¦ abrir no navegador ¦ navegador ¦ Fotos e vídeos gratuitos para usar sem atribuição obrigatória.
+unsplash ¦ Unsplash ¦ plataforma ¦ g ¦ Unsplash License ¦ https://unsplash.com ¦ abrir no navegador ¦ navegador ¦ Fotos de alta qualidade gratuitas; evite as que todo mundo já usou.

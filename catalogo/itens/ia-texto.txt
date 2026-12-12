@@ -1,0 +1,22 @@
+# IA · Modelos de texto e assistentes
+# Requisitos de modelos locais: memória aproximada com quantização de 4 bits. Confira sempre a página oficial do modelo.
+anthropic ¦ Claude (Anthropic) ¦ servico ¦ gl ¦ proprietária ¦ https://claude.ai ¦ site oficial; API: npm install @anthropic-ai/sdk ¦ navegador, app ou API com chave ¦ Assistente forte em escrita longa, código e seguir instruções; usa CLAUDE.md e skills.
+openai ¦ ChatGPT / API da OpenAI ¦ servico ¦ gl ¦ proprietária ¦ https://chatgpt.com ¦ site oficial; API: npm install openai ¦ navegador, app ou API com chave ¦ Assistente generalista com voz, imagem e navegação; lê AGENTS.md no Codex.
+googlegemini ¦ Gemini (Google) ¦ servico ¦ gl ¦ proprietária ¦ https://gemini.google.com ¦ site oficial; API: npm install @google/genai ¦ conta Google ¦ Janela de contexto enorme, integrado ao Google Workspace; lê GEMINI.md.
+githubcopilot ¦ GitHub Copilot ¦ servico ¦ gl ¦ proprietária ¦ https://github.com/features/copilot ¦ extensão no editor ¦ conta GitHub; plano gratuito limitado ¦ Autocompleta e conversa sobre código dentro do editor.
+mistralai ¦ Mistral (Le Chat e modelos abertos) ¦ servico ¦ gl ¦ Apache-2.0 (modelos abertos) ¦ https://mistral.ai ¦ ollama pull mistral ¦ local: 8 GB RAM (7B) ¦ Modelos europeus, vários abertos e leves para rodar em casa.
+deepseek@deepseek ¦ DeepSeek ¦ modelo ¦ gl ¦ MIT ¦ https://www.deepseek.com ¦ ollama pull deepseek-r1:8b ¦ local: 8 GB RAM (8B); versões grandes exigem servidor ¦ Modelo de raciocínio aberto, bom em matemática e código.
+qwen@alibabacloud ¦ Qwen (Alibaba) ¦ modelo ¦ g ¦ Apache-2.0 (maioria) ¦ https://qwenlm.github.io ¦ ollama pull qwen3:8b ¦ local: 6 GB VRAM ou 8 GB RAM (8B) ¦ Família aberta muito boa em português e em código, em vários tamanhos.
+meta-llama@meta ¦ Llama (Meta) ¦ modelo ¦ g ¦ Llama Community License ¦ https://www.llama.com ¦ ollama pull llama3.1:8b ¦ local: 6 GB VRAM ou 8 GB RAM (8B) ¦ Modelo aberto popular, com enorme ecossistema de versões ajustadas.
+gemma@google ¦ Gemma (Google) ¦ modelo ¦ g ¦ Gemma Terms of Use ¦ https://ai.google.dev/gemma ¦ ollama pull gemma3:4b ¦ local: 4 GB RAM (4B) ¦ Modelos abertos pequenos que rodam até em notebook simples.
+phi@microsoft ¦ Phi (Microsoft) ¦ modelo ¦ g ¦ MIT ¦ https://azure.microsoft.com/products/phi ¦ ollama pull phi4-mini ¦ local: 4 GB RAM ¦ Modelos pequenos e espertos para PC fraco.
+gpt-oss@openai ¦ gpt-oss (OpenAI) ¦ modelo ¦ g ¦ Apache-2.0 ¦ https://openai.com/open-models ¦ ollama pull gpt-oss:20b ¦ local: 16 GB de memória (20B) ¦ Modelos abertos da OpenAI com raciocínio, para rodar em casa.
+granite@ibm ¦ Granite (IBM) ¦ modelo ¦ g ¦ Apache-2.0 ¦ https://www.ibm.com/granite ¦ ollama pull granite3.3 ¦ local: 4 a 8 GB RAM ¦ Modelos abertos com foco empresarial e licença limpa.
+perplexity ¦ Perplexity ¦ servico ¦ gl ¦ proprietária ¦ https://www.perplexity.ai ¦ site oficial ¦ navegador ou app ¦ Pesquisa com IA que mostra as fontes de cada resposta.
+x@x ¦ Grok (xAI) ¦ servico ¦ gl ¦ proprietária ¦ https://grok.com ¦ site oficial ¦ conta ¦ Assistente com acesso a publicações recentes do X.
+microsoftcopilot@microsoft ¦ Microsoft Copilot ¦ servico ¦ gl ¦ proprietária ¦ https://copilot.microsoft.com ¦ site oficial ¦ conta Microsoft ¦ Assistente gratuito integrado ao Windows e ao Edge.
+huggingface ¦ Hugging Face ¦ plataforma ¦ gl ¦ — ¦ https://huggingface.co ¦ pip install huggingface_hub ¦ conta (para alguns modelos) ¦ O "GitHub dos modelos": baixe, teste e compare milhares de modelos abertos.
+openrouter@openrouter ¦ OpenRouter ¦ servico ¦ gl ¦ proprietária ¦ https://openrouter.ai ¦ site oficial ¦ conta; créditos ¦ Uma chave só para usar dezenas de modelos e comparar preço.
+groq ¦ Groq ¦ servico ¦ gl ¦ proprietária ¦ https://groq.com ¦ site oficial ¦ conta ¦ Inferência muito rápida de modelos abertos, com camada gratuita.
+notebooklm@google ¦ NotebookLM ¦ servico ¦ g ¦ proprietária ¦ https://notebooklm.google ¦ abrir no navegador ¦ conta Google ¦ Conversa só com os documentos que você enviou e gera resumos em áudio.
+lmarena@lmarena ¦ LMArena ¦ servico ¦ g ¦ — ¦ https://lmarena.ai ¦ abrir no navegador ¦ navegador ¦ Compara modelos às cegas e mostra o ranking feito por votos de pessoas.

@@ -27,6 +27,22 @@ type Recurso struct {
 	Uso             string `json:"uso"`
 	Fonte           string `json:"fonte"`
 	NivelMaturidade int    `json:"nivel_maturidade"`
+	Instalar        string `json:"instalar,omitempty"`
+	Referencia      bool   `json:"referencia,omitempty"`
+}
+
+// loadExternalCatalog lê recursos/catalogo-externo.json (ferramentas e modelos de terceiros).
+// É opcional: revisões antigas não têm o arquivo, e a busca segue só com o índice.
+func loadExternalCatalog(src *Source) []Recurso {
+	b, err := src.ReadFile("recursos/catalogo-externo.json")
+	if err != nil {
+		return nil
+	}
+	var list []Recurso
+	if json.Unmarshal(b, &list) != nil {
+		return nil
+	}
+	return list
 }
 
 var stopwords = map[string]bool{
@@ -233,6 +249,7 @@ func cmdSearch(src *Source, query string, limite int) error {
 	if err != nil {
 		return err
 	}
+	list = append(list, loadExternalCatalog(src)...)
 	base := tokenize(query)
 	if len(base) == 0 {
 		return errors.New("informe ao menos uma palavra significativa para buscar")
@@ -265,6 +282,9 @@ func cmdSearch(src *Source, query string, limite int) error {
 				sc += 1.2
 			}
 		}
+		if it.Referencia {
+			sc *= 0.6
+		}
 		if sc > 0 {
 			hits = append(hits, scored{score: sc + float64(it.NivelMaturidade)*0.1, item: it})
 		}
@@ -281,6 +301,9 @@ func cmdSearch(src *Source, query string, limite int) error {
 	}
 	for _, h := range hits[:limite] {
 		fmt.Printf("- %s [%s · N%d]\n  %s\n  Fonte: %s\n", h.item.Nome, h.item.Categoria, h.item.NivelMaturidade, h.item.Uso, h.item.Fonte)
+		if h.item.Instalar != "" {
+			fmt.Printf("  Instalar: %s\n", h.item.Instalar)
+		}
 	}
 	return nil
 }

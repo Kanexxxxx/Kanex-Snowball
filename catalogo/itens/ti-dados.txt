@@ -1,0 +1,27 @@
+# TI · Bancos de dados
+sqlite ¦ SQLite ¦ programa ¦ g ¦ domínio público ¦ https://sqlite.org ¦ já vem no Python, no Android e no navegador ¦ qualquer sistema ¦ Banco inteiro num único arquivo; perfeito para começar e para apps pequenos.
+postgresql ¦ PostgreSQL ¦ programa ¦ g ¦ PostgreSQL License ¦ https://www.postgresql.org ¦ sudo apt install postgresql ¦ Linux, Windows, macOS; 1 GB RAM ¦ Banco relacional robusto, padrão de mercado para quase tudo.
+mysql ¦ MySQL ¦ programa ¦ g ¦ GPL-2.0 ¦ https://www.mysql.com ¦ sudo apt install mysql-server ¦ Linux, Windows, macOS ¦ Banco relacional presente em toda hospedagem compartilhada.
+mariadb ¦ MariaDB ¦ programa ¦ g ¦ GPL-2.0 ¦ https://mariadb.org ¦ sudo apt install mariadb-server ¦ Linux, Windows, macOS ¦ Versão comunitária e compatível do MySQL.
+mongodb ¦ MongoDB ¦ programa ¦ gl ¦ SSPL ¦ https://www.mongodb.com ¦ site oficial ¦ Linux, Windows, macOS ¦ Banco de documentos JSON, flexível para dados que mudam de forma.
+redis ¦ Redis ¦ programa ¦ g ¦ AGPL-3.0 / RSALv2 / SSPL ¦ https://redis.io ¦ sudo apt install redis-server ¦ Linux, macOS, Docker ¦ Memória ultrarrápida para cache, sessões e filas.
+valkey ¦ Valkey ¦ programa ¦ g ¦ BSD-3-Clause ¦ https://valkey.io ¦ docker run -p 6379:6379 valkey/valkey ¦ Linux, Docker ¦ Continuação aberta do Redis, mesma interface.
+supabase ¦ Supabase ¦ servico ¦ gl ¦ Apache-2.0 ¦ https://supabase.com ¦ npm install @supabase/supabase-js ¦ conta; plano grátis com limites ¦ Postgres com login, arquivos e API prontos; o "back-end sem servidor" mais popular.
+firebase ¦ Firebase ¦ servico ¦ gl ¦ proprietária ¦ https://firebase.google.com ¦ npm install firebase ¦ conta Google ¦ Banco em tempo real, login e hospedagem do Google.
+neon@neon ¦ Neon ¦ servico ¦ gl ¦ Apache-2.0 ¦ https://neon.tech ¦ site oficial ¦ conta ¦ Postgres na nuvem que desliga sozinho quando ninguém usa (mais barato).
+turso ¦ Turso ¦ servico ¦ gl ¦ MIT ¦ https://turso.tech ¦ curl -sSfL https://get.tur.so/install.sh | bash ¦ conta ¦ SQLite distribuído na nuvem, perto do usuário.
+planetscale ¦ PlanetScale ¦ servico ¦ p ¦ proprietária ¦ https://planetscale.com ¦ site oficial ¦ conta; cartão ¦ MySQL e Postgres gerenciados para escala grande.
+duckdb ¦ DuckDB ¦ programa ¦ g ¦ MIT ¦ https://duckdb.org ¦ pip install duckdb ¦ qualquer sistema ¦ Analisa planilhas e CSVs gigantes com SQL, no seu computador.
+clickhouse ¦ ClickHouse ¦ programa ¦ g ¦ Apache-2.0 ¦ https://clickhouse.com ¦ curl https://clickhouse.com/ | sh ¦ Linux, macOS ¦ Banco analítico para bilhões de linhas (eventos, métricas).
+qdrant ¦ Qdrant ¦ programa ¦ g ¦ Apache-2.0 ¦ https://qdrant.tech ¦ docker run -p 6333:6333 qdrant/qdrant ¦ Docker; 1 GB RAM ¦ Banco vetorial para buscar por significado (RAG, recomendação).
+chroma@chroma ¦ Chroma ¦ biblioteca ¦ g ¦ Apache-2.0 ¦ https://www.trychroma.com ¦ pip install chromadb ¦ Python ¦ Banco vetorial simples para protótipos de IA com documentos.
+pgvector@postgresql ¦ pgvector ¦ extensao ¦ g ¦ PostgreSQL License ¦ https://github.com/pgvector/pgvector ¦ CREATE EXTENSION vector; ¦ PostgreSQL 13+ ¦ Busca por similaridade dentro do próprio Postgres.
+meilisearch ¦ Meilisearch ¦ programa ¦ g ¦ MIT ¦ https://www.meilisearch.com ¦ curl -L https://install.meilisearch.com | sh ¦ Linux, macOS, Docker ¦ Busca instantânea com tolerância a erros de digitação para sites e lojas.
+typesense ¦ Typesense ¦ programa ¦ g ¦ GPL-3.0 ¦ https://typesense.org ¦ docker run -p 8108:8108 typesense/typesense ¦ Docker ¦ Busca rápida e aberta, alternativa ao Algolia.
+algolia ¦ Algolia ¦ servico ¦ gl ¦ proprietária ¦ https://www.algolia.com ¦ npm install algoliasearch ¦ conta ¦ Busca hospedada usada por grandes lojas e documentações.
+dbeaver ¦ DBeaver ¦ programa ¦ g ¦ Apache-2.0 ¦ https://dbeaver.io ¦ site oficial ¦ Windows, macOS, Linux ¦ Abre e edita qualquer banco com interface visual.
+beekeeperstudio@beekeeperstudio ¦ Beekeeper Studio ¦ programa ¦ g ¦ GPL-3.0 ¦ https://www.beekeeperstudio.io ¦ site oficial ¦ Windows, macOS, Linux ¦ Editor de SQL bonito e simples para iniciantes.
+nocodb ¦ NocoDB ¦ plataforma ¦ g ¦ AGPL-3.0 ¦ https://nocodb.com ¦ docker run -p 8080:8080 nocodb/nocodb ¦ Docker ¦ Transforma um banco em planilha colaborativa, estilo Airtable.
+airtable ¦ Airtable ¦ servico ¦ gl ¦ proprietária ¦ https://www.airtable.com ¦ site oficial ¦ navegador; conta ¦ Planilha com cara de banco de dados, formulários e automações.
+baserow ¦ Baserow ¦ plataforma ¦ g ¦ MIT ¦ https://baserow.io ¦ docker run -p 80:80 baserow/baserow ¦ Docker ¦ Banco no-code aberto, alternativa ao Airtable.
+googlesheets ¦ Google Planilhas ¦ servico ¦ g ¦ proprietária ¦ https://sheets.google.com ¦ abrir no navegador ¦ conta Google ¦ Muitas vezes o melhor primeiro "banco" de um pequeno negócio.

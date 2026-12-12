@@ -1,0 +1,27 @@
+# IA · Voz, música e transcrição
+whisper@openai ¦ Whisper ¦ modelo ¦ g ¦ MIT ¦ https://github.com/openai/whisper ¦ pip install -U openai-whisper ¦ CPU (lento) ou GPU 2–10 GB conforme o tamanho ¦ Transcreve áudio em português com pontuação; base de legendas automáticas.
+faster-whisper ¦ faster-whisper ¦ biblioteca ¦ g ¦ MIT ¦ https://github.com/SYSTRAN/faster-whisper ¦ pip install faster-whisper ¦ CPU ou GPU NVIDIA ¦ Whisper até 4x mais rápido e com menos memória.
+whisperx ¦ WhisperX ¦ biblioteca ¦ g ¦ BSD-2-Clause ¦ https://github.com/m-bain/whisperX ¦ pip install whisperx ¦ GPU recomendada ¦ Transcrição com tempo palavra por palavra e quem falou.
+whispercpp ¦ whisper.cpp ¦ cli ¦ g ¦ MIT ¦ https://github.com/ggml-org/whisper.cpp ¦ site oficial ¦ qualquer CPU; roda em celular ¦ Transcrição local leve, sem Python.
+subtitleedit ¦ Subtitle Edit ¦ programa ¦ g ¦ GPL-3.0 ¦ https://www.nikse.dk/subtitleedit ¦ site oficial ¦ Windows (Linux via Mono) ¦ Edita, sincroniza e transcreve legendas com Whisper embutido.
+kokoro ¦ Kokoro-82M ¦ modelo ¦ g ¦ Apache-2.0 ¦ https://huggingface.co/hexgrad/Kokoro-82M ¦ pip install kokoro ¦ CPU basta ¦ Voz sintética leve com vozes em português; roda em PC simples.
+piper ¦ Piper ¦ programa ¦ g ¦ MIT ¦ https://github.com/OHF-Voice/piper1-gpl ¦ pip install piper-tts ¦ CPU; roda em Raspberry Pi ¦ Texto para fala local e rápido, com vozes pt-BR.
+xtts@coqui ¦ XTTS-v2 (Coqui) ¦ modelo ¦ g ¦ Coqui Public Model License (não comercial) ¦ https://huggingface.co/coqui/XTTS-v2 ¦ pip install coqui-tts ¦ GPU 4 GB+ ¦ Clona uma voz com poucos segundos de áudio. Só com autorização do dono da voz; uso não comercial.
+f5-tts ¦ F5-TTS ¦ modelo ¦ g ¦ MIT (código) / CC BY-NC (pesos) ¦ https://github.com/SWivid/F5-TTS ¦ pip install f5-tts ¦ GPU 6 GB+ ¦ Voz natural com clonagem rápida; pesos para uso não comercial.
+chatterbox ¦ Chatterbox (Resemble AI) ¦ modelo ¦ g ¦ MIT ¦ https://github.com/resemble-ai/chatterbox ¦ pip install chatterbox-tts ¦ GPU 6 GB+ ¦ Voz aberta com controle de emoção, licença permissiva.
+elevenlabs ¦ ElevenLabs ¦ servico ¦ gl ¦ proprietária ¦ https://elevenlabs.io ¦ site oficial ¦ conta ¦ Vozes muito naturais, dublagem e efeitos sonoros por texto.
+azure-tts@microsoftazure ¦ Azure Speech ¦ servico ¦ gl ¦ proprietária ¦ https://azure.microsoft.com/products/ai-services/text-to-speech ¦ site oficial ¦ conta Azure ¦ Vozes neurais pt-BR (Francisca, Antônio) com cota mensal gratuita.
+edge-tts ¦ edge-tts ¦ cli ¦ g ¦ LGPL-3.0 ¦ https://github.com/rany2/edge-tts ¦ pip install edge-tts ¦ Python; internet ¦ Usa as vozes do Edge pelo terminal. Uso não oficial; confira os termos.
+rvc ¦ RVC (Retrieval-based Voice Conversion) ¦ programa ¦ g ¦ MIT ¦ https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI ¦ site oficial ¦ GPU 6 GB+ ¦ Converte uma voz em outra. Só com voz própria ou autorizada.
+suno@suno ¦ Suno ¦ servico ¦ gl ¦ proprietária ¦ https://suno.com ¦ site oficial ¦ conta ¦ Gera músicas completas com letra; uso comercial depende do plano.
+udio@udio ¦ Udio ¦ servico ¦ gl ¦ proprietária ¦ https://www.udio.com ¦ site oficial ¦ conta ¦ Música gerada por IA com controle de estilo.
+musicgen@meta ¦ MusicGen (Meta AudioCraft) ¦ modelo ¦ g ¦ MIT (código) / CC BY-NC (pesos) ¦ https://github.com/facebookresearch/audiocraft ¦ pip install audiocraft ¦ GPU 8 GB+ ¦ Trilhas instrumentais a partir de texto; pesos não comerciais.
+stable-audio@stabilityai ¦ Stable Audio Open ¦ modelo ¦ g ¦ Stability AI Community License ¦ https://huggingface.co/stabilityai/stable-audio-open-1.0 ¦ via ComfyUI ¦ GPU 8 GB+ ¦ Efeitos sonoros e loops curtos a partir de texto.
+ace-step ¦ ACE-Step ¦ modelo ¦ g ¦ Apache-2.0 ¦ https://github.com/ace-step/ACE-Step ¦ site oficial ¦ GPU 8 GB+ ¦ Música completa com letra, modelo aberto e licença permissiva.
+demucs@meta ¦ Demucs ¦ modelo ¦ g ¦ MIT ¦ https://github.com/facebookresearch/demucs ¦ pip install demucs ¦ CPU ou GPU ¦ Separa voz, bateria, baixo e instrumentos de uma música.
+uvr ¦ Ultimate Vocal Remover ¦ programa ¦ g ¦ MIT ¦ https://github.com/Anjok07/ultimatevocalremovergui ¦ site oficial ¦ Windows, macOS, Linux ¦ Interface para separar voz e instrumental com vários modelos.
+resemble-enhance ¦ Resemble Enhance ¦ modelo ¦ g ¦ MIT ¦ https://github.com/resemble-ai/resemble-enhance ¦ pip install resemble-enhance ¦ GPU recomendada ¦ Limpa ruído e melhora gravações de voz caseiras.
+adobepodcast@adobe ¦ Adobe Podcast Enhance ¦ servico ¦ gl ¦ proprietária ¦ https://podcast.adobe.com/enhance ¦ abrir no navegador ¦ conta Adobe ¦ Deixa áudio gravado no celular com som de estúdio.
+freesound@freesound ¦ Freesound ¦ plataforma ¦ g ¦ CC0 / CC BY (por arquivo) ¦ https://freesound.org ¦ abrir no navegador ¦ conta ¦ Banco de efeitos sonoros gravados por pessoas; confira a licença de cada som.
+pixabay-music@pixabay ¦ Pixabay Music ¦ plataforma ¦ g ¦ Pixabay Content License ¦ https://pixabay.com/music ¦ abrir no navegador ¦ navegador ¦ Trilhas e efeitos gratuitos para vídeos, sem atribuição obrigatória.
+youtube-audio-library@youtube ¦ Biblioteca de áudio do YouTube ¦ plataforma ¦ g ¦ termos do YouTube ¦ https://studio.youtube.com ¦ YouTube Studio → Biblioteca de áudio ¦ conta YouTube ¦ Músicas liberadas para monetizar no YouTube.

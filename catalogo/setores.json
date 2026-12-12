@@ -1,0 +1,30 @@
+{
+  "versao": 1,
+  "explicacao": "O catálogo é organizado como uma empresa: cada setor reúne as ferramentas, skills, agentes e modelos que aquela equipe usaria. Um item pode servir a mais de um setor; aqui ele fica no principal.",
+  "setores": [
+    {"id": "direcao", "nome": "Diretoria e planejamento", "emoji": "🧭", "pergunta": "O que vamos fazer, em que ordem e como saber se deu certo?", "cargos": ["diretor de projeto", "chefe de produção", "planejador"]},
+    {"id": "produto-design", "nome": "Design e produto", "emoji": "✏️", "pergunta": "Como isto vai parecer e como a pessoa vai usar?", "cargos": ["designer", "UX", "diretor de arte"]},
+    {"id": "ti-frontend", "nome": "TI · Front-end", "emoji": "🖥️", "pergunta": "O que a pessoa vê e toca na tela?", "cargos": ["desenvolvedor front-end", "landing pages", "transições"]},
+    {"id": "ti-backend", "nome": "TI · Back-end", "emoji": "⚙️", "pergunta": "O que roda por trás: regras, contas, pedidos?", "cargos": ["desenvolvedor back-end", "arquiteto"]},
+    {"id": "ti-dados", "nome": "TI · Bancos de dados", "emoji": "🗄️", "pergunta": "Onde as informações ficam guardadas com segurança?", "cargos": ["DBA", "engenheiro de dados"]},
+    {"id": "ti-testes", "nome": "TI · Testes e qualidade", "emoji": "🧪", "pergunta": "Como provar que funciona antes de alguém reclamar?", "cargos": ["QA", "auditor", "revisor"]},
+    {"id": "ti-infra", "nome": "TI · Hospedagem e infraestrutura", "emoji": "☁️", "pergunta": "Onde isto fica no ar, quanto custa e como não cai?", "cargos": ["DevOps", "VPS", "AWS", "domínios"]},
+    {"id": "ti-seguranca", "nome": "TI · Segurança", "emoji": "🛡️", "pergunta": "O que pode dar errado e quem pode entrar onde não deve?", "cargos": ["segurança", "privacidade"]},
+    {"id": "integracoes", "nome": "Integrações e plataformas", "emoji": "🔌", "pergunta": "Como conectar com WhatsApp, Instagram, pagamentos e outros serviços?", "cargos": ["integrador", "APIs"]},
+    {"id": "automacao", "nome": "Automação", "emoji": "🔁", "pergunta": "O que dá para deixar rodando sozinho?", "cargos": ["automação", "operações"]},
+    {"id": "ia-texto", "nome": "IA · Modelos de texto e assistentes", "emoji": "🧠", "pergunta": "Qual IA usar para pensar, escrever e programar?", "cargos": ["engenheiro de IA"]},
+    {"id": "ia-ferramentas", "nome": "IA · Agentes, runtimes e MCP", "emoji": "🤖", "pergunta": "Como rodar IA no seu computador ou ligar a IA às suas ferramentas?", "cargos": ["engenheiro de IA", "operador de agentes"]},
+    {"id": "ia-imagem", "nome": "IA · Imagem", "emoji": "🖼️", "pergunta": "Como gerar ou editar imagens com IA?", "cargos": ["ilustração", "arte conceitual"]},
+    {"id": "ia-video", "nome": "IA · Vídeo", "emoji": "🎞️", "pergunta": "Como gerar ou animar vídeo com IA?", "cargos": ["motion", "vídeo"]},
+    {"id": "ia-audio", "nome": "IA · Voz, música e transcrição", "emoji": "🎙️", "pergunta": "Como gerar voz, música ou transcrever áudio?", "cargos": ["locução", "trilha", "legendas"]},
+    {"id": "video-motion", "nome": "Vídeo, motion e edição", "emoji": "🎬", "pergunta": "Como gravar, editar, animar e exportar?", "cargos": ["editor", "motion designer"]},
+    {"id": "audio", "nome": "Áudio e efeitos sonoros", "emoji": "🎧", "pergunta": "Como gravar, limpar e mixar som?", "cargos": ["sonoplasta", "efeitos sonoros"]},
+    {"id": "jogos-3d", "nome": "Jogos e 3D", "emoji": "🎮", "pergunta": "Como modelar, animar e transformar em jogo?", "cargos": ["game designer", "artista 3D", "programador de jogos"]},
+    {"id": "marketing", "nome": "Marketing e crescimento", "emoji": "📣", "pergunta": "Como as pessoas vão descobrir e voltar?", "cargos": ["marketing", "SEO", "social media", "tráfego"]},
+    {"id": "conteudo", "nome": "Conteúdo, roteiro e documentação", "emoji": "📝", "pergunta": "O que vamos dizer e como organizar o que sabemos?", "cargos": ["roteirista", "redator", "documentação"]},
+    {"id": "vendas-atendimento", "nome": "Vendas e atendimento", "emoji": "💬", "pergunta": "Como atender, vender e acompanhar cada cliente?", "cargos": ["vendas", "CRM", "suporte"]},
+    {"id": "financeiro", "nome": "Financeiro e administrativo", "emoji": "💰", "pergunta": "Quanto entra, quanto sai e o que precisa ser emitido?", "cargos": ["financeiro", "notas", "estoque"]},
+    {"id": "juridico-direitos", "nome": "Direitos, licenças e conformidade", "emoji": "⚖️", "pergunta": "Posso usar isto? De onde veio? Preciso dar crédito?", "cargos": ["direitos autorais", "LGPD"]},
+    {"id": "dados-analise", "nome": "Dados e análise", "emoji": "📊", "pergunta": "O que os números estão dizendo?", "cargos": ["analista", "BI", "métricas"]}
+  ]
+}

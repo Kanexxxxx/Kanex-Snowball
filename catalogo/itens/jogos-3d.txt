@@ -1,0 +1,46 @@
+# Jogos e 3D
+blender ¦ Blender ¦ programa ¦ g ¦ GPL-3.0 ¦ https://www.blender.org ¦ site oficial ¦ Windows, macOS, Linux; GPU com OpenGL 4.3; 8 GB RAM (16 GB recomendado) ¦ Modelagem, animação, render, escultura e edição 3D completos e livres.
+godotengine ¦ Godot ¦ programa ¦ g ¦ MIT ¦ https://godotengine.org ¦ site oficial (um executável) ¦ Windows, macOS, Linux; roda em PC fraco ¦ Motor de jogos 2D e 3D leve e livre, sem royalties.
+unity ¦ Unity ¦ programa ¦ gl ¦ proprietária ¦ https://unity.com ¦ site oficial (Unity Hub) ¦ Windows, macOS, Linux; 8 GB RAM ¦ Motor popular para celular e PC, com loja de assets enorme.
+unrealengine ¦ Unreal Engine ¦ programa ¦ gl ¦ proprietária (royalties acima de US$ 1 mi) ¦ https://www.unrealengine.com ¦ site oficial (Epic Launcher) ¦ GPU 8 GB+ VRAM; 32 GB RAM ¦ Gráficos de ponta para jogos 3D e cinema virtual.
+roblox ¦ Roblox Studio ¦ programa ¦ g ¦ proprietária ¦ https://create.roblox.com ¦ site oficial ¦ Windows, macOS ¦ Cria jogos dentro do Roblox, com público pronto e programação em Luau.
+gamemaker ¦ GameMaker ¦ programa ¦ gl ¦ proprietária ¦ https://gamemaker.io ¦ site oficial ¦ Windows, macOS, Linux ¦ Jogos 2D com linguagem simples; gratuito para uso não comercial.
+defold@defold ¦ Defold ¦ programa ¦ g ¦ Defold License ¦ https://defold.com ¦ site oficial ¦ Windows, macOS, Linux ¦ Motor 2D/3D leve para celular e web, gratuito.
+phaser@phaser ¦ Phaser ¦ framework ¦ g ¦ MIT ¦ https://phaser.io ¦ npm create @phaserjs/game@latest ¦ Node.js; navegador ¦ Jogos 2D para navegador em JavaScript.
+pixijs@pixijs ¦ PixiJS ¦ biblioteca ¦ g ¦ MIT ¦ https://pixijs.com ¦ npm install pixi.js ¦ navegador ¦ Renderização 2D rápida para jogos e animações web.
+babylondotjs ¦ Babylon.js ¦ biblioteca ¦ g ¦ Apache-2.0 ¦ https://www.babylonjs.com ¦ npm install @babylonjs/core ¦ navegador com WebGL ¦ Motor 3D completo no navegador, com física e editor.
+playcanvas@playcanvas ¦ PlayCanvas ¦ plataforma ¦ gl ¦ MIT (motor) ¦ https://playcanvas.com ¦ site oficial ¦ navegador ¦ Editor 3D colaborativo no navegador para jogos web.
+love2d@lua ¦ LÖVE ¦ framework ¦ g ¦ Zlib ¦ https://love2d.org ¦ site oficial ¦ Windows, macOS, Linux ¦ Jogos 2D em Lua, simples e divertido de aprender.
+pico-8@pico8 ¦ PICO-8 ¦ programa ¦ p ¦ proprietária ¦ https://www.lexaloffle.com/pico-8.php ¦ site oficial ¦ qualquer PC ¦ "Console de fantasia" com limites que ajudam a terminar jogos pequenos.
+bitsy@bitsy ¦ Bitsy ¦ servico ¦ g ¦ MIT ¦ https://bitsy.org ¦ abrir no navegador ¦ navegador ¦ Jogos narrativos minúsculos feitos no navegador em uma tarde.
+twine@twine ¦ Twine ¦ programa ¦ g ¦ GPL-3.0 ¦ https://twinery.org ¦ abrir no navegador ou baixar ¦ navegador ¦ Histórias interativas de escolha, sem programar.
+renpy@renpy ¦ Ren'Py ¦ programa ¦ g ¦ MIT ¦ https://www.renpy.org ¦ site oficial ¦ Windows, macOS, Linux ¦ Visual novels com diálogos, escolhas e imagens.
+rpgmaker@rpgmaker ¦ RPG Maker ¦ programa ¦ p ¦ proprietária ¦ https://www.rpgmakerweb.com ¦ site oficial ¦ Windows, macOS ¦ RPGs 2D clássicos montados com editor visual.
+gdevelop@gdevelop ¦ GDevelop ¦ programa ¦ g ¦ MIT ¦ https://gdevelop.io ¦ site oficial ¦ Windows, macOS, Linux, navegador ¦ Jogos sem código, com eventos visuais; publica na web e no celular.
+construct3@construct ¦ Construct 3 ¦ servico ¦ gl ¦ proprietária ¦ https://www.construct.net ¦ abrir no navegador ¦ navegador ¦ Jogos 2D sem código direto no navegador.
+itchdotio ¦ itch.io ¦ plataforma ¦ g ¦ proprietária ¦ https://itch.io ¦ abrir no navegador ¦ conta ¦ Publica jogos independentes de graça, com página e pagamento opcional.
+steam ¦ Steamworks ¦ plataforma ¦ p ¦ proprietária ¦ https://partner.steamgames.com ¦ site oficial ¦ conta; taxa de US$ 100 por jogo; dados fiscais ¦ Publicar o jogo na Steam.
+aseprite ¦ Aseprite ¦ programa ¦ p ¦ proprietária (código-fonte disponível) ¦ https://www.aseprite.org ¦ site oficial ¦ Windows, macOS, Linux ¦ Pixel art e animação de sprites, padrão do gênero.
+libresprite@libresprite ¦ LibreSprite ¦ programa ¦ g ¦ GPL-2.0 ¦ https://libresprite.github.io ¦ site oficial ¦ Windows, macOS, Linux ¦ Versão livre derivada do Aseprite antigo.
+piskel@piskel ¦ Piskel ¦ servico ¦ g ¦ Apache-2.0 ¦ https://www.piskelapp.com ¦ abrir no navegador ¦ navegador ¦ Pixel art e sprites animados no navegador.
+tiled@tiled ¦ Tiled ¦ programa ¦ g ¦ GPL-2.0 ¦ https://www.mapeditor.org ¦ site oficial ¦ Windows, macOS, Linux ¦ Monta mapas e fases com blocos (tiles) para qualquer motor.
+ldtk@ldtk ¦ LDtk ¦ programa ¦ g ¦ MIT ¦ https://ldtk.io ¦ site oficial ¦ Windows, macOS, Linux ¦ Editor de fases 2D moderno dos criadores de Dead Cells.
+kenney@kenney ¦ Kenney Assets ¦ plataforma ¦ g ¦ CC0-1.0 ¦ https://kenney.nl/assets ¦ abrir no navegador ¦ navegador ¦ Milhares de sprites, modelos 3D e sons em domínio público para protótipos.
+opengameart@opengameart ¦ OpenGameArt ¦ plataforma ¦ g ¦ CC0 / CC BY / GPL (por item) ¦ https://opengameart.org ¦ abrir no navegador ¦ navegador ¦ Arte e sons livres para jogos; registre o crédito exigido por cada item.
+polyhaven@polyhaven ¦ Poly Haven ¦ plataforma ¦ g ¦ CC0-1.0 ¦ https://polyhaven.com ¦ abrir no navegador ¦ navegador ¦ Texturas, HDRIs e modelos 3D realistas em domínio público.
+ambientcg@ambientcg ¦ ambientCG ¦ plataforma ¦ g ¦ CC0-1.0 ¦ https://ambientcg.com ¦ abrir no navegador ¦ navegador ¦ Materiais PBR gratuitos para Blender e motores.
+sketchfab ¦ Sketchfab ¦ plataforma ¦ gl ¦ por modelo ¦ https://sketchfab.com ¦ abrir no navegador ¦ conta ¦ Modelos 3D para ver e baixar; confira a licença de cada um.
+mixamo@adobe ¦ Mixamo ¦ servico ¦ g ¦ termos da Adobe ¦ https://www.mixamo.com ¦ abrir no navegador ¦ conta Adobe ¦ Rig e animações prontas (andar, pular, dançar) para personagens 3D.
+blockbench@blockbench ¦ Blockbench ¦ programa ¦ g ¦ GPL-3.0 ¦ https://www.blockbench.net ¦ site oficial ou navegador ¦ qualquer sistema ¦ Modelos 3D low-poly estilo Minecraft, com pintura e animação.
+magicavoxel@magicavoxel ¦ MagicaVoxel ¦ programa ¦ g ¦ proprietária (gratuita) ¦ https://ephtracy.github.io ¦ site oficial ¦ Windows, macOS ¦ Arte 3D em cubos (voxels) com render bonito.
+meshroom@alicevision ¦ Meshroom ¦ programa ¦ g ¦ MPL-2.0 ¦ https://alicevision.org ¦ site oficial ¦ GPU NVIDIA com CUDA ¦ Transforma fotos de um objeto em modelo 3D (fotogrametria).
+trellis@microsoft ¦ TRELLIS (Microsoft) ¦ modelo ¦ g ¦ MIT ¦ https://github.com/microsoft/TRELLIS ¦ site oficial ¦ GPU 16 GB+ VRAM ¦ Gera modelo 3D com textura a partir de uma imagem.
+hunyuan3d@tencentqq ¦ Hunyuan3D ¦ modelo ¦ g ¦ Tencent Hunyuan Community License ¦ https://github.com/Tencent-Hunyuan/Hunyuan3D-2 ¦ site oficial ¦ GPU 6–16 GB VRAM ¦ Imagem para modelo 3D com textura. Leia as restrições da licença.
+meshy@meshy ¦ Meshy ¦ servico ¦ gl ¦ proprietária ¦ https://www.meshy.ai ¦ site oficial ¦ conta ¦ Modelos 3D por texto ou imagem prontos para jogos.
+tripo@tripo ¦ Tripo ¦ servico ¦ gl ¦ proprietária ¦ https://www.tripo3d.ai ¦ site oficial ¦ conta ¦ Imagem para 3D rápida, com rig automático.
+gaussian-splatting@nerf ¦ Gaussian Splatting (Postshot, Polycam) ¦ servico ¦ gl ¦ por ferramenta ¦ https://poly.cam ¦ app no celular ¦ celular com câmera boa ¦ Captura um ambiente real em 3D andando com o celular.
+freecad ¦ FreeCAD ¦ programa ¦ g ¦ LGPL-2.0 ¦ https://www.freecad.org ¦ site oficial ¦ Windows, macOS, Linux ¦ Modelagem 3D técnica para impressão 3D e peças.
+autodesk@autodesk ¦ Autodesk Fusion ¦ programa ¦ gl ¦ proprietária ¦ https://www.autodesk.com/products/fusion-360 ¦ site oficial ¦ Windows, macOS ¦ CAD paramétrico com licença pessoal gratuita limitada.
+prusa3d ¦ PrusaSlicer ¦ programa ¦ g ¦ AGPL-3.0 ¦ https://www.prusa3d.com/page/prusaslicer_424 ¦ site oficial ¦ Windows, macOS, Linux ¦ Prepara modelos para impressão 3D.
+armorpaint@armorpaint ¦ ArmorPaint ¦ programa ¦ gl ¦ Zlib (código) ¦ https://armorpaint.org ¦ site oficial ¦ GPU moderna ¦ Pintura de texturas direto no modelo 3D, alternativa barata ao Substance.
+substance@adobe ¦ Adobe Substance 3D ¦ programa ¦ p ¦ proprietária ¦ https://www.adobe.com/products/substance3d.html ¦ site oficial ¦ GPU 4 GB+ ¦ Texturização profissional usada em jogos AAA.

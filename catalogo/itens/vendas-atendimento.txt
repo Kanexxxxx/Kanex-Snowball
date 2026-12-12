@@ -1,0 +1,22 @@
+# Vendas e atendimento
+chatwoot ¦ Chatwoot ¦ plataforma ¦ g ¦ MIT ¦ https://www.chatwoot.com ¦ site oficial (Docker) ¦ Docker; 4 GB RAM ¦ Caixa de entrada única para WhatsApp, Instagram, e-mail e chat do site, com equipe.
+typebot@typebot ¦ Typebot ¦ plataforma ¦ gl ¦ FSL ¦ https://typebot.io ¦ site oficial ¦ conta ou Docker ¦ Chatbots visuais para WhatsApp e site, sem programar.
+botpress ¦ Botpress ¦ plataforma ¦ gl ¦ proprietária ¦ https://botpress.com ¦ site oficial ¦ conta ¦ Agentes de atendimento com IA ligados a vários canais.
+evolution-api@whatsapp ¦ Evolution API ¦ plataforma ¦ g ¦ Apache-2.0 ¦ https://doc.evolution-api.com ¦ site oficial (Docker) ¦ Docker ¦ API de WhatsApp auto-hospedada; prefira a API oficial da Meta para não arriscar banimento.
+hubspot ¦ HubSpot CRM ¦ servico ¦ gl ¦ proprietária ¦ https://www.hubspot.com ¦ site oficial ¦ conta ¦ CRM gratuito para registrar contatos, negócios e conversas.
+pipedrive@pipedrive ¦ Pipedrive ¦ servico ¦ p ¦ proprietária ¦ https://www.pipedrive.com ¦ site oficial ¦ conta ¦ Funil de vendas visual para equipes pequenas.
+rd-station@rdstation ¦ RD Station ¦ servico ¦ gl ¦ proprietária ¦ https://www.rdstation.com ¦ site oficial ¦ conta ¦ CRM e marketing brasileiro, popular entre PMEs.
+twenty@twenty ¦ Twenty ¦ plataforma ¦ g ¦ AGPL-3.0 ¦ https://twenty.com ¦ site oficial (Docker) ¦ Docker ¦ CRM aberto e moderno, alternativa ao Salesforce.
+espocrm@espocrm ¦ EspoCRM ¦ plataforma ¦ g ¦ AGPL-3.0 ¦ https://www.espocrm.com ¦ site oficial ¦ PHP e MySQL ¦ CRM aberto leve que roda em hospedagem comum.
+suitecrm@suitecrm ¦ SuiteCRM ¦ plataforma ¦ g ¦ AGPL-3.0 ¦ https://suitecrm.com ¦ site oficial ¦ PHP e MySQL ¦ CRM aberto completo, com campanhas e casos.
+zendesk ¦ Zendesk ¦ servico ¦ p ¦ proprietária ¦ https://www.zendesk.com.br ¦ site oficial ¦ conta ¦ Central de atendimento com tickets e base de ajuda.
+freshdesk@freshworks ¦ Freshdesk ¦ servico ¦ gl ¦ proprietária ¦ https://www.freshworks.com/freshdesk ¦ site oficial ¦ conta ¦ Tickets de suporte com plano gratuito.
+zammad@zammad ¦ Zammad ¦ plataforma ¦ g ¦ AGPL-3.0 ¦ https://zammad.org ¦ site oficial ¦ Docker ou Linux ¦ Help desk aberto com e-mail, chat e telefone.
+crisp@crisp ¦ Crisp ¦ servico ¦ gl ¦ proprietária ¦ https://crisp.chat ¦ site oficial ¦ conta ¦ Chat no site com respostas salvas e app no celular.
+tawkto@tawkdotto ¦ tawk.to ¦ servico ¦ g ¦ proprietária ¦ https://www.tawk.to ¦ site oficial ¦ conta ¦ Chat ao vivo gratuito para o site.
+calendly ¦ Calendly ¦ servico ¦ gl ¦ proprietária ¦ https://calendly.com ¦ site oficial ¦ conta ¦ Link para o cliente marcar reunião sem troca de mensagens.
+docusign ¦ DocuSign ¦ servico ¦ p ¦ proprietária ¦ https://www.docusign.com ¦ site oficial ¦ conta ¦ Assinatura eletrônica de contratos.
+documenso@documenso ¦ Documenso ¦ plataforma ¦ g ¦ AGPL-3.0 ¦ https://documenso.com ¦ site oficial ¦ conta ou Docker ¦ Assinatura eletrônica aberta, alternativa ao DocuSign.
+govbr-assinatura@gov ¦ Assinatura gov.br ¦ servico ¦ g ¦ — ¦ https://www.gov.br/governodigital/pt-br/assinatura-eletronica ¦ abrir no navegador ¦ conta gov.br prata ou ouro ¦ Assina documentos com validade jurídica de graça.
+whatsapp-catalog@whatsapp ¦ Catálogo do WhatsApp Business ¦ servico ¦ g ¦ proprietária ¦ https://faq.whatsapp.com/business ¦ no app WhatsApp Business ¦ celular ¦ Vitrine de produtos dentro do WhatsApp, com preço e foto.
+instagram-shopping@instagram ¦ Loja no Instagram ¦ servico ¦ g ¦ proprietária ¦ https://business.instagram.com/shopping ¦ site oficial ¦ conta profissional; catálogo no Commerce Manager ¦ Marca produtos nos posts com preço e link.

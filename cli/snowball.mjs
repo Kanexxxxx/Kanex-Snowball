@@ -720,6 +720,10 @@ async function main() {
     const syns = expandSynonyms(base);
     const rev = await src.resolveRevision();
     const list = JSON.parse((await src.readFile("recursos/indice.json")).toString("utf8"));
+    try {
+      // Catálogo de ferramentas de terceiros: opcional, revisões antigas não têm o arquivo.
+      list.push(...JSON.parse((await src.readFile("recursos/catalogo-externo.json")).toString("utf8")));
+    } catch {}
     const lim = Math.min(50, Math.max(1, Number(pf.values.limite || 10)));
     const hits = list
       .map((it) => {
@@ -734,6 +738,7 @@ async function main() {
           if (nUso.includes(w)) sc += 2;
         }
         for (const s of syns) if (all.includes(s)) sc += 1.2;
+        if (it.referencia) sc *= 0.6;
         return sc > 0 ? { sc: sc + (it.nivel_maturidade || 0) * 0.1, it } : null;
       })
       .filter(Boolean)
@@ -741,6 +746,7 @@ async function main() {
     console.log(`Resultados (${rev.slice(0, 12)}): ${hits.length} correspondência(s)`);
     for (const { it } of hits.slice(0, lim)) {
       console.log(`- ${it.nome} [${it.categoria} · N${it.nivel_maturidade || 0}]\n  ${it.uso}\n  Fonte: ${it.fonte}`);
+      if (it.instalar) console.log(`  Instalar: ${it.instalar}`);
     }
     return;
   }

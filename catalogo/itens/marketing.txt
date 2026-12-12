@@ -1,0 +1,30 @@
+# Marketing e crescimento
+metabusinesssuite@meta ¦ Meta Business Suite ¦ servico ¦ g ¦ proprietária ¦ https://business.facebook.com ¦ site oficial ¦ Página do Facebook e conta profissional do Instagram ¦ Agenda posts, responde mensagens e vê métricas do Instagram e Facebook num painel.
+googleads ¦ Google Ads ¦ servico ¦ p ¦ proprietária ¦ https://ads.google.com ¦ site oficial ¦ conta; forma de pagamento ¦ Anúncios na busca, YouTube e Maps; comece com orçamento diário baixo.
+tiktokads@tiktok ¦ TikTok Ads ¦ servico ¦ p ¦ proprietária ¦ https://ads.tiktok.com ¦ site oficial ¦ conta; pagamento ¦ Anúncios em vídeo para público jovem.
+pinterest ¦ Pinterest Business ¦ servico ¦ g ¦ proprietária ¦ https://business.pinterest.com ¦ site oficial ¦ conta ¦ Tráfego duradouro para receitas, moda, decoração e artesanato.
+linkedin ¦ LinkedIn Páginas ¦ servico ¦ g ¦ proprietária ¦ https://www.linkedin.com ¦ site oficial ¦ conta ¦ Marketing para empresas e serviços B2B.
+buffer ¦ Buffer ¦ servico ¦ gl ¦ proprietária ¦ https://buffer.com ¦ site oficial ¦ conta ¦ Agenda posts em várias redes com plano gratuito.
+postiz@postiz ¦ Postiz ¦ plataforma ¦ g ¦ AGPL-3.0 ¦ https://postiz.com ¦ site oficial (Docker) ¦ Docker ¦ Agendador de redes sociais aberto e auto-hospedável.
+mailchimp ¦ Mailchimp ¦ servico ¦ gl ¦ proprietária ¦ https://mailchimp.com ¦ site oficial ¦ conta ¦ E-mail marketing com modelos e automações básicas.
+listmonk@listmonk ¦ listmonk ¦ programa ¦ g ¦ AGPL-3.0 ¦ https://listmonk.app ¦ site oficial (binário ou Docker) ¦ servidor e PostgreSQL ¦ Newsletter auto-hospedada para milhões de e-mails, barata de rodar.
+mautic ¦ Mautic ¦ plataforma ¦ g ¦ GPL-3.0 ¦ https://www.mautic.org ¦ site oficial ¦ PHP e MySQL ¦ Automação de marketing aberta (funis, pontuação de leads).
+substack ¦ Substack ¦ servico ¦ g ¦ proprietária ¦ https://substack.com ¦ site oficial ¦ conta ¦ Newsletter com assinatura paga opcional e público para descoberta.
+ghost ¦ Ghost ¦ plataforma ¦ gl ¦ MIT ¦ https://ghost.org ¦ site oficial ¦ Node.js ou plano hospedado ¦ Blog e newsletter com membros pagantes.
+linktree ¦ Linktree ¦ servico ¦ gl ¦ proprietária ¦ https://linktr.ee ¦ site oficial ¦ conta ¦ Página de links para a bio das redes.
+littlelink@littlelink ¦ LittleLink ¦ framework ¦ g ¦ MIT ¦ https://littlelink.io ¦ baixar o modelo e publicar no GitHub Pages ¦ — ¦ Página de links própria e gratuita, sem depender de serviço.
+semrush ¦ Semrush ¦ servico ¦ gl ¦ proprietária ¦ https://www.semrush.com ¦ site oficial ¦ conta ¦ Pesquisa de palavras-chave e concorrentes para SEO e anúncios.
+ahrefs ¦ Ahrefs Webmaster Tools ¦ servico ¦ g ¦ proprietária ¦ https://ahrefs.com/webmaster-tools ¦ site oficial ¦ site verificado ¦ Auditoria de SEO e links gratuita para o seu próprio site.
+ubersuggest@neilpatel ¦ Ubersuggest ¦ servico ¦ gl ¦ proprietária ¦ https://neilpatel.com/ubersuggest ¦ site oficial ¦ conta ¦ Ideias de palavras-chave e volume de busca.
+answerthepublic@answerthepublic ¦ AnswerThePublic ¦ servico ¦ gl ¦ proprietária ¦ https://answerthepublic.com ¦ site oficial ¦ navegador ¦ Mostra as perguntas que as pessoas fazem sobre um tema.
+schemaorg@schemadotorg ¦ Schema.org ¦ framework ¦ g ¦ CC BY-SA 3.0 ¦ https://schema.org ¦ JSON-LD no HTML ¦ — ¦ Marcação que faz o Google mostrar preço, nota e horário nos resultados.
+opengraph@ogp ¦ Open Graph ¦ framework ¦ g ¦ — ¦ https://ogp.me ¦ tags <meta property="og:..."> ¦ — ¦ Define a imagem e o título que aparecem quando o link é compartilhado.
+metatags@meta ¦ Pré-visualização de links (metatags.io) ¦ servico ¦ g ¦ — ¦ https://metatags.io ¦ abrir no navegador ¦ navegador ¦ Mostra como o link do site aparece no WhatsApp, Instagram e Google.
+hotjar ¦ Hotjar ¦ servico ¦ gl ¦ proprietária ¦ https://www.hotjar.com ¦ site oficial ¦ conta ¦ Mapa de calor e pesquisas rápidas com visitantes.
+typeform ¦ Typeform ¦ servico ¦ gl ¦ proprietária ¦ https://www.typeform.com ¦ site oficial ¦ conta ¦ Formulários conversacionais com taxa de resposta alta.
+tally@tally ¦ Tally ¦ servico ¦ g ¦ proprietária ¦ https://tally.so ¦ site oficial ¦ conta ¦ Formulários bonitos e quase ilimitados de graça.
+googleforms ¦ Google Forms ¦ servico ¦ g ¦ proprietária ¦ https://forms.google.com ¦ abrir no navegador ¦ conta Google ¦ Pesquisa rápida para validar uma ideia com possíveis clientes.
+formbricks@formbricks ¦ Formbricks ¦ plataforma ¦ g ¦ AGPL-3.0 ¦ https://formbricks.com ¦ site oficial (Docker) ¦ Docker ¦ Pesquisas dentro do site e app, alternativa aberta ao Typeform.
+growthbook@growthbook ¦ GrowthBook ¦ plataforma ¦ gl ¦ MIT ¦ https://www.growthbook.io ¦ site oficial ¦ conta ou Docker ¦ Testes A/B para descobrir qual versão vende mais.
+utm@googleanalytics ¦ Construtor de UTM (Campaign URL Builder) ¦ servico ¦ g ¦ — ¦ https://ga-dev-tools.google/campaign-url-builder ¦ abrir no navegador ¦ — ¦ Etiqueta os links de cada campanha para saber o que trouxe cada visita.
+qrcode@qrcode ¦ Gerador de QR Code (qrencode) ¦ cli ¦ g ¦ LGPL-2.1 ¦ https://fukuchi.org/works/qrencode ¦ sudo apt install qrencode ¦ Linux, macOS ¦ QR Code sem marca d'água e sem link encurtado de terceiros.

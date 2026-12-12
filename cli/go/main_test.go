@@ -14,19 +14,19 @@ func buildFixtureKit(t *testing.T) string {
 	t.Helper()
 	kit := t.TempDir()
 	files := map[string]string{
-		"AGENTS.md":                           "# AGENTS\n",
-		"LICENSE":                             "MIT\n",
-		".gitignore":                          ".agente-local/\n",
-		"knowledge/indice.json":               `{"itens":[]}`,
-		"recursos/indice.json":                `[{"nome":"multi-skill","categoria":"skill instalável","uso":"Skill multi-arquivo de animação 3d","fonte":"skills/multi-skill/SKILL.md","nivel_maturidade":2},{"nome":"revisor-teste","categoria":"agente por pacote","uso":"Especialista de revisão","fonte":"recursos/agentes/revisor-teste.md","nivel_maturidade":2}]`,
-		"pacotes/descoberta.txt":              "multi-skill\n",
-		"pacotes/agentes.json":                `{"descoberta":["revisor-teste"]}`,
-		"skills/multi-skill/SKILL.md":         "# Multi Skill\n",
-		"skills/multi-skill/LICENSE":          "MIT\n",
-		"skills/multi-skill/references/a.md":  "ref-a\n",
-		"skills/multi-skill/scripts/run.sh":   "echo ok\n",
-		"recursos/agentes/revisor-teste.md":   "---\nname: revisor-teste\ndescription: Revisa entregas\n---\n\nCorpo do especialista.\n",
-		"skills/sem-licenca/SKILL.md":         "# Incompleta\n",
+		"AGENTS.md":                          "# AGENTS\n",
+		"LICENSE":                            "MIT\n",
+		".gitignore":                         ".agente-local/\n",
+		"knowledge/indice.json":              `{"itens":[]}`,
+		"recursos/indice.json":               `[{"nome":"multi-skill","categoria":"skill instalável","uso":"Skill multi-arquivo de animação 3d","fonte":"skills/multi-skill/SKILL.md","nivel_maturidade":2},{"nome":"revisor-teste","categoria":"agente por pacote","uso":"Especialista de revisão","fonte":"recursos/agentes/revisor-teste.md","nivel_maturidade":2}]`,
+		"pacotes/descoberta.txt":             "multi-skill\n",
+		"pacotes/agentes.json":               `{"descoberta":["revisor-teste"]}`,
+		"skills/multi-skill/SKILL.md":        "# Multi Skill\n",
+		"skills/multi-skill/LICENSE":         "MIT\n",
+		"skills/multi-skill/references/a.md": "ref-a\n",
+		"skills/multi-skill/scripts/run.sh":  "echo ok\n",
+		"recursos/agentes/revisor-teste.md":  "---\nname: revisor-teste\ndescription: Revisa entregas\n---\n\nCorpo do especialista.\n",
+		"skills/sem-licenca/SKILL.md":        "# Incompleta\n",
 	}
 	for rel, content := range files {
 		p := filepath.Join(kit, filepath.FromSlash(rel))

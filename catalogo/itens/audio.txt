@@ -1,0 +1,21 @@
+# Áudio e efeitos sonoros
+audacity ¦ Audacity ¦ programa ¦ g ¦ GPL-3.0 ¦ https://www.audacityteam.org ¦ site oficial ¦ Windows, macOS, Linux ¦ Grava, corta e limpa áudio: o ponto de partida de todo podcast.
+tenacity@tenacity ¦ Tenacity ¦ programa ¦ g ¦ GPL-2.0 ¦ https://tenacityaudio.org ¦ site oficial ¦ Windows, macOS, Linux ¦ Variante do Audacity mantida pela comunidade, sem telemetria.
+reaper ¦ REAPER ¦ programa ¦ p ¦ proprietária ¦ https://www.reaper.fm ¦ site oficial ¦ Windows, macOS, Linux ¦ Estúdio de gravação completo e leve, licença barata e teste generoso.
+ardour ¦ Ardour ¦ programa ¦ g ¦ GPL-2.0 ¦ https://ardour.org ¦ site oficial ¦ Windows, macOS, Linux ¦ Gravação e mixagem multipista livre.
+lmms ¦ LMMS ¦ programa ¦ g ¦ GPL-2.0 ¦ https://lmms.io ¦ site oficial ¦ Windows, macOS, Linux ¦ Produção musical com sintetizadores e batidas, gratuita.
+bandlab@bandlab ¦ BandLab ¦ servico ¦ g ¦ proprietária ¦ https://www.bandlab.com ¦ site oficial ¦ navegador ou celular ¦ Estúdio de música no navegador e no celular, colaborativo.
+musescore ¦ MuseScore ¦ programa ¦ g ¦ GPL-3.0 ¦ https://musescore.org ¦ site oficial ¦ Windows, macOS, Linux ¦ Escreve partituras e ouve como soam.
+surge@surge ¦ Surge XT ¦ programa ¦ g ¦ GPL-3.0 ¦ https://surge-synthesizer.github.io ¦ site oficial ¦ Windows, macOS, Linux ¦ Sintetizador profissional livre (plugin e standalone).
+vital@vital ¦ Vital ¦ programa ¦ gl ¦ GPL-3.0 (código) / proprietária (app) ¦ https://vital.audio ¦ site oficial ¦ Windows, macOS, Linux ¦ Sintetizador visual com versão gratuita.
+sfxr@jsfxr ¦ jsfxr ¦ servico ¦ g ¦ Unlicense ¦ https://sfxr.me ¦ abrir no navegador ¦ navegador ¦ Gera efeitos sonoros de jogos retrô em um clique.
+chiptone@chiptone ¦ ChipTone ¦ servico ¦ g ¦ proprietária ¦ https://sfbgames.itch.io/chiptone ¦ abrir no navegador ¦ navegador ¦ Efeitos sonoros para jogos com controles visuais.
+easyeffects@gnome ¦ EasyEffects ¦ programa ¦ g ¦ GPL-3.0 ¦ https://github.com/wwmm/easyeffects ¦ flatpak install flathub com.github.wwmm.easyeffects ¦ Linux ¦ Redução de ruído e equalização do microfone em tempo real.
+nvidia-broadcast@nvidia ¦ NVIDIA Broadcast ¦ programa ¦ g ¦ proprietária ¦ https://www.nvidia.com/broadcast-app ¦ site oficial ¦ GPU NVIDIA RTX ¦ Remove ruído do microfone e fundo da câmera com IA.
+krisp@krisp ¦ Krisp ¦ programa ¦ gl ¦ proprietária ¦ https://krisp.ai ¦ site oficial ¦ Windows, macOS ¦ Corta ruído de fundo em chamadas e gravações.
+voicemeeter@voicemeeter ¦ Voicemeeter ¦ programa ¦ g ¦ proprietária (gratuita) ¦ https://vb-audio.com/Voicemeeter ¦ site oficial ¦ Windows ¦ Mesa de som virtual: mistura microfone, música e jogo.
+loudness@ffmpeg ¦ Normalização de volume (loudnorm) ¦ cli ¦ g ¦ LGPL-2.1 ¦ https://ffmpeg.org/ffmpeg-filters.html#loudnorm ¦ ffmpeg -i in.wav -af loudnorm=I=-14 out.wav ¦ FFmpeg ¦ Deixa o volume no padrão das plataformas (−14 LUFS no YouTube e Spotify).
+sonic-pi@sonicpi ¦ Sonic Pi ¦ programa ¦ g ¦ MIT ¦ https://sonic-pi.net ¦ site oficial ¦ Windows, macOS, Linux, Raspberry Pi ¦ Faz música escrevendo código, ótimo para aprender.
+strudel@strudel ¦ Strudel ¦ servico ¦ g ¦ AGPL-3.0 ¦ https://strudel.cc ¦ abrir no navegador ¦ navegador ¦ Música ao vivo por código no navegador.
+tone-js@tonejs ¦ Tone.js ¦ biblioteca ¦ g ¦ MIT ¦ https://tonejs.github.io ¦ npm install tone ¦ navegador ¦ Sons e música interativos dentro de sites e jogos.
+howler@howler ¦ howler.js ¦ biblioteca ¦ g ¦ MIT ¦ https://howlerjs.com ¦ npm install howler ¦ navegador ¦ Toca efeitos sonoros e trilhas em jogos web, inclusive no celular.

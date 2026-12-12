@@ -1,0 +1,26 @@
+# TI · Testes e qualidade
+playwright@playwright ¦ Playwright ¦ biblioteca ¦ g ¦ Apache-2.0 ¦ https://playwright.dev ¦ npm init playwright@latest ¦ Node.js 18+ ou Python ¦ Abre o site num navegador de verdade e clica como uma pessoa, para provar que funciona.
+cypress ¦ Cypress ¦ biblioteca ¦ g ¦ MIT ¦ https://www.cypress.io ¦ npm install cypress --save-dev ¦ Node.js 18+ ¦ Testes de ponta a ponta com painel visual passo a passo.
+vitest ¦ Vitest ¦ biblioteca ¦ g ¦ MIT ¦ https://vitest.dev ¦ npm install -D vitest ¦ Node.js 20+ ¦ Testes unitários rápidos para projetos Vite.
+jest ¦ Jest ¦ biblioteca ¦ g ¦ MIT ¦ https://jestjs.io ¦ npm install --save-dev jest ¦ Node.js ¦ Testes de JavaScript mais difundidos.
+pytest ¦ pytest ¦ biblioteca ¦ g ¦ MIT ¦ https://pytest.org ¦ pip install pytest ¦ Python ¦ Testes em Python com pouca cerimônia.
+testinglibrary ¦ Testing Library ¦ biblioteca ¦ g ¦ MIT ¦ https://testing-library.com ¦ npm install --save-dev @testing-library/react ¦ React, Vue, Svelte ¦ Testa a interface pelo que o usuário vê, não por detalhes internos.
+selenium ¦ Selenium ¦ biblioteca ¦ g ¦ Apache-2.0 ¦ https://www.selenium.dev ¦ pip install selenium ¦ navegador instalado ¦ Automação de navegador clássica, suportada em muitas linguagens.
+k6 ¦ Grafana k6 ¦ cli ¦ g ¦ AGPL-3.0 ¦ https://k6.io ¦ site oficial ¦ Windows, macOS, Linux ¦ Simula centenas de pessoas acessando ao mesmo tempo (teste de carga).
+lighthouse ¦ Lighthouse ¦ cli ¦ g ¦ Apache-2.0 ¦ https://developer.chrome.com/docs/lighthouse ¦ npm install -g lighthouse ¦ Chrome ou Chromium ¦ Nota de velocidade, acessibilidade e SEO de uma página.
+axe@axe ¦ axe-core ¦ biblioteca ¦ g ¦ MPL-2.0 ¦ https://www.deque.com/axe ¦ npm install axe-core ¦ navegador ¦ Encontra problemas de acessibilidade automaticamente.
+pa11y@pa11y ¦ Pa11y ¦ cli ¦ g ¦ LGPL-3.0 ¦ https://pa11y.org ¦ npm install -g pa11y ¦ Node.js ¦ Relatório de acessibilidade de uma URL pelo terminal.
+wave@wave ¦ WAVE ¦ servico ¦ g ¦ proprietária ¦ https://wave.webaim.org ¦ abrir no navegador ¦ navegador ¦ Mostra sobre a própria página onde a acessibilidade falha.
+eslint ¦ ESLint ¦ cli ¦ g ¦ MIT ¦ https://eslint.org ¦ npm init @eslint/config@latest ¦ Node.js ¦ Aponta erros e más práticas no JavaScript antes de rodar.
+biome ¦ Biome ¦ cli ¦ g ¦ MIT ¦ https://biomejs.dev ¦ npm install --save-dev --save-exact @biomejs/biome ¦ Node.js ¦ Formata e revisa JS/TS/CSS numa ferramenta só, muito rápida.
+prettier ¦ Prettier ¦ cli ¦ g ¦ MIT ¦ https://prettier.io ¦ npm install --save-dev --save-exact prettier ¦ Node.js ¦ Deixa o código sempre com a mesma formatação.
+ruff ¦ Ruff ¦ cli ¦ g ¦ MIT ¦ https://docs.astral.sh/ruff ¦ pip install ruff ¦ Python ¦ Revisor e formatador de Python extremamente rápido.
+typescript ¦ TypeScript ¦ cli ¦ g ¦ Apache-2.0 ¦ https://www.typescriptlang.org ¦ npm install -D typescript ¦ Node.js ¦ Pega erros de tipo antes do usuário pegar.
+sonarqube@sonarqubeserver ¦ SonarQube Community ¦ plataforma ¦ g ¦ LGPL-3.0 ¦ https://www.sonarsource.com/products/sonarqube ¦ docker run -p 9000:9000 sonarqube:community ¦ Docker; 4 GB RAM ¦ Painel de qualidade: duplicação, complexidade e falhas conhecidas.
+postman ¦ Postman ¦ programa ¦ gl ¦ proprietária ¦ https://www.postman.com ¦ site oficial ¦ Windows, macOS, Linux ¦ Testa chamadas de API sem escrever código.
+bruno@bruno ¦ Bruno ¦ programa ¦ g ¦ MIT ¦ https://www.usebruno.com ¦ site oficial ¦ Windows, macOS, Linux ¦ Alternativa offline ao Postman, coleções salvas como arquivos no projeto.
+insomnia ¦ Insomnia ¦ programa ¦ gl ¦ Apache-2.0 ¦ https://insomnia.rest ¦ site oficial ¦ Windows, macOS, Linux ¦ Cliente de APIs REST e GraphQL.
+hoppscotch ¦ Hoppscotch ¦ servico ¦ g ¦ MIT ¦ https://hoppscotch.io ¦ abrir no navegador ¦ navegador ¦ Testa APIs direto no navegador, até no celular.
+sentry ¦ Sentry ¦ servico ¦ gl ¦ FSL ¦ https://sentry.io ¦ npm install @sentry/browser ¦ conta ¦ Avisa quando dá erro para um usuário real, com o passo a passo.
+browserstack ¦ BrowserStack ¦ servico ¦ p ¦ proprietária ¦ https://www.browserstack.com ¦ site oficial ¦ conta ¦ Testa o site em centenas de celulares e navegadores reais.
+mailpit ¦ Mailpit ¦ programa ¦ g ¦ MIT ¦ https://mailpit.axllent.org ¦ docker run -p 8025:8025 -p 1025:1025 axllent/mailpit ¦ Docker ou executável ¦ Caixa de e-mail falsa para testar envios sem mandar para ninguém.

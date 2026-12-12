@@ -1,0 +1,50 @@
+# TI · Front-end: o que a pessoa vê e toca
+html5 ¦ HTML + CSS puros ¦ framework ¦ g ¦ padrão aberto ¦ https://developer.mozilla.org/pt-BR/docs/Learn_web_development ¦ nenhum: um arquivo .html já é um site ¦ navegador e editor de texto ¦ O caminho mais curto para uma primeira página no ar, sem instalar nada.
+vite ¦ Vite ¦ cli ¦ g ¦ MIT ¦ https://vite.dev ¦ npm create vite@latest ¦ Node.js 20.19+ ¦ Cria e serve projetos web em segundos, com recarga instantânea ao salvar.
+react ¦ React ¦ biblioteca ¦ g ¦ MIT ¦ https://react.dev ¦ npm create vite@latest meu-app -- --template react ¦ Node.js 20+ ¦ Monta interfaces em componentes reutilizáveis; o mais usado do mercado.
+nextdotjs ¦ Next.js ¦ framework ¦ g ¦ MIT ¦ https://nextjs.org ¦ npx create-next-app@latest ¦ Node.js 20+ ¦ React com rotas, servidor e SEO prontos; bom para sites que precisam aparecer no Google.
+vuedotjs ¦ Vue ¦ framework ¦ g ¦ MIT ¦ https://vuejs.org ¦ npm create vue@latest ¦ Node.js 20+ ¦ Interfaces reativas com curva de aprendizado suave.
+nuxt ¦ Nuxt ¦ framework ¦ g ¦ MIT ¦ https://nuxt.com ¦ npm create nuxt@latest ¦ Node.js 20+ ¦ Vue com rotas, servidor e geração estática prontos.
+svelte ¦ Svelte / SvelteKit ¦ framework ¦ g ¦ MIT ¦ https://svelte.dev ¦ npx sv create meu-app ¦ Node.js 20+ ¦ Componentes compilados, sem peso extra no navegador; código curto.
+astro ¦ Astro ¦ framework ¦ g ¦ MIT ¦ https://astro.build ¦ npm create astro@latest ¦ Node.js 20+ ¦ Sites de conteúdo (blog, portfólio, landing) que carregam quase instantâneo.
+solid ¦ SolidJS ¦ biblioteca ¦ g ¦ MIT ¦ https://www.solidjs.com ¦ npx degit solidjs/templates/js meu-app ¦ Node.js 18+ ¦ Interfaces reativas muito rápidas, sintaxe parecida com React.
+angular ¦ Angular ¦ framework ¦ g ¦ MIT ¦ https://angular.dev ¦ npm install -g @angular/cli ¦ Node.js 20+ ¦ Framework completo e opinativo, comum em empresas grandes.
+remix ¦ React Router (modo framework) ¦ framework ¦ g ¦ MIT ¦ https://reactrouter.com ¦ npx create-react-router@latest ¦ Node.js 20+ ¦ Apps React com carregamento de dados e formulários no servidor.
+htmx ¦ htmx ¦ biblioteca ¦ g ¦ 0BSD ¦ https://htmx.org ¦ <script src="https://unpkg.com/htmx.org@2"></script> ¦ navegador ¦ Interatividade com atributos HTML, sem escrever JavaScript de framework.
+alpinedotjs ¦ Alpine.js ¦ biblioteca ¦ g ¦ MIT ¦ https://alpinejs.dev ¦ npm install alpinejs ¦ navegador ¦ Pitadas de interatividade (menus, abas, modais) direto no HTML.
+tailwindcss ¦ Tailwind CSS ¦ biblioteca ¦ g ¦ MIT ¦ https://tailwindcss.com ¦ npm install tailwindcss @tailwindcss/vite ¦ Node.js 20+ ¦ Estiliza com classes utilitárias; cuidado para não cair no visual padrão de todo site.
+sass ¦ Sass ¦ cli ¦ g ¦ MIT ¦ https://sass-lang.com ¦ npm install -g sass ¦ Node.js ¦ CSS com variáveis, aninhamento e funções.
+shadcnui ¦ shadcn/ui ¦ biblioteca ¦ g ¦ MIT ¦ https://ui.shadcn.com ¦ npx shadcn@latest init ¦ projeto React + Tailwind ¦ Componentes copiados para dentro do seu projeto, prontos para personalizar.
+radixui ¦ Radix UI ¦ biblioteca ¦ g ¦ MIT ¦ https://www.radix-ui.com ¦ npm install radix-ui ¦ React ¦ Componentes acessíveis sem estilo (menus, diálogos), você decide a aparência.
+mui ¦ Material UI ¦ biblioteca ¦ g ¦ MIT ¦ https://mui.com ¦ npm install @mui/material @emotion/react @emotion/styled ¦ React ¦ Biblioteca grande de componentes prontos no estilo Material.
+bootstrap ¦ Bootstrap ¦ biblioteca ¦ g ¦ MIT ¦ https://getbootstrap.com ¦ npm install bootstrap ¦ navegador ¦ Grade e componentes clássicos; rápido de usar, fácil de parecer genérico.
+daisyui ¦ daisyUI ¦ biblioteca ¦ g ¦ MIT ¦ https://daisyui.com ¦ npm install -D daisyui@latest ¦ Tailwind CSS ¦ Temas e componentes por cima do Tailwind.
+motion ¦ Motion (antigo Framer Motion) ¦ biblioteca ¦ g ¦ MIT ¦ https://motion.dev ¦ npm install motion ¦ React, Vue ou JS puro ¦ Animações e transições de interface com física de mola.
+greensock ¦ GSAP ¦ biblioteca ¦ g ¦ Standard No Charge License ¦ https://gsap.com ¦ npm install gsap ¦ navegador ¦ Animações de linha do tempo e rolagem, nível estúdio, hoje gratuito.
+lottiefiles ¦ Lottie ¦ biblioteca ¦ g ¦ MIT ¦ https://airbnb.io/lottie ¦ npm install lottie-web ¦ navegador ¦ Toca animações vetoriais exportadas do After Effects, leves e nítidas.
+rive@rive ¦ Rive ¦ plataforma ¦ gl ¦ proprietária (runtime MIT) ¦ https://rive.app ¦ npm install @rive-app/canvas ¦ navegador; editor online ¦ Animações interativas com estados (botões, mascotes) que reagem ao usuário.
+threedotjs ¦ Three.js ¦ biblioteca ¦ g ¦ MIT ¦ https://threejs.org ¦ npm install three ¦ navegador com WebGL ¦ Cenas 3D no navegador: produtos girando, fundos, mini jogos.
+react-three-fiber ¦ React Three Fiber ¦ biblioteca ¦ g ¦ MIT ¦ https://r3f.docs.pmnd.rs ¦ npm install three @react-three/fiber ¦ React ¦ Three.js escrito como componentes React.
+lenis@lenis ¦ Lenis ¦ biblioteca ¦ g ¦ MIT ¦ https://lenis.darkroom.engineering ¦ npm install lenis ¦ navegador ¦ Rolagem suave para sites com efeitos de scroll.
+swiper ¦ Swiper ¦ biblioteca ¦ g ¦ MIT ¦ https://swiperjs.com ¦ npm install swiper ¦ navegador ¦ Carrosséis e galerias com toque no celular.
+chartdotjs ¦ Chart.js ¦ biblioteca ¦ g ¦ MIT ¦ https://www.chartjs.org ¦ npm install chart.js ¦ navegador ¦ Gráficos simples e bonitos em poucas linhas.
+d3dotjs ¦ D3 ¦ biblioteca ¦ g ¦ ISC ¦ https://d3js.org ¦ npm install d3 ¦ navegador ¦ Visualizações de dados sob medida, quando gráfico pronto não basta.
+leaflet ¦ Leaflet ¦ biblioteca ¦ g ¦ BSD-2-Clause ¦ https://leafletjs.com ¦ npm install leaflet ¦ navegador ¦ Mapas interativos com OpenStreetMap, sem chave paga.
+fontsource ¦ Fontsource ¦ biblioteca ¦ g ¦ MIT (fontes: licença de cada uma) ¦ https://fontsource.org ¦ npm install @fontsource-variable/<fonte> ¦ Node.js ¦ Hospeda as fontes junto com o site, sem chamar o Google a cada visita.
+googlefonts ¦ Google Fonts ¦ servico ¦ g ¦ OFL / Apache (por fonte) ¦ https://fonts.google.com ¦ abrir no navegador ¦ navegador ¦ Biblioteca de fontes livres; escolha fora do trio Inter/Roboto/Poppins para fugir do genérico.
+iconify ¦ Iconify ¦ biblioteca ¦ g ¦ MIT (ícones: licença de cada coleção) ¦ https://iconify.design ¦ npm install @iconify/react ¦ navegador ¦ Mais de 200 mil ícones de várias coleções com um só componente.
+lucide ¦ Lucide ¦ biblioteca ¦ g ¦ ISC ¦ https://lucide.dev ¦ npm install lucide-react ¦ navegador ¦ Ícones de traço limpo e consistente.
+phosphoricons@phosphoricons ¦ Phosphor Icons ¦ biblioteca ¦ g ¦ MIT ¦ https://phosphoricons.com ¦ npm install @phosphor-icons/react ¦ navegador ¦ Ícones com seis pesos, do fino ao preenchido, para dar personalidade.
+simpleicons ¦ Simple Icons ¦ biblioteca ¦ g ¦ CC0-1.0 ¦ https://simpleicons.org ¦ npm install simple-icons ¦ navegador ¦ Ícones de marcas (usado nesta vitrine).
+storybook ¦ Storybook ¦ cli ¦ g ¦ MIT ¦ https://storybook.js.org ¦ npx storybook@latest init ¦ projeto front-end ¦ Vitrine isolada dos seus componentes, para testar cada estado.
+pwa@pwa ¦ PWA (app instalável) ¦ framework ¦ g ¦ padrão aberto ¦ https://web.dev/explore/progressive-web-apps ¦ manifest.json + service worker ¦ navegador moderno ¦ Faz o site virar "app" na tela do celular sem loja de aplicativos.
+capacitor ¦ Capacitor ¦ framework ¦ g ¦ MIT ¦ https://capacitorjs.com ¦ npm install @capacitor/core @capacitor/cli ¦ Node.js; Android Studio ou Xcode para publicar ¦ Transforma um site em app Android/iOS de verdade.
+expo ¦ Expo ¦ framework ¦ gl ¦ MIT ¦ https://expo.dev ¦ npx create-expo-app@latest ¦ Node.js; app Expo Go no celular ¦ Apps de celular em React Native, testados no seu próprio aparelho.
+flutter ¦ Flutter ¦ framework ¦ g ¦ BSD-3-Clause ¦ https://flutter.dev ¦ site oficial ¦ Windows, macOS ou Linux; 8 GB RAM ¦ Um código para Android, iOS, web e desktop.
+tauri ¦ Tauri ¦ framework ¦ g ¦ MIT / Apache-2.0 ¦ https://tauri.app ¦ npm create tauri-app@latest ¦ Rust e Node.js ¦ Apps de desktop leves com interface web.
+electron ¦ Electron ¦ framework ¦ g ¦ MIT ¦ https://www.electronjs.org ¦ npm install electron --save-dev ¦ Node.js ¦ Apps de desktop com HTML e JavaScript (o VS Code é feito nele).
+webflow ¦ Webflow ¦ servico ¦ gl ¦ proprietária ¦ https://webflow.com ¦ site oficial ¦ navegador; conta ¦ Site visual sem código, com animações e CMS.
+framer ¦ Framer (sites) ¦ servico ¦ gl ¦ proprietária ¦ https://www.framer.com ¦ site oficial ¦ navegador; conta ¦ Landing pages visuais e animadas, publicadas com um clique.
+wordpress ¦ WordPress ¦ plataforma ¦ g ¦ GPL-2.0 ¦ https://wordpress.org ¦ site oficial ¦ hospedagem PHP 7.4+ e MySQL ¦ Site e blog com painel; enorme variedade de temas e plugins.
+googlesites@google ¦ Google Sites ¦ servico ¦ g ¦ proprietária ¦ https://sites.google.com ¦ abrir no navegador ¦ conta Google ¦ Página simples feita do celular, sem código e sem custo.
+carrd@carrd ¦ Carrd ¦ servico ¦ gl ¦ proprietária ¦ https://carrd.co ¦ site oficial ¦ navegador ¦ Página única (link na bio, captura de contato) em minutos.

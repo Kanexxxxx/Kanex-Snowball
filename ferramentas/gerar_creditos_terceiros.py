@@ -111,6 +111,15 @@ def gerar(proprias, terceiros) -> str:
         linhas.append(f"| `{i['nome']}` | {i['titular']} | {i['licenca']} | {origem} |")
     linhas += [
         "",
+        "## Outros materiais de terceiros",
+        "",
+        "| Material | Onde é usado | Titular | Licença | Origem |",
+        "|---|---|---|---|---|",
+        "| Ícones de marca (Simple Icons) | `site/assets/icones/` | Simple Icons e colaboradores | CC0-1.0 | [simpleicons.org](https://simpleicons.org) |",
+        "| Nomes e descrições de ferramentas | `catalogo/itens/` | texto próprio do Kanex Snowball | MIT | sites oficiais citados em cada item |",
+        "",
+        "As marcas exibidas pertencem aos seus donos. A presença de uma ferramenta no catálogo não significa parceria nem endosso.",
+        "",
         f"## Skills próprias do Kanex Snowball ({len(proprias)})",
         "",
         "Criadas no projeto, sob MIT ou licença permissiva equivalente indicada na pasta:",

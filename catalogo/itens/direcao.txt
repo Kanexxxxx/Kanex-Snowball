@@ -1,0 +1,25 @@
+# Diretoria e planejamento
+obsidian ¦ Obsidian ¦ programa ¦ g ¦ proprietária ¦ https://obsidian.md ¦ site oficial ¦ Windows, macOS, Linux, Android, iOS ¦ Notas em Markdown no seu computador, ligadas entre si; bom para a memória do projeto.
+notion ¦ Notion ¦ servico ¦ gl ¦ proprietária ¦ https://www.notion.com ¦ site oficial ¦ navegador ou app; conta gratuita ¦ Páginas, tabelas e quadros para organizar ideia, tarefas e documentação num lugar só.
+trello ¦ Trello ¦ servico ¦ gl ¦ proprietária ¦ https://trello.com ¦ site oficial ¦ navegador ou app; conta ¦ Quadro de cartões (a fazer, fazendo, feito) para quem nunca usou gestão de tarefas.
+linear ¦ Linear ¦ servico ¦ gl ¦ proprietária ¦ https://linear.app ¦ site oficial ¦ navegador ou app; conta ¦ Gestão de tarefas rápida, feita para times de produto e software.
+plane@plane ¦ Plane ¦ plataforma ¦ g ¦ AGPL-3.0 ¦ https://plane.so ¦ site oficial (Docker) ¦ servidor com Docker, 4 GB RAM ¦ Alternativa aberta a Jira e Linear que você hospeda no seu próprio servidor.
+focalboard@mattermost ¦ Focalboard ¦ programa ¦ g ¦ MIT ¦ https://www.focalboard.com ¦ site oficial ¦ Windows, macOS, Linux ¦ Quadro de tarefas estilo Trello que roda offline.
+miro ¦ Miro ¦ servico ¦ gl ¦ proprietária ¦ https://miro.com ¦ site oficial ¦ navegador; conta ¦ Quadro branco infinito para brainstorm, mapas e fluxos com outras pessoas.
+excalidraw ¦ Excalidraw ¦ servico ¦ g ¦ MIT ¦ https://excalidraw.com ¦ abrir no navegador ¦ navegador ¦ Desenhos com cara de esboço à mão para explicar ideias e fluxos em minutos.
+tldraw ¦ tldraw ¦ biblioteca ¦ g ¦ tldraw license ¦ https://tldraw.dev ¦ npm install tldraw ¦ Node.js 18+ ¦ Quadro branco infinito para embutir no seu próprio app.
+drawio@diagramsdotnet ¦ draw.io ¦ programa ¦ g ¦ Apache-2.0 ¦ https://www.drawio.com ¦ site oficial ¦ navegador ou app desktop ¦ Diagramas de fluxo, organogramas e arquitetura, salvos onde você quiser.
+mermaid ¦ Mermaid ¦ biblioteca ¦ g ¦ MIT ¦ https://mermaid.js.org ¦ npm install mermaid ¦ navegador; GitHub já renderiza ¦ Diagramas escritos como texto, que ficam versionados junto com o projeto.
+xmind ¦ XMind ¦ programa ¦ gl ¦ proprietária ¦ https://xmind.com ¦ site oficial ¦ Windows, macOS, Linux, celular ¦ Mapas mentais para destrinchar uma ideia antes de planejar.
+freeplane ¦ Freeplane ¦ programa ¦ g ¦ GPL-2.0 ¦ https://docs.freeplane.org ¦ site oficial ¦ Java 8+ ¦ Mapas mentais livres e offline.
+taskwarrior ¦ Taskwarrior ¦ cli ¦ g ¦ MIT ¦ https://taskwarrior.org ¦ sudo apt install taskwarrior ¦ Linux, macOS, WSL ¦ Lista de tarefas no terminal, com prioridades e prazos.
+todoist ¦ Todoist ¦ servico ¦ gl ¦ proprietária ¦ https://www.todoist.com ¦ site oficial ¦ todas as plataformas; conta ¦ Lista de tarefas pessoal que funciona em qualquer aparelho.
+ticktick ¦ TickTick ¦ servico ¦ gl ¦ proprietária ¦ https://ticktick.com ¦ site oficial ¦ todas as plataformas ¦ Tarefas com pomodoro e calendário embutidos, bom contra procrastinação.
+google-calendar@googlecalendar ¦ Google Agenda ¦ servico ¦ g ¦ proprietária ¦ https://calendar.google.com ¦ abrir no navegador ¦ conta Google ¦ Blocos de tempo fixos para trabalhar no projeto toda semana.
+clockify ¦ Clockify ¦ servico ¦ gl ¦ proprietária ¦ https://clockify.me ¦ site oficial ¦ navegador ou app ¦ Mede quanto tempo cada etapa leva de verdade.
+openproject ¦ OpenProject ¦ plataforma ¦ g ¦ GPL-3.0 ¦ https://www.openproject.org ¦ site oficial (Docker) ¦ servidor com Docker ¦ Cronograma, Gantt e tarefas para projetos maiores, auto-hospedado.
+github-projects ¦ GitHub Projects ¦ servico ¦ g ¦ proprietária ¦ https://docs.github.com/issues/planning-and-tracking-with-projects ¦ abrir no navegador ¦ conta GitHub ¦ Quadro de tarefas ligado direto às issues e ao código.
+logseq ¦ Logseq ¦ programa ¦ g ¦ AGPL-3.0 ¦ https://logseq.com ¦ site oficial ¦ Windows, macOS, Linux, celular ¦ Diário e notas em tópicos, offline, com páginas ligadas.
+anytype ¦ Anytype ¦ programa ¦ g ¦ Any Source Available ¦ https://anytype.io ¦ site oficial ¦ todas as plataformas ¦ Notas e bancos de dados locais e criptografados, estilo Notion offline.
+appflowy ¦ AppFlowy ¦ programa ¦ g ¦ AGPL-3.0 ¦ https://appflowy.com ¦ site oficial ¦ Windows, macOS, Linux, celular ¦ Alternativa aberta ao Notion que guarda os dados com você.
+cal-com@caldotcom ¦ Cal.com ¦ plataforma ¦ gl ¦ AGPL-3.0 ¦ https://cal.com ¦ site oficial ¦ navegador; auto-hospedável ¦ Página de agendamento para clientes marcarem horário sozinhos.

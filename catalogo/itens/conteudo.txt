@@ -1,0 +1,30 @@
+# Conteúdo, roteiro e documentação
+googledocs ¦ Google Docs ¦ servico ¦ g ¦ proprietária ¦ https://docs.google.com ¦ abrir no navegador ¦ conta Google ¦ Escrever e revisar com outras pessoas em tempo real.
+libreoffice ¦ LibreOffice ¦ programa ¦ g ¦ MPL-2.0 ¦ https://www.libreoffice.org ¦ site oficial ¦ Windows, macOS, Linux ¦ Texto, planilha e apresentação livres e offline.
+onlyoffice ¦ ONLYOFFICE ¦ programa ¦ g ¦ AGPL-3.0 ¦ https://www.onlyoffice.com ¦ site oficial ¦ Windows, macOS, Linux ¦ Pacote de escritório muito compatível com arquivos do Word.
+markdown ¦ Markdown ¦ framework ¦ g ¦ — ¦ https://www.markdownguide.org ¦ nenhum ¦ qualquer editor ¦ Texto com formatação simples que qualquer IA lê e escreve bem.
+typora@typora ¦ Typora ¦ programa ¦ p ¦ proprietária ¦ https://typora.io ¦ site oficial ¦ Windows, macOS, Linux ¦ Editor de Markdown que mostra o resultado enquanto você escreve.
+marktext@marktext ¦ MarkText ¦ programa ¦ g ¦ MIT ¦ https://www.marktext.cc ¦ site oficial ¦ Windows, macOS, Linux ¦ Editor de Markdown livre e limpo.
+pandoc@pandoc ¦ Pandoc ¦ cli ¦ g ¦ GPL-2.0 ¦ https://pandoc.org ¦ sudo apt install pandoc ¦ qualquer sistema ¦ Converte entre Markdown, Word, PDF, EPUB e HTML.
+typst@typst ¦ Typst ¦ cli ¦ g ¦ Apache-2.0 ¦ https://typst.app ¦ site oficial ¦ qualquer sistema ¦ PDFs bonitos (propostas, e-books, currículos) a partir de texto.
+latex ¦ LaTeX (Overleaf) ¦ servico ¦ gl ¦ LPPL ¦ https://www.overleaf.com ¦ abrir no navegador ¦ navegador ¦ Documentos acadêmicos e técnicos com tipografia impecável.
+mkdocs@materialformkdocs ¦ MkDocs Material ¦ framework ¦ g ¦ MIT ¦ https://squidfunk.github.io/mkdocs-material ¦ pip install mkdocs-material ¦ Python ¦ Site de documentação a partir de arquivos Markdown.
+docusaurus ¦ Docusaurus ¦ framework ¦ g ¦ MIT ¦ https://docusaurus.io ¦ npx create-docusaurus@latest meu-site classic ¦ Node.js 18+ ¦ Documentação com blog e versões, mantido pela Meta.
+vitepress ¦ VitePress ¦ framework ¦ g ¦ MIT ¦ https://vitepress.dev ¦ npm add -D vitepress ¦ Node.js 18+ ¦ Documentação rápida e elegante com Vue.
+starlight@astro ¦ Starlight ¦ framework ¦ g ¦ MIT ¦ https://starlight.astro.build ¦ npm create astro@latest -- --template starlight ¦ Node.js 18+ ¦ Documentação acessível e multilíngue feita com Astro.
+gitbook ¦ GitBook ¦ servico ¦ gl ¦ proprietária ¦ https://www.gitbook.com ¦ site oficial ¦ conta ¦ Base de conhecimento bonita sincronizada com o GitHub.
+languagetool ¦ LanguageTool ¦ servico ¦ gl ¦ LGPL-2.1 ¦ https://languagetool.org/pt-BR ¦ extensão no navegador ¦ navegador ¦ Corrige ortografia, gramática e estilo em português.
+hemingway@hemingway ¦ Hemingway Editor ¦ servico ¦ g ¦ proprietária ¦ https://hemingwayapp.com ¦ abrir no navegador ¦ navegador ¦ Aponta frases longas e difíceis (em inglês).
+celtx@celtx ¦ Celtx ¦ servico ¦ gl ¦ proprietária ¦ https://www.celtx.com ¦ site oficial ¦ conta ¦ Roteiros formatados para cinema, série e vídeo.
+kitscenarist@kitscenarist ¦ Starc (KIT Scenarist) ¦ programa ¦ gl ¦ GPL-3.0 (versão antiga) ¦ https://starc.app ¦ site oficial ¦ Windows, macOS, Linux ¦ Roteiro com cartões e estrutura de cenas.
+trelby@trelby ¦ Trelby ¦ programa ¦ g ¦ GPL-2.0 ¦ https://www.trelby.org ¦ site oficial ¦ Windows, Linux ¦ Roteiro no formato de cinema, livre e leve.
+manuskript@manuskript ¦ Manuskript ¦ programa ¦ g ¦ GPL-3.0 ¦ https://www.theologeek.ch/manuskript ¦ site oficial ¦ Windows, macOS, Linux ¦ Organiza romance ou livro por personagens, capítulos e enredo.
+scrivener@scrivener ¦ Scrivener ¦ programa ¦ p ¦ proprietária ¦ https://www.literatureandlatte.com/scrivener ¦ site oficial ¦ Windows, macOS ¦ Escrita de livros longos com fichário de pesquisa.
+calibre@calibre ¦ calibre ¦ programa ¦ g ¦ GPL-3.0 ¦ https://calibre-ebook.com ¦ site oficial ¦ Windows, macOS, Linux ¦ Converte e organiza e-books (EPUB, MOBI, PDF).
+sigil@sigil ¦ Sigil ¦ programa ¦ g ¦ GPL-3.0 ¦ https://sigil-ebook.com ¦ site oficial ¦ Windows, macOS, Linux ¦ Edita EPUB por dentro para publicar e-book.
+amazonkdp@amazon ¦ Amazon KDP ¦ plataforma ¦ g ¦ proprietária ¦ https://kdp.amazon.com ¦ site oficial ¦ conta; dados fiscais ¦ Publica e-book e livro impresso sob demanda na Amazon.
+zotero ¦ Zotero ¦ programa ¦ g ¦ AGPL-3.0 ¦ https://www.zotero.org ¦ site oficial ¦ Windows, macOS, Linux ¦ Guarda fontes e gera citações para pesquisa séria.
+marp@marp ¦ Marp ¦ cli ¦ g ¦ MIT ¦ https://marp.app ¦ npm install -g @marp-team/marp-cli ¦ Node.js ¦ Apresentações escritas em Markdown, exportadas para PDF ou PowerPoint.
+slidev@slidev ¦ Slidev ¦ framework ¦ g ¦ MIT ¦ https://sli.dev ¦ npm init slidev@latest ¦ Node.js 18+ ¦ Apresentações para devs com código e animações.
+gamma@gamma ¦ Gamma ¦ servico ¦ gl ¦ proprietária ¦ https://gamma.app ¦ site oficial ¦ conta ¦ Apresentações geradas por IA a partir de um texto; revise para não sair genérico.
+deepl ¦ DeepL ¦ servico ¦ gl ¦ proprietária ¦ https://www.deepl.com ¦ site oficial ¦ navegador ou app ¦ Tradução natural para levar o projeto a outros idiomas.

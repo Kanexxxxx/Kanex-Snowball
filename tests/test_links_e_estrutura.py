@@ -47,6 +47,16 @@ class CreditosDeTerceirosTest(unittest.TestCase):
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
+    def test_vitrine_e_indice_em_dia(self):
+        import subprocess, sys
+        r = subprocess.run([sys.executable, "-I", str(RAIZ / "ferramentas/gerar_vitrine.py"), "--checar"],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        import json
+        v = json.loads((RAIZ / "site/data/vitrine.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(v["totais"]["itens"], 600)
+        self.assertTrue(all(s["total"] > 0 for s in v["setores"]), "Todo setor precisa de pelo menos um item")
+
     def test_agents_md_comeca_perguntando(self):
         texto = (RAIZ / "AGENTS.md").read_text(encoding="utf-8")
         self.assertIn("A sua primeira resposta é uma pergunta", texto)

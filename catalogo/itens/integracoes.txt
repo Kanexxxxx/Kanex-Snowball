@@ -1,0 +1,37 @@
+# Integrações e plataformas: onde ir, o que precisa, como conectar
+whatsapp ¦ WhatsApp Cloud API (Meta) ¦ servico ¦ gl ¦ proprietária ¦ https://developers.facebook.com/docs/whatsapp/cloud-api ¦ site oficial ¦ conta Meta Business verificada; número de telefone que não esteja no app WhatsApp; para escala, CNPJ ¦ Mensagens automáticas e atendimento pelo WhatsApp oficial. Veja a skill integracao-whatsapp.
+whatsapp-business@whatsapp ¦ WhatsApp Business (app) ¦ programa ¦ g ¦ proprietária ¦ https://business.whatsapp.com ¦ loja do celular ¦ celular; número próprio ¦ Catálogo, respostas rápidas e etiquetas sem programar nada.
+meta ¦ Meta for Developers (Facebook e Instagram) ¦ plataforma ¦ g ¦ proprietária ¦ https://developers.facebook.com ¦ site oficial ¦ conta Facebook; Portfólio Empresarial; verificação da empresa para permissões avançadas ¦ Onde se criam apps para publicar, ler comentários e mensagens do Instagram e Facebook. Veja a skill integracao-meta.
+instagram ¦ Instagram Graph API ¦ servico ¦ g ¦ proprietária ¦ https://developers.facebook.com/docs/instagram-platform ¦ site oficial ¦ conta profissional do Instagram ligada a uma Página ¦ Agendar posts, ler métricas e responder direct por código.
+metaads@meta ¦ Meta Ads (Marketing API) ¦ servico ¦ p ¦ proprietária ¦ https://developers.facebook.com/docs/marketing-apis ¦ site oficial ¦ conta de anúncios; método de pagamento ¦ Criar e medir anúncios no Facebook e Instagram por código.
+mercadopago ¦ Mercado Pago ¦ servico ¦ gl ¦ proprietária ¦ https://www.mercadopago.com.br/developers ¦ npm install mercadopago ¦ conta Mercado Pago; CPF ou CNPJ ¦ PIX, cartão e boleto no seu site, com ambiente de teste.
+stripe ¦ Stripe ¦ servico ¦ gl ¦ proprietária ¦ https://stripe.com/br ¦ npm install stripe ¦ conta; CNPJ ou CPF; conta bancária ¦ Pagamentos por cartão e assinaturas, com modo de teste completo.
+pagseguro@pagseguro ¦ PagBank (PagSeguro) ¦ servico ¦ gl ¦ proprietária ¦ https://dev.pagbank.uol.com.br ¦ site oficial ¦ conta PagBank ¦ Pagamentos e maquininha, populares entre pequenos negócios.
+asaas@asaas ¦ Asaas ¦ servico ¦ gl ¦ proprietária ¦ https://docs.asaas.com ¦ site oficial ¦ conta; CPF ou CNPJ ¦ Cobranças recorrentes, PIX e boleto com sandbox gratuito.
+pix@pix ¦ PIX (Banco Central) ¦ framework ¦ g ¦ — ¦ https://www.bcb.gov.br/estabilidadefinanceira/pix ¦ via banco ou gateway ¦ conta bancária ¦ Pagamento instantâneo; QR Code estático dá para gerar sem gateway.
+paypal ¦ PayPal ¦ servico ¦ gl ¦ proprietária ¦ https://developer.paypal.com ¦ site oficial ¦ conta ¦ Receber pagamentos internacionais.
+shopify ¦ Shopify ¦ plataforma ¦ p ¦ proprietária ¦ https://www.shopify.com/br ¦ site oficial ¦ conta; plano mensal ¦ Loja virtual completa, com tema, estoque e pagamento.
+nuvemshop@nuvemshop ¦ Nuvemshop ¦ plataforma ¦ gl ¦ proprietária ¦ https://www.nuvemshop.com.br ¦ site oficial ¦ conta ¦ Loja virtual brasileira com plano gratuito para começar.
+woocommerce ¦ WooCommerce ¦ extensao ¦ g ¦ GPL-3.0 ¦ https://woocommerce.com ¦ plugin no WordPress ¦ WordPress ¦ Transforma um site WordPress em loja.
+mercadolivre@mercadolivre ¦ Mercado Livre Developers ¦ servico ¦ g ¦ proprietária ¦ https://developers.mercadolivre.com.br ¦ site oficial ¦ conta de vendedor ¦ Sincronizar anúncios, estoque e perguntas por código.
+googlemaps ¦ Google Maps Platform ¦ servico ¦ gl ¦ proprietária ¦ https://developers.google.com/maps ¦ site oficial ¦ conta Google Cloud; cartão ¦ Mapa, rotas e busca de endereços no seu app.
+googlebusinessprofile@google ¦ Perfil da Empresa no Google ¦ servico ¦ g ¦ proprietária ¦ https://business.google.com ¦ site oficial ¦ conta Google; endereço ou área de atendimento ¦ Aparecer no Maps e na busca local com horário, fotos e avaliações.
+youtube ¦ YouTube Data API ¦ servico ¦ g ¦ proprietária ¦ https://developers.google.com/youtube/v3 ¦ site oficial ¦ conta Google Cloud ¦ Publicar vídeos, ler métricas e comentários por código.
+tiktok ¦ TikTok for Developers ¦ servico ¦ g ¦ proprietária ¦ https://developers.tiktok.com ¦ site oficial ¦ conta; app aprovado ¦ Publicar e medir vídeos no TikTok por código.
+telegram ¦ Telegram Bot API ¦ servico ¦ g ¦ proprietária ¦ https://core.telegram.org/bots ¦ falar com @BotFather ¦ conta Telegram ¦ O bot mais fácil de criar: avisos, pedidos e atendimento sem custo.
+discord ¦ Discord (bots) ¦ servico ¦ g ¦ proprietária ¦ https://discord.com/developers ¦ npm install discord.js ¦ conta ¦ Bots para comunidades: cargos, avisos, jogos.
+slack ¦ Slack API ¦ servico ¦ gl ¦ proprietária ¦ https://api.slack.com ¦ npm install @slack/bolt ¦ conta ¦ Avisos e comandos dentro do chat da equipe.
+twilio ¦ Twilio ¦ servico ¦ p ¦ proprietária ¦ https://www.twilio.com ¦ npm install twilio ¦ conta; cartão ¦ SMS, ligações e WhatsApp por API.
+resend ¦ Resend ¦ servico ¦ gl ¦ proprietária ¦ https://resend.com ¦ npm install resend ¦ conta; domínio verificado ¦ E-mails transacionais (confirmação, recibo) com poucas linhas.
+brevo ¦ Brevo ¦ servico ¦ gl ¦ proprietária ¦ https://www.brevo.com ¦ site oficial ¦ conta ¦ E-mail e SMS marketing com plano gratuito generoso.
+amazonses@amazonwebservices ¦ Amazon SES ¦ servico ¦ p ¦ proprietária ¦ https://aws.amazon.com/ses ¦ site oficial ¦ conta AWS; sair do modo sandbox ¦ Envio de e-mail em massa muito barato.
+googleworkspace@google ¦ Google Workspace APIs (Drive, Gmail, Agenda) ¦ servico ¦ g ¦ proprietária ¦ https://developers.google.com/workspace ¦ site oficial ¦ conta Google Cloud; tela de consentimento OAuth ¦ Ler e criar arquivos, e-mails e eventos a partir do seu app.
+openstreetmap ¦ OpenStreetMap ¦ servico ¦ g ¦ ODbL ¦ https://www.openstreetmap.org ¦ via Leaflet ou MapLibre ¦ — ¦ Mapa livre do mundo, sem chave paga (respeite a política de uso).
+viacep ¦ ViaCEP ¦ servico ¦ g ¦ — ¦ https://viacep.com.br ¦ GET https://viacep.com.br/ws/01001000/json/ ¦ — ¦ Preenche o endereço a partir do CEP, sem cadastro.
+brasilapi ¦ BrasilAPI ¦ servico ¦ g ¦ MIT ¦ https://brasilapi.com.br ¦ GET https://brasilapi.com.br/api/cnpj/v1/<cnpj> ¦ — ¦ CEP, CNPJ, bancos e feriados brasileiros numa API aberta.
+focusnfe ¦ Focus NFe ¦ servico ¦ p ¦ proprietária ¦ https://focusnfe.com.br ¦ site oficial ¦ CNPJ; certificado digital A1 ¦ Emite nota fiscal (NF-e, NFS-e) por API.
+nfe-io ¦ NFE.io ¦ servico ¦ p ¦ proprietária ¦ https://nfe.io ¦ site oficial ¦ CNPJ; certificado digital ¦ Nota fiscal de serviço automática para cada venda.
+zapier ¦ Zapier ¦ servico ¦ gl ¦ proprietária ¦ https://zapier.com ¦ site oficial ¦ conta ¦ Liga milhares de apps sem código (ex.: formulário → planilha → WhatsApp).
+make ¦ Make ¦ servico ¦ gl ¦ proprietária ¦ https://www.make.com ¦ site oficial ¦ conta ¦ Automação visual com cenários mais flexíveis que o Zapier.
+rapidapi ¦ RapidAPI ¦ plataforma ¦ gl ¦ proprietária ¦ https://rapidapi.com ¦ site oficial ¦ conta ¦ Vitrine de APIs prontas de terceiros, com teste no navegador.
+publicapis ¦ Public APIs ¦ framework ¦ g ¦ MIT ¦ https://github.com/public-apis/public-apis ¦ leitura ¦ — ¦ Lista curada de APIs gratuitas por assunto.

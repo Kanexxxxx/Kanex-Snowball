@@ -1,0 +1,31 @@
+# IA · Imagem. VRAM aproximada para geração local em resolução padrão.
+flux@blackforestlabs ¦ FLUX (Black Forest Labs) ¦ modelo ¦ gl ¦ Apache-2.0 (schnell) / não comercial (dev) ¦ https://bfl.ai ¦ via ComfyUI ¦ GPU 12 GB+ VRAM (versões quantizadas a partir de 8 GB) ¦ Gera imagens muito fiéis ao pedido, inclusive texto escrito na imagem. Leia a licença de cada variante.
+stable-diffusion@stabilityai ¦ Stable Diffusion (SDXL e 3.5) ¦ modelo ¦ g ¦ Stability AI Community License ¦ https://stability.ai ¦ via ComfyUI ¦ GPU 8 GB VRAM (SDXL); 4 GB com otimizações ¦ Modelo aberto com milhares de estilos treinados pela comunidade.
+hidream ¦ HiDream-I1 ¦ modelo ¦ g ¦ MIT ¦ https://huggingface.co/HiDream-ai ¦ via ComfyUI ¦ GPU 16 GB+ VRAM ¦ Gerador aberto de alta qualidade com licença permissiva.
+qwen-image@alibabacloud ¦ Qwen-Image ¦ modelo ¦ g ¦ Apache-2.0 ¦ https://huggingface.co/Qwen ¦ via ComfyUI ¦ GPU 16 GB+ VRAM (quantizado ~12 GB) ¦ Gera e edita imagens, forte em texto dentro da imagem, licença aberta.
+midjourney ¦ Midjourney ¦ servico ¦ p ¦ proprietária ¦ https://www.midjourney.com ¦ site oficial ¦ conta; assinatura ¦ Imagens com acabamento artístico forte; ótimo para referências visuais.
+openai-images@openai ¦ Geração de imagens do ChatGPT ¦ servico ¦ gl ¦ proprietária ¦ https://chatgpt.com ¦ site oficial ¦ conta ¦ Cria e edita imagens conversando, seguindo instruções detalhadas.
+nano-banana@googlegemini ¦ Imagens do Gemini ¦ servico ¦ gl ¦ proprietária ¦ https://gemini.google.com ¦ site oficial ¦ conta Google ¦ Edita fotos mantendo pessoa e objeto consistentes entre versões.
+ideogram@ideogram ¦ Ideogram ¦ servico ¦ gl ¦ proprietária ¦ https://ideogram.ai ¦ site oficial ¦ conta ¦ Ótimo para logos rascunho, cartazes e imagens com letreiro.
+leonardoai@leonardoai ¦ Leonardo.Ai ¦ servico ¦ gl ¦ proprietária ¦ https://leonardo.ai ¦ site oficial ¦ conta ¦ Geração com modelos de estilo e consistência de personagem.
+adobefirefly@adobe ¦ Adobe Firefly ¦ servico ¦ gl ¦ proprietária ¦ https://firefly.adobe.com ¦ site oficial ¦ conta Adobe ¦ Gerador treinado em conteúdo licenciado, mais seguro para uso comercial.
+krea@krea ¦ Krea ¦ servico ¦ gl ¦ proprietária ¦ https://www.krea.ai ¦ site oficial ¦ conta ¦ Geração em tempo real enquanto você desenha, e ampliação de imagens.
+canva ¦ Canva (com IA) ¦ servico ¦ gl ¦ proprietária ¦ https://www.canva.com ¦ site oficial ¦ navegador ou app ¦ Posts, apresentações e artes rápidas; cuidado com modelos que todo mundo usa.
+invokeai@invokeai ¦ Invoke ¦ programa ¦ g ¦ Apache-2.0 ¦ https://invoke.com ¦ site oficial ¦ GPU 6 GB+ VRAM ¦ Ateliê local de imagem com camadas, máscaras e canvas infinito.
+fooocus ¦ Fooocus ¦ programa ¦ g ¦ GPL-3.0 ¦ https://github.com/lllyasviel/Fooocus ¦ site oficial ¦ GPU NVIDIA 4 GB+ VRAM ¦ Gerador local simples, poucos botões e bom resultado.
+automatic1111 ¦ Stable Diffusion WebUI Forge ¦ programa ¦ g ¦ AGPL-3.0 ¦ https://github.com/lllyasviel/stable-diffusion-webui-forge ¦ site oficial ¦ GPU NVIDIA 4 GB+ VRAM ¦ Interface web clássica para gerar imagens localmente.
+civitai@civitai ¦ Civitai ¦ plataforma ¦ g ¦ — (cada modelo tem a sua licença) ¦ https://civitai.com ¦ abrir no navegador ¦ conta ¦ Repositório de estilos (LoRAs) e modelos da comunidade. Confira a licença de cada um.
+controlnet ¦ ControlNet ¦ modelo ¦ g ¦ Apache-2.0 ¦ https://github.com/lllyasviel/ControlNet ¦ via ComfyUI ¦ +2 GB VRAM sobre o modelo base ¦ Controla pose, contorno e profundidade da imagem gerada a partir de um esboço.
+ip-adapter ¦ IP-Adapter ¦ modelo ¦ g ¦ Apache-2.0 ¦ https://github.com/tencent-ailab/IP-Adapter ¦ via ComfyUI ¦ +1 GB VRAM ¦ Usa uma imagem de referência para manter estilo ou rosto.
+real-esrgan ¦ Real-ESRGAN ¦ modelo ¦ g ¦ BSD-3-Clause ¦ https://github.com/xinntao/Real-ESRGAN ¦ site oficial (executável portátil) ¦ CPU ou GPU ¦ Amplia imagens em 4x recuperando detalhes.
+upscayl@upscayl ¦ Upscayl ¦ programa ¦ g ¦ AGPL-3.0 ¦ https://upscayl.org ¦ site oficial ¦ GPU com Vulkan ¦ Ampliação de imagens com IA num programa de um clique.
+rembg ¦ rembg ¦ cli ¦ g ¦ MIT ¦ https://github.com/danielgatis/rembg ¦ pip install "rembg[cli]" ¦ Python; CPU serve ¦ Remove o fundo de fotos de produto em lote.
+birefnet ¦ BiRefNet ¦ modelo ¦ g ¦ MIT ¦ https://huggingface.co/ZhengPeng7/BiRefNet ¦ via ComfyUI ou Python ¦ GPU 4 GB ou CPU ¦ Recorte de fundo com bordas finas (cabelo, pelos).
+segment-anything@meta ¦ Segment Anything (SAM) ¦ modelo ¦ g ¦ Apache-2.0 ¦ https://ai.meta.com/sam2 ¦ pip install sam2 ¦ GPU 4 GB+ ¦ Seleciona qualquer objeto da imagem ou vídeo com um clique.
+removebg@removedotbg ¦ remove.bg ¦ servico ¦ gl ¦ proprietária ¦ https://www.remove.bg ¦ abrir no navegador ¦ navegador ¦ Remove fundo no navegador em segundos.
+photopea@photopea ¦ Photopea ¦ servico ¦ g ¦ proprietária ¦ https://www.photopea.com ¦ abrir no navegador ¦ navegador ¦ Editor estilo Photoshop gratuito no navegador, abre PSD.
+gimp ¦ GIMP ¦ programa ¦ g ¦ GPL-3.0 ¦ https://www.gimp.org ¦ site oficial ¦ Windows, macOS, Linux ¦ Edição de fotos livre e completa.
+krita ¦ Krita ¦ programa ¦ g ¦ GPL-3.0 ¦ https://krita.org ¦ site oficial ¦ Windows, macOS, Linux; mesa digitalizadora ajuda ¦ Pintura digital e ilustração, com plugin de IA local opcional.
+inkscape ¦ Inkscape ¦ programa ¦ g ¦ GPL-3.0 ¦ https://inkscape.org ¦ site oficial ¦ Windows, macOS, Linux ¦ Desenho vetorial (logos, ícones) livre.
+figma ¦ Figma ¦ servico ¦ gl ¦ proprietária ¦ https://www.figma.com ¦ site oficial ¦ navegador ou app ¦ Design de interfaces e protótipos com colaboração em tempo real.
+penpot ¦ Penpot ¦ plataforma ¦ g ¦ MPL-2.0 ¦ https://penpot.app ¦ site oficial ¦ navegador; auto-hospedável ¦ Alternativa aberta ao Figma, baseada em padrões web.

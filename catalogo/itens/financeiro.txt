@@ -1,0 +1,18 @@
+# Financeiro e administrativo
+gnucash@gnucash ¦ GnuCash ¦ programa ¦ g ¦ GPL-2.0 ¦ https://www.gnucash.org ¦ site oficial ¦ Windows, macOS, Linux ¦ Controle financeiro com partidas dobradas, de pessoa física a pequena empresa.
+actualbudget@actualbudget ¦ Actual Budget ¦ programa ¦ g ¦ MIT ¦ https://actualbudget.org ¦ site oficial ¦ navegador, desktop ou servidor ¦ Orçamento por envelopes, local e privado.
+firefly-iii@firefly ¦ Firefly III ¦ plataforma ¦ g ¦ AGPL-3.0 ¦ https://www.firefly-iii.org ¦ site oficial (Docker) ¦ Docker ¦ Gestão financeira pessoal auto-hospedada com regras automáticas.
+odoo ¦ Odoo ¦ plataforma ¦ gl ¦ LGPL-3.0 (Community) ¦ https://www.odoo.com ¦ site oficial ¦ servidor ou plano hospedado ¦ ERP completo: vendas, estoque, financeiro, site e PDV.
+erpnext@erpnext ¦ ERPNext ¦ plataforma ¦ g ¦ GPL-3.0 ¦ https://erpnext.com ¦ site oficial ¦ servidor Linux ou Docker ¦ ERP aberto para indústria, comércio e serviços.
+akaunting@akaunting ¦ Akaunting ¦ plataforma ¦ g ¦ BSL-1.1 ¦ https://akaunting.com ¦ site oficial ¦ PHP e MySQL ¦ Contas a pagar e receber, faturas e relatórios, online.
+invoiceninja@invoiceninja ¦ Invoice Ninja ¦ plataforma ¦ gl ¦ Elastic License ¦ https://invoiceninja.com ¦ site oficial ¦ conta ou Docker ¦ Orçamentos, faturas e cobrança recorrente para freelancers.
+kimai@kimai ¦ Kimai ¦ plataforma ¦ g ¦ AGPL-3.0 ¦ https://www.kimai.org ¦ site oficial ¦ PHP ou Docker ¦ Registro de horas por cliente para cobrar certo.
+bling@bling ¦ Bling ¦ servico ¦ p ¦ proprietária ¦ https://www.bling.com.br ¦ site oficial ¦ conta; CNPJ ¦ ERP brasileiro para e-commerce: nota fiscal, estoque e marketplaces.
+tiny@olist ¦ Tiny ERP (Olist) ¦ servico ¦ p ¦ proprietária ¦ https://tiny.com.br ¦ site oficial ¦ conta; CNPJ ¦ Gestão de pedidos e nota fiscal para lojas online.
+contaazul@contaazul ¦ Conta Azul ¦ servico ¦ p ¦ proprietária ¦ https://contaazul.com ¦ site oficial ¦ conta; CNPJ ¦ Financeiro e emissão de notas integrado ao contador.
+mei@gov ¦ Portal do Empreendedor (MEI) ¦ servico ¦ g ¦ — ¦ https://www.gov.br/empresas-e-negocios/pt-br/empreendedor ¦ abrir no navegador ¦ CPF; conta gov.br ¦ Abrir MEI, emitir boleto mensal (DAS) e declarar faturamento.
+nfse-nacional@gov ¦ Emissor de NFS-e Nacional ¦ servico ¦ g ¦ — ¦ https://www.gov.br/nfse ¦ abrir no navegador ¦ CNPJ; conta gov.br ¦ Emite nota fiscal de serviço de graça pelo governo.
+receita-cnpj@gov ¦ Consulta CNPJ (Receita Federal) ¦ servico ¦ g ¦ — ¦ https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp ¦ abrir no navegador ¦ — ¦ Confere dados de um fornecedor ou cliente antes de fechar negócio.
+ofx@ofx ¦ Extratos OFX ¦ framework ¦ g ¦ — ¦ https://www.ofx.net ¦ exportar no app do banco ¦ conta bancária ¦ Formato que quase todo banco exporta para importar em programas financeiros.
+wise@wise ¦ Wise ¦ servico ¦ gl ¦ proprietária ¦ https://wise.com/br ¦ site oficial ¦ conta; documento ¦ Receber e pagar em outras moedas com taxa transparente.
+calculadora-precos@googlesheets ¦ Planilha de preço (modelo do projeto) ¦ framework ¦ g ¦ MIT ¦ https://github.com/Kanexxxxx/Kanex-Snowball ¦ snowball install skill custo-por-episodio ¦ — ¦ Calcula custo por unidade e margem antes de definir o preço.

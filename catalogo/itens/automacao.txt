@@ -1,0 +1,18 @@
+# Automação
+n8n ¦ n8n ¦ plataforma ¦ gl ¦ Sustainable Use License ¦ https://n8n.io ¦ npx n8n ¦ Node.js 20+ ou Docker; 1 GB RAM ¦ Automação visual auto-hospedável, com IA, WhatsApp, planilhas e centenas de apps.
+activepieces@activepieces ¦ Activepieces ¦ plataforma ¦ g ¦ MIT ¦ https://www.activepieces.com ¦ site oficial (Docker) ¦ Docker ¦ Alternativa aberta ao Zapier, com peças de IA.
+nodered ¦ Node-RED ¦ plataforma ¦ g ¦ Apache-2.0 ¦ https://nodered.org ¦ npm install -g --unsafe-perm node-red ¦ Node.js; roda em Raspberry Pi ¦ Liga dispositivos, APIs e serviços arrastando caixinhas.
+windmill@windmill ¦ Windmill ¦ plataforma ¦ g ¦ AGPL-3.0 ¦ https://www.windmill.dev ¦ site oficial (Docker) ¦ Docker ¦ Scripts viram fluxos e painéis internos com agendamento.
+huginn@huginn ¦ Huginn ¦ plataforma ¦ g ¦ MIT ¦ https://github.com/huginn/huginn ¦ site oficial (Docker) ¦ Docker ¦ Agentes que vigiam sites e avisam quando algo muda.
+appsscript@google ¦ Google Apps Script ¦ servico ¦ g ¦ proprietária ¦ https://script.google.com ¦ abrir no navegador ¦ conta Google ¦ Automatiza Planilhas, Gmail e Agenda com JavaScript, de graça.
+powerautomate@microsoft ¦ Power Automate ¦ servico ¦ gl ¦ proprietária ¦ https://www.microsoft.com/power-platform/products/power-automate ¦ já vem no Windows 11 ¦ Windows ou conta Microsoft ¦ Automatiza tarefas repetitivas no PC e no Office.
+autohotkey ¦ AutoHotkey ¦ programa ¦ g ¦ GPL-2.0 ¦ https://www.autohotkey.com ¦ site oficial ¦ Windows ¦ Atalhos e macros que digitam e clicam por você.
+espanso@espanso ¦ Espanso ¦ programa ¦ g ¦ GPL-3.0 ¦ https://espanso.org ¦ site oficial ¦ Windows, macOS, Linux ¦ Expande atalhos de texto em respostas prontas em qualquer programa.
+cron@linux ¦ cron / Agendador de Tarefas ¦ cli ¦ g ¦ — ¦ https://man7.org/linux/man-pages/man5/crontab.5.html ¦ crontab -e ¦ Linux, macOS (Windows: Agendador de Tarefas) ¦ Roda um script sozinho todo dia ou toda hora.
+github-actions-schedule@githubactions ¦ GitHub Actions agendado ¦ servico ¦ g ¦ proprietária ¦ https://docs.github.com/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#schedule ¦ on: schedule no workflow ¦ repositório GitHub ¦ Tarefas periódicas na nuvem sem servidor (relatório diário, backup).
+playwright-automation@playwright ¦ Automação de navegador (Playwright) ¦ biblioteca ¦ g ¦ Apache-2.0 ¦ https://playwright.dev ¦ pip install playwright ¦ Python ou Node.js ¦ Preenche formulários e baixa relatórios de sites que não têm API.
+browser-use@browseruse ¦ Browser Use ¦ biblioteca ¦ g ¦ MIT ¦ https://browser-use.com ¦ pip install browser-use ¦ Python 3.11+; chave de modelo ¦ Agente de IA que usa o navegador sozinho para tarefas descritas em texto.
+apify ¦ Apify ¦ plataforma ¦ gl ¦ proprietária ¦ https://apify.com ¦ site oficial ¦ conta ¦ Robôs prontos de coleta de dados públicos; respeite os termos de cada site.
+pipedream@pipedream ¦ Pipedream ¦ servico ¦ gl ¦ proprietária ¦ https://pipedream.com ¦ site oficial ¦ conta ¦ Automação com código quando o Zapier não basta.
+ifttt ¦ IFTTT ¦ servico ¦ gl ¦ proprietária ¦ https://ifttt.com ¦ site oficial ¦ conta ¦ Receitas simples "se isto, então aquilo" entre apps e casa inteligente.
+homeassistant ¦ Home Assistant ¦ plataforma ¦ g ¦ Apache-2.0 ¦ https://www.home-assistant.io ¦ site oficial ¦ Raspberry Pi ou mini PC ¦ Automação residencial local, sem depender de nuvem.

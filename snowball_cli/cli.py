@@ -54,6 +54,10 @@ def _cmd_search(src: motor.Source, query: str, limite: int) -> int:
     syns = motor.expand_synonyms(base)
     rev = src.resolve_revision()
     items = json.loads(src.read_file("recursos/indice.json").decode("utf-8"))
+    try:  # catálogo de terceiros: opcional, revisões antigas não têm o arquivo
+        items += json.loads(src.read_file("recursos/catalogo-externo.json").decode("utf-8"))
+    except Exception:
+        pass
     hits = []
     for it in items:
         n_nome = motor.fold_ascii(it.get("nome", ""))
@@ -71,12 +75,16 @@ def _cmd_search(src: motor.Source, query: str, limite: int) -> int:
         for s in syns:
             if s in all_txt:
                 sc += 1.2
+        if it.get("referencia"):
+            sc *= 0.6
         if sc > 0:
             hits.append((sc + float(it.get("nivel_maturidade", 0)) * 0.1, it["nome"], it))
     hits.sort(key=lambda r: (-r[0], r[1]))
     print(f"Resultados ({rev[:12]}): {len(hits)} correspondência(s)")
     for _, _, it in hits[:limite]:
         print(f"- {it['nome']} [{it['categoria']} · N{it.get('nivel_maturidade', 0)}]\n  {it.get('uso', '')}\n  Fonte: {it.get('fonte', '')}")
+        if it.get("instalar"):
+            print(f"  Instalar: {it['instalar']}")
     return 0
 
 
