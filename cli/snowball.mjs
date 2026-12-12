@@ -39,7 +39,7 @@ const ENV_TARGETS = {
   codex: { skillsDir: ".agents/skills", agentsDir: ".codex/agents", entryFile: "AGENTS.md", agentExt: ".toml" },
   antigravity: { skillsDir: ".agents/skills", agentsDir: ".agents/agents", entryFile: "AGENTS.md", agentExt: ".md" },
   gemini: { skillsDir: ".agents/skills", agentsDir: ".gemini/agents", entryFile: "GEMINI.md", agentExt: ".md" },
-  portatil: { skillsDir: "capacidades/skills", agentsDir: "capacidades/agentes", entryFile: "AGENTE.md", agentExt: ".md" },
+  portatil: { skillsDir: "capacidades/skills", agentsDir: "capacidades/agentes", entryFile: "AGENTS.md", agentExt: ".md" },
 };
 
 const STOPWORDS = new Set([
@@ -824,16 +824,16 @@ async function main() {
       for (const sub of [".agente-local/instalacoes", t.skillsDir, t.agentsDir]) {
         mkdirSync(join(workDir, ...sub.split("/")), { recursive: true });
       }
-      for (const rel of ["AGENTE.md", "AGENTS.md", "ATIVAR.md", "LICENSE", "GOVERNANCE.md", ".gitignore", "knowledge/indice.json"]) {
+      for (const rel of ["AGENTS.md", "LICENSE", ".gitignore", "knowledge/indice.json"]) {
         const dest = join(workDir, ...rel.split("/"));
         if (!existsSync(dest) && (await src.hasFile(rel))) {
           writeFileAtomic(dest, await src.readFile(rel));
         }
       }
       if (ambiente === "gemini" && !existsSync(join(workDir, "GEMINI.md"))) {
-        writeFileAtomic(join(workDir, "GEMINI.md"), "# Kanex Snowball no Gemini CLI\n\n@./AGENTE.md\n");
+        writeFileAtomic(join(workDir, "GEMINI.md"), "# Kanex Snowball no Gemini CLI\n\n@./AGENTS.md\n");
       } else if (ambiente === "claude" && !existsSync(join(workDir, "CLAUDE.md"))) {
-        writeFileAtomic(join(workDir, "CLAUDE.md"), "# Kanex Snowball no Claude Code\n\nLeia `AGENTE.md`, `PASSAGEM.md` e use as skills em `.claude/skills/` e especialistas em `.claude/agents/`.\n");
+        writeFileAtomic(join(workDir, "CLAUDE.md"), "# Kanex Snowball no Claude Code\n\nLeia `AGENTS.md`, `PASSAGEM.md` e use as skills em `.claude/skills/` e especialistas em `.claude/agents/`.\n");
       }
       if (!existsSync(join(workDir, ".projeto-diretor"))) writeFileAtomic(join(workDir, ".projeto-diretor"), "");
       if (!existsSync(join(workDir, "PASSAGEM.md"))) {

@@ -27,7 +27,7 @@ var envTargets = map[string]EnvTarget{
 	"codex":       {SkillsDir: ".agents/skills", AgentsDir: ".codex/agents", EntryFile: "AGENTS.md", AgentExt: ".toml"},
 	"antigravity": {SkillsDir: ".agents/skills", AgentsDir: ".agents/agents", EntryFile: "AGENTS.md", AgentExt: ".md"},
 	"gemini":      {SkillsDir: ".agents/skills", AgentsDir: ".gemini/agents", EntryFile: "GEMINI.md", AgentExt: ".md"},
-	"portatil":    {SkillsDir: "capacidades/skills", AgentsDir: "capacidades/agentes", EntryFile: "AGENTE.md", AgentExt: ".md"},
+	"portatil":    {SkillsDir: "capacidades/skills", AgentsDir: "capacidades/agentes", EntryFile: "AGENTS.md", AgentExt: ".md"},
 }
 
 type Receipt struct {

@@ -160,7 +160,7 @@ def buscar(termo, limite, inventario=False):
     for item,motivos in encontrados:
         print(f"{item['nome']} | {item['categoria']} | {item['uso']} | {item['fonte']} | {', '.join(motivos)}")
     if not encontrados:
-        print("Sem correspondência. Use docs/22-pesquisar-ferramentas.md para buscar uma fonte oficial.")
+        print("Sem correspondência. Use docs/guias/pesquisar-ferramentas.md para buscar uma fonte oficial.")
 
 
 def main():

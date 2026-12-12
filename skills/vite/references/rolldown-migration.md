@@ -53,7 +53,7 @@ export default defineConfig({
 })
 ```
 
-Prefer the top-level [`input`](../references/core-config.md) option over `build.rolldownOptions.input` — it applies in dev too.
+Prefer the top-level [`input`](core-config.md) option over `build.rolldownOptions.input` — it applies in dev too.
 
 ### esbuild → oxc
 

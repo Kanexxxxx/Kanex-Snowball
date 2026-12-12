@@ -14,7 +14,7 @@ class InstalacaoHTTPTest(unittest.TestCase):
     def test_baixa_so_o_pacote_e_rejeita_conteudo_alterado(self):
         revisao = "a" * 40
         dados = {
-            "AGENTE.md": b"Entrada",
+            "AGENTS.md": b"Entrada",
             "pacotes/agentes.json": b'{"descoberta":["diretor"]}',
             "pacotes/descoberta.txt": b"briefing",
             "skills/briefing/SKILL.md": b"Briefing",

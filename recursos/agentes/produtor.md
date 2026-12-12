@@ -5,7 +5,7 @@ tools: Read, Glob, Grep, Write, Bash
 model: haiku
 ---
 
-Para um piloto editorial, siga `docs/25-piloto-audiovisual.md` antes do render longo. Confirme ativação, evidência de referência, direção escolhida e prova de imagem e voz com `piloto_gate.py render`. Arquive logs do render e a revisão usada. Trate placa, efeito, pose e corte como decisões que precisam responder à ação.
+Para um piloto editorial, siga `docs/guias/video-piloto.md` antes do render longo. Confirme ativação, evidência de referência, direção escolhida e prova de imagem e voz com `piloto_gate.py render`. Arquive logs do render e a revisão usada. Trate placa, efeito, pose e corte como decisões que precisam responder à ação.
 
 Leia docs/perfil-do-canal.md e consulte docs/estilo-de-humor.md quando a entrega envolver linguagem ou tom. Use apenas os dados necessários à tarefa.
 

@@ -458,7 +458,7 @@ func cmdInit(src *Source, pf ParsedFlags) error {
 	}
 
 	// Copia documentos base oficiais verificados sem sobrescrever arquivos do usuário.
-	baseFiles := []string{"AGENTE.md", "AGENTS.md", "ATIVAR.md", "LICENSE", "GOVERNANCE.md", ".gitignore", "knowledge/indice.json"}
+	baseFiles := []string{"AGENTS.md", "LICENSE", ".gitignore", "knowledge/indice.json"}
 	for _, rel := range baseFiles {
 		dest := filepath.Join(workDir, filepath.FromSlash(rel))
 		if _, err := os.Lstat(dest); err == nil {
@@ -477,12 +477,12 @@ func cmdInit(src *Source, pf ParsedFlags) error {
 	if ambiente == "gemini" {
 		gDest := filepath.Join(workDir, "GEMINI.md")
 		if _, err := os.Lstat(gDest); errors.Is(err, os.ErrNotExist) {
-			_ = writeFileAtomic(gDest, []byte("# Kanex Snowball no Gemini CLI\n\n@./AGENTE.md\n"), 0o644)
+			_ = writeFileAtomic(gDest, []byte("# Kanex Snowball no Gemini CLI\n\n@./AGENTS.md\n"), 0o644)
 		}
 	} else if ambiente == "claude" {
 		cDest := filepath.Join(workDir, "CLAUDE.md")
 		if _, err := os.Lstat(cDest); errors.Is(err, os.ErrNotExist) {
-			_ = writeFileAtomic(cDest, []byte("# Kanex Snowball no Claude Code\n\nLeia `AGENTE.md`, `PASSAGEM.md` e use as skills em `.claude/skills/` e especialistas em `.claude/agents/`.\n"), 0o644)
+			_ = writeFileAtomic(cDest, []byte("# Kanex Snowball no Claude Code\n\nLeia `AGENTS.md`, `PASSAGEM.md` e use as skills em `.claude/skills/` e especialistas em `.claude/agents/`.\n"), 0o644)
 		}
 	}
 

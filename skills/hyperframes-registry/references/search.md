@@ -57,7 +57,7 @@ A registry the CLI cannot reach does **not** empty the catalog for **discovery**
 
 Each item's `registry-item.json` contains: name, type, title, description, tags, dimensions (blocks only), duration (blocks only), and file list.
 
-See [discovery.md](./discovery.md) for details on filtering by type and tags.
+See [discovery.md](discovery.md) for details on filtering by type and tags.
 
 ## Search tiers
 

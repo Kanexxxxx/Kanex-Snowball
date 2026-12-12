@@ -197,7 +197,7 @@ elif [ "$PY_OK" -eq 1 ]; then
 else
   printf '\n  Nada foi instalado: não achei a Release publicada nem Node.js >= 18 / Python >= 3.9.\n'
   printf '  Sem instalar nada: abra o Claude, ChatGPT ou Gemini e diga "ATIVAR SNOWBALL".\n'
-  printf '  Guia: https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/COMECE-AQUI.md\n'
+  printf '  Guia: https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/docs/comecar/comece-aqui.md\n'
   exit 1
 fi
 

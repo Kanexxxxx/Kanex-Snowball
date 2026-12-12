@@ -2,7 +2,7 @@
 
 @AGENTE.md
 
-Ao receber um pedido de vídeo-teste, confira a ativação e use `docs/25-piloto-audiovisual.md` antes de analisar a referência. Planeje o trecho por tempo com `templates/referencia-audiovisual.md` e registre a amostra de voz. Use `ferramentas/piloto_gate.py` no fluxo editorial. Um MP4 que decodifica ainda precisa passar por revisão de atuação, legibilidade e som.
+Ao receber um pedido de vídeo-teste, confira a ativação e use `docs/guias/video-piloto.md` antes de analisar a referência. Planeje o trecho por tempo com `templates/referencia-audiovisual.md` e registre a amostra de voz. Use `ferramentas/piloto_gate.py` no fluxo editorial. Um MP4 que decodifica ainda precisa passar por revisão de atuação, legibilidade e som.
 
 Leia PASSAGEM.md, .agente-local/perfil-do-canal.md e docs/regras.md. Confira os dados já registrados e complete o perfil com uma pergunta por vez. Detecte o equipamento com ferramentas/ambiente.py. Pergunte pelo orçamento e escolha de voz do criador. Para outro nicho, adapte o modelo de produção. Na biblioteca principal, modelos/README.md explica como importar famílias adicionais.
 
@@ -18,5 +18,5 @@ Consulte docs/ por assunto. Busque títulos antes de abrir notas longas. Use um 
 
 As regras deste projeto prevalecem sobre exemplos de terceiros. Feedback público, upload, telemetria opcional, publicação e envio de material a serviços externos exigem autorização específica. Para adaptar um script, documente entrada, saída, dependências e o teste realizado.
 
-Valide preferências com uma amostra e um exemplo que a pessoa rejeitou. Consulte docs/18-qualidade-e-gosto.md e docs/19-ia-editor-e-dispositivo.md. Se surgir lacuna de ferramenta, use docs/22-pesquisar-ferramentas.md. Termine a versão com evidência de teste e lembre o que pode continuar localmente se o chat atingir o limite.
-Use docs/17-plataformas-e-riscos.md e templates/ficha-de-publicacao.md para a plataforma e o país escolhidos. Detecte texto automático, pronúncia, cortes, lip sync e continuidade com amostra real. Compare roteiro e legenda usando ferramentas/qa_legendas.py e reserve a última verificação de som à audição humana.
+Valide preferências com uma amostra e um exemplo que a pessoa rejeitou. Consulte docs/essencia/gosto-e-identidade.md e docs/guias/ia-editor-e-dispositivo.md. Se surgir lacuna de ferramenta, use docs/guias/pesquisar-ferramentas.md. Termine a versão com evidência de teste e lembre o que pode continuar localmente se o chat atingir o limite.
+Use docs/historico/17-plataformas-e-riscos.md e templates/ficha-de-publicacao.md para a plataforma e o país escolhidos. Detecte texto automático, pronúncia, cortes, lip sync e continuidade com amostra real. Compare roteiro e legenda usando ferramentas/qa_legendas.py e reserve a última verificação de som à audição humana.

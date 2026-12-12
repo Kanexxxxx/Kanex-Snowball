@@ -53,7 +53,7 @@ class IntegracaoCliUnificadaTest(unittest.TestCase):
             base = Path(tmp)
             kit_copia = base / "kit-copia"
             # Cria cópia mínima controlada do kit com skill multi-arquivo real (rossark-motion-skill = 18 arquivos)
-            for rel in ("AGENTE.md", "AGENTS.md", "ATIVAR.md", "LICENSE", "GOVERNANCE.md", ".gitignore", "knowledge/indice.json", "recursos/indice.json", "pacotes/agentes.json", "pacotes/motion.txt"):
+            for rel in ("AGENTS.md", "LICENSE", ".gitignore", "knowledge/indice.json", "recursos/indice.json", "pacotes/agentes.json", "pacotes/motion.txt"):
                 dest = kit_copia / rel
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(RAIZ / rel, dest)

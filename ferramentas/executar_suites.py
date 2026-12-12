@@ -72,7 +72,7 @@ def main() -> int:
         "categorias_automatizadas": relatorio,
         "aceitacao_humana": {
             "status": "pendente_avaliacao_expressa_do_fundador",
-            "guia": "docs/39-checklist-aceitacao-humana.md",
+            "guia": "docs/historico/39-checklist-aceitacao-humana.md",
             "nota": "Qualidade criativa, identidade visual e aprovação de release nunca são substituídas por testes unitários.",
         },
         "sucesso_automatizado": tudo_ok,

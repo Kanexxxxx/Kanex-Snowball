@@ -32,7 +32,7 @@ ENV_TARGETS = {
     "codex": (".agents/skills", ".codex/agents", "AGENTS.md", ".toml"),
     "antigravity": (".agents/skills", ".agents/agents", "AGENTS.md", ".md"),
     "gemini": (".agents/skills", ".gemini/agents", "GEMINI.md", ".md"),
-    "portatil": ("capacidades/skills", "capacidades/agentes", "AGENTE.md", ".md"),
+    "portatil": ("capacidades/skills", "capacidades/agentes", "AGENTS.md", ".md"),
 }
 
 STOPWORDS = {
@@ -583,14 +583,14 @@ def init_project(
         skills_dir, agents_dir, _, _ = ENV_TARGETS[ambiente]
         for sub in (".agente-local/instalacoes", skills_dir, agents_dir):
             work_dir.joinpath(*sub.split("/")).mkdir(parents=True, exist_ok=True)
-        for rel in ("AGENTE.md", "AGENTS.md", "ATIVAR.md", "LICENSE", "GOVERNANCE.md", ".gitignore", "knowledge/indice.json"):
+        for rel in ("AGENTS.md", "LICENSE", ".gitignore", "knowledge/indice.json"):
             dest = work_dir.joinpath(*rel.split("/"))
             if not dest.exists() and src.has_file(rel):
                 write_file_atomic(dest, src.read_file(rel))
         if ambiente == "gemini" and not (work_dir / "GEMINI.md").exists():
-            write_file_atomic(work_dir / "GEMINI.md", b"# Kanex Snowball no Gemini CLI\n\n@./AGENTE.md\n")
+            write_file_atomic(work_dir / "GEMINI.md", b"# Kanex Snowball no Gemini CLI\n\n@./AGENTS.md\n")
         elif ambiente == "claude" and not (work_dir / "CLAUDE.md").exists():
-            write_file_atomic(work_dir / "CLAUDE.md", "# Kanex Snowball no Claude Code\n\nLeia `AGENTE.md`, `PASSAGEM.md` e use as skills em `.claude/skills/` e especialistas em `.claude/agents/`.\n".encode("utf-8"))
+            write_file_atomic(work_dir / "CLAUDE.md", "# Kanex Snowball no Claude Code\n\nLeia `AGENTS.md`, `PASSAGEM.md` e use as skills em `.claude/skills/` e especialistas em `.claude/agents/`.\n".encode("utf-8"))
         if not (work_dir / ".projeto-diretor").exists():
             write_file_atomic(work_dir / ".projeto-diretor", b"")
         if not (work_dir / "PASSAGEM.md").exists():

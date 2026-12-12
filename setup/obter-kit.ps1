@@ -26,4 +26,4 @@ foreach ($pacote in $Pacotes) {
 }
 if ($Tipo -eq 'jogo') { $caminhos += '/modelos/jogos/' }
 if ($caminhos) { Git-Ok -C $Destino sparse-checkout add @caminhos }
-Write-Output "Kit seletivo pronto. Abra COMECE-AQUI.md em $Destino e escolha um dos pacotes baixados."
+Write-Output "Kit seletivo pronto. Abra AGENTS.md em $Destino e escolha um dos pacotes baixados."

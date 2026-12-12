@@ -8,7 +8,7 @@
     "correcao": "Obter os tempos do áudio usado, comparar inícios e fins e identificar a versão pelo hash.",
     "aplicacao": "Pilotos, narração e vídeos legendados.",
     "limite": "Transcrição e alinhamento automático ainda precisam de revisão humana.",
-    "evidencia": "docs/26-retrospectiva-do-piloto.md",
+    "evidencia": "docs/historico/26-retrospectiva-do-piloto.md",
     "recurso": "ferramentas/piloto_gate.py",
     "licenca": "MIT",
     "validacao": 3
@@ -36,7 +36,7 @@
     "correcao": "Preservar roteiro e SRT separados, comparar texto e pedir escuta dos pontos discrepantes.",
     "aplicacao": "Voz local e material de ensino.",
     "limite": "Uma frase testada em uma máquina Windows.",
-    "evidencia": "docs/31-modelos-locais.md",
+    "evidencia": "docs/guias/modelos-locais.md",
     "recurso": "ferramentas/qa_legendas.py",
     "licenca": "MIT",
     "validacao": 3

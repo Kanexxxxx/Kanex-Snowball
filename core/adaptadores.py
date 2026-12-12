@@ -7,7 +7,7 @@ ALVOS = {
     "codex": (".agents/skills", ".codex/agents", "AGENTS.md"),
     "antigravity": (".agents/skills", ".agents/agents", "AGENTS.md"),
     "gemini": (".agents/skills", ".gemini/agents", "GEMINI.md"),
-    "portatil": ("capacidades/skills", "capacidades/agentes", "AGENTE.md"),
+    "portatil": ("capacidades/skills", "capacidades/agentes", "AGENTS.md"),
 }
 DIRETORIOS = {p for skill,agente,_ in ALVOS.values() for p in (skill,agente)}
 NOMES_CLI = {"claude":"claude","codex":"codex","antigravity":"agy","gemini":"gemini"}
@@ -56,7 +56,7 @@ def texto_entre_aspas(texto):
 
 def preparar_entrada(projeto, ambiente):
     if ambiente == "gemini":
-        (projeto/"GEMINI.md").write_text("# Kanex Snowball no Gemini CLI\n\n@./AGENTE.md\n",encoding="utf-8")
+        (projeto/"GEMINI.md").write_text("# Kanex Snowball no Gemini CLI\n\n@./AGENTS.md\n",encoding="utf-8")
 
 
 def recursos_locais(projeto, ambiente):

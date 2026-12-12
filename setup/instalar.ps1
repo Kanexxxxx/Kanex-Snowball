@@ -306,8 +306,8 @@ if ($releasePkgUrl) {
 } else {
     Write-Host ""
     Write-Host "  Nenhuma Release binaria publicada e nenhum runtime suportado (Node.js >= 18 ou Python >= 3.9) encontrado." -ForegroundColor Yellow
-    Write-Host "  1) Modo Chat/Celular (zero instalacao): https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/COMECE-AQUI.md"
-    Write-Host "  2) Baixe o executavel portatil: https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/docs/INSTALACAO-UNIFICADA.md"
+    Write-Host "  1) Modo Chat/Celular (zero instalacao): https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/docs/comecar/comece-aqui.md"
+    Write-Host "  2) Baixe o executavel portatil: https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/docs/comecar/instalacao.md"
     throw "Nada foi instalado: falta uma Release publicada ou um runtime (Node.js >= 18 ou Python >= 3.9)."
 }
 

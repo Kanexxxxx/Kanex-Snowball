@@ -297,7 +297,7 @@
     "nome": "TokenTab",
     "categoria": "referência medição",
     "uso": "Meça uso reportado pelas ferramentas que você utiliza. Compare com dados do provedor.",
-    "fonte": "docs/21-contexto-e-rotina.md",
+    "fonte": "docs/guias/contexto-e-rotina.md",
     "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
   },
   {

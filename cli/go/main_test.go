@@ -14,11 +14,8 @@ func buildFixtureKit(t *testing.T) string {
 	t.Helper()
 	kit := t.TempDir()
 	files := map[string]string{
-		"AGENTE.md":                           "# AGENTE\n",
 		"AGENTS.md":                           "# AGENTS\n",
-		"ATIVAR.md":                           "# ATIVAR\n",
 		"LICENSE":                             "MIT\n",
-		"GOVERNANCE.md":                       "# GOV\n",
 		".gitignore":                          ".agente-local/\n",
 		"knowledge/indice.json":               `{"itens":[]}`,
 		"recursos/indice.json":                `[{"nome":"multi-skill","categoria":"skill instalável","uso":"Skill multi-arquivo de animação 3d","fonte":"skills/multi-skill/SKILL.md","nivel_maturidade":2},{"nome":"revisor-teste","categoria":"agente por pacote","uso":"Especialista de revisão","fonte":"recursos/agentes/revisor-teste.md","nivel_maturidade":2}]`,

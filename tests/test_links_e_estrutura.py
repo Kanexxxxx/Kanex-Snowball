@@ -12,18 +12,19 @@ class LinksEEstruturaTest(unittest.TestCase):
     def test_documentos_canonicos_essenciais_existem(self):
         for rel in (
             "LICENSE",
-            "LICENCAS.md",
-            "SECURITY.md",
-            "PRIVACY.md",
-            "GOVERNANCE.md",
+            "AGENTS.md",
             "CONTRIBUTING.md",
+            "docs/legal/licencas.md",
+            ".github/SECURITY.md",
+            "docs/comunidade/privacidade.md",
+            "docs/comunidade/governanca.md",
             "docs/README.md",
-            "docs/AUDITORIA-INTEGRAL-REPOSITORIO.md",
+            "docs/historico/AUDITORIA-INTEGRAL-REPOSITORIO.md",
         ):
             self.assertTrue((RAIZ / rel).is_file(), f"Arquivo canônico ausente: {rel}")
 
     def test_zero_links_relativos_quebrados_em_raiz_e_docs(self):
-        alvos = sorted(RAIZ.glob("*.md")) + sorted((RAIZ / "docs").glob("*.md"))
+        alvos = sorted(RAIZ.glob("*.md")) + sorted(p for p in (RAIZ / "docs").rglob("*.md") if "historico" not in p.parts)
         quebrados = []
         for md in alvos:
             texto = md.read_text(encoding="utf-8", errors="ignore")

@@ -21,13 +21,13 @@ OFICIAL_SH = "curl -fsSL https://github.com/Kanexxxxx/Kanex-Snowball/releases/la
 
 class BootstrapTest(unittest.TestCase):
     def test_entrada_publica_breve_e_distribuicao_verificavel(self):
-        guia = (RAIZ / "docs/INSTALACAO-UNIFICADA.md").read_text(encoding="utf-8")
+        guia = (RAIZ / "docs/comecar/instalacao.md").read_text(encoding="utf-8")
         for plataforma in ("windows", "linux"):
             for arquitetura in ("amd64", "arm64"):
                 self.assertIn(f"snowball-{plataforma}-{arquitetura}", guia)
         self.assertIn("Get-FileHash", guia)
         self.assertIn("sha256sum -c", guia)
-        for caminho in ("README.md", "COMECE-AQUI.md", "site/index.html", "site/instalar.html"):
+        for caminho in ("README.md", "docs/comecar/comece-aqui.md", "site/index.html", "site/instalar.html"):
             texto = (RAIZ / caminho).read_text(encoding="utf-8")
             self.assertNotIn("Invoke-WebRequest -UseBasicParsing", texto)
             self.assertNotIn("mktemp ", texto)

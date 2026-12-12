@@ -10,7 +10,7 @@
 - Os instaladores encontram a release e a revisão da `main` sem a API do GitHub. Com a API limitada (403 ou 429), baixam o script pelo raw com limite de tamanho e continuam exigindo o SHA-256 quando ele é informado.
 - As três CLIs desistem de uma conexão parada depois de 25 s (ajustável em `SNOWBALL_HTTP_IDLE_MS`) e tentam o snapshot do codeload uma segunda vez.
 - O teste pós-publicação do Pages pede a raiz do portal com barra.
-- Guia para continuar o desenvolvimento numa máquina nova: [docs/RETOMAR-EM-PC-NOVO.md](docs/RETOMAR-EM-PC-NOVO.md).
+- Guia para continuar o desenvolvimento numa máquina nova: [docs/tecnico/desenvolver-em-pc-novo.md](docs/tecnico/desenvolver-em-pc-novo.md).
 
 ## v2.1.0 (2026-12-09)
 
@@ -25,7 +25,7 @@
 - **Segurança dos Instaladores (`setup/instalar.ps1` e `setup/instalar.sh`):** validação de versões mínimas (`Node >= 18`, `Python >= 3.9`), preferência por Release oficial com `SHA256SUMS.txt`, limite de tamanho, verificação Git blob SHA-1 + SHA-256, staging atômico, proteção contra symlinks/path traversal e recusa de sobrescrita não gerenciada.
 - **Aprovação Humana Real (`core/assinatura.py`, `core/diretor.py`):** verificação criptográfica real via OpenSSH `ssh-keygen -Y verify` e confirmação externa por revisão `APPROVED` em Pull Request do GitHub; classificação honesta `aprovacao_declarada_nao_autenticada` para JSON local (ignorando campos falsos de assinatura) e bloqueio via `--exigir-autenticacao`.
 - **Orquestrador Operacional Fechado (`core/orquestrador.py`):** ciclo completo planejamento → materialização → execução → diagnóstico e recuperação limitada de falhas → validação independente → parada antes de `aprovacao-humana`.
-- **Compatibilidade Multi-IA Real, Arte Algorítmica & Suítes Categorizadas:** testes ao vivo em Antigravity e Claude Code documentados honestamente (`docs/38-compatibilidade-multi-ia-real.md`), manifesto `Crystallization Accretion` + demonstrador ao vivo e slot da logo oficial em `site/direcoes.html`, e executor categorizado `ferramentas/executar_suites.py` + `docs/39-checklist-aceitacao-humana.md`.
+- **Compatibilidade Multi-IA Real, Arte Algorítmica & Suítes Categorizadas:** testes ao vivo em Antigravity e Claude Code documentados honestamente (`docs/tecnico/compatibilidade-multi-ia.md`), manifesto `Crystallization Accretion` + demonstrador ao vivo e slot da logo oficial em `site/direcoes.html`, e executor categorizado `ferramentas/executar_suites.py` + `docs/historico/39-checklist-aceitacao-humana.md`.
 
 ## Reconstrução crítica: Portal Multi-Página, CLI Universal, Cards Animados e Governança Real (2026-12-07)
 

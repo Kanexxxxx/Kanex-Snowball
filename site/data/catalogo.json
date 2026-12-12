@@ -439,7 +439,7 @@
       "tipo": "ferramenta",
       "categoria": "referência medição",
       "uso": "Meça uso reportado pelas ferramentas que você utiliza. Compare com dados do provedor.",
-      "fonte": "docs/21-contexto-e-rotina.md",
+      "fonte": "docs/guias/contexto-e-rotina.md",
       "maturidade": 1,
       "comando": "snowball search \"TokenTab\""
     },

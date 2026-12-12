@@ -2,7 +2,7 @@
 
 Comece com uma ferramenta de cada vez. Para modelo local, escolha o checkpoint pelo idioma e preço efetivo de rodar. A instalação e os requisitos dependem da versão. Teste RAM e VRAM num trecho curto. Antes de redistribuir material, confira a licença do código, dos pesos, da voz e da saída separadamente.
 
-As duas provas locais exercitaram [síntese Kokoro](../ferramentas/voz_kokoro.py) e [transcrição pelo FFmpeg](../ferramentas/transcricao_local.py). Consulte os parâmetros, resultados e limites no [guia de modelos locais](../docs/31-modelos-locais.md). As outras opções nesta página são referências de pesquisa até haver um resultado registrado para o cenário desejado.
+As duas provas locais exercitaram [síntese Kokoro](../ferramentas/voz_kokoro.py) e [transcrição pelo FFmpeg](../ferramentas/transcricao_local.py). Consulte os parâmetros, resultados e limites no [guia de modelos locais](../docs/guias/modelos-locais.md). As outras opções nesta página são referências de pesquisa até haver um resultado registrado para o cenário desejado.
 
 | Recurso | Tipo | Por que considerar |
 |---|---|---|
@@ -48,4 +48,4 @@ As duas provas locais exercitaram [síntese Kokoro](../ferramentas/voz_kokoro.py
 | [Playwright](https://playwright.dev/) | programa revisão web | Teste tarefas reais num site seu com dados fictícios e tela estreita. |
 | [GitHub Actions](https://docs.github.com/en/actions) | serviço validação | Rode verificações reproduzíveis no projeto. Confira consumo, permissões e arquivos do fluxo. |
 | [Defuddle](https://github.com/obsidianmd/defuddle) | programa pesquisa | Extraia texto de página autorizada para analisar trechos com menos contexto. |
-| [TokenTab](../docs/21-contexto-e-rotina.md) | referência medição | Meça uso reportado pelas ferramentas que você utiliza. Compare com dados do provedor. |
+| [TokenTab](../docs/guias/contexto-e-rotina.md) | referência medição | Meça uso reportado pelas ferramentas que você utiliza. Compare com dados do provedor. |

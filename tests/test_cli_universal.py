@@ -163,8 +163,7 @@ class PortalESvgTest(unittest.TestCase):
                 if not href.startswith("http"):
                     self.assertTrue((site_dir / href).exists(), f"Link quebrado {href} em site/{pag}")
 
-        legacy = (site_dir / "apoie.html").read_text(encoding="utf-8")
-        self.assertIn("url=comunidade.html", legacy)
+        self.assertFalse((site_dir / "apoie.html").exists(), "Doações foram removidas do projeto")
         self.assertFalse((RAIZ / ".github/FUNDING.yml").exists())
         for path in [RAIZ / "README.md", site_dir / "app.js", *site_dir.glob("*.html")]:
             self.assertNotIn("github.com/sponsors/", path.read_text(encoding="utf-8"))

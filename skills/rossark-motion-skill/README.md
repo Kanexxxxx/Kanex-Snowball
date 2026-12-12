@@ -32,14 +32,14 @@ For motion in an interface, it follows [Emil Kowalski's](https://github.com/emil
 
 ## Reference
 
-- **[SKILL.md](./SKILL.md)**: The skill. Principles, recipes for every kind of subject, live faces, full-body acting, scenes that tell an action, motion in an interface, pitfalls, working from a reference video, and a workflow.
-- **[MOTION.md](./MOTION.md)**: A notes file for your project. Copy it next to your art and fill in Part 2 as you go: where the code is, your rules, what your art can't do, and how you check changes. The skill reads it first.
-- **[motion.ts](./templates/react-native/motion.ts)** and **[Motion.swift](./templates/swiftui/Motion.swift)**: The engine, for React Native and SwiftUI. Loop and one-shot clocks, `track`, `flow` (smooth acting through key poses), `seg`, `wave`, `loop`, `bell`, `seeded` and the curves.
-- **[liveFace.tsx](./templates/react-native/liveFace.tsx)** and **[LiveFace.swift](./templates/swiftui/LiveFace.swift)**: Live eyes and mouths that glide, blink and smile. You give them the geometry and the colours.
-- **[sheet.sh](./tools/sheet.sh)**: Contact sheets of a video at its full frame rate, to study timing or check your own render.
-- **[track_edges.py](./tools/track_edges.py)**: Measures a subject's edges frame by frame, to catch motion too small for the eye: a 2% jiggle, a float, a sway.
-- **[sample_colors.py](./tools/sample_colors.py)**: Reads exact colours from a video frame.
-- **[demo/](./demo)**: The scenes on this page, a phone frame and an offline renderer that turns them into MP4 and GIF.
+- **[SKILL.md](SKILL.md)**: The skill. Principles, recipes for every kind of subject, live faces, full-body acting, scenes that tell an action, motion in an interface, pitfalls, working from a reference video, and a workflow.
+- **[MOTION.md](MOTION.md)**: A notes file for your project. Copy it next to your art and fill in Part 2 as you go: where the code is, your rules, what your art can't do, and how you check changes. The skill reads it first.
+- **[motion.ts](templates/react-native/motion.ts)** and **[Motion.swift](templates/swiftui/Motion.swift)**: The engine, for React Native and SwiftUI. Loop and one-shot clocks, `track`, `flow` (smooth acting through key poses), `seg`, `wave`, `loop`, `bell`, `seeded` and the curves.
+- **[liveFace.tsx](templates/react-native/liveFace.tsx)** and **[LiveFace.swift](templates/swiftui/LiveFace.swift)**: Live eyes and mouths that glide, blink and smile. You give them the geometry and the colours.
+- **[sheet.sh](tools/sheet.sh)**: Contact sheets of a video at its full frame rate, to study timing or check your own render.
+- **[track_edges.py](tools/track_edges.py)**: Measures a subject's edges frame by frame, to catch motion too small for the eye: a 2% jiggle, a float, a sway.
+- **[sample_colors.py](tools/sample_colors.py)**: Reads exact colours from a video frame.
+- **[demo/](demo)**: The scenes on this page, a phone frame and an offline renderer that turns them into MP4 and GIF.
 
 ## Demos
 

@@ -161,7 +161,7 @@ def buscar(dados, termo, limite, candidatos):
     for item, motivos in selecao:
         print(f"{item['nome']} | {item['categoria']} | {item['fonte']} | {', '.join(motivos)}")
     if not selecao:
-        print("Nenhum resultado. Reformule pela função ou leia docs/22-pesquisar-ferramentas.md.")
+        print("Nenhum resultado. Reformule pela função ou leia docs/guias/pesquisar-ferramentas.md.")
 
 
 def lista_segura(itens):
@@ -218,7 +218,7 @@ def materializar_http(cache, revisao, pacote, tipo, recurso=None):
         alvo.parent.mkdir(parents=True, exist_ok=True)
         alvo.write_bytes(dados)
 
-    essenciais = {"AGENTE.md", "AGENTS.md", "ATIVAR.md", "LICENSE", "GOVERNANCE.md", ".gitignore",
+    essenciais = {"AGENTS.md", "LICENSE", ".gitignore",
                   "knowledge/indice.json"}
     prefixos = ("core/", "docs/", "setup/", "templates/", "modelos/projetos/", ".claude/", "ferramentas/")
     try:

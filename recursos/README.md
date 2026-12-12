@@ -1,6 +1,6 @@
 # Biblioteca de recursos
 
-Se estiver começando, use o [guia da primeira sessão](../COMECE-AQUI.md). Para busca no navegador, abra a [biblioteca no portal](https://kanexxxxx.github.io/Kanex-Snowball/#biblioteca). Em um projeto instalado, rode `python setup/biblioteca.py buscar "voz local"`. Acrescente `--referencias` para pesquisar o inventário de itens que ainda dependem de verificação na origem.
+Se estiver começando, use o [guia da primeira sessão](../docs/comecar/comece-aqui.md). Para busca no navegador, abra a [biblioteca no portal](https://kanexxxxx.github.io/Kanex-Snowball/#biblioteca). Em um projeto instalado, rode `python setup/biblioteca.py buscar "voz local"`. Acrescente `--referencias` para pesquisar o inventário de itens que ainda dependem de verificação na origem.
 
 | Preciso de… | Onde olhar |
 |---|---|
@@ -9,8 +9,8 @@ Se estiver começando, use o [guia da primeira sessão](../COMECE-AQUI.md). Para
 | Aplicativo, conector ou modelo de IA | [Ferramentas, modelos e serviços](FERRAMENTAS.md) |
 | Código e formatos para adaptar | [Modelos de scripts](../modelos/README.md) |
 | Conhecimento revisto para reutilizar | [Índice de conhecimento](../knowledge/README.md) |
-| Termo que apareceu pela primeira vez | [Glossário](../docs/16-glossario.md) |
-| Uma opção ainda não presente na biblioteca | [Inventário de referência](inventario-nomes.csv) · [Como pesquisar na origem](../docs/22-pesquisar-ferramentas.md) |
+| Termo que apareceu pela primeira vez | [Glossário](../docs/comecar/glossario.md) |
+| Uma opção ainda não presente na biblioteca | [Inventário de referência](inventario-nomes.csv) · [Como pesquisar na origem](../docs/guias/pesquisar-ferramentas.md) |
 | Saber de onde veio um item e o que foi revisado | [Vistoria](VISTORIA.md) · [Atribuições por skill](atribuicoes-skills.json) |
 
 O inventário público reúne nomes genéricos, área, ocorrências e variantes. Entradas de referência não trazem os arquivos do computador. Para sugerir um recurso, veja o estado dele e registre licença, compatibilidade, dependências e teste.

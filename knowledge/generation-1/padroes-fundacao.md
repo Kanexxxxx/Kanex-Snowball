@@ -26,7 +26,7 @@
   - Em ferramentas de verificação e decisão, mostrar sempre **os motivos e evidências** em português claro, separando fato observado de incerteza.
   - Em marketing sazonal e páginas personalizadas, partir do contexto emocional real do público e testar uma versão navegável pequena antes de escalar.
   - Validar contraste em tema claro e escuro e responsividade mobile como critério obrigatório.
-- **Aplicação futura:** `docs/QUALIDADE-SEM-GENERICIDADE.md`, `skills/diagnostico-de-generico`, `recursos/agentes/psicologia-do-publico.md`.
+- **Aplicação futura:** `docs/essencia/qualidade-sem-generico.md`, `skills/diagnostico-de-generico`, `recursos/agentes/psicologia-do-publico.md`.
 
 ## 4. Audiovisual e 3D com orçamento zero e QA em 3 camadas
 - **Problema:** Custos de APIs de narração/vídeo inviabilizam iniciantes sem orçamento; além disso, checagens rasas aceitam arquivos inválidos ou legendas fora de sincronia.
@@ -42,14 +42,14 @@
   - Dividir em módulos/etapas verificáveis (ex.: entrada/mensageria, automação, segurança, painel, catálogo).
   - Fornecer script reproduzível de preparação de ambiente e validação de conexões no build.
   - Testar fluxos reais + casos negativos (ex.: DELETE sem corpo inesperado, campos inválidos, falha de rede, acessibilidade de teclado e contraste).
-- **Aplicação futura:** `docs/GUIA-SITES-E-SISTEMAS.md`, `skills/briefing-de-site`, `skills/contrato-de-api`.
+- **Aplicação futura:** `docs/guias/sites-e-sistemas.md`, `skills/briefing-de-site`, `skills/contrato-de-api`.
 
 ## 6. Desenvolvimento solo de jogos
 - **Problema:** Projetos solo de jogos frequentemente sofrem com expansão infinita de escopo, gastos prematuros em assets e abandono após pausas.
 - **Solução comprovada:**
   - Registrar progresso concreto por mecânica/sistema (`ESTADO.md`) e congelar compras até o loop jogável provar diversão (objetivo, ação, vitória, derrota e reinício).
   - Reaproveitar pipelines híbridos (protótipo de conceito → malha 3D → otimização no Blender → motor alvo Web/Godot/Roblox) com validação técnica no motor.
-- **Aplicação futura:** `docs/GUIA-JOGOS.md`, `skills/teste-de-mecanica`.
+- **Aplicação futura:** `docs/guias/jogos.md`, `skills/teste-de-mecanica`.
 
 ## 7. Anti-padrões recorrentes das IAs
 Com base na análise agregada de sessões reais em múltiplas ferramentas de IA, os erros mais frequentes e suas contramedidas no Kanex Snowball são:
@@ -58,7 +58,7 @@ Com base na análise agregada de sessões reais em múltiplas ferramentas de IA,
 |---|---|
 | Pesquisa superficial (ler apenas nomes de arquivos) | Busca híbrida (`biblioteca.py`/`recursos.py`) + níveis de maturidade 0–4 + exigência de evidência |
 | Declarar conclusão apenas pela presença de arquivos | `piloto_gate.py` valida assinatura binária, decodificação e hashes; `ativacao.py` declara explicitamente que presença de arquivo ≠ integração nativa comprovada |
-| Entregas genéricas / "cara de IA" | Contrato `docs/QUALIDADE-SEM-GENERICIDADE.md` + prova pequena obrigatória antes de produção extensa |
+| Entregas genéricas / "cara de IA" | Contrato `docs/essencia/qualidade-sem-generico.md` + prova pequena obrigatória antes de produção extensa |
 | Perda de contexto / repetição de perguntas | `core/diretor.py` com estado persistente, perfil declarado vs inferido e `PASSAGEM.md` |
 | Misturar dados privados com código público | Separação de camadas A–E (`core/memoria.py`) + scanner de sanitização (`security/scanner.py`) |
 | Excesso de simplificação em skills | Skills aprofundadas com procedimento, árvore de decisão, critérios objetivos e erros frequentes |
