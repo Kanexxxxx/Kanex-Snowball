@@ -29,6 +29,27 @@ A gratuidade da distribuição oficial não implica gratuidade de APIs, computa�
 
 O projeto incentiva o compartilhamento gratuito, mas isso não constitui uma proibição de comercialização do material MIT. A licença não concede autorização para se passar pelo mantenedor, sugerir endosso inexistente ou utilizar sinais distintivos além dos direitos aplicáveis. Consulte [IDENTIDADE.md](../comunidade/identidade.md).
 
+## Em uma frase, para quem tem pressa
+
+| Pergunta | Resposta |
+|---|---|
+| Posso usar de graça, inclusive para ganhar dinheiro com o meu projeto? | **Sim.** |
+| Preciso dar crédito? | Se copiar ou redistribuir o material do Kanex Snowball, mantenha o aviso de licença (MIT). O que você **cria** com ele é seu. |
+| Posso dizer que o meu projeto é "o Kanex Snowball oficial"? | **Não.** O nome e a logo identificam o projeto original ([identidade](../comunidade/identidade.md)). |
+| As ferramentas do catálogo são grátis? | Algumas sim, outras não. Cada item mostra custo e licença; os termos valem conforme o site oficial de cada uma. |
+| Posso copiar uma skill de terceiros daqui? | Sim, respeitando a licença que está dentro da pasta dela ([créditos de terceiros](creditos-de-terceiros.md)). |
+
+## O catálogo externo não redistribui nada
+
+Os cerca de 665 itens externos em `catalogo/itens/` (e em `recursos/catalogo-externo.json` e no site) são
+**referências**: nome, descrição curta escrita pelo projeto, link para o site oficial e o comando de instalação
+oficial. Nenhum código, binário, imagem ou texto dessas ferramentas é copiado para cá. Nomes e marcas pertencem
+aos seus donos e aparecem só para identificá-las. Os ícones vêm do Simple Icons (CC0); a origem fica em
+`site/assets/icones/ORIGEM.md`.
+
+Skills encontradas em outros acervos **sem arquivo de licença** não são copiadas para `skills/`. No máximo, são
+citadas como referência, com link para a origem.
+
 ## Origem e escopo
 
 | Componente | Licença ou condição a consultar |
