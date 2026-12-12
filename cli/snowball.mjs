@@ -673,9 +673,30 @@ function hasCmd(cmd) {
   return spawnSync(probe, [cmd], { stdio: "ignore" }).status === 0;
 }
 
+const SUBCOMMAND_HELP = {
+  init: "snowball init <NomeDoProjeto> [--pack <pacote>] [--tipo <tipo>] [--pasta <dir>]\n  Cria a pasta do projeto com AGENTS.md, memória local (.agente-local/) e as skills do pacote.",
+  install: "snowball install <skill|agent> <nome> [--projeto <dir>]\n  Instala uma skill ou um agente do catálogo no projeto atual.",
+  remove: "snowball remove <skill|agent> <nome> [--projeto <dir>]\n  Remove algo instalado (guarda cópia para revert).",
+  revert: "snowball revert [--projeto <dir>]\n  Desfaz a última instalação ou remoção.",
+  update: "snowball update [--projeto <dir>]\n  Atualiza as skills instaladas para a versão do catálogo.",
+  verify: "snowball verify [<dir>]\n  Confere o SHA-256 de tudo o que está instalado no projeto.",
+  search: "snowball search \"<o que você precisa>\" [--limite N]\n  Procura skills, agentes, ferramentas e modelos no catálogo.",
+  info: "snowball info <nome>\n  Mostra detalhes de um item do catálogo.",
+  list: "snowball list [skills|agentes|pacotes]\n  Lista o catálogo.",
+  status: "snowball status [<dir>]\n  Mostra o estado do projeto.",
+  resume: "snowball resume [<dir>]\n  Mostra onde o projeto parou (PASSAGEM.md).",
+  doctor: "snowball doctor [--json]\n  Diagnostica o ambiente (Git, Python, Node, acesso ao catálogo).",
+  cache: "snowball cache [status|limpar]\n  Gerencia o cache local do catálogo.",
+  contribute: "snowball contribute\n  Mostra como compartilhar o que você aprendeu (só conhecimento, nunca credenciais).",
+};
+
 async function main() {
   const rawArgs = process.argv.slice(2);
   const cmd = rawArgs[0] || "help";
+  if (SUBCOMMAND_HELP[cmd] && rawArgs.slice(1).some((a) => a === "--help" || a === "-h")) {
+    console.log(SUBCOMMAND_HELP[cmd]);
+    return;
+  }
   const pf = parseArgs(rawArgs.slice(1));
 
   const autoLocal = !pf.values["fonte-local"] && !pf.values.revisao && existsSync(join(AUTO_KIT, "recursos", "indice.json")) && existsSync(join(AUTO_KIT, "pacotes", "descoberta.txt"))

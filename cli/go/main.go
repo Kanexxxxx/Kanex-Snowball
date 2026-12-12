@@ -954,12 +954,37 @@ func cmdCache(src *Source, action string) error {
 	}
 }
 
+var subcommandHelp = map[string]string{
+	"init":       "snowball init <NomeDoProjeto> [--pack <pacote>] [--tipo <tipo>] [--pasta <dir>]\n  Cria a pasta do projeto com AGENTS.md, memória local (.agente-local/) e as skills do pacote.",
+	"install":    "snowball install <skill|agent> <nome> [--projeto <dir>]\n  Instala uma skill ou um agente do catálogo no projeto atual.",
+	"remove":     "snowball remove <skill|agent> <nome> [--projeto <dir>]\n  Remove algo instalado (guarda cópia para revert).",
+	"revert":     "snowball revert [--projeto <dir>]\n  Desfaz a última instalação ou remoção.",
+	"update":     "snowball update [--projeto <dir>]\n  Atualiza as skills instaladas para a versão do catálogo.",
+	"verify":     "snowball verify [<dir>]\n  Confere o SHA-256 de tudo o que está instalado no projeto.",
+	"search":     "snowball search \"<o que você precisa>\" [--limite N]\n  Procura skills, agentes, ferramentas e modelos no catálogo.",
+	"info":       "snowball info <nome>\n  Mostra detalhes de um item do catálogo.",
+	"list":       "snowball list [skills|agentes|pacotes]\n  Lista o catálogo.",
+	"status":     "snowball status [<dir>]\n  Mostra o estado do projeto.",
+	"resume":     "snowball resume [<dir>]\n  Mostra onde o projeto parou (PASSAGEM.md).",
+	"doctor":     "snowball doctor [--json]\n  Diagnostica o ambiente (Git, Python, Node, acesso ao catálogo).",
+	"cache":      "snowball cache [status|limpar]\n  Gerencia o cache local do catálogo.",
+	"contribute": "snowball contribute\n  Mostra como compartilhar o que você aprendeu (só conhecimento, nunca credenciais).",
+}
+
 func main() {
 	if len(os.Args) < 2 {
 		fmt.Printf("Kanex Snowball CLI nativo v%s\nUso: snowball <init|install|remove|revert|update|verify|search|info|list|status|resume|doctor|cache|contribute|version|help>\n", version)
 		return
 	}
 	cmd := os.Args[1]
+	if txt, ok := subcommandHelp[cmd]; ok {
+		for _, a := range os.Args[2:] {
+			if a == "--help" || a == "-h" {
+				fmt.Println(txt)
+				return
+			}
+		}
+	}
 	valueFlags := map[string]bool{
 		"pasta": true, "pack": true, "pacote": true, "tipo": true, "ambiente": true,
 		"projeto": true, "limite": true, "cache": true, "revisao": true, "fonte-local": true,

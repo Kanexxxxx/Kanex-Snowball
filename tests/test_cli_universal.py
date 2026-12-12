@@ -225,5 +225,20 @@ class PortalESvgTest(unittest.TestCase):
             ET.parse(svg)
 
 
+class AjudaDosSubcomandosTest(unittest.TestCase):
+    """`snowball init --help` deve mostrar a ajuda, nunca criar um projeto."""
+
+    def test_init_help_nao_cria_projeto(self) -> None:
+        comandos = [[sys.executable, str(RAIZ / "setup" / "snowball.pyz")]]
+        if shutil.which("node"):
+            comandos.append(["node", str(RAIZ / "cli" / "snowball.mjs")])
+        for base in comandos:
+            with tempfile.TemporaryDirectory() as tmp:
+                r = subprocess.run(base + ["init", "--help"], cwd=tmp, capture_output=True, text=True, timeout=60)
+                self.assertEqual(r.returncode, 0, r.stderr)
+                self.assertIn("init", r.stdout)
+                self.assertEqual(os.listdir(tmp), [], f"{base[-1]} criou arquivos com --help")
+
+
 if __name__ == "__main__":
     unittest.main()
