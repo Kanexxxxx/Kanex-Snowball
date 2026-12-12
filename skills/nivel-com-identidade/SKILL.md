@@ -5,6 +5,36 @@ description: Escolher terreno e materiais de jogo pela mecânica.
 
 # Escolher terreno e materiais de jogo pela mecânica
 
-Identifique o que o jogador precisa ler para explorar. Faça um recorte de terreno, iluminação e colisão. Compare referências pelo bioma e pela escala antes de povoar o nível com objetos.
+O cenário de um jogo precisa ajudar o jogador a **ler para onde ir e o que dá para fazer**. Esta skill testa um
+recorte pequeno do nível antes de enchê-lo de objetos.
 
-Salve a evidência da revisão e a próxima ação no arquivo da etapa.
+## Quando usar
+
+- Depois que a mecânica principal está aprovada (veja `prototipo-de-jogo`).
+
+## Passos
+
+1. Liste o que o jogador precisa ler para explorar: caminho, perigo, item, saída.
+2. Faça um recorte do nível com terreno, luz e colisão.
+3. Teste: um jogador novo acha o caminho sem setas?
+4. Compare referências pelo tipo de ambiente e pela escala, não pelo estilo de outro jogo.
+5. Só então coloque objetos de decoração.
+
+## Se… então
+
+| Se… | Então |
+|---|---|
+| o jogador se perde | use luz ou cor para marcar o caminho |
+| perigo e chão parecem iguais | mude cor ou forma do perigo |
+| a decoração esconde o caminho | tire decoração |
+| usa assets de terceiros | registre a licença |
+
+## Entrega
+
+O recorte jogável, o teste com jogador novo e a próxima ação, salvos no arquivo da etapa.
+
+## Não faça
+
+- copiar mapa ou visual de jogo existente;
+- decorar antes de testar;
+- iluminar tudo igual.

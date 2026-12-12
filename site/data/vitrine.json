@@ -588,7 +588,7 @@
   },
   {
    "id": "kanex-fila-com-retomada",
-   "nome": "Criar fila local retomável e versionada",
+   "nome": "Criar uma fila de tarefas que retoma de onde parou",
    "tipo": "skill",
    "setor": "automacao",
    "custo": "grátis",
@@ -1751,7 +1751,7 @@
   },
   {
    "id": "kanex-thumbnail-e-primeiro-quadro",
-   "nome": "Alinhar imagem de capa e abertura à promessa",
+   "nome": "Alinhar capa e abertura à promessa",
    "tipo": "skill",
    "setor": "direcao",
    "custo": "grátis",
@@ -1815,7 +1815,7 @@
   },
   {
    "id": "kanex-vocabulario-da-marca",
-   "nome": "Definir um vocabulário que a pessoa reconhece",
+   "nome": "Definir um vocabulário que a pessoa reconhece como dela",
    "tipo": "skill",
    "setor": "direcao",
    "custo": "grátis",
@@ -1863,7 +1863,7 @@
   },
   {
    "id": "kanex-continuidade-de-elenco",
-   "nome": "Fixar detalhes visuais entre clipes gerados",
+   "nome": "Manter os personagens iguais entre clipes gerados",
    "tipo": "skill",
    "setor": "direcao",
    "custo": "grátis",
@@ -2318,22 +2318,6 @@
    "snowball": "snowball search \"XMind\""
   },
   {
-   "id": "kanex-simulacao-de-estrategia",
-   "nome": "Construir experimento financeiro somente simulado",
-   "tipo": "skill",
-   "setor": "financeiro",
-   "custo": "grátis",
-   "licenca": "MIT",
-   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/simulacao-de-estrategia/SKILL.md",
-   "instalar": "snowball install skill simulacao-de-estrategia",
-   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "Construir experimento financeiro somente simulado.",
-   "icone": "",
-   "origem": "kanex-snowball",
-   "snowball": "snowball install skill simulacao-de-estrategia",
-   "slug": "simulacao-de-estrategia"
-  },
-  {
    "id": "kanex-gestor-de-orcamento",
    "nome": "gestor-de-orcamento",
    "tipo": "agente",
@@ -2351,7 +2335,7 @@
   },
   {
    "id": "kanex-custo-por-episodio",
-   "nome": "Planejar e acompanhar tentativas pagas",
+   "nome": "Planejar e acompanhar gastos com geração paga",
    "tipo": "skill",
    "setor": "financeiro",
    "custo": "grátis",
@@ -2364,6 +2348,22 @@
    "origem": "kanex-snowball",
    "snowball": "snowball install skill custo-por-episodio",
    "slug": "custo-por-episodio"
+  },
+  {
+   "id": "kanex-simulacao-de-estrategia",
+   "nome": "Testar uma estratégia financeira só em simulação",
+   "tipo": "skill",
+   "setor": "financeiro",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/simulacao-de-estrategia/SKILL.md",
+   "instalar": "snowball install skill simulacao-de-estrategia",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Construir experimento financeiro somente simulado.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill simulacao-de-estrategia",
+   "slug": "simulacao-de-estrategia"
   },
   {
    "id": "actualbudget",
@@ -2622,7 +2622,7 @@
   },
   {
    "id": "kanex-transcricao-local",
-   "nome": "Conferir fala com transcrição local",
+   "nome": "Conferir a fala com transcrição no próprio computador",
    "tipo": "skill",
    "setor": "ia-audio",
    "custo": "grátis",
@@ -3075,22 +3075,6 @@
    "slug": "analista-de-canal"
   },
   {
-   "id": "kanex-briefing-de-projeto",
-   "nome": "briefing-de-projeto",
-   "tipo": "skill",
-   "setor": "ia-ferramentas",
-   "custo": "grátis",
-   "licenca": "Aviso permissivo próprio",
-   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/briefing-de-projeto/SKILL.md",
-   "instalar": "snowball install skill briefing-de-projeto",
-   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "Converter uma ideia de qualquer domínio em uma entrega verificável.",
-   "icone": "",
-   "origem": "kanex-snowball",
-   "snowball": "snowball install skill briefing-de-projeto",
-   "slug": "briefing-de-projeto"
-  },
-  {
    "id": "kanex-curador-de-modelos",
    "nome": "Curador de modelos",
    "tipo": "agente",
@@ -3108,7 +3092,7 @@
   },
   {
    "id": "kanex-curadoria-de-quadrinhos",
-   "nome": "Escolher e preparar quadros para dublagem",
+   "nome": "Escolher e preparar quadrinhos para dublagem",
    "tipo": "skill",
    "setor": "ia-ferramentas",
    "custo": "grátis",
@@ -3156,7 +3140,7 @@
   },
   {
    "id": "kanex-mapa-de-plugin",
-   "nome": "Mapear um plugin ou MCP por tarefa e escopo",
+   "nome": "Mapear um plugin ou conector (MCP) antes de usar",
    "tipo": "skill",
    "setor": "ia-ferramentas",
    "custo": "grátis",
@@ -3299,22 +3283,6 @@
    "slug": "contexto-por-entrega"
   },
   {
-   "id": "kanex-direcao-com-consequencia",
-   "nome": "Substituir enfeites por escolhas de direção",
-   "tipo": "skill",
-   "setor": "ia-ferramentas",
-   "custo": "grátis",
-   "licenca": "MIT",
-   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/direcao-com-consequencia/SKILL.md",
-   "instalar": "snowball install skill direcao-com-consequencia",
-   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "Substituir enfeites por escolhas de direção.",
-   "icone": "",
-   "origem": "kanex-snowball",
-   "snowball": "snowball install skill direcao-com-consequencia",
-   "slug": "direcao-com-consequencia"
-  },
-  {
    "id": "kanex-ensaio-modelo-local",
    "nome": "Testar um modelo de IA antes de baixar vários",
    "tipo": "skill",
@@ -3329,6 +3297,38 @@
    "origem": "kanex-snowball",
    "snowball": "snowball install skill ensaio-modelo-local",
    "slug": "ensaio-modelo-local"
+  },
+  {
+   "id": "kanex-briefing-de-projeto",
+   "nome": "Transformar uma ideia de qualquer área em uma entrega verificável",
+   "tipo": "skill",
+   "setor": "ia-ferramentas",
+   "custo": "grátis",
+   "licenca": "Aviso permissivo próprio",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/briefing-de-projeto/SKILL.md",
+   "instalar": "snowball install skill briefing-de-projeto",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Converter uma ideia de qualquer domínio em uma entrega verificável.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill briefing-de-projeto",
+   "slug": "briefing-de-projeto"
+  },
+  {
+   "id": "kanex-direcao-com-consequencia",
+   "nome": "Trocar enfeites por escolhas de direção",
+   "tipo": "skill",
+   "setor": "ia-ferramentas",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/direcao-com-consequencia/SKILL.md",
+   "instalar": "snowball install skill direcao-com-consequencia",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Substituir enfeites por escolhas de direção.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill direcao-com-consequencia",
+   "slug": "direcao-com-consequencia"
   },
   {
    "id": "skills-anthropic",
@@ -5777,6 +5777,22 @@
    "slug": "hyperframes-registry"
   },
   {
+   "id": "kanex-pipeline-de-assets-3d",
+   "nome": "Levar um modelo 3D da criação até o motor do jogo",
+   "tipo": "skill",
+   "setor": "jogos-3d",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/pipeline-de-assets-3d/SKILL.md",
+   "instalar": "snowball install skill pipeline-de-assets-3d",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Passar um modelo 3D entre criação e motor.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill pipeline-de-assets-3d",
+   "slug": "pipeline-de-assets-3d"
+  },
+  {
    "id": "kanex-scenario-blender-lighting-rendering",
    "nome": "Lighting, rendering and compositing",
    "tipo": "skill",
@@ -5807,22 +5823,6 @@
    "origem": "kanex-snowball",
    "snowball": "snowball install skill pagamento-em-sandbox",
    "slug": "pagamento-em-sandbox"
-  },
-  {
-   "id": "kanex-pipeline-de-assets-3d",
-   "nome": "Passar um modelo 3D entre criação e motor",
-   "tipo": "skill",
-   "setor": "jogos-3d",
-   "custo": "grátis",
-   "licenca": "MIT",
-   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/pipeline-de-assets-3d/SKILL.md",
-   "instalar": "snowball install skill pipeline-de-assets-3d",
-   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "Passar um modelo 3D entre criação e motor.",
-   "icone": "",
-   "origem": "kanex-snowball",
-   "snowball": "snowball install skill pipeline-de-assets-3d",
-   "slug": "pipeline-de-assets-3d"
   },
   {
    "id": "kanex-prototipo-de-jogo",
@@ -6645,7 +6645,7 @@
   },
   {
    "id": "kanex-titulos-e-creditos",
-   "nome": "Preparar título e descrição para revisão manual",
+   "nome": "Preparar título e descrição para revisão",
    "tipo": "skill",
    "setor": "juridico-direitos",
    "custo": "grátis",
@@ -6677,7 +6677,7 @@
   },
   {
    "id": "kanex-ficha-de-modelo-e-peso",
-   "nome": "Registrar origem e licença de modelos locais de IA",
+   "nome": "Registrar origem e licença de modelos de IA locais",
    "tipo": "skill",
    "setor": "juridico-direitos",
    "custo": "grátis",
@@ -6982,7 +6982,7 @@
   },
   {
    "id": "kanex-carrossel-visual",
-   "nome": "Estruturar um carrossel legível em celular",
+   "nome": "Estruturar um carrossel legível no celular",
    "tipo": "skill",
    "setor": "marketing",
    "custo": "grátis",
@@ -9684,7 +9684,7 @@
   },
   {
    "id": "kanex-nuvem-com-teto",
-   "nome": "Estimar uma sessão de trabalho em nuvem",
+   "nome": "Estimar e limitar uma sessão de trabalho na nuvem",
    "tipo": "skill",
    "setor": "ti-infra",
    "custo": "grátis",
@@ -9697,22 +9697,6 @@
    "origem": "kanex-snowball",
    "snowball": "snowball install skill nuvem-com-teto",
    "slug": "nuvem-com-teto"
-  },
-  {
-   "id": "kanex-gpu-em-compartilhamento",
-   "nome": "Planejar execução local sem bloquear o computador",
-   "tipo": "skill",
-   "setor": "ti-infra",
-   "custo": "grátis",
-   "licenca": "MIT",
-   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/gpu-em-compartilhamento/SKILL.md",
-   "instalar": "snowball install skill gpu-em-compartilhamento",
-   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "Planejar execução local sem bloquear o computador.",
-   "icone": "",
-   "origem": "kanex-snowball",
-   "snowball": "snowball install skill gpu-em-compartilhamento",
-   "slug": "gpu-em-compartilhamento"
   },
   {
    "id": "kanex-pnpm",
@@ -9729,6 +9713,22 @@
    "origem": "kanex-snowball",
    "snowball": "snowball install skill pnpm",
    "slug": "pnpm"
+  },
+  {
+   "id": "kanex-gpu-em-compartilhamento",
+   "nome": "Rodar tarefas pesadas sem travar o computador",
+   "tipo": "skill",
+   "setor": "ti-infra",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/gpu-em-compartilhamento/SKILL.md",
+   "instalar": "snowball install skill gpu-em-compartilhamento",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Planejar execução local sem bloquear o computador.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill gpu-em-compartilhamento",
+   "slug": "gpu-em-compartilhamento"
   },
   {
    "id": "ansible",
@@ -10963,7 +10963,7 @@
   },
   {
    "id": "kanex-timing-de-humor",
-   "nome": "Revisar expectativa, pausa e desfecho",
+   "nome": "Revisar expectativa, pausa e desfecho de uma piada",
    "tipo": "skill",
    "setor": "ti-testes",
    "custo": "grátis",
@@ -10979,7 +10979,7 @@
   },
   {
    "id": "kanex-roteiro-com-voz-humana",
-   "nome": "Revisar falas para o dialeto e público",
+   "nome": "Revisar falas para soarem como a pessoa fala",
    "tipo": "skill",
    "setor": "ti-testes",
    "custo": "grátis",
@@ -11106,6 +11106,22 @@
    "slug": "seam-craft"
   },
   {
+   "id": "kanex-experimento-de-loja",
+   "nome": "Testar busca, filtro e intenção de compra numa loja",
+   "tipo": "skill",
+   "setor": "ti-testes",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/experimento-de-loja/SKILL.md",
+   "instalar": "snowball install skill experimento-de-loja",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Verificar busca, filtro e intenção de compra.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill experimento-de-loja",
+   "slug": "experimento-de-loja"
+  },
+  {
    "id": "kanex-blender-previs-local",
    "nome": "Testar câmera e leitura da ação em Blender",
    "tipo": "skill",
@@ -11123,7 +11139,7 @@
   },
   {
    "id": "kanex-critica-de-tipografia",
-   "nome": "Testar hierarquia e legibilidade em tamanho real",
+   "nome": "Testar hierarquia e legibilidade no tamanho real",
    "tipo": "skill",
    "setor": "ti-testes",
    "custo": "grátis",
@@ -11136,6 +11152,22 @@
    "origem": "kanex-snowball",
    "snowball": "snowball install skill critica-de-tipografia",
    "slug": "critica-de-tipografia"
+  },
+  {
+   "id": "kanex-ensaio-de-interface",
+   "nome": "Testar um site com uma tarefa real",
+   "tipo": "skill",
+   "setor": "ti-testes",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/ensaio-de-interface/SKILL.md",
+   "instalar": "snowball install skill ensaio-de-interface",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Verificar um site com uma tarefa real.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill ensaio-de-interface",
+   "slug": "ensaio-de-interface"
   },
   {
    "id": "kanex-teste-de-mecanica",
@@ -11168,38 +11200,6 @@
    "origem": "kanex-snowball",
    "snowball": "snowball install skill ideia-em-uma-frase",
    "slug": "ideia-em-uma-frase"
-  },
-  {
-   "id": "kanex-experimento-de-loja",
-   "nome": "Verificar busca, filtro e intenção de compra",
-   "tipo": "skill",
-   "setor": "ti-testes",
-   "custo": "grátis",
-   "licenca": "MIT",
-   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/experimento-de-loja/SKILL.md",
-   "instalar": "snowball install skill experimento-de-loja",
-   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "Verificar busca, filtro e intenção de compra.",
-   "icone": "",
-   "origem": "kanex-snowball",
-   "snowball": "snowball install skill experimento-de-loja",
-   "slug": "experimento-de-loja"
-  },
-  {
-   "id": "kanex-ensaio-de-interface",
-   "nome": "Verificar um site com uma tarefa real",
-   "tipo": "skill",
-   "setor": "ti-testes",
-   "custo": "grátis",
-   "licenca": "MIT",
-   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/ensaio-de-interface/SKILL.md",
-   "instalar": "snowball install skill ensaio-de-interface",
-   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "Verificar um site com uma tarefa real.",
-   "icone": "",
-   "origem": "kanex-snowball",
-   "snowball": "snowball install skill ensaio-de-interface",
-   "slug": "ensaio-de-interface"
   },
   {
    "id": "kanex-auditoria-de-fontes",
@@ -11626,7 +11626,7 @@
   },
   {
    "id": "kanex-chatbot-de-atendimento",
-   "nome": "Montar bot com base e encaminhamento humano",
+   "nome": "Montar bot com base de respostas e encaminhamento humano",
    "tipo": "skill",
    "setor": "vendas-atendimento",
    "custo": "grátis",
@@ -11973,7 +11973,7 @@
   },
   {
    "id": "kanex-ficha-de-referencia",
-   "nome": "Analisar o ritmo de um vídeo autorizado",
+   "nome": "Analisar o ritmo de um vídeo de referência",
    "tipo": "skill",
    "setor": "video-motion",
    "custo": "grátis",
@@ -12005,7 +12005,7 @@
   },
   {
    "id": "kanex-metricas-por-coorte",
-   "nome": "Comparar vídeos a partir dos dados do Studio",
+   "nome": "Comparar vídeos de forma justa com os dados do Studio",
    "tipo": "skill",
    "setor": "video-motion",
    "custo": "grátis",
@@ -12037,7 +12037,7 @@
   },
   {
    "id": "kanex-roteiro-por-cena",
-   "nome": "Escrever um roteiro filmável",
+   "nome": "Escrever um roteiro que dá para gravar",
    "tipo": "skill",
    "setor": "video-motion",
    "custo": "grátis",
@@ -12117,7 +12117,7 @@
   },
   {
    "id": "kanex-ficha-de-bichos",
-   "nome": "Pesquisar fatos para animação de animais",
+   "nome": "Pesquisar fatos para animação com animais",
    "tipo": "skill",
    "setor": "video-motion",
    "custo": "grátis",
@@ -12133,7 +12133,7 @@
   },
   {
    "id": "kanex-cortes-sem-mudar-promessa",
-   "nome": "Recortar vídeo para formato vertical com sentido",
+   "nome": "Recortar um vídeo longo para vertical sem mudar o sentido",
    "tipo": "skill",
    "setor": "video-motion",
    "custo": "grátis",
@@ -12181,7 +12181,7 @@
   },
   {
    "id": "kanex-prompt-de-clipe",
-   "nome": "Transformar uma cena em instruções para um gerador",
+   "nome": "Transformar uma cena em instruções para um gerador de vídeo",
    "tipo": "skill",
    "setor": "video-motion",
    "custo": "grátis",
