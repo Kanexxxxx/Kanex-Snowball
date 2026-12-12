@@ -15,15 +15,23 @@
 }
 
 :root {
-  --bg: #06090f;
-  --bg-alt: #0b111b;
-  --surface: rgba(15, 22, 34, 0.78);
-  --surface-solid: #101826;
-  --surface-hover: rgba(21, 32, 49, 0.94);
-  --border: rgba(214, 178, 114, 0.16);
-  --border-strong: rgba(214, 178, 114, 0.36);
+  /* As cores vêm da cena da marca: céu da noite, neve, sulco e o creme das estrelas. */
+  --noite: #0b1622;
+  --noite-alta: #1b3a58;
+  --neve: #eef3f8;
+  --neve-sombra: #d3dfeb;
+  --sulco: #9cb3cc;
+  --sulco-fundo: #7690ae;
+  --estrela: #f4dfb0;
+  --bg: #0b1622;
+  --bg-alt: #10213a;
+  --surface: rgba(20, 40, 62, 0.72);
+  --surface-solid: #13263b;
+  --surface-hover: rgba(28, 54, 82, 0.9);
+  --border: rgba(156, 179, 204, 0.18);
+  --border-strong: rgba(237, 211, 162, 0.4);
   --text: #eef3f8;
-  --muted: #98a8bc;
+  --muted: #a9b8ca;
   --accent: #d6b272;
   --accent-strong: #edd3a2;
   --accent-ink: #080b10;
@@ -43,8 +51,8 @@
 }
 
 [data-theme="light"] {
-  --bg: #f7f8fa;
-  --bg-alt: #eef1f5;
+  --bg: #eef3f8;
+  --bg-alt: #e2eaf2;
   --surface: rgba(255, 255, 255, 0.94);
   --surface-solid: #ffffff;
   --surface-hover: #fbfcfd;
@@ -68,10 +76,7 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   font-family: var(--font-body);
-  background:
-    radial-gradient(880px 480px at 14% -8%, rgba(214, 178, 114, 0.08), transparent 62%),
-    radial-gradient(760px 460px at 88% 8%, rgba(114, 158, 198, 0.08), transparent 64%),
-    var(--bg);
+  background: var(--bg);
   color: var(--text);
   line-height: 1.64;
   min-height: 100vh;
@@ -583,3 +588,170 @@ html[data-contraste="alto"] a { text-decoration: underline; }
 @media (max-width: 820px) { .founder { grid-template-columns: minmax(0, 1fr); } }
 
 .table-scroll { overflow-x: auto; }
+
+/* ======================================================================
+   Página inicial: a página é a própria cena.
+   O céu da animação continua no céu da página; a neve do fim do vídeo vira
+   o chão das seções de baixo; o caminho de seis etapas é o sulco da bola.
+   ====================================================================== */
+.inicio .topbar {
+  position: absolute; left: 0; right: 0; top: 0;
+  background: transparent; backdrop-filter: none; border-bottom: 0;
+}
+.inicio .topbar .nav a { color: #c9d5e3; }
+.inicio .topbar .nav a:hover, .inicio .topbar .nav a:focus-visible { color: #fff; background: rgba(255, 255, 255, .08); }
+.inicio .topbar .btn { border-color: rgba(201, 213, 227, .28); color: #eef3f8; }
+.inicio .topbar .brand { color: #f3f7fb; }
+@media (max-width: 780px) {
+  .inicio .topbar { background: var(--noite); }
+  .inicio .topbar .nav.open { border-top-color: rgba(156, 179, 204, .2); }
+}
+
+/* Abertura: vídeo de fundo em tela cheia, sem moldura e sem controles. */
+.abertura {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: flex-start;
+  background: linear-gradient(180deg, #091320 0%, #11263c 55%, #1b3a58 100%);
+  color: #f3f7fb;
+}
+.abertura-video {
+  position: absolute; inset: 0; z-index: -2;
+  width: 100%; height: 100%; object-fit: cover; object-position: 32% 50%;
+  transition: opacity .9s ease;
+}
+.abertura-video.esperando, .abertura-video.apagando { opacity: 0; }
+/* a neve do vídeo se funde com a neve da seção seguinte */
+.abertura::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 16%; z-index: -1;
+  background: linear-gradient(180deg, rgba(238, 243, 248, 0), var(--neve) 92%);
+  pointer-events: none;
+}
+.abertura-texto {
+  display: flex; flex-direction: column; align-items: flex-start;
+  padding-top: clamp(6.5rem, 15vh, 9.5rem);
+  padding-left: clamp(0rem, 47%, 40rem);
+}
+.abertura h1 {
+  display: flex; flex-direction: column;
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(2.6rem, 6.2vw, 5.6rem); line-height: .92; letter-spacing: -.045em;
+  margin: 0 0 1.1rem; color: #f7fafd;
+  text-shadow: 0 2px 30px rgba(9, 19, 32, .55);
+}
+.abertura h1 span:last-child { padding-left: .55em; }
+.abertura-frase {
+  font-family: var(--font-display); font-weight: 400; font-size: clamp(1.05rem, 1.7vw, 1.4rem);
+  letter-spacing: -.01em; color: var(--estrela); margin: 0 0 1rem;
+}
+.abertura-apoio { max-width: 40ch; font-size: 1.08rem; line-height: 1.6; color: #d3deea; margin: 0 0 1.6rem; }
+.abertura-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.4rem; }
+.abertura .btn-primary { background: var(--estrela); color: var(--noite); border-radius: 999px; padding: .8rem 1.4rem; font-size: 1rem; }
+.abertura .btn-primary:hover, .abertura .btn-primary:focus-visible { background: #fff; color: var(--noite); }
+.abertura-link { color: #eef3f8; font-weight: 600; text-decoration-color: rgba(238, 243, 248, .4); }
+.abertura-link:hover { text-decoration-color: currentColor; }
+.abertura-pausa {
+  position: absolute; right: clamp(.8rem, 3vw, 2rem); bottom: clamp(1rem, 4vh, 2.2rem); z-index: 2;
+  font: 600 .8rem var(--font-body); color: var(--noite);
+  background: rgba(238, 243, 248, .78); border: 1px solid rgba(118, 144, 174, .5);
+  border-radius: 999px; padding: .4rem .85rem; cursor: pointer;
+}
+.abertura-pausa:hover { background: #fff; }
+
+@media (max-width: 860px) {
+  .abertura { flex-direction: column; min-height: 0; }
+  .abertura-texto { padding: 6.2rem 0 0; order: 1; position: relative; z-index: 1; }
+  /* no celular a cena fica inteira, abaixo do texto, e o céu dela se mistura ao céu da página */
+  .abertura-video {
+    position: relative; order: 2; height: auto; aspect-ratio: 16 / 9; margin-top: -1rem;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 22%);
+  }
+  .abertura::after { height: 9%; }
+  .abertura h1 span:last-child { padding-left: .4em; }
+  .abertura-pausa { bottom: .7rem; }
+}
+
+/* A encosta: seção clara, cor de neve, com o caminho como sulco. */
+.encosta { background: var(--neve); color: var(--noite); padding: clamp(1rem, 3vw, 2rem) 0 clamp(3rem, 7vw, 5.5rem); }
+.encosta h2, .comecar h2 { color: var(--noite); font-size: clamp(1.7rem, 3.4vw, 2.6rem); letter-spacing: -.035em; margin-bottom: .8rem; }
+.encosta-intro { max-width: 62ch; font-size: 1.1rem; line-height: 1.65; color: #34465c; margin: 0 0 2.6rem; }
+.trilha-area { position: relative; margin-top: -1.2rem; }
+.trilha-sulco { position: absolute; left: 0; top: 0; width: 100%; height: 290px; }
+.trilha {
+  position: relative; list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 1.1rem;
+}
+.trilha li { padding-top: calc(80px + var(--i) * 34px - var(--d)); }
+.bola {
+  display: block; width: var(--d); height: var(--d); border-radius: 50%;
+  margin: 0 auto 1.3rem; position: relative; top: 3px;
+  background:
+    radial-gradient(circle at 34% 28%, #fff 0 9%, transparent 10%),
+    radial-gradient(circle at 42% 38%, #f8fafd 0 52%, #dfe8f2 70%, #c3d2e3 86%);
+  box-shadow: inset -.12em -.16em 0 rgba(143, 166, 191, .45), 0 3px 0 -1px rgba(118, 144, 174, .35);
+  font-size: var(--d);
+}
+.trilha h3 { font-family: var(--font-display); font-size: 1rem; font-weight: 600; letter-spacing: -.02em; color: var(--noite); margin: 0 0 .35rem; }
+.trilha p { margin: 0; font-size: .95rem; line-height: 1.5; color: #3d5068; }
+.trilha li.perigo h3 { color: #8a4b12; }
+.trilha-aviso {
+  max-width: 36rem; margin: 2.4rem 0 0 calc((100% + 1.1rem) / 6 * 2);
+  padding: .9rem 1.1rem; border-left: 4px solid #c58a3a; background: #f8efe0;
+  color: #4a3416; font-size: .98rem; line-height: 1.55;
+}
+.trilha-aviso strong { color: #8a4b12; }
+
+@media (max-width: 960px) {
+  .trilha-sulco { display: none; }
+  .trilha { grid-template-columns: 1fr; gap: 1.6rem; padding-left: 0; }
+  .trilha::before {
+    content: ""; position: absolute; left: 33px; top: 10px; bottom: 10px; width: 12px;
+    background: var(--sulco); clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+  }
+  .trilha li {
+    padding-top: 0; display: grid; grid-template-columns: 78px minmax(0, 1fr); column-gap: 1rem; align-items: center;
+  }
+  .trilha li .bola { grid-row: span 2; margin: 0 auto; top: 0; }
+  .trilha li h3 { align-self: end; }
+  .trilha li p { align-self: start; }
+  .trilha-aviso { margin-left: 0; }
+}
+
+/* Começar: ainda na neve, um pouco mais funda. */
+.comecar { background: linear-gradient(180deg, var(--neve) 0%, var(--neve-sombra) 100%); color: var(--noite); padding: 1rem 0 clamp(3rem, 7vw, 5rem); }
+.comecar-grade { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); margin-top: 1.6rem; }
+.comecar h3 { font-family: var(--font-display); font-size: 1.12rem; letter-spacing: -.02em; color: var(--noite); }
+.comecar p { color: #34465c; line-height: 1.6; }
+.comecar-codigo { background: var(--noite); border: 0; border-radius: 12px; color: #eef3f8; }
+.comecar-codigo pre { color: #eef3f8; white-space: pre-wrap; overflow-wrap: anywhere; }
+.comecar-codigo .btn-copy { background: var(--estrela); color: var(--noite); border: 0; }
+.comecar-pc { border-left: 3px solid var(--sulco); padding-left: clamp(1rem, 3vw, 2rem); }
+.btn-ghost-escuro { background: transparent; color: var(--noite); border: 1.5px solid var(--noite); border-radius: 999px; }
+.btn-ghost-escuro:hover, .btn-ghost-escuro:focus-visible { background: var(--noite); color: var(--neve); }
+@media (max-width: 860px) {
+  .comecar-grade { grid-template-columns: minmax(0, 1fr); }
+  .comecar-pc { border-left: 0; border-top: 3px solid var(--sulco); padding: 1.2rem 0 0; }
+}
+
+/* Anoitecer: volta a noite antes do rodapé, com a frase de coragem. */
+.anoitecer {
+  background: linear-gradient(180deg, #1b3a58 0%, var(--noite) 70%);
+  padding: clamp(3.5rem, 8vw, 6rem) 0 clamp(3rem, 6vw, 4.5rem);
+  color: #eef3f8;
+}
+.anoitecer-grade { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: end; }
+.coragem { margin: 0; }
+.coragem p {
+  margin: 0; font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(1.5rem, 3.2vw, 2.5rem); line-height: 1.18; letter-spacing: -.035em; color: #f7fafd;
+}
+.contar h2 { font-size: 1.25rem; color: var(--estrela); }
+.contar p { color: #c9d5e3; line-height: 1.6; }
+.contar a { color: #f7fafd; font-weight: 600; }
+.inicio .footer { margin-top: 0; background: var(--noite); }
+@media (max-width: 860px) { .anoitecer-grade { grid-template-columns: 1fr; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .abertura-video { transition: none; }
+}

@@ -5,6 +5,7 @@
 - Animação de abertura refeita (10 s): um floco pousa no alto da encosta, vira uma bolinha, desce juntando os montinhos do caminho, cresce, balança e para; no fim aparece o nome. A câmera acompanha a bola e o cenário tem profundidade (estrelas, cordilheira, morros com pinheiros). Fonte: `ferramentas/animacao-marca/cena.html`; render: `gerar.mjs`.
 - Fonte nova nos títulos do portal, no nome da animação e no banner: Unbounded (OFL), escolhida pelo fundador e servida pelo próprio site. A comparação com as outras quatro candidatas está em `assets/brand/propostas-fonte/`.
 - Banner social refeito com a bola nova à esquerda e a frase à direita.
+- Página inicial do portal refeita: a animação é o fundo da abertura, em tela cheia e sem controles (com botão de pausa e só a imagem final para quem pede menos movimento); a neve do vídeo vira o chão da página, e o caminho de seis etapas aparece como o sulco da bola, crescendo a cada etapa. As três imagens genéricas saíram. O portal inteiro passou para as cores da cena (noite, neve, sulco e o creme das estrelas).
 - A Rastro virou a marca do projeto, com aprovação do fundador. Ela aparece no README, no ícone e no cabeçalho do portal e na prévia social do repositório (`assets/brand/banner-rastro.jpg`). Os arquivos da Dobra continuam em `assets/brand/`.
 
 ## v2.1.1 (2026-12-09)

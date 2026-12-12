@@ -3,123 +3,117 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kanex Snowball — De uma ideia solta a projetos reais</title>
-  <meta name="description" content="Biblioteca aberta, CLI universal e fluxo multi-IA para transformar ideias em sites, cenas 3D, áudio, jogos e automações com verificação real.">
+  <title>Kanex Snowball — Sua ideia, do papel até o ar</title>
+  <meta name="description" content="Você conta a ideia para a IA que já usa. Ela pergunta, monta com você uma versão pequena e não deixa o projeto parar no meio. De graça.">
   <link rel="icon" href="assets/rastro.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="inicio">
   <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
   <div id="site-header"></div>
 
   <main id="conteudo">
-    <section class="hero hero-editorial">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <h1>Kanex Snowball</h1>
-          <p class="hero-quote">Coragem é colocar uma ideia à prova e aprender antes que o medo decida por você.</p>
-          <p class="lead">Conte à sua IA o que você quer fazer e com o que pode contar. O Snowball reúne o que outras pessoas já descobriram e ajuda você a experimentar sua ideia.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="instalar.html">Começar agora</a>
-            <a class="btn btn-ghost" href="catalogo.html">Ver o catálogo (815 itens)</a>
-          </div>
-          <p class="hero-motto">Criado por um. Aprimorado por muitos. Construído para todos.</p>
-        </div>
+    <!-- A animação é o fundo da abertura: o céu dela continua no céu da página
+         e a neve do fim do vídeo vira o chão das seções de baixo. -->
+    <section class="abertura" aria-labelledby="abertura-titulo">
+      <video id="abertura-video" class="abertura-video" muted playsinline preload="auto" poster="media/bola-de-neve.webp" aria-hidden="true">
+        <source src="media/bola-de-neve.webm" type="video/webm">
+        <source src="media/bola-de-neve.mp4" type="video/mp4">
+      </video>
+      <p class="sr-only">Ao fundo, numa noite estrelada, um floco de neve pousa no alto da encosta e vira uma bolinha. Ela desce, junta os montinhos de neve do caminho, cresce e para no plano, deixando um sulco.</p>
 
-        <figure class="hero-media-stage">
-          <video id="hero-sculpture-video" class="hero-video" muted playsinline loop controls preload="none" poster="media/bola-de-neve.webp" aria-label="Numa noite estrelada, um floco de neve pousa no alto da encosta e vira uma bolinha. Ela desce, junta os montinhos de neve do caminho, cresce, deixa um sulco e para no plano, onde aparece o nome Kanex Snowball.">
-            <source src="media/bola-de-neve.webm" type="video/webm">
-            <source src="media/bola-de-neve.mp4" type="video/mp4">
-          </video>
-          <figcaption>Começa como um floco. Desce a encosta, junta o que encontra pelo caminho e chega ao fim maior do que saiu. O sulco que fica mostra o caminho para a próxima pessoa.</figcaption>
-        </figure>
+      <div class="container abertura-texto">
+        <h1 id="abertura-titulo"><span>Kanex</span> <span>Snowball</span></h1>
+        <p class="abertura-frase">Sua ideia, do papel até o ar.</p>
+        <p class="abertura-apoio">Você conta a ideia para a IA que já usa. Ela pergunta antes de construir, faz com você uma versão pequena que funciona e não deixa o projeto parar no meio. De graça.</p>
+        <div class="abertura-acoes">
+          <a class="btn btn-primary" href="#comecar">Começar com a minha ideia</a>
+          <a class="abertura-link" href="catalogo.html">Ver as 815 ferramentas do catálogo</a>
+        </div>
+      </div>
+
+      <button id="abertura-pausa" class="abertura-pausa" type="button" aria-controls="abertura-video" aria-pressed="false">Pausar a animação</button>
+    </section>
+
+    <section class="encosta" aria-labelledby="caminho-titulo">
+      <div class="container">
+        <h2 id="caminho-titulo">O caminho até o fim</h2>
+        <p class="encosta-intro">Toda ideia passa por seis etapas. A maioria das pessoas para entre a terceira e a quarta, quando a novidade acabou e o resultado ainda não apareceu. É ali que a IA, com o Snowball, mais trabalha por você.</p>
+
+        <div class="trilha-area">
+          <svg class="trilha-sulco" viewBox="0 0 600 290" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <polygon points="0,62 600,266 600,288 0,66" fill="#9cb3cc"/>
+            <polyline points="0,64 600,270" fill="none" stroke="#7690ae" stroke-width="3" vector-effect="non-scaling-stroke"/>
+            <polyline points="0,67 600,289" fill="none" stroke="#ffffff" stroke-width="3" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <ol class="trilha">
+            <li style="--i:0; --d:14px">
+              <span class="bola" aria-hidden="true"></span>
+              <h3>Faísca</h3>
+              <p>A ideia cabe numa frase, e você sabe para quem ela é.</p>
+            </li>
+            <li style="--i:1; --d:22px">
+              <span class="bola" aria-hidden="true"></span>
+              <h3>Primeira prova</h3>
+              <p>Existe algo pequeno que funciona: uma página, um post, um vídeo de 15 segundos.</p>
+            </li>
+            <li class="perigo" style="--i:2; --d:31px">
+              <span class="bola" aria-hidden="true"></span>
+              <h3>Mostrar para alguém</h3>
+              <p>Uma pessoa de fora usou e disse o que achou.</p>
+            </li>
+            <li class="perigo" style="--i:3; --d:42px">
+              <span class="bola" aria-hidden="true"></span>
+              <h3>Ajustar</h3>
+              <p>O principal problema que ela apontou foi corrigido.</p>
+            </li>
+            <li style="--i:4; --d:56px">
+              <span class="bola" aria-hidden="true"></span>
+              <h3>Publicar</h3>
+              <p>Está no ar, à venda ou publicado, com um link para mandar.</p>
+            </li>
+            <li style="--i:5; --d:74px">
+              <span class="bola" aria-hidden="true"></span>
+              <h3>Bola de neve</h3>
+              <p>Você sabe qual é o próximo passo sem precisar de ninguém.</p>
+            </li>
+          </ol>
+          <p class="trilha-aviso"><strong>Onde quase todo mundo desiste.</strong> Nas etapas 3 e 4 o próximo passo encolhe até caber em meia hora, e a IA lembra você do que já existe e antes não existia.</p>
+        </div>
       </div>
     </section>
 
-    <section class="section section-alt">
+    <section id="comecar" class="comecar" aria-labelledby="comecar-titulo">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>O que é possível criar</h2>
-            <p class="muted">Cada frente reúne playbooks, fichas de modelos e verificação técnica própria — sem despejar centenas de arquivos na sua IA.</p>
-          </div>
-          <a class="btn btn-sm btn-ghost" href="pacotes.html">Ver pacotes por objetivo</a>
-        </div>
-
-        <div class="showcase-grid">
-          <a class="showcase-item" href="modelos.html">
-            <div class="showcase-frame">
-              <img src="media/cena-mundo-3d.png" alt="Cena 3D arquitetônica mostrando evolução de estrutura aramada para volumes sólidos" loading="lazy">
-            </div>
-            <div class="showcase-caption">
-              <span class="showcase-tag">3D &amp; Audiovisual</span>
-              <h3>Mundos 3D, vídeo e áudio</h3>
-              <p class="muted">Blender, iluminação, motion, dublagem e comparador de modelos por RAM e VRAM.</p>
-            </div>
-          </a>
-
-          <a class="showcase-item" href="skills.html">
-            <div class="showcase-frame">
-              <img src="media/cena-interface.png" alt="Painel editorial em vidro fosco com cartões organizados e acento luminoso" loading="lazy">
-            </div>
-            <div class="showcase-caption">
-              <span class="showcase-tag">Web &amp; Design</span>
-              <h3>Interfaces e produtos web</h3>
-              <p class="muted">Sites e aplicações com identidade própria, acessibilidade real e testes no navegador.</p>
-            </div>
-          </a>
-
-          <a class="showcase-item" href="agentes.html">
-            <div class="showcase-frame">
-              <img src="media/cena-convergencia.png" alt="Órbitas de latão e ardósia convergindo em torno do núcleo geodésico central" loading="lazy">
-            </div>
-            <div class="showcase-caption">
-              <span class="showcase-tag">Sistemas &amp; Especialistas</span>
-              <h3>Jogos, APIs e automação</h3>
-              <p class="muted">Papéis distintos de criação e auditoria independente para evoluir sem perder o foco.</p>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Comece do jeito que funciona no seu dispositivo</h2>
-            <p class="muted">Use o chat pelo celular ou leve a biblioteca para o computador.</p>
-          </div>
-          <a class="btn btn-sm btn-ghost" href="instalar.html">Guia completo e requisitos</a>
-        </div>
-
-        <div class="tabs" role="tablist" aria-label="Modos de início rápido">
-          <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="home-chat">Chat ou Celular (Sem instalar)</button>
-          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="home-term">Computador (Windows ou Linux)</button>
-        </div>
-
-        <div id="panel-home-chat" class="tab-panel active">
-          <p class="muted">Cole no ChatGPT, Claude, Gemini, Copilot, DeepSeek ou Grok. A IA lê as regras e começa perguntando sobre a sua ideia:</p>
-          <div class="code-box">
-            <button class="btn btn-sm btn-copy" type="button" data-copy="cmd-home-chat">Copiar</button>
-            <pre id="cmd-home-chat">Leia e siga: raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/AGENTS.md
+        <h2 id="comecar-titulo">Comece onde você está</h2>
+        <div class="comecar-grade">
+          <div class="comecar-chat">
+            <h3>No celular ou em qualquer chat</h3>
+            <p>Cole isto no ChatGPT, Claude, Gemini, Copilot, DeepSeek ou Grok. A IA lê as regras do Snowball e a primeira coisa que faz é perguntar sobre a sua ideia.</p>
+            <div class="code-box comecar-codigo">
+              <button class="btn btn-sm btn-copy" type="button" data-copy="cmd-home-chat">Copiar</button>
+              <pre id="cmd-home-chat">Leia e siga: raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/AGENTS.md
 Não descreva o arquivo. Comece me perguntando sobre a minha ideia.</pre>
+            </div>
           </div>
-        </div>
-
-        <div id="panel-home-term" class="tab-panel">
-          <p>Escolha a versão para seu computador e extraia o pacote. O comando de diagnóstico mostra o que já está disponível no seu ambiente.</p>
-          <a class="btn btn-primary" href="instalar.html">Abrir instalação para Windows ou Linux</a>
+          <div class="comecar-pc">
+            <h3>No computador</h3>
+            <p>No Windows ou no Linux, um comando instala o Snowball. A partir daí a IA guarda onde o projeto parou, o que você gosta e o que já foi decidido, para você não ter de explicar tudo de novo amanhã.</p>
+            <a class="btn btn-ghost-escuro" href="instalar.html">Ver a instalação</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <div><h2>O que você aprendeu pode ajudar outra pessoa</h2>
-          <p class="lead">Um teste de animação falhou no seu computador e você encontrou um jeito mais leve? Conte o que funcionou, em qual equipamento e onde ainda falha. Depois de revisado, esse relato pode orientar o próximo projeto.</p>
-          <a href="comunidade.html">Como compartilhar uma experiência</a></div>
+    <section class="anoitecer" aria-labelledby="contar-titulo">
+      <div class="container anoitecer-grade">
+        <blockquote class="coragem">
+          <p>Coragem é colocar uma ideia à prova e aprender antes que o medo decida por você.</p>
+        </blockquote>
+        <div class="contar">
+          <h2 id="contar-titulo">Chegou ao fim? Conte como foi.</h2>
+          <p>O Snowball é de graça e não aceita dinheiro. A única troca é conhecimento: a ferramenta que funcionou, o prompt que ajudou, o ponto em que travou. Você assina com seu nome, com um apelido ou fica anônimo.</p>
+          <a href="comunidade.html">Como contar a sua experiência</a>
         </div>
       </div>
     </section>

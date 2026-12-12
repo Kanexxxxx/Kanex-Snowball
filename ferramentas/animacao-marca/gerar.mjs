@@ -7,7 +7,7 @@
 //
 // Saídas:
 //   assets/brand/bola-de-neve.mp4, .gif (README) e .jpg (último quadro, também fundo do banner)
-//   site/media/bola-de-neve.mp4, .webm e .webp (abertura do portal)
+//   site/media/bola-de-neve.mp4, .webm e .webp (fundo da abertura do portal: versão ?fundo, sem o nome)
 //   assets/brand/banner-rastro.jpg e site/media/banner-rastro.jpg (prévia social do GitHub)
 import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
@@ -24,36 +24,48 @@ const previa = process.argv.includes("--previa");
 const ff = (...a) => execFileSync("ffmpeg", ["-y", "-loglevel", "error", ...a], { stdio: "inherit" });
 
 const pasta = mkdtempSync(join(tmpdir(), "bola-de-neve-"));
+const fundo = join(pasta, "fundo");
+mkdirSync(fundo);
 const abrir = () => chromium.launch({ args: ["--allow-file-access-from-files"] });
-const navegador = await abrir();
-const pagina = await navegador.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
-await pagina.goto(pathToFileURL(join(AQUI, "cena.html")).href + "?parado");
-await pagina.evaluate(() => window.pronto);
-const total = await pagina.evaluate(() => window.QUADROS);
-const lista = previa ? [0, .12, .18, .3, .45, .6, .78, 1].map(f => Math.round(f * (total - 1))) : [...Array(total).keys()];
-for (const q of lista) {
-  await pagina.evaluate(n => window.desenhar(n), q);
-  await pagina.screenshot({ path: join(pasta, `q${String(q).padStart(4, "0")}.png`) });
+
+// Fotografa os quadros pedidos de uma versão da cena (parâmetros da URL) numa pasta.
+async function capturar(parametros, dir, escala, quadros) {
+  const nav = await abrir();
+  const pagina = await nav.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: escala });
+  await pagina.goto(pathToFileURL(join(AQUI, "cena.html")).href + "?parado" + parametros);
+  await pagina.evaluate(() => window.pronto);
+  const total = await pagina.evaluate(() => window.QUADROS);
+  for (const q of quadros(total)) {
+    await pagina.evaluate(n => window.desenhar(n), q);
+    await pagina.screenshot({ path: join(dir, `q${String(q).padStart(4, "0")}.png`) });
+  }
+  await nav.close();
+  return total;
 }
-await navegador.close();
+const escolher = t => previa ? [0, .12, .18, .3, .45, .6, .78, 1].map(f => Math.round(f * (t - 1))) : [...Array(t).keys()];
+const total = await capturar("", pasta, 1, escolher);
 
 if (previa) {
   const destino = process.env.PREVIA_DIR || join(tmpdir(), "bola-de-neve-previa");
   mkdirSync(destino, { recursive: true });
-  for (const q of lista) copyFileSync(join(pasta, `q${String(q).padStart(4, "0")}.png`), join(destino, `previa-${q}.png`));
+  for (const q of escolher(total)) copyFileSync(join(pasta, `q${String(q).padStart(4, "0")}.png`), join(destino, `previa-${q}.png`));
   await fazerBanner(join(destino, "previa-banner.png"));
   console.log(`Prévia em ${destino}`);
 } else {
   const entrada = ["-framerate", "24", "-i", join(pasta, "q%04d.png")];
   const brand = join(RAIZ, "assets/brand"), media = join(RAIZ, "site/media");
+  // README: a versão com o nome no fim.
   ff(...entrada, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "22", "-preset", "slow", "-movflags", "+faststart", join(brand, "bola-de-neve.mp4"));
-  copyFileSync(join(brand, "bola-de-neve.mp4"), join(media, "bola-de-neve.mp4"));
-  ff(...entrada, "-c:v", "libvpx-vp9", "-pix_fmt", "yuv420p", "-b:v", "0", "-crf", "36", "-threads", "2", join(media, "bola-de-neve.webm"));
   // GIF do README: 640 px, 12 quadros por segundo e paleta própria da cena.
   ff(...entrada, "-vf", "fps=12,scale=640:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];[b][p]paletteuse=dither=sierra2_4a", join(brand, "bola-de-neve.gif"));
   const ultimo = join(pasta, `q${String(total - 1).padStart(4, "0")}.png`);
   ff("-i", ultimo, "-q:v", "3", join(brand, "bola-de-neve.jpg"));
-  ff("-i", ultimo, "-vf", "scale=960:-1", "-quality", "82", join(media, "bola-de-neve.webp"));
+  // Portal: a versão de fundo (sem o nome, que fica no HTML), em 1920x1080 para ocupar a tela inteira.
+  await capturar("&fundo", fundo, 1.5, t => [...Array(t).keys()]);
+  const entradaFundo = ["-framerate", "24", "-i", join(fundo, "q%04d.png")];
+  ff(...entradaFundo, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "24", "-preset", "slow", "-movflags", "+faststart", join(media, "bola-de-neve.mp4"));
+  ff(...entradaFundo, "-c:v", "libvpx-vp9", "-pix_fmt", "yuv420p", "-b:v", "0", "-crf", "38", "-threads", "2", join(media, "bola-de-neve.webm"));
+  ff("-i", join(fundo, `q${String(total - 1).padStart(4, "0")}.png`), "-vf", "scale=1600:-1", "-quality", "80", join(media, "bola-de-neve.webp"));
   // Banner social do GitHub (1280x640): o quadro final em versão larga, com a frase no céu.
   await fazerBanner(join(pasta, "banner.png"));
   ff("-i", join(pasta, "banner.png"), "-q:v", "2", join(brand, "banner-rastro.jpg"));

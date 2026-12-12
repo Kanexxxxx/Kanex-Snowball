@@ -199,7 +199,7 @@
       crystal.setAttribute("aria-hidden", "true");
 
       const bText = document.createElement("span");
-      bText.textContent = "KANEX SNOWBALL";
+      bText.textContent = "Kanex Snowball";
       brand.append(crystal, bText);
 
       const nav = document.createElement("nav");
@@ -282,7 +282,7 @@
 
       const left = document.createElement("div");
       const strong = document.createElement("strong");
-      strong.textContent = "KANEX SNOWBALL";
+      strong.textContent = "Kanex Snowball";
       const sub = document.createElement("p");
       sub.className = "muted";
       sub.style.margin = "0.2rem 0 0";
@@ -380,18 +380,66 @@
     });
   }
 
-  /* 3. Pausa o vídeo do hero fora de tela ou ao trocar de aba. */
+  /* 3. A animação de fundo da abertura: toca sozinha, descansa no último quadro,
+        some devagar e recomeça. Para fora da tela, com a aba escondida, com o botão de pausa
+        ou quando a pessoa pediu menos movimento no sistema (aí fica só a imagem final). */
   function initHeroVideo() {
-    const video = document.getElementById("hero-sculpture-video");
+    const video = document.getElementById("abertura-video");
+    const botao = document.getElementById("abertura-pausa");
     if (!video) return;
+    const menosMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let pausadoPelaPessoa = menosMovimento.matches;
+    let visivel = true;
+    let espera = null;
+
+    function rotulo() {
+      if (!botao) return;
+      botao.textContent = pausadoPelaPessoa ? "Tocar a animação" : "Pausar a animação";
+      botao.setAttribute("aria-pressed", String(pausadoPelaPessoa));
+    }
+    function tocar() {
+      if (pausadoPelaPessoa || !visivel || document.hidden) return;
+      const p = video.play();
+      if (p && p.catch) p.catch(() => {});
+    }
+    video.addEventListener("ended", () => {
+      // fica alguns segundos no quadro final, com a bola parada, e recomeça pelo céu
+      clearTimeout(espera);
+      espera = setTimeout(() => {
+        video.classList.add("apagando");
+        espera = setTimeout(() => {
+          video.currentTime = 0;
+          video.classList.remove("apagando");
+          tocar();
+        }, 900);
+      }, 4500);
+    });
+    if (botao) {
+      botao.addEventListener("click", () => {
+        pausadoPelaPessoa = !pausadoPelaPessoa;
+        if (pausadoPelaPessoa) { video.pause(); clearTimeout(espera); video.classList.remove("apagando"); }
+        else if (video.ended) { video.currentTime = 0; tocar(); }
+        else tocar();
+        rotulo();
+      });
+    }
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(([entry]) => {
-        if (!entry.isIntersecting) video.pause();
+        visivel = entry.isIntersecting;
+        if (visivel) tocar(); else video.pause();
       }).observe(video);
     }
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) video.pause();
+      if (document.hidden) video.pause(); else tocar();
     });
+    // Sem pedido de menos movimento, o vídeo só aparece quando começa a tocar: assim o pôster
+    // (o quadro final) não pisca antes do floco cair.
+    if (!menosMovimento.matches) {
+      video.classList.add("esperando");
+      video.addEventListener("playing", () => video.classList.remove("esperando"), { once: true });
+    }
+    rotulo();
+    tocar();
   }
 
   /* 3b. Animação do Núcleo Snowball (princípios rossark-motion-skill: seeded(i), fora de fase, pausa fora da tela, reduced-motion = estático) */

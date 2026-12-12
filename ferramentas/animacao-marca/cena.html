@@ -18,6 +18,7 @@
   Parâmetros na URL:
     ?parado  não toca sozinha (o gerador chama window.desenhar(quadro) e fotografa)
     ?banner  quadro final em 1280x640 com a frase do banner, para a prévia social do GitHub
+    ?fundo   sem o nome e sem vinheta, para tocar atrás do texto do portal
     ?fonte=caminho  arquivo da fonte do título (padrão: assets/fonts da raiz do repositório)
 -->
 <style>
@@ -29,6 +30,7 @@
 <script>
 const PARAM = new URLSearchParams(location.search);
 const BANNER = PARAM.has("banner");
+const FUNDO = PARAM.has("fundo");   // versão de fundo do portal: sem o nome e sem vinheta (o texto fica no HTML)
 const FONTE = PARAM.get("fonte") || "../../assets/fonts/Unbounded-variavel.ttf";
 const W = 1280, H = BANNER ? 640 : 720;
 const QUADROS = 240;                 // 10 s a 24 quadros por segundo
@@ -398,11 +400,11 @@ function desenhar(q) {
     return `<circle cx="${f1(sx)}" cy="${f1(sy)}" r="${f2(s)}" opacity="${f2(0.35 + s / 4)}"/>`;
   }).join("") + `</g>`);
 
-  partes.push(`<rect width="${W}" height="${H}" fill="url(#vinheta)"/>`);
+  if (!FUNDO) partes.push(`<rect width="${W}" height="${H}" fill="url(#vinheta)"/>`);
 
   // o nome, que surge no céu depois que a bola para
   const titulo = `font-family="Titulo, sans-serif"`;
-  if (!BANNER && q >= Q_TITULO) {
+  if (!BANNER && !FUNDO && q >= Q_TITULO) {
     const t1 = passo(Q_TITULO, Q_TITULO + 18, q), t2 = passo(Q_TITULO + 10, Q_TITULO + 28, q), t3 = passo(Q_TITULO + 4, Q_TITULO + 26, q);
     const cx = W * 0.7, y = H * 0.36;
     partes.push(`<text x="${cx}" y="${f1(y + 14 * (1 - t1))}" text-anchor="middle" fill="#f3f7fb" opacity="${f2(t1)}" font-size="60" font-weight="600" letter-spacing="-1.5" ${titulo}>Kanex Snowball</text>`);
