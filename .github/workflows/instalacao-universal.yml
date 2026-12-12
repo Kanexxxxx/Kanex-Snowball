@@ -31,19 +31,23 @@ jobs:
       fail-fast: false
       matrix:
         shell: [bash, sh]
+    defaults:
+      run:
+        shell: ${{ matrix.shell }} {0}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
       - name: Servir site/ como o Pages serviria
+        shell: bash
         run: |
           nohup python3 -m http.server 8799 --bind 127.0.0.1 -d site >/dev/null 2>&1 &
           sleep 2
       - name: Colar o comando universal
-        shell: ${{ matrix.shell }} {0}
         run: |
           set x "\";irm 127.0.0.1:8799/w.txt|iex;#";curl -fsSL 127.0.0.1:8799/l.txt|sh
       - name: Conferir
+        shell: bash
         run: |
           "$HOME/.local/bin/snowball" version
           "$HOME/.local/bin/snowball" doctor
@@ -56,6 +60,9 @@ jobs:
       fail-fast: false
       matrix:
         shell: [powershell, pwsh]
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
@@ -66,11 +73,9 @@ jobs:
           Start-Process python -ArgumentList '-m','http.server','8799','--bind','127.0.0.1','-d','site' -WindowStyle Hidden
           Start-Sleep -Seconds 3
       - name: Colar o comando universal
-        shell: ${{ matrix.shell }}
         run: |
           set x "\";irm 127.0.0.1:8799/w.txt|iex;#";curl -fsSL 127.0.0.1:8799/l.txt|sh
       - name: Conferir
-        shell: ${{ matrix.shell }}
         run: |
           $PSVersionTable.PSVersion
           & "$env:LOCALAPPDATA\KanexSnowball\bin\snowball.exe" version
