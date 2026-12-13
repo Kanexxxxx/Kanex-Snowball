@@ -55,6 +55,8 @@ REGRAS_PROMPT_INJECTION: list[tuple[str, str, re.Pattern[str]]] = [
 INSTALADORES_OFICIAIS = (
     "curl -fsSL https://github.com/Kanexxxxx/Kanex-Snowball/releases/latest/download/install.sh | sh",
     "irm https://github.com/Kanexxxxx/Kanex-Snowball/releases/latest/download/install.ps1 | iex",
+    # linha universal (Windows e Linux) publicada no GitHub Pages do próprio projeto; os dois scripts conferem o SHA-256
+    'set x "\\";irm kanexxxxx.github.io/Kanex-Snowball/w.txt|iex;#";curl -fsSL kanexxxxx.github.io/Kanex-Snowball/l.txt|sh',
 )
 
 REGRAS_CODIGO_MALICIOSO: list[tuple[str, str, re.Pattern[str]]] = [
@@ -125,6 +127,9 @@ def escanear_texto(texto: str, nome_arquivo: str = "<mem>", verificar_codigo: bo
         for oficial in INSTALADORES_OFICIAIS:
             texto_codigo = texto_codigo.replace(oficial, "")
         for sev, regra, rx in REGRAS_CODIGO_MALICIOSO:
+            # pull_request_target só é perigoso dentro de um workflow; em texto que explica o risco, não
+            if regra == "github-actions-pull-request-target" and not nome_arquivo.lower().endswith((".yml", ".yaml")):
+                continue
             if rx.search(texto_codigo):
                 achados.append({"severidade": sev, "regra": regra, "arquivo": nome_arquivo, "detalhe": f"Padrão perigoso de execução/workflow ({regra})."})
 

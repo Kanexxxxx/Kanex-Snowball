@@ -27,8 +27,8 @@ Como funciona:
 
 | Shell | O que ele entende | O que executa |
 |---|---|---|
-| PowerShell 5.1 ou 7 | `set x "\"` cria uma variável; tudo depois do `#` é comentário | `irm …/w.txt \| iex` |
-| bash, sh, dash, zsh, fish | `set x "…"` só define argumentos, sem efeito | `curl …/l.txt \| sh` |
+| PowerShell 5.1 ou 7 | `set x "\"` cria uma variável; tudo depois do `#` é comentário | baixa o `w.txt` com `irm` e o executa com `iex` |
+| bash, sh, dash, zsh, fish | `set x "…"` só define argumentos, sem efeito | baixa o `l.txt` com `curl` e o executa com `sh` |
 
 Os atalhos [`w.txt`](../../site/w.txt) e [`l.txt`](../../site/l.txt) têm poucas linhas: eles apenas baixam o instalador
 oficial da Release. A CI cola essa linha literalmente em Windows (PowerShell 5.1 e 7) e Linux (bash e sh) a cada
