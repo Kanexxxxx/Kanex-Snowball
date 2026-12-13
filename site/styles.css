@@ -1194,3 +1194,39 @@ html[data-contraste="alto"] a { text-decoration: underline; }
   .cat-layout { display: block; }
   .cat-rail { margin-bottom: 1rem; }
 }
+
+/* Filtros por categoria: em vez de pílulas, marcas na neve. A escolhida ganha a bola. */
+.filter-pills { gap: .2rem .4rem; border-bottom: 2px solid color-mix(in srgb, var(--sulco) 22%, transparent); padding-bottom: .1rem; margin-bottom: 1.2rem; }
+.pill {
+  position: relative; background: transparent; border: 0; border-radius: 8px; min-height: 40px;
+  color: var(--muted); padding: .45rem .7rem .6rem; font-size: .88rem;
+}
+.pill::after {
+  content: ""; position: absolute; left: .7rem; right: .7rem; bottom: -2px; height: 2px; background: var(--estrela);
+  transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease-out);
+}
+.pill:hover, .pill:focus-visible { color: var(--text); background: color-mix(in srgb, var(--sulco) 10%, transparent); outline: none; }
+.pill.active { background: transparent; color: var(--estrela); }
+.pill.active::after { transform: scaleX(1); }
+.pill.active::before {
+  content: ""; position: absolute; right: calc(.7rem - 4px); bottom: -5px; width: 8px; height: 8px; border-radius: 50%; z-index: 1;
+  background: radial-gradient(circle at 35% 30%, #fff 0 35%, var(--estrela)); box-shadow: 0 0 8px rgba(244, 223, 176, .6);
+}
+:root[data-theme="light"] .pill.active { color: #8a4b12; }
+:root[data-theme="light"] .pill::after { background: #c58a3a; }
+@media (max-width: 700px) {
+  .filter-pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -3vw; padding-inline: 3vw; }
+  .pill { flex: none; }
+}
+
+/* Comparador de modelos: campos de verdade, no tamanho do dedo */
+.matcher-box select, .cat-tools select {
+  appearance: none; -webkit-appearance: none; width: 100%; min-height: 46px; margin-top: .45rem;
+  font: 500 .95rem var(--font-body); color: var(--text); background-color: var(--surface-solid);
+  border: 1.5px solid color-mix(in srgb, var(--sulco) 40%, transparent); border-radius: 10px; padding: .55rem 2.4rem .55rem .85rem;
+  background-image: linear-gradient(45deg, transparent 50%, var(--sulco) 50%), linear-gradient(135deg, var(--sulco) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 52%, calc(100% - 12px) 52%; background-size: 6px 6px; background-repeat: no-repeat;
+  transition: border-color .25s;
+}
+.matcher-box select:hover, .matcher-box select:focus-visible, .cat-tools select:focus-visible { border-color: var(--estrela); outline: none; }
+.matcher-box label { font-weight: 600; font-size: .9rem; }

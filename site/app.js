@@ -986,6 +986,13 @@
     draw(performance.now());
   }
 
+  /* Nome legível a partir do identificador (o identificador continua no comando de instalação). */
+  const ACENTOS = { automacao: "automação", comentarios: "comentários", critica: "crítica", metricas: "métricas", titulos: "títulos", publico: "público", acao: "ação", reacao: "reação", animacao: "animação", episodio: "episódio", diagnostico: "diagnóstico", generico: "genérico", direcao: "direção", consequencia: "consequência", documentacao: "documentação", referencia: "referência", referencias: "referências", licenca: "licença", nivel: "nível", economica: "econômica", prototipo: "protótipo", narracao: "narração", revisao: "revisão", proposito: "propósito", simulacao: "simulação", estrategia: "estratégia", transcricao: "transcrição", creditos: "créditos", vocabulario: "vocabulário", edicao: "edição", video: "vídeo", contribuicoes: "contribuições", seguranca: "segurança", comunitaria: "comunitária", dependencias: "dependências", orcamento: "orçamento", mecanica: "mecânica", psicologia: "psicologia", conteudo: "conteúdo", estrategista: "estrategista", pagina: "página", grafico: "gráfico", audio: "áudio", musica: "música", ia: "IA", qa: "QA", api: "API", cli: "CLI", crm: "CRM", seo: "SEO", gpu: "GPU", uv: "UV", "3d": "3D" };
+  const nomeHumano = (slug) => {
+    const t = String(slug || "").split("-").map((w) => ACENTOS[w] || w).join(" ");
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  };
+
   /* 4. Carregadores dedicados por página */
   function initSkillsPage() {
     const grid = document.getElementById("skills-grid");
@@ -1007,7 +1014,7 @@
       if (!backdrop || !drawerBody) return;
       drawerBody.textContent = "";
       const h2 = document.createElement("h2");
-      h2.textContent = sk.nome;
+      h2.textContent = nomeHumano(sk.nome);
       const bRow = document.createElement("div");
       bRow.className = "badge-row";
       [sk.categoria_dominio, "Maturidade N" + sk.maturidade, "Licença: " + sk.licenca].forEach((t) => {
@@ -1128,7 +1135,7 @@
         const detail = document.createElement("button");
         detail.type = "button";
         detail.className = "skill-detail";
-        detail.textContent = sk.nome;
+        detail.textContent = nomeHumano(sk.nome);
         detail.setAttribute("aria-haspopup", "dialog");
         detail.addEventListener("click", () => openDetail(sk));
         h3.appendChild(detail);
@@ -1210,7 +1217,7 @@
         link.href = resolveSourceUrl(ag.fonte);
         link.target = "_blank";
         link.rel = "noopener noreferrer";
-        link.textContent = ag.nome;
+        link.textContent = nomeHumano(ag.nome);
         h3.appendChild(link);
 
         const p = document.createElement("p");
