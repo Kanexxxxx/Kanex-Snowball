@@ -735,6 +735,40 @@ fazem o mesmo trabalho, escritas do zero.
 - [xcode-project-setup](https://github.com/firebase/agent-skills/tree/2b37ae267308d9d608b61ee04de775442c6e6560/skills/xcode-project-setup) · Apache-2.0 · firebase.
 - [xlsx](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/xlsx) · Apache-2.0 · anthropics.
 
+## Referências sem cópia e a skill Kanex que faz o mesmo
+
+Estas skills foram encontradas no acervo, mas não têm licença aberta, estão sob termos de produto ou não tiveram
+a origem pública confirmada. Nenhum texto delas foi copiado: para cada grupo, o Kanex escreveu uma skill própria,
+do zero, a partir só do propósito descrito. A lista completa, com propósito e onde foram achadas, está em
+[recursos/acervo-referencias.json](../recursos/acervo-referencias.json).
+
+- **[assistente-do-dia-a-dia](assistente-do-dia-a-dia/SKILL.md)** substitui: `built-in-browser`, `chrome-browser`, `computer-use`, `google-workspace`, `import-memory`, `morning`.
+- **[auditoria-de-anuncios-meta](auditoria-de-anuncios-meta/SKILL.md)** substitui: `auditoria-meta-ads-de-cliente`.
+- **[aws-operacao-assistida](aws-operacao-assistida/SKILL.md)** substitui: `aws-blocks`, `chatting-with-aws-devops-agent`, `coordinating-multi-space-devops-agent`, `creating-ec2-image-builder-pipeline`, `investigating-incidents-with-aws-devops-agent`, `routing-traffic-with-route53-and-cloudfront`, `setup-devops-agent`.
+- **[azure-sem-susto](azure-sem-susto/SKILL.md)** substitui: `airunway-aks-setup`, `azure-ai`, `azure-app-onboard`, `azure-app-onboard-prereq`, `azure-cloud-migrate`, `azure-compliance`, `azure-cost`, `azure-deploy`, `azure-diagnostics`, `azure-enterprise-infra-planner`, `azure-kubernetes`, `azure-kubernetes-app-deploy`, `azure-kubernetes-automatic-readiness`, `azure-kusto`, `azure-prepare`, `azure-quotas`, `azure-reliability`, `azure-resource-lookup`, `azure-storage`, `azure-upgrade`, `azure-validate`, `capacity`, `customize`, `deploy-model`, `finetuning`, `microsoft-foundry`, `preset`, `python-appservice-deploy`.
+- **[criativos-por-ia](criativos-por-ia/SKILL.md)** substitui: `dreamina-canvas-cli`, `higgsfield-brandkit`, `higgsfield-generate`, `higgsfield-marketplace-cards`, `higgsfield-product-photoshoot`, `higgsfield-soul-id`, `higgsfield-video-explainer`, `higgsfield-websites`, `higgsfield-youtube-thumbnail`.
+- **[dados-no-google-cloud](dados-no-google-cloud/SKILL.md)** substitui: `bigquery-ai-ml`, `bigquery-bigframes`, `bigquery-data-transfer-service`, `bigquery-graph`, `bigquery-sql`, `building-data-apps`, `data-autocleaning`, `dataform-bigquery`, `dbt-bigquery`, `discovering-gcp-data-assets`, `enforcing-resource-attribution`, `federate-lakehouse-catalog`, `gcp-composer-troubleshooting`, `gcp-data-pipelines`, `gcp-dataflow`, `gcp-managed-airflow-dag-authoring`, `gcp-managed-airflow-migrations`, `gcp-managed-airflow-recommendations`, `gcp-pipeline-orchestration`, `gcp-pipeline-resource-provisioning`, `gcp-spark`, `gcs-security-assessment`, `google-cloud-auth-verification`, `google-cloud-storage-basics`, `managing-python-dependencies`, `ml-best-practices`, `notebook-guidance`, `schema-mapping`.
+- **[direcao-de-arte-para-interface](direcao-de-arte-para-interface/SKILL.md)** substitui: `brandkit`, `brutalist-skill`, `design-taste-frontend`, `gpt-tasteskill`, `image-to-code`, `imagegen-frontend-mobile`, `imagegen-frontend-web`, `minimalist-skill`, `output-skill`, `redesign-skill`, `soft-skill`, `stitch-skill`, `taste-skill-v1`, `taste-skill-v2-experimental`.
+- **[documentos-com-marca](documentos-com-marca/SKILL.md)** substitui: `brand-docx`, `brand-guidelines-sentry`, `brand-pptx`, `brand-xlsx`, `docs`, `template-skill`, `writing-guidelines`.
+- **[engenharia-reversa-responsavel](engenharia-reversa-responsavel/SKILL.md)** substitui: `reverse-engineer-anything`.
+- **[ferramentas-para-agentes](ferramentas-para-agentes/SKILL.md)** substitui: `rea-analysis-optimization`, `rea-tool-design`.
+- **[figma-com-ia](figma-com-ia/SKILL.md)** substitui: `figma-code-connect`, `figma-code-workflows`, `figma-create-new-file`, `figma-design-to-code`, `figma-generate-design`, `figma-generate-diagram`, `figma-generate-library`, `figma-generative-plugins`, `figma-implement-motion`, `figma-shaders`, `figma-spec`, `figma-swiftui`, `figma-use`, `figma-use-figjam`, `figma-use-motion`, `figma-use-slides`, `generate-project-plan`.
+- **[financas-pessoais](financas-pessoais/SKILL.md)** substitui: `financas-pessoais`.
+- **[godot-do-zero-ao-jogavel](godot-do-zero-ao-jogavel/SKILL.md)** substitui: `gda`, `godot-3d-essentials`, `godot-animation`, `godot-audio`, `godot-autoload-architecture`, `godot-debugging-profiling`, `godot-gdscript`, `godot-nodes-scenes`, `godot-performance-optimization`, `godot-physics-3d`, `godot-resources`, `godot-shaders`, `godot-signals-groups`, `godot-state-machine-advanced`, `godot-testing-patterns`, `godot-ui-control`.
+- **[hospedagem-de-site](hospedagem-de-site/SKILL.md)** substitui: `audit-hosting`, `connect-domain`, `deploy-to-hosting`, `hostinger-headless`, `maintain-wordpress`, `migrate-to-hosting`, `troubleshoot-website`.
+- **[integrar-api-de-terceiros](integrar-api-de-terceiros/SKILL.md)** substitui: `api-integration-specialist`.
+- **[interface-sem-desleixo](interface-sem-desleixo/SKILL.md)** substitui: `antfu-design`, `baseline-ui`, `create-design-md`, `fixing-accessibility`, `fixing-metadata`, `fixing-motion-performance`, `generative_ui`, `improve-ui`, `prototype-emilkowalski`, `ui-plugin-navigation`, `ui-skills-root`, `video-interaction-mapper`, `web-design-guidelines`, `web-design-guidelines-antfu`.
+- **[login-seguro](login-seguro/SKILL.md)** substitui: `better-auth-best-practices`, `better-auth-security-best-practices`, `create-auth`, `doc-coauthoring`, `doc-coauthoring-sentry`, `email-and-password-best-practices`, `organization-best-practices`, `two-factor-authentication-best-practices`.
+- **[manutencao-de-skills](manutencao-de-skills/SKILL.md)** substitui: `agy-customizations`, `analyze-prompt`, `antigravity_guide`, `fix-customization-evaluation-diagnostics`, `migrate-workflows`, `plugin`, `run-workflow`, `skill-repair`, `update-skills`.
+- **[modelo-3d-por-ia](modelo-3d-por-ia/SKILL.md)** substitui: `tripo-cli`.
+- **[nota-rapida](nota-rapida/SKILL.md)** substitui: `nota-rapida`.
+- **[orquestrar-varios-agentes](orquestrar-varios-agentes/SKILL.md)** substitui: `claude-devfleet`.
+- **[postgres-sem-servidor](postgres-sem-servidor/SKILL.md)** substitui: `claimable-postgres`, `firebase-data-connect`, `neon-postgres-branches`, `neon-postgres-egress-optimizer`.
+- **[pr-do-comeco-ao-merge](pr-do-comeco-ao-merge/SKILL.md)** substitui: `accidental-data-loss-prevention`, `act-on-feedback`, `create-draft-pr`, `create-pr`, `fix-ci`, `generate-run-commands`, `merge`, `permissioned-github`, `rea-changelog-update`, `resolving-merge-conflicts`, `sync`, `sync-upstream`, `troubleshoot`, `update-pr`.
+- **[publicar-na-vercel](publicar-na-vercel/SKILL.md)** substitui: `deploy-to-vercel`, `turborepo`, `vercel-cli-with-tokens`, `vercel-optimize`.
+- **[react-que-voa](react-que-voa/SKILL.md)** substitui: `vercel-composition-patterns`, `vercel-react-best-practices`, `vercel-react-native-skills`, `vercel-react-view-transitions`, `vueuse-functions`.
+- **[revisao-defeito-primeiro](revisao-defeito-primeiro/SKILL.md)** substitui: `code-review-sentry`, `playwright-best-practices`, `rea-ci-tests-audit`, `review-agent`, `test-driven-development-addyosmani`.
+
 ## Especialistas (agentes)
 
 Copiados de everything-claude-code para `recursos/agentes/`, cada um com uma linha de aviso de origem logo após o cabeçalho.

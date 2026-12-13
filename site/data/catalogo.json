@@ -1,8 +1,8 @@
 {
-  "gerado_em": "2026-12-13T02:16:57.784641+00:00",
-  "revisao_git": "9afc312fbd7127811f9d24451fb342e6f8909ff8",
+  "gerado_em": "2026-12-13T03:48:56.331811+00:00",
+  "revisao_git": "a96f8013321d0a0a34ad6959f00760ecf94205ea",
   "totais": {
-    "skills": 838,
+    "skills": 864,
     "agentes": 112,
     "modelos": 14,
     "ferramentas": 45,
@@ -1864,6 +1864,240 @@
       "fonte": "skills/text-to-speech/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill text-to-speech"
+    },
+    {
+      "nome": "nota-rapida",
+      "tipo": "skill",
+      "categoria": "Design & UI/UX",
+      "uso": "Anotar uma decisão, gosto, gasto ou lembrete na memória do projeto, no arquivo certo e em poucas linhas.",
+      "fonte": "skills/nota-rapida/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill nota-rapida"
+    },
+    {
+      "nome": "financas-pessoais",
+      "tipo": "skill",
+      "categoria": "Produtividade & Métodos",
+      "uso": "Organizar gastos, extratos, orçamento e contas de juros numa pasta local, sem guardar dado sensível.",
+      "fonte": "skills/financas-pessoais/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill financas-pessoais"
+    },
+    {
+      "nome": "assistente-do-dia-a-dia",
+      "tipo": "skill",
+      "categoria": "Produtividade & Métodos",
+      "uso": "Usar a IA como assistente pessoal com cuidado",
+      "fonte": "skills/assistente-do-dia-a-dia/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill assistente-do-dia-a-dia"
+    },
+    {
+      "nome": "auditoria-de-anuncios-meta",
+      "tipo": "skill",
+      "categoria": "Segurança & Licenças",
+      "uso": "Auditar e melhorar campanhas de anúncios na Meta (Facebook e Instagram Ads) focadas em conversão",
+      "fonte": "skills/auditoria-de-anuncios-meta/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill auditoria-de-anuncios-meta"
+    },
+    {
+      "nome": "aws-operacao-assistida",
+      "tipo": "skill",
+      "categoria": "Automação & IA",
+      "uso": "Tarefas de operação na AWS que costumam travar quem não é especialista",
+      "fonte": "skills/aws-operacao-assistida/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill aws-operacao-assistida"
+    },
+    {
+      "nome": "azure-sem-susto",
+      "tipo": "skill",
+      "categoria": "Automação & IA",
+      "uso": "Levar uma aplicação para a Microsoft Azure e cuidar dela sem surpresa na fatura",
+      "fonte": "skills/azure-sem-susto/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill azure-sem-susto"
+    },
+    {
+      "nome": "criativos-por-ia",
+      "tipo": "skill",
+      "categoria": "Produtividade & Métodos",
+      "uso": "Produzir imagens e vídeos com plataformas de geração por IA (Higgsfield, Dreamina, Kling, Runway e parecidas) mantendo identidade",
+      "fonte": "skills/criativos-por-ia/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill criativos-por-ia"
+    },
+    {
+      "nome": "dados-no-google-cloud",
+      "tipo": "skill",
+      "categoria": "Automação & IA",
+      "uso": "Trabalhar com dados no Google Cloud",
+      "fonte": "skills/dados-no-google-cloud/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill dados-no-google-cloud"
+    },
+    {
+      "nome": "direcao-de-arte-para-interface",
+      "tipo": "skill",
+      "categoria": "Design & UI/UX",
+      "uso": "Dar direção de arte de verdade a sites e apps para fugir do visual genérico de IA",
+      "fonte": "skills/direcao-de-arte-para-interface/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill direcao-de-arte-para-interface"
+    },
+    {
+      "nome": "documentos-com-marca",
+      "tipo": "skill",
+      "categoria": "Design & UI/UX",
+      "uso": "Produzir documentos, apresentações e planilhas com a identidade da marca e escrever junto com a pessoa",
+      "fonte": "skills/documentos-com-marca/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill documentos-com-marca"
+    },
+    {
+      "nome": "engenharia-reversa-responsavel",
+      "tipo": "skill",
+      "categoria": "Produtividade & Métodos",
+      "uso": "Entender como funciona um programa, arquivo ou protocolo sem o código-fonte",
+      "fonte": "skills/engenharia-reversa-responsavel/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill engenharia-reversa-responsavel"
+    },
+    {
+      "nome": "ferramentas-para-agentes",
+      "tipo": "skill",
+      "categoria": "Automação & IA",
+      "uso": "Projetar e manter ferramentas que agentes de IA usam (comandos de CLI, ferramentas MCP, provedores de dados de investigação)",
+      "fonte": "skills/ferramentas-para-agentes/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill ferramentas-para-agentes"
+    },
+    {
+      "nome": "figma-com-ia",
+      "tipo": "skill",
+      "categoria": "Design & UI/UX",
+      "uso": "Trabalhar com o Figma junto da IA nos dois sentidos",
+      "fonte": "skills/figma-com-ia/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill figma-com-ia"
+    },
+    {
+      "nome": "godot-do-zero-ao-jogavel",
+      "tipo": "skill",
+      "categoria": "Jogos",
+      "uso": "Fazer um jogo no Godot 4 sair do zero até uma versão jogável com vitória, derrota e reinício",
+      "fonte": "skills/godot-do-zero-ao-jogavel/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill godot-do-zero-ao-jogavel"
+    },
+    {
+      "nome": "hospedagem-de-site",
+      "tipo": "skill",
+      "categoria": "Desenvolvimento & Web",
+      "uso": "Colocar e manter um site numa hospedagem tradicional (compartilhada, cloud ou de revenda, como Hostinger, HostGator, Locaweb e similares)",
+      "fonte": "skills/hospedagem-de-site/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill hospedagem-de-site"
+    },
+    {
+      "nome": "integrar-api-de-terceiros",
+      "tipo": "skill",
+      "categoria": "Desenvolvimento & Web",
+      "uso": "Integrar um sistema com APIs de terceiros (pagamento, mensagem, frete, ERP, redes sociais, IA) de forma robusta",
+      "fonte": "skills/integrar-api-de-terceiros/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill integrar-api-de-terceiros"
+    },
+    {
+      "nome": "interface-sem-desleixo",
+      "tipo": "skill",
+      "categoria": "Design & UI/UX",
+      "uso": "Tirar o \"jeitão de rascunho\" de uma interface já feita",
+      "fonte": "skills/interface-sem-desleixo/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill interface-sem-desleixo"
+    },
+    {
+      "nome": "login-seguro",
+      "tipo": "skill",
+      "categoria": "Desenvolvimento & Web",
+      "uso": "Colocar login num app TypeScript/JavaScript sem abrir brecha",
+      "fonte": "skills/login-seguro/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill login-seguro"
+    },
+    {
+      "nome": "manutencao-de-skills",
+      "tipo": "skill",
+      "categoria": "Automação & IA",
+      "uso": "Cuidar das skills, instruções e personalizações de agentes de um projeto",
+      "fonte": "skills/manutencao-de-skills/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill manutencao-de-skills"
+    },
+    {
+      "nome": "modelo-3d-por-ia",
+      "tipo": "skill",
+      "categoria": "Animação & 3D",
+      "uso": "Gerar modelos 3D a partir de texto ou imagem com serviços de IA (Tripo, Meshy, Rodin e parecidos, pela interface ou pela linha de comando) e deixá-los prontos para jogo, impressão 3D ou Blender",
+      "fonte": "skills/modelo-3d-por-ia/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill modelo-3d-por-ia"
+    },
+    {
+      "nome": "orquestrar-varios-agentes",
+      "tipo": "skill",
+      "categoria": "Automação & IA",
+      "uso": "Dividir uma tarefa de programação grande entre vários agentes de IA trabalhando em paralelo, cada um num worktree isolado",
+      "fonte": "skills/orquestrar-varios-agentes/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill orquestrar-varios-agentes"
+    },
+    {
+      "nome": "postgres-sem-servidor",
+      "tipo": "skill",
+      "categoria": "Desenvolvimento & Web",
+      "uso": "Usar Postgres gerenciado e sem servidor (Neon, Supabase, Firebase Data Connect e similares) com custo baixo",
+      "fonte": "skills/postgres-sem-servidor/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill postgres-sem-servidor"
+    },
+    {
+      "nome": "pr-do-comeco-ao-merge",
+      "tipo": "skill",
+      "categoria": "Produtividade & Métodos",
+      "uso": "Levar uma mudança de código do branch até o merge sem perder trabalho",
+      "fonte": "skills/pr-do-comeco-ao-merge/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill pr-do-comeco-ao-merge"
+    },
+    {
+      "nome": "publicar-na-vercel",
+      "tipo": "skill",
+      "categoria": "Desenvolvimento & Web",
+      "uso": "Publicar e manter um site ou app na Vercel",
+      "fonte": "skills/publicar-na-vercel/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill publicar-na-vercel"
+    },
+    {
+      "nome": "react-que-voa",
+      "tipo": "skill",
+      "categoria": "Desenvolvimento & Web",
+      "uso": "Deixar apps em React, Next.js, React Native/Expo e Vue rápidos e fáceis de manter",
+      "fonte": "skills/react-que-voa/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill react-que-voa"
+    },
+    {
+      "nome": "revisao-defeito-primeiro",
+      "tipo": "skill",
+      "categoria": "Produtividade & Métodos",
+      "uso": "Revisar uma mudança de código procurando primeiro os defeitos reais (o que quebra, para quem, em que caso), sem alterar nada",
+      "fonte": "skills/revisao-defeito-primeiro/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill revisao-defeito-primeiro"
     },
     {
       "nome": "academy-guide",

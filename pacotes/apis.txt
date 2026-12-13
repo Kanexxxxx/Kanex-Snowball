@@ -1,3 +1,6 @@
 contrato-de-api
 pagamento-em-sandbox
 qa-documento-e-idioma
+integrar-api-de-terceiros
+login-seguro
+postgres-sem-servidor

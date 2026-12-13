@@ -1,8 +1,8 @@
 {
-  "gerado_em": "2026-12-13T02:16:57.784641+00:00",
-  "revisao_git": "9afc312fbd7127811f9d24451fb342e6f8909ff8",
+  "gerado_em": "2026-12-13T03:48:56.331811+00:00",
+  "revisao_git": "a96f8013321d0a0a34ad6959f00760ecf94205ea",
   "totais": {
-    "skills": 838,
+    "skills": 864,
     "agentes": 112,
     "modelos": 14,
     "ferramentas": 45,
@@ -20,13 +20,14 @@
         "scenario-blender-previs-storyboard",
         "scenario-blender-animation",
         "scenario-blender-lighting-rendering",
-        "scenario-blender-export"
+        "scenario-blender-export",
+        "modelo-3d-por-ia"
       ],
       "agentes": [
         "curador-visual",
         "planejador-de-recursos"
       ],
-      "total_skills": 6,
+      "total_skills": 7,
       "total_agentes": 2,
       "comando_cli": "snowball install pack 3d-blender",
       "comando_init": "snowball init MeuProjeto --pack 3d-blender",
@@ -39,7 +40,10 @@
       "skills": [
         "contrato-de-api",
         "pagamento-em-sandbox",
-        "qa-documento-e-idioma"
+        "qa-documento-e-idioma",
+        "integrar-api-de-terceiros",
+        "login-seguro",
+        "postgres-sem-servidor"
       ],
       "agentes": [
         "revisor-de-documentos",
@@ -47,7 +51,7 @@
         "especialista-de-checkout",
         "auditor-de-dependencias"
       ],
-      "total_skills": 3,
+      "total_skills": 6,
       "total_agentes": 4,
       "comando_cli": "snowball install pack apis",
       "comando_init": "snowball init MeuProjeto --pack apis",
@@ -81,13 +85,16 @@
       "skills": [
         "automacao-de-e-mail",
         "chatbot-de-atendimento",
-        "fila-com-retomada"
+        "fila-com-retomada",
+        "assistente-do-dia-a-dia",
+        "orquestrar-varios-agentes",
+        "ferramentas-para-agentes"
       ],
       "agentes": [
         "designer-de-automacao",
         "auditor-de-dependencias"
       ],
-      "total_skills": 3,
+      "total_skills": 6,
       "total_agentes": 2,
       "comando_cli": "snowball install pack automacoes",
       "comando_init": "snowball init MeuProjeto --pack automacoes",
@@ -165,14 +172,15 @@
         "auditoria-de-fontes",
         "pesquisa-de-ferramenta",
         "ficha-de-documentacao",
-        "skill-creator"
+        "skill-creator",
+        "manutencao-de-skills"
       ],
       "agentes": [
         "avaliador-de-contribuicoes",
         "auditor-de-seguranca-comunitaria",
         "curador-de-conhecimento-coletivo"
       ],
-      "total_skills": 5,
+      "total_skills": 6,
       "total_agentes": 3,
       "comando_cli": "snowball install pack curadoria-comunitaria",
       "comando_init": "snowball init MeuProjeto --pack curadoria-comunitaria",
@@ -232,14 +240,17 @@
         "ensaio-de-interface",
         "webapp-testing",
         "algorithmic-art",
-        "theme-factory"
+        "theme-factory",
+        "direcao-de-arte-para-interface",
+        "interface-sem-desleixo",
+        "figma-com-ia"
       ],
       "agentes": [
         "arquiteto-de-site",
         "editor-de-originalidade",
         "psicologia-do-publico"
       ],
-      "total_skills": 6,
+      "total_skills": 9,
       "total_agentes": 3,
       "comando_cli": "snowball install pack design-e-interface",
       "comando_init": "snowball init MeuProjeto --pack design-e-interface",
@@ -293,13 +304,14 @@
         "ficha-de-documentacao",
         "qualidade-de-planilha",
         "qa-documento-e-idioma",
-        "slidev"
+        "slidev",
+        "documentos-com-marca"
       ],
       "agentes": [
         "revisor-de-documentos",
         "documentador-de-processos"
       ],
-      "total_skills": 4,
+      "total_skills": 5,
       "total_agentes": 2,
       "comando_cli": "snowball install pack documentos-para-entrega",
       "comando_init": "snowball init MeuProjeto --pack documentos-para-entrega",
@@ -397,7 +409,10 @@
       "skills": [
         "nuvem-com-teto",
         "ensaio-modelo-local",
-        "pesquisa-de-ferramenta"
+        "pesquisa-de-ferramenta",
+        "azure-sem-susto",
+        "aws-operacao-assistida",
+        "dados-no-google-cloud"
       ],
       "agentes": [
         "curador-de-modelos",
@@ -405,7 +420,7 @@
         "gestor-de-orcamento",
         "auditor-de-dependencias"
       ],
-      "total_skills": 3,
+      "total_skills": 6,
       "total_agentes": 4,
       "comando_cli": "snowball install pack ia-na-nuvem",
       "comando_init": "snowball init MeuProjeto --pack ia-na-nuvem",
@@ -442,13 +457,14 @@
       "skills": [
         "prototipo-de-jogo",
         "teste-de-mecanica",
-        "pipeline-de-assets-3d"
+        "pipeline-de-assets-3d",
+        "godot-do-zero-ao-jogavel"
       ],
       "agentes": [
         "designer-de-jogos",
         "recuperador-de-projetos"
       ],
-      "total_skills": 3,
+      "total_skills": 4,
       "total_agentes": 2,
       "comando_cli": "snowball install pack jogos-producao",
       "comando_init": "snowball init MeuProjeto --pack jogos-producao",
@@ -460,13 +476,14 @@
       "objetivo": "Prototipar um jogo com mecânica jogável, vitória, derrota e reinício",
       "skills": [
         "prototipo-de-jogo",
-        "verification-before-completion"
+        "verification-before-completion",
+        "godot-do-zero-ao-jogavel"
       ],
       "agentes": [
         "designer-de-jogos",
         "gestor-de-orcamento"
       ],
-      "total_skills": 2,
+      "total_skills": 3,
       "total_agentes": 2,
       "comando_cli": "snowball install pack jogos",
       "comando_init": "snowball init MeuProjeto --pack jogos",
@@ -499,7 +516,9 @@
       "skills": [
         "marketing-de-experimento",
         "pesquisa-de-nicho-economica",
-        "repurpose-com-proposito"
+        "repurpose-com-proposito",
+        "auditoria-de-anuncios-meta",
+        "criativos-por-ia"
       ],
       "agentes": [
         "analista-de-publico",
@@ -507,7 +526,7 @@
         "especialista-de-posts",
         "estrategista-de-marketing"
       ],
-      "total_skills": 3,
+      "total_skills": 5,
       "total_agentes": 4,
       "comando_cli": "snowball install pack marketing",
       "comando_init": "snowball init MeuProjeto --pack marketing",
@@ -585,13 +604,14 @@
         "obsidian-bases",
         "obsidian-cli",
         "writing-plans",
-        "verification-before-completion"
+        "verification-before-completion",
+        "nota-rapida"
       ],
       "agentes": [
         "documentador-de-processos",
         "otimizador-de-contexto"
       ],
-      "total_skills": 5,
+      "total_skills": 6,
       "total_agentes": 2,
       "comando_cli": "snowball install pack notas-e-planejamento",
       "comando_init": "snowball init MeuProjeto --pack notas-e-planejamento",
@@ -801,7 +821,11 @@
       "skills": [
         "ideia-em-uma-frase",
         "briefing-de-site",
-        "critica-de-interface"
+        "critica-de-interface",
+        "interface-sem-desleixo",
+        "login-seguro",
+        "hospedagem-de-site",
+        "publicar-na-vercel"
       ],
       "agentes": [
         "orientador-de-ideias",
@@ -809,7 +833,7 @@
         "psicologia-do-publico",
         "auditor-de-dependencias"
       ],
-      "total_skills": 3,
+      "total_skills": 7,
       "total_agentes": 4,
       "comando_cli": "snowball install pack sites",
       "comando_init": "snowball init MeuProjeto --pack sites",
@@ -844,13 +868,15 @@
         "vitepress",
         "webapp-testing",
         "ficha-de-documentacao",
-        "qa-documento-e-idioma"
+        "qa-documento-e-idioma",
+        "revisao-defeito-primeiro",
+        "pr-do-comeco-ao-merge"
       ],
       "agentes": [
         "revisor-de-documentos",
         "documentador-de-processos"
       ],
-      "total_skills": 5,
+      "total_skills": 7,
       "total_agentes": 2,
       "comando_cli": "snowball install pack testes-e-documentacao-web",
       "comando_init": "snowball init MeuProjeto --pack testes-e-documentacao-web",
@@ -884,14 +910,15 @@
       "skills": [
         "experimento-de-loja",
         "qualidade-de-planilha",
-        "marketing-de-experimento"
+        "marketing-de-experimento",
+        "financas-pessoais"
       ],
       "agentes": [
         "especialista-de-checkout",
         "estrategista-de-marketing",
         "gestor-de-orcamento"
       ],
-      "total_skills": 3,
+      "total_skills": 4,
       "total_agentes": 3,
       "comando_cli": "snowball install pack vendas-e-planilhas",
       "comando_init": "snowball init MeuProjeto --pack vendas-e-planilhas",
@@ -929,12 +956,13 @@
         "nuxt",
         "vite",
         "pnpm",
-        "frontend-design"
+        "frontend-design",
+        "react-que-voa"
       ],
       "agentes": [
         "arquiteto-de-site"
       ],
-      "total_skills": 6,
+      "total_skills": 7,
       "total_agentes": 1,
       "comando_cli": "snowball install pack vue-e-frontend",
       "comando_init": "snowball init MeuProjeto --pack vue-e-frontend",

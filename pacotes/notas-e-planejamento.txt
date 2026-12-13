@@ -3,3 +3,4 @@ obsidian-bases
 obsidian-cli
 writing-plans
 verification-before-completion
+nota-rapida

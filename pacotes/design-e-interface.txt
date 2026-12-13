@@ -4,3 +4,6 @@ ensaio-de-interface
 webapp-testing
 algorithmic-art
 theme-factory
+direcao-de-arte-para-interface
+interface-sem-desleixo
+figma-com-ia

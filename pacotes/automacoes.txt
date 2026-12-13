@@ -1,3 +1,6 @@
 automacao-de-e-mail
 chatbot-de-atendimento
 fila-com-retomada
+assistente-do-dia-a-dia
+orquestrar-varios-agentes
+ferramentas-para-agentes

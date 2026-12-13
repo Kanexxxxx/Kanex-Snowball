@@ -3,3 +3,5 @@ vitepress
 webapp-testing
 ficha-de-documentacao
 qa-documento-e-idioma
+revisao-defeito-primeiro
+pr-do-comeco-ao-merge

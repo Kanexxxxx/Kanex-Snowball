@@ -1,9 +1,9 @@
 {
  "gerado_por": "ferramentas/gerar_vitrine.py",
  "totais": {
-  "itens": 1615,
+  "itens": 1641,
   "externos": 665,
-  "proprios": 950,
+  "proprios": 976,
   "setores": 24
  },
  "setores": [
@@ -17,7 +17,7 @@
     "chefe de produção",
     "planejador"
    ],
-   "total": 403
+   "total": 409
   },
   {
    "id": "produto-design",
@@ -41,7 +41,7 @@
     "landing pages",
     "transições"
    ],
-   "total": 109
+   "total": 113
   },
   {
    "id": "ti-backend",
@@ -52,7 +52,7 @@
     "desenvolvedor back-end",
     "arquiteto"
    ],
-   "total": 110
+   "total": 111
   },
   {
    "id": "ti-dados",
@@ -75,7 +75,7 @@
     "auditor",
     "revisor"
    ],
-   "total": 99
+   "total": 100
   },
   {
    "id": "ti-infra",
@@ -110,7 +110,7 @@
     "integrador",
     "APIs"
    ],
-   "total": 48
+   "total": 49
   },
   {
    "id": "automacao",
@@ -142,7 +142,7 @@
     "engenheiro de IA",
     "operador de agentes"
    ],
-   "total": 92
+   "total": 98
   },
   {
    "id": "ia-imagem",
@@ -187,7 +187,7 @@
     "editor",
     "motion designer"
    ],
-   "total": 92
+   "total": 93
   },
   {
    "id": "audio",
@@ -210,7 +210,7 @@
     "artista 3D",
     "programador de jogos"
    ],
-   "total": 73
+   "total": 76
   },
   {
    "id": "marketing",
@@ -247,7 +247,7 @@
     "CRM",
     "suporte"
    ],
-   "total": 24
+   "total": 25
   },
   {
    "id": "financeiro",
@@ -259,7 +259,7 @@
     "notas",
     "estoque"
    ],
-   "total": 48
+   "total": 50
   },
   {
    "id": "juridico-direitos",
@@ -3245,6 +3245,22 @@
    "autor": "microsoft"
   },
   {
+   "id": "kanex-azure-sem-susto",
+   "nome": "Azure sem susto",
+   "tipo": "skill",
+   "setor": "direcao",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/azure-sem-susto/SKILL.md",
+   "instalar": "snowball install skill azure-sem-susto",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Levar uma aplicação para a Microsoft Azure e cuidar dela sem surpresa na fatura",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill azure-sem-susto",
+   "slug": "azure-sem-susto"
+  },
+  {
    "id": "kanex-bengali-reviewer",
    "nome": "BAD: Splits inside a conjunct",
    "tipo": "agente",
@@ -4349,6 +4365,22 @@
    "slug": "curador-de-conhecimento-coletivo"
   },
   {
+   "id": "kanex-dados-no-google-cloud",
+   "nome": "Dados no Google Cloud",
+   "tipo": "skill",
+   "setor": "direcao",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/dados-no-google-cloud/SKILL.md",
+   "instalar": "snowball install skill dados-no-google-cloud",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Trabalhar com dados no Google Cloud",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill dados-no-google-cloud",
+   "slug": "dados-no-google-cloud"
+  },
+  {
    "id": "kanex-dart-build-resolver",
    "nome": "Dart/Flutter Build Error Resolver",
    "tipo": "agente",
@@ -4737,6 +4769,22 @@
    "snowball": "snowball install skill docker-patterns",
    "slug": "docker-patterns",
    "autor": "affaan-m"
+  },
+  {
+   "id": "kanex-documentos-com-marca",
+   "nome": "Documentos com marca",
+   "tipo": "skill",
+   "setor": "direcao",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/documentos-com-marca/SKILL.md",
+   "instalar": "snowball install skill documentos-com-marca",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Produzir documentos, apresentações e planilhas com a identidade da marca e escrever junto com a pessoa",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill documentos-com-marca",
+   "slug": "documentos-com-marca"
   },
   {
    "id": "kanex-docx",
@@ -6216,6 +6264,22 @@
    "autor": "affaan-m"
   },
   {
+   "id": "kanex-login-seguro",
+   "nome": "Login seguro",
+   "tipo": "skill",
+   "setor": "direcao",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/login-seguro/SKILL.md",
+   "instalar": "snowball install skill login-seguro",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Colocar login num app TypeScript/JavaScript sem abrir brecha",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill login-seguro",
+   "slug": "login-seguro"
+  },
+  {
    "id": "kanex-logistics-exception-management",
    "nome": "Logistics Exception Management",
    "tipo": "skill",
@@ -6742,6 +6806,22 @@
    "autor": "affaan-m"
   },
   {
+   "id": "kanex-aws-operacao-assistida",
+   "nome": "Operação assistida na AWS",
+   "tipo": "skill",
+   "setor": "direcao",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/aws-operacao-assistida/SKILL.md",
+   "instalar": "snowball install skill aws-operacao-assistida",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Tarefas de operação na AWS que costumam travar quem não é especialista",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill aws-operacao-assistida",
+   "slug": "aws-operacao-assistida"
+  },
+  {
    "id": "kanex-agents-optimize",
    "nome": "optimize",
    "tipo": "skill",
@@ -6976,6 +7056,22 @@
    "snowball": "snowball install skill playground",
    "slug": "playground",
    "autor": "anthropics"
+  },
+  {
+   "id": "kanex-pr-do-comeco-ao-merge",
+   "nome": "PR do começo ao merge",
+   "tipo": "skill",
+   "setor": "direcao",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/pr-do-comeco-ao-merge/SKILL.md",
+   "instalar": "snowball install skill pr-do-comeco-ao-merge",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Levar uma mudança de código do branch até o merge sem perder trabalho",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill pr-do-comeco-ao-merge",
+   "slug": "pr-do-comeco-ao-merge"
   },
   {
    "id": "kanex-pr-screenshots",
@@ -9732,6 +9828,22 @@
    "autor": "affaan-m"
   },
   {
+   "id": "kanex-financas-pessoais",
+   "nome": "Finanças pessoais",
+   "tipo": "skill",
+   "setor": "financeiro",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/financas-pessoais/SKILL.md",
+   "instalar": "snowball install skill financas-pessoais",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Organizar gastos, extratos, orçamento e contas de juros numa pasta local, sem guardar dado sensível.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill financas-pessoais",
+   "slug": "financas-pessoais"
+  },
+  {
    "id": "kanex-gestor-de-orcamento",
    "nome": "gestor-de-orcamento",
    "tipo": "agente",
@@ -9796,6 +9908,22 @@
    "origem": "kanex-snowball",
    "snowball": "snowball install skill custo-por-episodio",
    "slug": "custo-por-episodio"
+  },
+  {
+   "id": "kanex-postgres-sem-servidor",
+   "nome": "Postgres sem servidor",
+   "tipo": "skill",
+   "setor": "financeiro",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/postgres-sem-servidor/SKILL.md",
+   "instalar": "snowball install skill postgres-sem-servidor",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Usar Postgres gerenciado e sem servidor (Neon, Supabase, Firebase Data Connect e similares) com custo baixo",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill postgres-sem-servidor",
+   "slug": "postgres-sem-servidor"
   },
   {
    "id": "kanex-postgresql-code-review",
@@ -10778,6 +10906,22 @@
    "slug": "analista-de-canal"
   },
   {
+   "id": "kanex-assistente-do-dia-a-dia",
+   "nome": "Assistente do dia a dia",
+   "tipo": "skill",
+   "setor": "ia-ferramentas",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/assistente-do-dia-a-dia/SKILL.md",
+   "instalar": "snowball install skill assistente-do-dia-a-dia",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Usar a IA como assistente pessoal com cuidado",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill assistente-do-dia-a-dia",
+   "slug": "assistente-do-dia-a-dia"
+  },
+  {
    "id": "kanex-aws-sdk-js-v3-usage",
    "nome": "AWS SDK for JavaScript v3",
    "tipo": "skill",
@@ -10998,6 +11142,22 @@
    "slug": "curador-de-modelos"
   },
   {
+   "id": "kanex-engenharia-reversa-responsavel",
+   "nome": "Engenharia reversa responsável",
+   "tipo": "skill",
+   "setor": "ia-ferramentas",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/engenharia-reversa-responsavel/SKILL.md",
+   "instalar": "snowball install skill engenharia-reversa-responsavel",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Entender como funciona um programa, arquivo ou protocolo sem o código-fonte",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill engenharia-reversa-responsavel",
+   "slug": "engenharia-reversa-responsavel"
+  },
+  {
    "id": "kanex-curadoria-de-quadrinhos",
    "nome": "Escolher e preparar quadrinhos para dublagem",
    "tipo": "skill",
@@ -11097,6 +11257,38 @@
    "autor": "anthropics"
   },
   {
+   "id": "kanex-ferramentas-para-agentes",
+   "nome": "Ferramentas para agentes",
+   "tipo": "skill",
+   "setor": "ia-ferramentas",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/ferramentas-para-agentes/SKILL.md",
+   "instalar": "snowball install skill ferramentas-para-agentes",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Projetar e manter ferramentas que agentes de IA usam (comandos de CLI, ferramentas MCP, provedores de dados de investigação)",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill ferramentas-para-agentes",
+   "slug": "ferramentas-para-agentes"
+  },
+  {
+   "id": "kanex-figma-com-ia",
+   "nome": "Figma com IA",
+   "tipo": "skill",
+   "setor": "ia-ferramentas",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/figma-com-ia/SKILL.md",
+   "instalar": "snowball install skill figma-com-ia",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Trabalhar com o Figma junto da IA nos dois sentidos",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill figma-com-ia",
+   "slug": "figma-com-ia"
+  },
+  {
    "id": "kanex-intent-driven-development",
    "nome": "Intent-Driven Development",
    "tipo": "skill",
@@ -11146,6 +11338,22 @@
    "snowball": "snowball install skill laravel-plugin-discovery",
    "slug": "laravel-plugin-discovery",
    "autor": "affaan-m"
+  },
+  {
+   "id": "kanex-manutencao-de-skills",
+   "nome": "Manutenção de skills",
+   "tipo": "skill",
+   "setor": "ia-ferramentas",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/manutencao-de-skills/SKILL.md",
+   "instalar": "snowball install skill manutencao-de-skills",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Cuidar das skills, instruções e personalizações de agentes de um projeto",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill manutencao-de-skills",
+   "slug": "manutencao-de-skills"
   },
   {
    "id": "kanex-mapa-de-plugin",
@@ -11280,6 +11488,22 @@
    "snowball": "snowball install skill orch-pipeline",
    "slug": "orch-pipeline",
    "autor": "affaan-m"
+  },
+  {
+   "id": "kanex-orquestrar-varios-agentes",
+   "nome": "Orquestrar vários agentes",
+   "tipo": "skill",
+   "setor": "ia-ferramentas",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/orquestrar-varios-agentes/SKILL.md",
+   "instalar": "snowball install skill orquestrar-varios-agentes",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Dividir uma tarefa de programação grande entre vários agentes de IA trabalhando em paralelo, cada um num worktree isolado",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill orquestrar-varios-agentes",
+   "slug": "orquestrar-varios-agentes"
   },
   {
    "id": "kanex-otimizador-de-contexto",
@@ -13281,6 +13505,22 @@
    "autor": "aws"
   },
   {
+   "id": "kanex-auditoria-de-anuncios-meta",
+   "nome": "Auditoria de anúncios na Meta",
+   "tipo": "skill",
+   "setor": "integracoes",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/auditoria-de-anuncios-meta/SKILL.md",
+   "instalar": "snowball install skill auditoria-de-anuncios-meta",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Auditar e melhorar campanhas de anúncios na Meta (Facebook e Instagram Ads) focadas em conversão",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill auditoria-de-anuncios-meta",
+   "slug": "auditoria-de-anuncios-meta"
+  },
+  {
    "id": "kanex-aws-social-messaging",
    "nome": "AWS End User Messaging Social — WhatsApp",
    "tipo": "skill",
@@ -14205,6 +14445,22 @@
    "slug": "nivel-com-identidade"
   },
   {
+   "id": "kanex-godot-do-zero-ao-jogavel",
+   "nome": "Godot do zero ao jogável",
+   "tipo": "skill",
+   "setor": "jogos-3d",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/godot-do-zero-ao-jogavel/SKILL.md",
+   "instalar": "snowball install skill godot-do-zero-ao-jogavel",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Fazer um jogo no Godot 4 sair do zero até uma versão jogável com vitória, derrota e reinício",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill godot-do-zero-ao-jogavel",
+   "slug": "godot-do-zero-ao-jogavel"
+  },
+  {
    "id": "kanex-scenario-blender-grease-pencil",
    "nome": "Grease Pencil (v3, Blender 5.2)",
    "tipo": "skill",
@@ -14256,6 +14512,22 @@
    "descricao_en": "About 450 ready-made HyperFrames blocks and components installed as editable source - transitions, overlays, titles, kinetic type, captions, charts, map overlays, 3D, camera moves. Use it before hand-building any named visual (CRT scanlines, glitch, film grain, a chart); also for hyperframes add and catalog."
   },
   {
+   "id": "kanex-integrar-api-de-terceiros",
+   "nome": "Integrar API de terceiros",
+   "tipo": "skill",
+   "setor": "jogos-3d",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/integrar-api-de-terceiros/SKILL.md",
+   "instalar": "snowball install skill integrar-api-de-terceiros",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Integrar um sistema com APIs de terceiros (pagamento, mensagem, frete, ERP, redes sociais, IA) de forma robusta",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill integrar-api-de-terceiros",
+   "slug": "integrar-api-de-terceiros"
+  },
+  {
    "id": "kanex-pipeline-de-assets-3d",
    "nome": "Levar um modelo 3D da criação até o motor do jogo",
    "tipo": "skill",
@@ -14287,6 +14559,22 @@
    "snowball": "snowball install skill scenario-blender-lighting-rendering",
    "slug": "scenario-blender-lighting-rendering",
    "descricao_en": "\"Use when lighting, rendering or compositing in Blender: light a character, product or hero shot, interior at dusk or night, three-point or motivated lighting, sun and sky, HDRI, EEVEE vs Cycles settings, light leaks or noise, flat or muddy renders, subject not standing out, AgX/ACES color management, render passes, EXR, light groups, bloom and vignette in the 5.x compositor, rule of thirds and value checks, toon/NPR looks, or judging a render like a lighter.\""
+  },
+  {
+   "id": "kanex-modelo-3d-por-ia",
+   "nome": "Modelo 3D por IA",
+   "tipo": "skill",
+   "setor": "jogos-3d",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/modelo-3d-por-ia/SKILL.md",
+   "instalar": "snowball install skill modelo-3d-por-ia",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Gerar modelos 3D a partir de texto ou imagem com serviços de IA (Tripo, Meshy, Rodin e parecidos, pela interface ou pela linha de comando) e deixá-los prontos para jogo, impressão 3D ou Blender",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill modelo-3d-por-ia",
+   "slug": "modelo-3d-por-ia"
   },
   {
    "id": "kanex-pagamento-em-sandbox",
@@ -18014,6 +18302,22 @@
    "autor": "wshobson"
   },
   {
+   "id": "kanex-nota-rapida",
+   "nome": "Nota rápida",
+   "tipo": "skill",
+   "setor": "ti-backend",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/nota-rapida/SKILL.md",
+   "instalar": "snowball install skill nota-rapida",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Anotar uma decisão, gosto, gasto ou lembrete na memória do projeto, no arquivo certo e em poucas linhas.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill nota-rapida",
+   "slug": "nota-rapida"
+  },
+  {
    "id": "kanex-nutrient-document-processing",
    "nome": "Nutrient Document Processing",
    "tipo": "skill",
@@ -19701,6 +20005,22 @@
    "autor": "aws"
   },
   {
+   "id": "kanex-direcao-de-arte-para-interface",
+   "nome": "Direção de arte para interface",
+   "tipo": "skill",
+   "setor": "ti-frontend",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/direcao-de-arte-para-interface/SKILL.md",
+   "instalar": "snowball install skill direcao-de-arte-para-interface",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Dar direção de arte de verdade a sites e apps para fugir do visual genérico de IA",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill direcao-de-arte-para-interface",
+   "slug": "direcao-de-arte-para-interface"
+  },
+  {
    "id": "kanex-cloudflare",
    "nome": "Discover and build with Cloudflare",
    "tipo": "skill",
@@ -19818,6 +20138,22 @@
    "snowball": "snowball install skill imagegen",
    "slug": "imagegen",
    "autor": "openai"
+  },
+  {
+   "id": "kanex-interface-sem-desleixo",
+   "nome": "Interface sem desleixo",
+   "tipo": "skill",
+   "setor": "ti-frontend",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/interface-sem-desleixo/SKILL.md",
+   "instalar": "snowball install skill interface-sem-desleixo",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Tirar o \"jeitão de rascunho\" de uma interface já feita",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill interface-sem-desleixo",
+   "slug": "interface-sem-desleixo"
   },
   {
    "id": "kanex-launch-with-aws",
@@ -20058,6 +20394,22 @@
    "autor": "github"
   },
   {
+   "id": "kanex-publicar-na-vercel",
+   "nome": "Publicar na Vercel",
+   "tipo": "skill",
+   "setor": "ti-frontend",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/publicar-na-vercel/SKILL.md",
+   "instalar": "snowball install skill publicar-na-vercel",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Publicar e manter um site ou app na Vercel",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill publicar-na-vercel",
+   "slug": "publicar-na-vercel"
+  },
+  {
    "id": "kanex-querying-aws-cloudwatch",
    "nome": "Query AWS CloudWatch System Tables",
    "tipo": "skill",
@@ -20090,6 +20442,22 @@
    "snowball": "snowball install agent react-build-resolver",
    "slug": "react-build-resolver",
    "autor": "affaan-m"
+  },
+  {
+   "id": "kanex-react-que-voa",
+   "nome": "React que voa",
+   "tipo": "skill",
+   "setor": "ti-frontend",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/react-que-voa/SKILL.md",
+   "instalar": "snowball install skill react-que-voa",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Deixar apps em React, Next.js, React Native/Expo e Vue rápidos e fáceis de manter",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill react-que-voa",
+   "slug": "react-que-voa"
   },
   {
    "id": "kanex-react-testing",
@@ -23768,6 +24136,22 @@
    "slug": "revisor-de-video"
   },
   {
+   "id": "kanex-revisao-defeito-primeiro",
+   "nome": "Revisão com defeito primeiro",
+   "tipo": "skill",
+   "setor": "ti-testes",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/revisao-defeito-primeiro/SKILL.md",
+   "instalar": "snowball install skill revisao-defeito-primeiro",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Revisar uma mudança de código procurando primeiro os defeitos reais (o que quebra, para quem, em que caso), sem alterar nada",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill revisao-defeito-primeiro",
+   "slug": "revisao-defeito-primeiro"
+  },
+  {
    "id": "kanex-rules-distill",
    "nome": "Rules Distill",
    "tipo": "skill",
@@ -24459,6 +24843,22 @@
    "autor": "aws"
   },
   {
+   "id": "kanex-hospedagem-de-site",
+   "nome": "Hospedagem de site",
+   "tipo": "skill",
+   "setor": "vendas-atendimento",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/hospedagem-de-site/SKILL.md",
+   "instalar": "snowball install skill hospedagem-de-site",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Colocar e manter um site numa hospedagem tradicional (compartilhada, cloud ou de revenda, como Hostinger, HostGator, Locaweb e similares)",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill hospedagem-de-site",
+   "slug": "hospedagem-de-site"
+  },
+  {
    "id": "kanex-crm-com-casos-reais",
    "nome": "Modelar um CRM ou fluxo de atendimento",
    "tipo": "skill",
@@ -25039,6 +25439,22 @@
    "snowball": "snowball install skill cli-mastery",
    "slug": "cli-mastery",
    "autor": "github"
+  },
+  {
+   "id": "kanex-criativos-por-ia",
+   "nome": "Criativos por IA",
+   "tipo": "skill",
+   "setor": "video-motion",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/criativos-por-ia/SKILL.md",
+   "instalar": "snowball install skill criativos-por-ia",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Produzir imagens e vídeos com plataformas de geração por IA (Higgsfield, Dreamina, Kling, Runway e parecidas) mantendo identidade",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill criativos-por-ia",
+   "slug": "criativos-por-ia"
   },
   {
    "id": "kanex-emil-design-eng",

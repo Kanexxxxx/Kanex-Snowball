@@ -1,3 +1,7 @@
 ideia-em-uma-frase
 briefing-de-site
 critica-de-interface
+interface-sem-desleixo
+login-seguro
+hospedagem-de-site
+publicar-na-vercel

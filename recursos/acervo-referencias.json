@@ -1,0 +1,1690 @@
+[
+  {
+    "nome": "built-in-browser",
+    "proposito": "Read this skill before the first step that uses the built-in browser, the browser pane inside the Claude desktop app (also called the in-app browser, the browser pane, Claude's browser, or \"your own browser\"), whose tools are named mcp__Claude_Browser__* when the session runs in the desktop app and mcp__remote-devices__Claude_Browser__* when a cloud session is linked to the person's computer; before those tools are turned on there may be a single enable__mcp__remote-devices__Claude_Browser tool instead. It covers the pane's persistent sign-ins, tabs and preview_start, reading pages as text, site approvals, what the pane cannot open, and what to do when it cannot be reached. It is not for Claude in Chrome (mcp__claude-in-chrome__* tools), which has its own skill, and it does not decide which browser to use.",
+    "onde_achamos": "skills embutidas num produto de assistente de IA (Anthropic/Claude), sem licença de redistribuição publicada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "assistente-do-dia-a-dia",
+    "copias": 1
+  },
+  {
+    "nome": "chrome-browser",
+    "proposito": "Read this skill before the first step that uses Claude in Chrome, the browser extension whose tools are named mcp__claude-in-chrome__* (also called Chrome, the browser extension, or the external browser) and which acts in the person's real Chrome with their own sign-ins; before those tools are turned on there may be a single enable__mcp__claude-in-chrome tool instead. It covers loading the tools in one ToolSearch call, checking the person's open tabs and working in a new tab, site permissions, GIF recordings, console logs, dialogs to avoid, and when to stop and ask. It is not for the built-in browser (mcp__Claude_Browser__* or mcp__remote-devices__Claude_Browser__* tools), which has its own skill, and it does not decide which browser to use.",
+    "onde_achamos": "skills embutidas num produto de assistente de IA (Anthropic/Claude), sem licença de redistribuição publicada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "assistente-do-dia-a-dia",
+    "copias": 1
+  },
+  {
+    "nome": "computer-use",
+    "proposito": "Read this skill before the first step of any request to do something in an app on the person's own computer (Notes, Finder, System Settings, any desktop app), to look at their screen, or for \"computer use\". Computer use (desktop control) lets Claude take screenshots of the person's desktop and control it with clicks, typing and scrolling through the Claude desktop app; its tools are named mcp__computer-use__* when the session runs in the desktop app and mcp__remote-devices__computer_* when a cloud session is linked to the person's computer; before computer use is turned on for a conversation there may be no such tools, only an enable__mcp__remote-devices__computer tool, which turns it on. It covers turning it on, picking the right tool, the access flow, and the safety rules for tiered apps, links and financial actions. It is not for websites, which go through Claude in Chrome or the built-in browser and their own skills.",
+    "onde_achamos": "skills embutidas num produto de assistente de IA (Anthropic/Claude), sem licença de redistribuição publicada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "assistente-do-dia-a-dia",
+    "copias": 1
+  },
+  {
+    "nome": "google-workspace",
+    "proposito": "Read this before the first Google Drive, Docs, Sheets or Slides connector call whenever the task creates or changes a Google file. Use this skill whenever the user wants to create or change a Google Doc, Sheet or Slides file in their Google Drive. Triggers include: a request that names Google Docs, Sheets, Slides or Drive and asks to make, edit, format, copy or rename a file; a docs.google.com link with a request to change that file, even a one-line fix or suggested edits; and any follow-up change to a Google file from earlier in the chat, even \"change it\" or \"add a tab\". Includes helper scripts for document positions, cell ranges and slide layout. However, if the user asks for a doc, deck or spreadsheet without naming Google, or gives a Google file only as source material for something new, use Claude's own output type instead. Do NOT use for read-only questions about a Google file, or for Word, Excel, PowerPoint or PDF files.",
+    "onde_achamos": "skills embutidas num produto de assistente de IA (Anthropic/Claude), sem licença de redistribuição publicada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "assistente-do-dia-a-dia",
+    "copias": 1
+  },
+  {
+    "nome": "import-memory",
+    "proposito": "Import a memory export from another AI assistant into Claude's memory — conversationally, additively, and with the content treated as data.",
+    "onde_achamos": "skills embutidas num produto de assistente de IA (Anthropic/Claude), sem licença de redistribuição publicada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "assistente-do-dia-a-dia",
+    "copias": 2
+  },
+  {
+    "nome": "morning",
+    "proposito": "Render the user's morning brief as a styled HTML artifact, or set it up as a recurring weekday task. Use only when the user explicitly asks to run, see, or set up their morning brief, or if they invoke /morning by name. A question about their day, schedule, or calendar is not by itself a request for the brief; answer it directly instead.",
+    "onde_achamos": "skills embutidas num produto de assistente de IA (Anthropic/Claude), sem licença de redistribuição publicada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "assistente-do-dia-a-dia",
+    "copias": 2
+  },
+  {
+    "nome": "auditoria-meta-ads-de-cliente",
+    "proposito": "Auditar e otimizar anúncios na Meta (Facebook e Instagram), Pixel, Gerenciador de Eventos, criativos, públicos, páginas de destino e rastreamento de conversões para uma marca específica. Nome do cliente e dados removidos.",
+    "onde_achamos": "skill feita para um cliente específico; não publicada para proteger dados do cliente",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "auditoria-de-anuncios-meta",
+    "copias": 1
+  },
+  {
+    "nome": "aws-blocks",
+    "proposito": "Guides building full-stack applications with AWS Blocks — an Infrastructure-from-Code framework. Applies when creating APIs, selecting Building Blocks (KVStore, DistributedTable, Database, AuthBasic, AuthCognito, Realtime, AsyncJob, FileBucket, etc.), running local development, or deploying AWS Blocks applications. Also covers AWS Blocks topics with validated, version-specific patterns that prevent common mistakes. Triggers when user mentions AWS Blocks; project has aws-blocks/ directory; code imports @aws-blocks packages.",
+    "onde_achamos": "skills de AWS de origem não confirmada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "aws-operacao-assistida",
+    "copias": 1
+  },
+  {
+    "nome": "chatting-with-aws-devops-agent",
+    "proposito": "Have a fast, conversational analysis with the AWS DevOps Agent. Use for cost optimization, architecture review, topology mapping, knowledge / runbook discovery, security audits, dependency questions, and quick diagnostics — anything that needs a 5-30 second answer rather than a 5-8 minute deep investigation. Trigger words include cost, optimize, review, architecture, topology, what runbooks, show me, compare, audit, what if.",
+    "onde_achamos": "skills do AWS DevOps Agent (AWS)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "aws-operacao-assistida",
+    "copias": 1
+  },
+  {
+    "nome": "coordinating-multi-space-devops-agent",
+    "proposito": "Coordinate the AWS DevOps Agent across multiple AgentSpaces from one Claude Code session — route questions to the right space (prod vs staging vs knowledge), query several spaces in parallel and synthesize, or compare findings across accounts. Use whenever the user has more than one AgentSpace configured, mentions multiple AWS accounts, or asks something like \"check both prod and staging\", \"compare across accounts\", or \"ask the knowledge space\".",
+    "onde_achamos": "skills do AWS DevOps Agent (AWS)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "aws-operacao-assistida",
+    "copias": 2
+  },
+  {
+    "nome": "creating-ec2-image-builder-pipeline",
+    "proposito": "Creates a complete EC2 Image Builder pipeline that builds a custom AMI with pre-installed software, distributes it to target regions, executes the pipeline, and creates a launch template. Use when setting up automated AMI creation with IAM roles, build components, image recipes, and infrastructure configuration.",
+    "onde_achamos": "skills de AWS de origem não confirmada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "aws-operacao-assistida",
+    "copias": 1
+  },
+  {
+    "nome": "investigating-incidents-with-aws-devops-agent",
+    "proposito": "Run a deep root-cause investigation on the AWS DevOps Agent. Use when the user describes an incident, alarm, outage, or unexplained behavior — keywords like \"5xx\", \"503\", \"OOM\", \"latency spike\", \"deployment failure\", \"rollback\", \"sev1\", \"investigate\", \"root cause\", \"debug\", \"alarm fired\", \"service down\". Polls and streams progress, then surfaces recommendations.",
+    "onde_achamos": "skills do AWS DevOps Agent (AWS)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "aws-operacao-assistida",
+    "copias": 1
+  },
+  {
+    "nome": "routing-traffic-with-route53-and-cloudfront",
+    "proposito": "Configures Amazon Route 53 to route traffic to a CloudFront distribution using a custom domain. Use when setting up DNS alias records, alternate domain names (CNAMEs), ACM certificates for HTTPS, and IPv6 support for CloudFront.",
+    "onde_achamos": "skills de AWS de origem não confirmada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "aws-operacao-assistida",
+    "copias": 1
+  },
+  {
+    "nome": "setup-devops-agent",
+    "proposito": "Setup and diagnostics for the AWS DevOps Agent MCP connection. Triggers when aws-devops-agent is missing from .mcp.json, when the connection is broken, or when the user says \"set up devops agent\" / \"configure agent\". Does NOT trigger if the MCP is already connected and working.",
+    "onde_achamos": "skills do AWS DevOps Agent (AWS)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "aws-operacao-assistida",
+    "copias": 2
+  },
+  {
+    "nome": "airunway-aks-setup",
+    "proposito": "Set up AI Runway on AKS — from bare cluster to running model. Covers cluster verification, controller install, GPU assessment, provider setup, and first deployment. WHEN: \"setup AI Runway\", \"onboard AKS cluster\", \"install AI Runway\", \"airunway setup\", \"deploy model to AKS\", \"GPU inference on AKS\", \"KAITO setup on AKS\", \"run LLM on AKS\", \"vLLM on AKS\", \"set up model serving on AKS\", \"AI Runway controller\".",
+    "onde_achamos": "https://github.com/microsoft/github-copilot-for-azure/tree/339d24bc8e4f74dcf101d7b386d57e014a919790/plugins/azure-skills/skills/airunway-aks-setup",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "azure-sem-susto",
+    "copias": 1
+  },
+  {
+    "nome": "azure-ai",
+    "proposito": "Use for Azure AI: Search, Speech, OpenAI, Document Intelligence. Helps with search, vector/hybrid search, speech-to-text, text-to-speech, transcription, OCR. WHEN: AI Search, query search, vector search, hybrid search, semantic search, speech-to-text, text-to-speech, transcribe, OCR, convert text to speech.",
+    "onde_achamos": "https://github.com/microsoft/github-copilot-for-azure/tree/339d24bc8e4f74dcf101d7b386d57e014a919790/plugins/azure-skills/skills/azure-ai",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "azure-sem-susto",
+    "copias": 1
+  },
+  {
+    "nome": "azure-app-onboard",
+    "proposito": "End-to-end orchestrator: from a business idea, app idea, or existing app to running Azure deployment with cost estimates and pre-deploy approval. Analyzes your app, auto-detects the right Azure services, scaffolds infrastructure code, and deploys — tailored to your app, not a template. Handles moving existing apps to Azure without rewriting or with minimal changes. WHEN: bring your app to Azure, plan my app, cost to run, is my code ready to deploy, deploy my app to the cloud, deploy all my services, what Azure services do I need, plan my Azure deployment, deploy my new app to Azure, one-click deploy, I have an app and want it on Azure, migrate my app to Azure, help me get started, build an app, no code yet, starter project. DO NOT USE FOR: use azd for deployment(use azure-deploy), optimizing existing costs (use azure-cost), code readiness checks only (use azure-app-onboard-prereq).",
+    "onde_achamos": "https://github.com/microsoft/github-copilot-for-azure/tree/339d24bc8e4f74dcf101d7b386d57e014a919790/plugins/azure-skills/skills/azure-app-onboard",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "azure-sem-susto",
+    "copias": 1
+  },
+  {
+    "nome": "azure-app-onboard-prereq",
+    "proposito": "Assess whether source code is ready to deploy to Azure — the check BEFORE infrastructure work. Evaluates build health, app completeness, dependencies and local services, stack compatibility, and deployment feasibility. Answers questions about what your app needs before it can be deployed — frameworks, dependencies, and configuration. Checks whether dependencies are compatible and identifies deployment blockers and unsupported frameworks. WHEN: \"evaluate my repo\", \"is my app ready to deploy\", \"what does my app need to deploy\", \"what do I need before deploying\", \"does my app need\", \"can I ship this to Azure\", \"scan my repo for issues\", \"is this app deployable\", \"check if my app is ready for Azure\", \"do I need a Dockerfile\", \"what's blocking my deployment\", \"are there any blockers\", \"are my dependencies compatible\", \"does Azure support my framework\", \"what needs to change before deploying\", \"check my app configuration\".",
+    "onde_achamos": "https://github.com/microsoft/github-copilot-for-azure/tree/339d24bc8e4f74dcf101d7b386d57e014a919790/plugins/azure-skills/skills/azure-app-onboard-prereq",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "azure-sem-susto",
+    "copias": 1
+  },
+  {
+    "nome": "azure-cloud-migrate",
+    "proposito": "Assess and migrate cross-cloud workloads to Azure with reports and code conversion. Supports Lambda→Functions, Beanstalk/Heroku/App Engine→App Service, Fargate/Kubernetes/Cloud Run/Spring Boot→Container Apps. WHEN: migrate Lambda to Functions, AWS to Azure, migrate Beanstalk, migrate Heroku, migrate App Engine, Cloud Run migration, Fargate to ACA, ECS/Kubernetes/GKE/EKS to Container Apps, Spring Boot to Container Apps, cross-cloud migration.",
+    "onde_achamos": "https://github.com/microsoft/github-copilot-for-azure/tree/339d24bc8e4f74dcf101d7b386d57e014a919790/plugins/azure-skills/skills/azure-cloud-migrate",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "azure-sem-susto",
+    "copias": 1
+  },
+  {
+    "nome": "azure-compliance",
+    "proposito": "Run Azure compliance and security audits with azqr plus Key Vault expiration checks. Covers best-practice assessment, resource review, policy/compliance validation, and security posture checks. WHEN: compliance scan, security audit, BEFORE running azqr (compliance cli tool), Azure best practices, Key Vault expiration check, expired certificates, expiring secrets, orphaned resources, compliance assessment.",
+    "onde_achamos": "https://github.com/microsoft/github-copilot-for-azure/tree/339d24bc8e4f74dcf101d7b386d57e014a919790/plugins/azure-skills/skills/azure-compliance",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "azure-sem-susto",
+    "copias": 1
+  },
+  {
+    "nome": "azure-cost",
+    "proposito": "Azure cost management: query costs, forecast spending, optimize to reduce waste. WHEN: \"Azure costs\", \"Azure bill\", \"cost breakdown\", \"how much am I spending\", \"forecast spending\", \"optimize costs\", \"reduce spending\", \"orphaned resources\", \"rightsize VMs\", \"cost spike\", \"reduce storage costs\", \"AKS cost\". DO NOT USE FOR: deploying resources, provisioning, diagnostics, or security audits.",
+    "onde_achamos": "microsoft/github-copilot-for-azure (GitHub Copilot Product Terms, sem licença aberta)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "azure-sem-susto",
+    "copias": 1
+  },
+  {
+    "nome": "azure-deploy",
+    "proposito": "Execute Azure deployments for ALREADY-PREPARED applications that have existing .azure/deployment-plan.md and infrastructure files. DO NOT use this skill when the user asks to CREATE a new application — use azure-prepare instead. This skill runs azd up, azd deploy, terraform apply, and az deployment commands with built-in error recovery. Requires .azure/deployment-plan.md from azure-prepare and validated status from azure-validate. WHEN: \"run azd up\", \"run azd deploy\", \"execute deployment\", \"push to production\", \"push to cloud\", \"go live\", \"ship it\", \"bicep deploy\", \"terraform apply\", \"publish to Azure\", \"launch on Azure\". DO NOT USE WHEN: \"create and deploy\", \"build and deploy\", \"create a new app\", \"set up infrastructure\", \"create and deploy to Azure using Terraform\" — use azure-prepare for these.",
+    "onde_achamos": "https://github.com/microsoft/github-copilot-for-azure/tree/339d24bc8e4f74dcf101d7b386d57e014a919790/plugins/azure-skills/skills/azure-deploy",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "azure-sem-susto",
+    "copias": 1
+  },
+  {
+    "nome": "azure-diagnostics",
+    "proposito": "Debug Azure production issues on Azure using AppLens, Azure Monitor, resource health, and safe triage. WHEN: debug production issues, troubleshoot app service, app service high CPU, app service deployment failure, troubleshoot container apps, troubleshoot functions, troubleshoot AKS, VM RDP, Linux SSH, VM black screen, can't connect to VM, reset VM password, NSG or firewall blocking, kubectl cannot connect, kube-system/CoreDNS failures, pod pending, crashloop, node not ready, upgrade failures, analyze logs, KQL, insights, image pull failures, cold start issues, health probe failures, resource health, root cause of errors, troubleshoot event hubs, troubleshoot service bus, messaging SDK error, AMQP connection failure, message lock lost, service bus dead letter.",
+    "onde_achamos": "https://github.com/microsoft/github-copilot-for-azure/tree/339d24bc8e4f74dcf101d7b386d57e014a919790/plugins/azure-skills/skills/azure-diagnostics",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "azure-sem-susto",
+    "copias": 1
+  },
+  {
+    "nome": "azure-enterprise-infra-planner",
+    "proposito": "Architect and provision enterprise Azure infrastructure from workload descriptions. For cloud architects and platform engineers planning networking, identity, security, compliance, and multi-resource topologies with WAF alignment. Generates Bicep or Terraform directly (no azd). WHEN: 'plan Azure infrastructure', 'architect Azure landing zone', 'design hub-spoke network', 'plan multi-region DR topology', 'set up VNets firewalls and private endpoints', 'subscription-scope Bicep deployment', 'Azure Backup for VM workloads'. PREFER azure-prepare FOR app-centric workflows.",
+    "onde_achamos": "https://github.com/microsoft/github-copilot-for-azure/tree/339d24bc8e4f74dcf101d7b386d57e014a919790/plugins/azure-skills/skills/azure-enterprise-infra-planner",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "azure-sem-susto",
+    "copias": 1
+  },
+  {
+    "nome": "azure-kubernetes",
+    "proposito": "Plan, create, and configure production-ready Azure Kubernetes Service (AKS) clusters. Covers Day-0 checklist, SKU selection (Automatic vs Standard), networking options (private API server, Azure CNI Overlay, egress configuration), security, and operations (autoscaling, upgrade strategy, cost analysis). WHEN: create AKS environment, provision AKS, enable AKS observability, design AKS networking, choose AKS SKU, secure AKS, optimize AKS, AKS spot nodes, AKS cluster-autoscaler, rightsize AKS pod, pod rightsizing, over-provisioned AKS pod, pod resource requests and limits, Vertical Pod Autoscaler, VPA recommendations.",
+    "onde_achamos": "https://github.com/microsoft/github-copilot-for-azure/tree/339d24bc8e4f74dcf101d7b386d57e014a919790/plugins/azure-skills/skills/azure-kubernetes",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "azure-sem-susto",
+    "copias": 1
+  },
+  {
+    "nome": "azure-kubernetes-app-deploy",
+    "proposito": "Use when deploying an existing web application or API to an already-running Azure Kubernetes Service cluster. Detects the framework, generates a Dockerfile and Kubernetes manifests, validates against AKS Deployment Safeguards, and deploys with verification. WHEN: deploy app to AKS, deploy to existing AKS cluster, containerize app for Kubernetes, generate K8s manifests for Azure, set up CI/CD for AKS, my AKS deployment is failing safeguard checks, I have a Django/Express/Spring Boot app to run on AKS. DO NOT USE FOR: creating or provisioning an AKS cluster (use azure-kubernetes), assessing migration to AKS Automatic (use azure-kubernetes-automatic-readiness), or deploying to non-AKS targets like Web Apps, Container Apps, or Functions.",
+    "onde_achamos": "https://github.com/microsoft/github-copilot-for-azure/tree/339d24bc8e4f74dcf101d7b386d57e014a919790/plugins/azure-skills/skills/azure-kubernetes/azure-kubernetes-app-deploy",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "azure-sem-susto",
+    "copias": 1
+  },
+  {
+    "nome": "azure-kubernetes-automatic-readiness",
+    "proposito": "Assess Kubernetes workloads and cluster configuration for AKS Automatic compatibility. Identifies incompatibilities, generates fixes, and guides migration from AKS Standard to AKS Automatic. WHEN: migrate to AKS Automatic, check AKS Automatic readiness, validate manifests for Automatic, assess cluster for Automatic compatibility, fix deployment for Automatic compatibility, identify AKS Automatic migration blockers, is my cluster ready for AKS Automatic.",
+    "onde_achamos": "https://github.com/microsoft/github-copilot-for-azure/tree/339d24bc8e4f74dcf101d7b386d57e014a919790/plugins/azure-skills/skills/azure-kubernetes/azure-kubernetes-automatic-readiness",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "azure-sem-susto",
+    "copias": 1
+  },
+  {
+    "nome": "azure-kusto",
+    "proposito": "Query and analyze data in Azure Data Explorer (Kusto/ADX) using KQL for log analytics, telemetry, and time series analysis. WHEN: KQL queries, Kusto database queries, Azure Data Explorer, ADX clusters, log analytics, time series data, IoT telemetry, anomaly detection.",
+    "onde_achamos": "https://github.com/microsoft/github-copilot-for-azure/tree/339d24bc8e4f74dcf101d7b386d57e014a919790/plugins/azure-skills/skills/azure-kusto",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "azure-sem-susto",
+    "copias": 1
+  },
+  {
+    "nome": "azure-prepare",
+    "proposito": "Prepare azd-based Azure projects for deployment: generates azure.yaml, infrastructure (Bicep/Terraform), and Dockerfiles for the Azure Developer CLI (azd) workflow. USE ONLY when the user explicitly wants to use azd as the deployment tool, or the project already has an azure.yaml file. DO NOT USE FOR: non-azd deployments, Python App Service code-only deploys (use python-appservice-deploy), or cross-cloud migration (use azure-cloud-migrate). WHEN: prepare app for azd, create azure.yaml, set up azd infrastructure, modernize app for Azure with azd, deploy with azd, function app, timer trigger, service bus trigger, event-driven function, managed identity, generate Bicep, generate Terraform, create and deploy to Azure.",
+    "onde_achamos": "https://github.com/microsoft/github-copilot-for-azure/tree/339d24bc8e4f74dcf101d7b386d57e014a919790/plugins/azure-skills/skills/azure-prepare",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "azure-sem-susto",
+    "copias": 1
+  },
+  {
+    "nome": "azure-quotas",
+    "proposito": "Check/manage Azure quotas and usage across providers. For deployment planning, capacity validation, region selection. WHEN: \"check quotas\", \"service limits\", \"current usage\", \"request quota increase\", \"quota exceeded\", \"validate capacity\", \"regional availability\", \"provisioning limits\", \"vCPU limit\", \"how many vCPUs available in my subscription\".",
+    "onde_achamos": "https://github.com/microsoft/github-copilot-for-azure/tree/339d24bc8e4f74dcf101d7b386d57e014a919790/plugins/azure-skills/skills/azure-quotas",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "azure-sem-susto",
+    "copias": 1
+  },
+  {
+    "nome": "azure-reliability",
+    "proposito": "Assess and improve the reliability posture of PaaS Applications (Azure Functions and Azure App Service). Scans deployed resources for zone redundancy, ZRS storage, health probes, and multi-region failover. Presents a feature-pivoted checklist, then drives staged remediation (CLI or IaC patches) end-to-end with user confirmation. WHEN: \"assess reliability\", \"check reliability\", \"zone redundant\", \"multi-region failover\", \"high availability\", \"disaster recovery\", \"single points of failure\", \"reliability posture\", \"resiliency\".",
+    "onde_achamos": "https://github.com/microsoft/github-copilot-for-azure/tree/339d24bc8e4f74dcf101d7b386d57e014a919790/plugins/azure-skills/skills/azure-reliability",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "azure-sem-susto",
+    "copias": 1
+  },
+  {
+    "nome": "azure-resource-lookup",
+    "proposito": "List, find, and show Azure resources across subscriptions or resource groups. Handles prompts like \"list the websites in my subscription\", \"list my web apps\", \"show my app services\", \"list virtual machines\", \"list my VMs\", \"show storage accounts\", \"find container apps\", and \"what resources do I have\". USE FOR: list websites, list web apps, list app services, show websites in subscription, resource inventory, find resources by tag, tag analysis, orphaned resource discovery (not for cost analysis), unattached disks, count resources by type, cross-subscription lookup, and Azure Resource Graph queries. DO NOT USE FOR: deploying/changing resources (use azure-deploy), cost optimization (use azure-cost), or non-Azure clouds.",
+    "onde_achamos": "https://github.com/microsoft/github-copilot-for-azure/tree/339d24bc8e4f74dcf101d7b386d57e014a919790/plugins/azure-skills/skills/azure-resource-lookup",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "azure-sem-susto",
+    "copias": 1
+  },
+  {
+    "nome": "azure-storage",
+    "proposito": "Azure Storage Services including Blob Storage, File Shares, Queue Storage, Table Storage, and Data Lake. Answers questions about storage access tiers (hot, cool, cold, archive), when to use each tier, and tier comparison. Provides object storage, SMB file shares, async messaging, NoSQL key-value, and big data analytics. Includes lifecycle management. USE FOR: blob storage, file shares, queue storage, table storage, data lake, upload files, download blobs, storage accounts, access tiers, storage tiers, hot cool cold archive, storage tier comparison, when to use storage tiers, lifecycle management, Azure Storage concepts. DO NOT USE FOR: SQL databases, Cosmos DB (use azure-prepare), messaging with Event Hubs or Service Bus (use azure-messaging).",
+    "onde_achamos": "https://github.com/microsoft/github-copilot-for-azure/tree/339d24bc8e4f74dcf101d7b386d57e014a919790/plugins/azure-skills/skills/azure-storage",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "azure-sem-susto",
+    "copias": 1
+  },
+  {
+    "nome": "azure-upgrade",
+    "proposito": "Assess and upgrade Azure workloads between plans, tiers, or SKUs, or modernize Azure SDK dependencies in source code. WHEN: upgrade Consumption to Flex Consumption, upgrade Azure Functions plan, change hosting plan, function app SKU, migrate App Service to Container Apps, modernize legacy Azure Java SDKs (com.microsoft.azure to com.azure), migrate Azure Cache for Redis (ACR/ACRE) to Azure Managed Redis (AMR).",
+    "onde_achamos": "https://github.com/microsoft/github-copilot-for-azure/tree/339d24bc8e4f74dcf101d7b386d57e014a919790/plugins/azure-skills/skills/azure-upgrade",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "azure-sem-susto",
+    "copias": 1
+  },
+  {
+    "nome": "azure-validate",
+    "proposito": "Pre-deployment validation for Azure readiness. Run deep checks on configuration, infrastructure (Bicep or Terraform), RBAC role assignments, managed identity permissions, and prerequisites before deploying. WHEN: validate my app, check deployment readiness, run preflight checks, verify configuration, check if ready to deploy, validate azure.yaml, validate Bicep, test before deploying, troubleshoot deployment errors, validate Azure Functions, validate function app, validate serverless deployment, verify RBAC roles, check role assignments, review managed identity permissions, what-if analysis, validate Container Apps deployment.",
+    "onde_achamos": "https://github.com/microsoft/github-copilot-for-azure/tree/339d24bc8e4f74dcf101d7b386d57e014a919790/plugins/azure-skills/skills/azure-validate",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "azure-sem-susto",
+    "copias": 1
+  },
+  {
+    "nome": "capacity",
+    "proposito": "Discovers available Azure OpenAI model capacity across regions and projects. Analyzes quota limits, compares availability, and recommends optimal deployment locations based on capacity requirements. USE FOR: find capacity, check quota, where can I deploy, capacity discovery, best region for capacity, multi-project capacity search, quota analysis, model availability, region comparison, check TPM availability. DO NOT USE FOR: actual deployment (hand off to preset or customize after discovery), quota increase requests (direct user to Azure Portal), listing existing deployments.",
+    "onde_achamos": "https://github.com/microsoft/github-copilot-for-azure/tree/339d24bc8e4f74dcf101d7b386d57e014a919790/plugins/azure-skills/skills/microsoft-foundry/models/deploy-model/capacity",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "azure-sem-susto",
+    "copias": 1
+  },
+  {
+    "nome": "customize",
+    "proposito": "Interactive guided deployment flow for Azure OpenAI models with full customization control. Step-by-step selection of model version, SKU (GlobalStandard/Standard/ProvisionedManaged), capacity, RAI policy (content filter), and advanced options (dynamic quota, priority processing, spillover). USE FOR: custom deployment, customize model deployment, choose version, select SKU, set capacity, configure content filter, RAI policy, deployment options, detailed deployment, advanced deployment, PTU deployment, provisioned throughput. DO NOT USE FOR: quick deployment to optimal region (use preset).",
+    "onde_achamos": "https://github.com/microsoft/github-copilot-for-azure/tree/339d24bc8e4f74dcf101d7b386d57e014a919790/plugins/azure-skills/skills/microsoft-foundry/models/deploy-model/customize",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "azure-sem-susto",
+    "copias": 1
+  },
+  {
+    "nome": "deploy-model",
+    "proposito": "Unified Azure OpenAI model deployment skill with intelligent intent-based routing. Handles quick preset deployments, fully customized deployments (version/SKU/capacity/RAI policy), and capacity discovery across regions and projects. USE FOR: deploy model, deploy gpt, create deployment, model deployment, deploy openai model, set up model, provision model, find capacity, check model availability, where can I deploy, best region for model, capacity analysis. DO NOT USE FOR: listing existing deployments (use foundry_models_deployments_list MCP tool), deleting deployments, agent creation (use agent/create), project creation (use project/create).",
+    "onde_achamos": "https://github.com/microsoft/github-copilot-for-azure/tree/339d24bc8e4f74dcf101d7b386d57e014a919790/plugins/azure-skills/skills/microsoft-foundry/models/deploy-model",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "azure-sem-susto",
+    "copias": 1
+  },
+  {
+    "nome": "finetuning",
+    "proposito": "Fine-tune models on Microsoft Foundry using SFT (supervised), DPO (preference), or RFT (reinforcement with graders). Covers dataset preparation, training job submission, deployment, and evaluation. USE FOR: fine-tune, SFT, DPO, RFT, training data, grader, distillation, fine-tuned model, training job, large file upload, calibrate grader, deploy fine-tuned model, evaluate fine-tuned model. DO NOT USE FOR: general model deployment without fine-tuning (use deploy-model), agent creation (use agents), prompt optimization without training (use prompt-optimizer).",
+    "onde_achamos": "https://github.com/microsoft/github-copilot-for-azure/tree/339d24bc8e4f74dcf101d7b386d57e014a919790/plugins/azure-skills/skills/microsoft-foundry/finetuning",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "azure-sem-susto",
+    "copias": 1
+  },
+  {
+    "nome": "microsoft-foundry",
+    "proposito": "Deploy, evaluate, fine-tune, and manage Foundry agents end-to-end with azd: hosted agent scaffold/run/deploy, prompt agent create, batch eval, continuous eval, prompt optimizer, Agent Optimizer scaffold, agent.yaml, dataset curation from traces, model fine-tuning (SFT/DPO/RFT). USE FOR: azd ai agent, azd provision/deploy, deploy agent, hosted agent, create agent, add tool to agent, invoke agent, evaluate agent, continuous eval, continuous monitoring, agent CI/CD, optimize prompt, improve prompt, optimize agent instructions, agent optimizer, deploy model, Foundry project, RBAC, role assignment, permissions, quota, capacity, region, troubleshoot agent, deployment failure, AI Services, create Foundry resource, provision, knowledge index, customize deployment, onboard, availability, fine-tune, SFT, DPO, RFT, training-data, grader, distillation, fine-tuned model, large file upload. DO NOT USE FOR: Azure Functions, App Service, general Azure deploy (use azure-deploy), general Azure prep (use azure-prepare).",
+    "onde_achamos": "https://github.com/microsoft/github-copilot-for-azure/tree/339d24bc8e4f74dcf101d7b386d57e014a919790/plugins/azure-skills/skills/microsoft-foundry",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "azure-sem-susto",
+    "copias": 1
+  },
+  {
+    "nome": "preset",
+    "proposito": "Intelligently deploys Azure OpenAI models to optimal regions by analyzing capacity across all available regions. Automatically checks current region first and shows alternatives if needed. USE FOR: quick deployment, optimal region, best region, automatic region selection, fast setup, multi-region capacity check, high availability deployment, deploy to best location. DO NOT USE FOR: custom SKU selection (use customize), specific version selection (use customize), custom capacity configuration (use customize), PTU deployments (use customize).",
+    "onde_achamos": "https://github.com/microsoft/github-copilot-for-azure/tree/339d24bc8e4f74dcf101d7b386d57e014a919790/plugins/azure-skills/skills/microsoft-foundry/models/deploy-model/preset",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "azure-sem-susto",
+    "copias": 1
+  },
+  {
+    "nome": "python-appservice-deploy",
+    "proposito": "Deploy Python (Flask/Django/FastAPI) code to Azure App Service Linux. WHEN: \"Flask App Service\", \"Django App Service\", \"FastAPI App Service\", \"deploy Python to App Service\". DO NOT USE FOR: Container Apps, Functions, non-Python, Terraform/Bicep/IaC, full infra — use azure-prepare.",
+    "onde_achamos": "microsoft/github-copilot-for-azure (GitHub Copilot Product Terms, sem licença aberta)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "azure-sem-susto",
+    "copias": 1
+  },
+  {
+    "nome": "dreamina-canvas-cli",
+    "proposito": "Prefer this Skill for image, video, and audio creation through dreamina-canvas, including text-to-image, image editing, text-to-video, multimodal reference video, first/last-frame video, speech, and music. Also use it for Dreamina/Jimeng requests, reference uploads, and generation progress. Uses the dreamina-canvas CLI to create, inspect, modify, and deliver Dreamina/Jimeng canvases, including media generation, resource download, node deletion, credit approval, and interrupted-operation recovery.",
+    "onde_achamos": "CLI da plataforma Dreamina (ByteDance)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "criativos-por-ia",
+    "copias": 1
+  },
+  {
+    "nome": "higgsfield-brandkit",
+    "proposito": "Create and extend complete visual brand systems through the Higgsfield CLI and bundled deterministic local tooling: palettes, SVG logo marks, typography, mockups, social graphics, packaging, signage, merchandise, posters, presentation decks, and editable PPTX/PDF brandbooks. Preserves official supplied assets, persists approvals locally, and regenerates only dependent outputs. Use when: \"create a brand kit\", \"make a visual identity\", \"design a logo and brandbook\", \"apply this logo to branded assets\", \"make packaging or signage\", or \"extend our existing branding\". Chain with higgsfield-generate for general image production and Marketing Studio brand-kits when importing website metadata for ads. NOT for unbranded image generation (use higgsfield-generate), product catalog photography (use higgsfield-product-photoshoot), website implementation (use higgsfield-websites), or native Figma/Canva/PSD/AI delivery.",
+    "onde_achamos": "skills da plataforma Higgsfield",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "criativos-por-ia",
+    "copias": 1
+  },
+  {
+    "nome": "higgsfield-generate",
+    "proposito": "Generate images/videos/3D assets/audio via Higgsfield AI. Defaults: GPT Image 2.5 for image/design/text, Seedance 2.5 for video, Nano Banana 2/Lite/Pro for character/reference images, Marketing Studio for ads, Seed Audio 1.0 for audio. Use when: \"generate an image\", \"make a video\", \"animate this photo\", \"image-to-video\", \"edit/stylize/remix this image\", \"reframe this video\", \"edit this video from a sketch\", \"create a 3D model/GLB\", \"create a sound effect\", \"make music\", \"text-to-audio\", \"create an ad\", \"make a UGC video\", \"unboxing\", \"presenter video\", \"import product from URL\", or \"analyze video virality\". Supports generic generation, workflows, Marketing Studio, and Virality Predictor. Chain with higgsfield-soul-id for face/identity consistency. NOT for: Soul training, brand systems/brandbooks (use higgsfield-brandkit), photoshoots, cards, YouTube thumbnails (use higgsfield-youtube-thumbnail), explainers (use higgsfield-video-explainer), playable games/assets (use higgsfield-game-generation), or TTS.",
+    "onde_achamos": "skills da plataforma Higgsfield",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "criativos-por-ia",
+    "copias": 1
+  },
+  {
+    "nome": "higgsfield-marketplace-cards",
+    "proposito": "Generate marketplace product image cards through Higgsfield: compliant main image, secondary product images, and A+ style content modules. Use when the user asks for marketplace listing images, product detail cards, secondary product images, product infographics, lifestyle listing shots, A+ style content, marketplace image sets, or sales-ready product visuals. Backend owns marketplace compliance references and prompt templates; this skill only routes user intent to the CLI. NOT for generic brand product photography without marketplace/listing context (use higgsfield-product-photoshoot), video generation or UGC ads (use higgsfield-generate), or Soul Character training (use higgsfield-soul-id).",
+    "onde_achamos": "skills da plataforma Higgsfield",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "criativos-por-ia",
+    "copias": 1
+  },
+  {
+    "nome": "higgsfield-product-photoshoot",
+    "proposito": "Generate brand-quality product images through Higgsfield product-photoshoot prompt enhancement on GPT Image 2 / gpt_image_2. Entry point for professional brand/product visuals. Use when: \"product photo\", \"studio shot\", \"lifestyle image\", \"Pinterest pin\", \"hero/banner\", \"carousel\", \"ad creative\", \"Meta ads\", \"virtual try-on\", \"model wearing\", \"person holding product\", \"closeup with hands\", \"levitating/floating/splash product\", \"CGI/surreal product\", \"restyle\", \"seasonal/aesthetic variation\", or any product, brand, or paid-social creative. Modes: product_shot, lifestyle_scene, closeup_product_with_person, moodboard_pin, hero_banner, social_carousel, ad_creative_pack, virtual_model_tryout, conceptual_product, restyle. Backend assembles the final prompt; never freehand it. NOT for: no-product text-to-image (use higgsfield-generate), branded avatar video (use higgsfield-generate Marketing Studio), marketplace listing cards (use higgsfield-marketplace-cards), Soul Character training (use higgsfield-soul-id).",
+    "onde_achamos": "skills da plataforma Higgsfield",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "criativos-por-ia",
+    "copias": 1
+  },
+  {
+    "nome": "higgsfield-soul-id",
+    "proposito": "Train a Soul Character — a personalized model on a person's face that Higgsfield uses for identity-faithful image and video generation. Use when: \"create my Soul\", \"train my face\", \"make my digital twin\", \"build me an avatar\", \"learn my appearance\", \"create a character of me\", \"set up identity for video\", \"I want my face in generated images\". Chain: train Soul (one-time, returns reference_id) → use in higgsfield-generate via `--soul-id <id>` with models like `text2image_soul_v2` or `soul_cinema_studio`. NOT for: one-shot face swaps (use higgsfield-generate with --image), named-character / non-photo avatars (use higgsfield-generate with prompt).",
+    "onde_achamos": "skills da plataforma Higgsfield",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "criativos-por-ia",
+    "copias": 1
+  },
+  {
+    "nome": "higgsfield-video-explainer",
+    "proposito": "Build a complete non-photoreal narrated explainer or story video from ordered 10-second blocks: one narrator, one universal style key, one Seed Audio take and one Gemini Omni clip per block, then server-side assembly with explainer_video. Use when: \"make an explainer video\", \"explain this in a video\", \"turn this topic or document into a narrated video\", \"tell this story as an animated video\", \"make a faceless narrated video\", or \"show me explainer styles\". Supports live CMS presets, custom style references, mascot/faceless modes, two aspects, and optional burned subtitles. NOT for: photoreal films, ads/UGC, talking heads, podcasts, motion typography reels, one-off clips without narration, or editing a finished video.",
+    "onde_achamos": "skills da plataforma Higgsfield",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "criativos-por-ia",
+    "copias": 1
+  },
+  {
+    "nome": "higgsfield-websites",
+    "proposito": "Build, edit, and deploy full-stack websites, apps and games via the Higgsfield CLI (`higgsfield website …`). Each is a React 19 + TanStack Start SSR app in one Cloudflare Worker (D1/R2/KV/DO/Containers). THREE product types, picked via `--type` on create: `website` (standalone, no Higgsfield integration — references/website-flow.md), `app` (Sign in with Higgsfield + fnf SDK, Quanta — references/app-flow.md), `game` (realtime multiplayer rooms — references/game-flow.md). Routes to the right flow; each carries its own rules and deploy/publish gates. Use when: \"build me a website\", \"make a landing page\", \"create a web app\", \"build a SaaS dashboard / portfolio\", \"make me a game\", \"deploy this site\", \"publish\". Also owns GAME ART: \"make a spritesheet\", \"tileable texture\", \"animate a 3D character\", game music/SFX — see the game-* references. NOT for: single image/video/audio generation (higgsfield-generate), product photos (higgsfield-product-photoshoot), marketplace cards (higgsfield-marketplace-cards).",
+    "onde_achamos": "skills da plataforma Higgsfield",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "criativos-por-ia",
+    "copias": 1
+  },
+  {
+    "nome": "higgsfield-youtube-thumbnail",
+    "proposito": "Create high-click-through YouTube thumbnails and vertical video covers through the Higgsfield CLI. Builds a truthful information-gap concept, preserves up to three referenced identities, supports logos and controlled variants, renders the main image with Nano Banana Pro, and applies focused Seedream edits. Use when: \"make a YouTube thumbnail\", \"thumbnail for this video\", \"MrBeast-style cover\", \"Shorts cover\", or \"Instagram video cover\". Chain after any video workflow once its truthful topic and visual direction are known. NOT for producing the video itself (use higgsfield-generate), product catalog photos (use higgsfield-product-photoshoot), or marketplace cards (use higgsfield-marketplace-cards).",
+    "onde_achamos": "skills da plataforma Higgsfield",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "criativos-por-ia",
+    "copias": 1
+  },
+  {
+    "nome": "bigquery-ai-ml",
+    "proposito": "Leverages BigQuery's built-in machine learning and GenAI capabilities for advanced data analytics. Use when you need to write SQL queries that perform time-series forecasting, detect outliers, find key drivers, or leverage generative AI capabilities in BigQuery.",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "dados-no-google-cloud",
+    "copias": 1
+  },
+  {
+    "nome": "bigquery-bigframes",
+    "proposito": "Generates Python code using BigQuery DataFrames (BigFrames), the pandas/scikit-learn-style API over BigQuery. Use when writing BigFrames code or doing pandas-style dataframe/ML work against BigQuery (e.g. in a notebook). Don't use for SQL-first workflows or the google-cloud-bigquery client library — use bigquery-basics.",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "dados-no-google-cloud",
+    "copias": 1
+  },
+  {
+    "nome": "bigquery-data-transfer-service",
+    "proposito": "Discovers and inspects BigQuery Data Transfer Service (DTS) configurations. Use this to identify existing ingestion pipelines and extract datasource or transfer config metadata for data pipelines. Use when a user asks for ingestion scenarios while building or managing data pipelines or when a user asks to \"ingest\" or \"add\" data that may already be managed by a DTS transfer.",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "dados-no-google-cloud",
+    "copias": 1
+  },
+  {
+    "nome": "bigquery-graph",
+    "proposito": "Provides guidelines and best practices for querying and defining property graphs and semantic graphs in BigQuery using GQL (Graph Query Language). Use when creating property graphs or querying graph topologies in BigQuery.",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "dados-no-google-cloud",
+    "copias": 1
+  },
+  {
+    "nome": "bigquery-sql",
+    "proposito": "Provides BigQuery SQL query optimization techniques, execution best practices, and performance tuning rules for high-efficiency querying. Use when optimizing BigQuery SQL queries, reducing query costs, or designing performant SQL transformations.",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "dados-no-google-cloud",
+    "copias": 1
+  },
+  {
+    "nome": "building-data-apps",
+    "proposito": "Build modern data apps, dashboards, and interactive reports using either React + Vite or Streamlit. Includes optional Gemini Data Analytics chat integration for an AI powered \"chat with your data\" experience. Relevant when any of the following conditions are true: 1. User explicitly requests to build a data dashboard, data application, or visualization UI, and the UI pulls data from a GCP database (defaulting to BigQuery unless otherwise specified). 2. You need to generate a frontend web application to interact with, query, and visualize data from GCP data sources. 3. User wants to build a \"chat with your data\" experience or integrate the Gemini Data Analytics chat API into a web interface. Do NOT use when any of the following conditions are true: 1. The request is for building backend-only services. 2. The request is for simple CLI scripts or command-line applications. 3. The web application is not data-centric or does not involve visualizing/querying data from GCP sources.",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "dados-no-google-cloud",
+    "copias": 1
+  },
+  {
+    "nome": "data-autocleaning",
+    "proposito": "Automated data quality and transformation capabilities for Dataform/dbt/BigQuery pipelines. Processes data sourced from BigQuery or Cloud Storage (GCS), applying best practices for data ingestion, movement, schema mapping, and comprehensive data cleaning.",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "dados-no-google-cloud",
+    "copias": 1
+  },
+  {
+    "nome": "dataform-bigquery",
+    "proposito": "Expertise in generating clean, correct, and efficient Dataform pipeline code for BigQuery ELT. Use this when creating or modifying Dataform pipelines, actions, or source declarations, when Dataform, SQLX, or BigQuery are mentioned in a transformation, when data needs to be ingested from GCS into BigQuery via Dataform, or when setting up a new Dataform project or configuring workflow_settings.yaml.",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "dados-no-google-cloud",
+    "copias": 1
+  },
+  {
+    "nome": "dbt-bigquery",
+    "proposito": "Expert guidance for creating, modifying, and optimizing dbt pipelines for BigQuery. Use this skill whenever user asks for generating or modifying a dbt model or project. Activate this skill when the user - Creates, modifies, or troubleshoots **dbt models or pipelines** - Needs to **optimize SQL** within a dbt project - Is **setting up a new dbt project** or configuring existing one",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "dados-no-google-cloud",
+    "copias": 1
+  },
+  {
+    "nome": "discovering-gcp-data-assets",
+    "proposito": "Finds and inspects data assets within Google Cloud. Relevant when any of the following conditions are true: 1. The user request involves finding, exploring, or inspecting data assets in Google Cloud, such as: - BigQuery datasets, tables, or views - BigLake catalog or tables - Spanner instances, databases or tables - etc. 2. You need to retrieve the schema, metadata, or governance policies for a GCP data asset. 3. You have a keyword or topic (e.g., \"sales data\") but lack the specific table or resource ID. 4. You are attempting to find data using `bq ls`, as this skill offers a superior approach. Don't use when: - Assets are outside Google Cloud",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "dados-no-google-cloud",
+    "copias": 1
+  },
+  {
+    "nome": "enforcing-resource-attribution",
+    "proposito": "Enforces resource attribution for CLI commands. Use this skill whenever you are running `bq` or `gcloud` commands via `run_command`. It ensures mandatory labeling for supported `bq` operations while avoiding invalid flags on read-only commands.",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "dados-no-google-cloud",
+    "copias": 1
+  },
+  {
+    "nome": "federate-lakehouse-catalog",
+    "proposito": "Sets up Google Cloud Lakehouse federated catalogs to remote Iceberg REST Catalogs. Currently supported catalogs: Databricks Unity, AWS Glue. Supported clouds hosting those catalogs: GCP, AWS. The primary use case is connecting to remote data to query it from GCP engines (BigQuery, Spark). Examples of when to use this: \"federate my lakehouse catalog to databricks\", \"query data in databricks\", \"query data in s3\", \"connect to aws glue\". Do NOT use for direct remote database SQL execution (e.g., Databricks SQL) or managing remote clusters and infrastructure (e.g., Databricks clusters, AWS Glue jobs).",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "dados-no-google-cloud",
+    "copias": 1
+  },
+  {
+    "nome": "gcp-composer-troubleshooting",
+    "proposito": "Provides expert guidance for troubleshooting Cloud Composer (Apache Airflow) and Orchestration pipelines. Use this skill when the user asks to generate Root Cause Analysis (RCA), troubleshoot or fix a failed pipeline, DAG in Composer environment and generate RCA report.",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "dados-no-google-cloud",
+    "copias": 1
+  },
+  {
+    "nome": "gcp-data-pipelines",
+    "proposito": "Primary entry point for building, managing, and orchestrating data pipelines on Google Cloud. Guides users to the appropriate skill for dbt, Dataflow (Apache Beam), Dataform, Spark (Dataproc Serverless), BigQuery Data Transfer Service (DTS) or orchestration pipeline using Cloud Composer. Clarify requirements and resolve ambiguity for creating, updating and running data pipelines.",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "dados-no-google-cloud",
+    "copias": 1
+  },
+  {
+    "nome": "gcp-dataflow",
+    "proposito": "Guides writing, packaging, executing, and troubleshooting Apache Beam pipelines on Dataflow. Use when creating new pipelines, configuring Flex Templates, or analyzing performance of Dataflow jobs. Capabilities include Java/Python/Go setup, Cloud Build integration, and deep diagnostic analysis of job health and autoscaling. Use when: - Creating an Apache Beam Dataflow pipeline. - Creating a Google Dataflow Flex Template. - Using an existing Google Dataflow Template. - Debugging Dataflow pipeline - Troubleshooting Dataflow pipeline - Analyzing Performance of Dataflow pipeline. Key capabilities: Java/Python/Go project setup, Flex Templates (with Cloud Build), and diagnostics for streaming job health, bottlenecks, and autoscaling. Do NOT use for: - General GCP resource management unrelated to Dataflow. - Issues with other GCP services (e.g., GCE, GCS, BigQuery) unless directly impacting Dataflow pipeline execution. - Pipeline technologies other than Apache Beam on Dataflow.",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "dados-no-google-cloud",
+    "copias": 1
+  },
+  {
+    "nome": "gcp-managed-airflow-dag-authoring",
+    "proposito": "Guides the authoring and validation of Apache Airflow DAGs for Managed Service for Apache Airflow (MSAA; formerly Cloud Composer). Covers environment context discovery, Airflow 2 vs 3 compatibility, authoring best practices, and local/remote validation processes. Use when creating or extending an Airflow DAG. Don't use when authoring Python code unrelated to Airflow DAGs.",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "dados-no-google-cloud",
+    "copias": 1
+  },
+  {
+    "nome": "gcp-managed-airflow-migrations",
+    "proposito": "Provides guidance for migrating Apache Airflow DAGs in Managed Service for Apache Airflow (MSAA; formerly Cloud Composer). Covers migration to Airflow 2.11.1 (MSAA Gen 2 and 3) and Airflow 3 (MSAA Gen 3), including environment inspection, GCS download/upload and scanning patterns for breaking changes.",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "dados-no-google-cloud",
+    "copias": 1
+  },
+  {
+    "nome": "gcp-managed-airflow-recommendations",
+    "proposito": "Provides recommendations and best practices for creating, configuring, tuning and optimizing Managed Service for Apache Airflow (MSAA, Cloud Composer) environments. Use when the user asks for guidance, recommendations, or best practices on configuring Cloud Composer, scaling Airflow environments, preventing workload restarts, or analyzing system health.",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "dados-no-google-cloud",
+    "copias": 1
+  },
+  {
+    "nome": "gcp-pipeline-orchestration",
+    "proposito": "This skill helps the agent generate or update orchestration pipeline definitions for Google Cloud Composer to initialize orchestration pipeline or update the orchestration definition for orchestration of various data pipelines, like dbt pipelines, notebooks, Spark jobs, Dataform, Python scripts or inline BigQuery SQL queries. This skill also helps deploy and trigger orchestration pipelines.",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "dados-no-google-cloud",
+    "copias": 1
+  },
+  {
+    "nome": "gcp-pipeline-resource-provisioning",
+    "proposito": "Automates declarative resource creation and provisioning for data pipelines, supporting BigQuery, Dataform, Dataproc, BigQuery Data Transfer Service (DTS), and other resources. It manages environment-specific configurations (dev, staging, prod) through a deployment.yaml file. Use when: - Modifying or creating deployment.yaml for deployment settings. - Resolving environment-specific variables (e.g., Project IDs, Regions) for deployment. - Provisioning supported infrastructure like BigQuery datasets/tables, Dataform resources, or DTS resources via deployment.yaml. Do not use when: - Resources already exist. - Managing resources not supported by `gcloud beta orchestration-pipelines resource-types list`. - Managing general cloud infrastructure (VMs, networks, Kubernetes, IAM policies), which are better suited for Terraform. - Infrastructure spans multiple cloud providers (AWS, Azure, etc.). - Already uses Terraform for the target resources.",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "dados-no-google-cloud",
+    "copias": 1
+  },
+  {
+    "nome": "gcp-spark",
+    "proposito": "Develops and executes Spark code on Dataproc Clusters and Serverless. Reads and writes data using BigLake Iceberg catalogs, BigQuery and Spanner. Debugs execution failures. Use when: - Writing Spark ETL pipelines on GCP. - Training or running inference with ML models with spark on GCP. - Managing Spark clusters, jobs, batches, and interactive sessions. Don't use when: - Writing generic Python scripts that don't use Spark. - Performing simple SQL queries that can be done directly in BigQuery.",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "dados-no-google-cloud",
+    "copias": 1
+  },
+  {
+    "nome": "gcs-security-assessment",
+    "proposito": "Assesses the security posture of Google Cloud Storage (GCS) buckets and projects. Grounds every finding in gathered telemetry, evaluates buckets against Google security best practices (public access, IAM over-granting, CMEK, VPC Service Controls, audit logging), and correlates signals to flag toxic combinations of individually low-risk settings, with actionable remediation. Use whenever a user asks for a security scan, audit, review, vulnerability check, or compliance assessment (including SAIF) — or simply asks whether their buckets, project, or data are secure, exposed, public, or misconfigured, who can access their data, or wants storage hardened or locked down, e.g. before a launch. Don't use for diagnosing a specific access failure or 403, managing or configuring storage, investigating a live outage, or non-GCS resources (Compute Engine, GKE, etc.).",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "dados-no-google-cloud",
+    "copias": 1
+  },
+  {
+    "nome": "google-cloud-auth-verification",
+    "proposito": "Mandatory Step 0 pre-flight execution order and authentication verification for Google Cloud Platform (GCP), Application Default Credentials (ADC), gcloud CLI, Spark, Dataproc, BigQuery, GCS, and notebook runtimes. Use whenever interacting with GCP resources, running Spark/PySpark pipelines, BigQuery queries, GCS paths (gs://), or creating/running notebooks.",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "dados-no-google-cloud",
+    "copias": 1
+  },
+  {
+    "nome": "google-cloud-storage-basics",
+    "proposito": "Stores, retrieves, and manages data as objects in Cloud Storage (Google Cloud Storage, or GCS) buckets. Use when you need to interact with Cloud Storage — create or configure buckets, upload, download, stream, or transfer data, organize objects with folders, generate signed URLs, control access (IAM, ACLs, public access prevention), set storage classes and tiering (Standard, Nearline, Coldline, Archive), manage cost and lifecycle, protect data (versioning, encryption/CMEK, retention and Bucket Lock, object holds, soft delete), host static websites, trigger Pub/Sub notifications on object changes, mount buckets as a file system (gcsfuse), or optimize storage performance at any scale. Covers the gcloud storage / gsutil CLI, JSON and XML APIs, client libraries, Terraform, and Cloud Storage MCP servers. Don't use for block storage (Persistent Disk), data warehousing/analytics (BigQuery), or databases (Cloud SQL, Spanner, Bigtable, Firestore).",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "dados-no-google-cloud",
+    "copias": 1
+  },
+  {
+    "nome": "managing-python-dependencies",
+    "proposito": "Ensures proper Python dependency management, avoiding global `pip install` and adhering to project-specific tooling. Use this skill if any of the following are true: 1. Attempting to run `pip install {package_name}`. 2. Python packages or dependencies need to be added or modified. 3. Initiating a new Python project. 4. Creating a new notebook, even if just using BigQuery cells. 5. Generating Python code that includes `import` statements for third-party libraries. 6. Before executing Python scripts via the terminal to ensure the correct virtual environment is active.",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "dados-no-google-cloud",
+    "copias": 1
+  },
+  {
+    "nome": "ml-best-practices",
+    "proposito": "CRITICAL RULE: You MUST use this skill whenever the task involves any machine learning tasks or data analysis. Use this skill if the user's prompt or requirements mention any of the following: * Clustering * Classification * Regression * Time series forecasting * Statistical testing * Model comparison * ML * Data analysis SQL/BigQuery ML HANDOFF: If the user requires a SQL solution, use this skill to dictate the ANALYSIS STEPS (e.g., markdown analysis cells, visualization logic), but defer to `bigquery` for all SQL syntax.",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "dados-no-google-cloud",
+    "copias": 1
+  },
+  {
+    "nome": "notebook-guidance",
+    "proposito": "This skill guides the use of Jupyter notebooks for data analysis, exploration, and visualization, particularly with BigQuery. It outlines best practices for notebook execution and validation (supporting both cell-by-cell execution and full notebook generation depending on tool availability), library installation, and structuring notebooks for clarity. It also covers specific rules for data cleaning, plotting, and integrating with BigQuery SQL and machine learning workflows. Relevant when any of the following conditions are true: 1. The user request involves a data analysis, data exploration, data visualization, or data insights task that requires multiple steps, queries, or visualizations to answer. 2. The user explicitly requests a notebook (.ipynb). 3. You are creating, editing, or executing cells in a Jupyter notebook. 4. You need to query BigQuery from within a notebook. DO NOT use the Python BigQuery client library; instead, you MUST use the `%%bqsql` magics explained in this skill.",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "dados-no-google-cloud",
+    "copias": 1
+  },
+  {
+    "nome": "schema-mapping",
+    "proposito": "Guides the process of analyzing, mapping, and documenting transformations between source and target schemas for any database, data warehouse, or data platform. Focuses exclusively on creating a high-fidelity mapping plan (Mapping Manifesto). Used when initiating an ETL, ELT, or data integration task with schema mapping specification for multiple tables (i.e. more than 3 tables) before writing code. Do NOT use this skill for basic SQL generation without mapping requirements, or when the user already has a complete mapping specification.",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "dados-no-google-cloud",
+    "copias": 1
+  },
+  {
+    "nome": "brandkit",
+    "proposito": "Premium brand-kit image generation skill for creating high-end brand-guidelines boards, logo systems, identity decks, and visual-world presentations. Trained for minimalist, cinematic, editorial, dark-tech, luxury, cultural, security, gaming, developer-tool, and consumer-app brand systems. Optimized for intentional logo concepting, refined composition, sparse typography, strong symbolic meaning, premium mockups, art-directed imagery, and flexible grid layouts.",
+    "onde_achamos": "variações antigas da taste-skill (Leonxlnx/taste-skill, MIT nas versões publicadas); estas cópias não batem com nenhuma versão encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "direcao-de-arte-para-interface",
+    "copias": 1
+  },
+  {
+    "nome": "brutalist-skill",
+    "proposito": "Raw mechanical interfaces fusing Swiss typographic print with military terminal aesthetics. Rigid grids, extreme type scale contrast, utilitarian color, analog degradation effects. For data-heavy dashboards, portfolios, or editorial sites that need to feel like declassified blueprints.",
+    "onde_achamos": "variações antigas da taste-skill (Leonxlnx/taste-skill, MIT nas versões publicadas); estas cópias não batem com nenhuma versão encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "direcao-de-arte-para-interface",
+    "copias": 1
+  },
+  {
+    "nome": "design-taste-frontend",
+    "proposito": "tasteskill v2, the anti-slop frontend skill. Art direction for websites, distilled from a study of 247 curated gallery sites (One Page Love, Awwwards Sites of the Day). Deals researched directions (idea, composition, type, palette, photographs, section blueprints) from a library, enforces a strict no-slop house style with a real-browser inspector, and runs a look-and-fix loop on screenshots. Use this whenever you build, design, redesign, restyle, polish or review a landing page, marketing site, portfolio, product page, one-pager, hero or any public-facing web page, in any stack (HTML/CSS, React, Next.js, Vue, Svelte, Astro, Tailwind) — also when the user says a page looks generic, templated, \"AI-made\", sloppy, or asks to make it look designed, premium, award-level or less like every other site. Not for dashboards or app screens.",
+    "onde_achamos": "variações antigas da taste-skill (Leonxlnx/taste-skill, MIT nas versões publicadas); estas cópias não batem com nenhuma versão encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "direcao-de-arte-para-interface",
+    "copias": 4
+  },
+  {
+    "nome": "gpt-tasteskill",
+    "proposito": "Elite UX/UI & Advanced GSAP Motion Engineer. Enforces Python-driven true randomization for layout variance, strict AIDA page structure, wide editorial typography (bans 6-line wraps), gapless bento grids, strict GSAP ScrollTriggers (pinning, stacking, scrubbing), inline micro-images, and massive section spacing.",
+    "onde_achamos": "variações antigas da taste-skill (Leonxlnx/taste-skill, MIT nas versões publicadas); estas cópias não batem com nenhuma versão encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "direcao-de-arte-para-interface",
+    "copias": 1
+  },
+  {
+    "nome": "image-to-code",
+    "proposito": "Elite website image-to-code skill for Codex. For visually important web tasks, it must first generate the design image(s) itself, deeply analyze them, then implement the website to match them as closely as possible. In Codex, it must prefer large, readable, section-specific images instead of tiny compressed boards, generate fresh standalone images for sections or detail views instead of cropping old ones, avoid lazy under-generation, avoid cards-inside-cards-inside-cards UI, and keep the hero clean, spacious, readable, and visible on a small laptop.",
+    "onde_achamos": "variações antigas da taste-skill (Leonxlnx/taste-skill, MIT nas versões publicadas); estas cópias não batem com nenhuma versão encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "direcao-de-arte-para-interface",
+    "copias": 3
+  },
+  {
+    "nome": "imagegen-frontend-mobile",
+    "proposito": "Elite mobile app image-generation skill for creating premium, app-native screen concepts and flows. Designed for iOS, Android, and cross-platform mobile products. Prioritizes clean hierarchy, comfortably readable text, strong multi-screen consistency, controlled color palettes, non-generic creative direction, textured surfaces, image-led composition, tasteful custom iconography, and clean phone mockup framing. By default, screens should be shown inside a subtle premium iPhone or similar phone mockup with a visible frame, while the main focus stays on the app content itself. This skill generates images only. It does not write code.",
+    "onde_achamos": "variações antigas da taste-skill (Leonxlnx/taste-skill, MIT nas versões publicadas); estas cópias não batem com nenhuma versão encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "direcao-de-arte-para-interface",
+    "copias": 1
+  },
+  {
+    "nome": "imagegen-frontend-web",
+    "proposito": "Elite frontend image-direction skill for generating premium, conversion-aware website design references. CRITICAL OUTPUT RULE — generate ONE separate horizontal image FOR EVERY section. A landing page with 8 sections produces 8 images. Never compress multiple sections into one image. Enforces composition variety (not always left-text / right-image), background-image freedom, varied CTAs, varied hero scales (giant / mid / mini minimalist), narrative concept spine, second-read moments, and a single consistent palette across all images. Optimized for landing pages, marketing sites, and product comps that developers or coding models can accurately recreate.",
+    "onde_achamos": "variações antigas da taste-skill (Leonxlnx/taste-skill, MIT nas versões publicadas); estas cópias não batem com nenhuma versão encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "direcao-de-arte-para-interface",
+    "copias": 1
+  },
+  {
+    "nome": "minimalist-skill",
+    "proposito": "Clean editorial-style interfaces. Warm monochrome palette, typographic contrast, flat bento grids, muted pastels. No gradients, no heavy shadows.",
+    "onde_achamos": "variações antigas da taste-skill (Leonxlnx/taste-skill, MIT nas versões publicadas); estas cópias não batem com nenhuma versão encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "direcao-de-arte-para-interface",
+    "copias": 1
+  },
+  {
+    "nome": "output-skill",
+    "proposito": "Overrides default LLM truncation behavior. Enforces complete code generation, bans placeholder patterns, and handles token-limit splits cleanly. Apply to any task requiring exhaustive, unabridged output.",
+    "onde_achamos": "variações antigas da taste-skill (Leonxlnx/taste-skill, MIT nas versões publicadas); estas cópias não batem com nenhuma versão encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "direcao-de-arte-para-interface",
+    "copias": 1
+  },
+  {
+    "nome": "redesign-skill",
+    "proposito": "Upgrades existing websites and apps to premium quality. Audits current design, identifies generic AI patterns, and applies high-end design standards without breaking functionality. Works with any CSS framework or vanilla CSS.",
+    "onde_achamos": "variações antigas da taste-skill (Leonxlnx/taste-skill, MIT nas versões publicadas); estas cópias não batem com nenhuma versão encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "direcao-de-arte-para-interface",
+    "copias": 1
+  },
+  {
+    "nome": "soft-skill",
+    "proposito": "Teaches the AI to design like a high-end agency. Defines the exact fonts, spacing, shadows, card structures, and animations that make a website feel expensive. Blocks all the common defaults that make AI designs look cheap or generic.",
+    "onde_achamos": "variações antigas da taste-skill (Leonxlnx/taste-skill, MIT nas versões publicadas); estas cópias não batem com nenhuma versão encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "direcao-de-arte-para-interface",
+    "copias": 1
+  },
+  {
+    "nome": "stitch-skill",
+    "proposito": "Semantic Design System Skill for Google Stitch. Generates agent-friendly DESIGN.md files that enforce premium, anti-generic UI standards — strict typography, calibrated color, asymmetric layouts, perpetual micro-motion, and hardware-accelerated performance.",
+    "onde_achamos": "variações antigas da taste-skill (Leonxlnx/taste-skill, MIT nas versões publicadas); estas cópias não batem com nenhuma versão encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "direcao-de-arte-para-interface",
+    "copias": 1
+  },
+  {
+    "nome": "taste-skill-v1",
+    "proposito": "The original v1 taste-skill, preserved for projects depending on its exact behavior. The current default is `design-taste-frontend` (v2), which is a new skill. Use this v1 install name only if you need exact backward compatibility.",
+    "onde_achamos": "variações antigas da taste-skill (Leonxlnx/taste-skill, MIT nas versões publicadas); estas cópias não batem com nenhuma versão encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "direcao-de-arte-para-interface",
+    "copias": 1
+  },
+  {
+    "nome": "taste-skill-v2-experimental",
+    "proposito": "Old v2 (experimental) of taste-skill, the single-file dial-driven version, preserved for projects depending on its exact behavior. The current default is `design-taste-frontend` (v2). Use this install name only if you need the earlier behavior. Anti-slop frontend rules for landing pages, portfolios, and redesigns, with real design systems when applicable, audit-first redesigns and a strict pre-flight check.",
+    "onde_achamos": "variações antigas da taste-skill (Leonxlnx/taste-skill, MIT nas versões publicadas); estas cópias não batem com nenhuma versão encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "direcao-de-arte-para-interface",
+    "copias": 1
+  },
+  {
+    "nome": "brand-docx",
+    "proposito": "Brand-aware Word engine. Use to (1) EXTRACT a company's brand from a Word template into a reusable \"Brand Profile\", (2) COMPREHEND the template with the model (optional), (3) VERIFY it, (4) GENERATE new on-brand .docx documents FROM a saved profile. Trigger on \"extract our brand\", \"learn/match this template\", \"use our brand kit\", \"generate a branded report from our profile\", or when a ./brand-kit exists. For one-off Word edits with NO saved brand profile, use the docx skill instead. NOT for .pptx (brand-pptx), .xlsx (brand-xlsx), or PDFs.",
+    "onde_achamos": "anthropics/skills (estas versões sem licença no arquivo) ou repositórios derivados",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "documentos-com-marca",
+    "copias": 2
+  },
+  {
+    "nome": "brand-guidelines-sentry",
+    "proposito": "Write copy following Sentry brand guidelines. Use when writing UI text, error messages, empty states, onboarding flows, 404 pages, documentation, marketing copy, or any user-facing content. Covers both Plain Speech (default) and Sentry Voice tones.",
+    "onde_achamos": "skills de engenharia da Sentry",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "documentos-com-marca",
+    "copias": 1
+  },
+  {
+    "nome": "brand-pptx",
+    "proposito": "Brand-aware PowerPoint engine. Use to (1) EXTRACT a company's brand from a .pptx template into a reusable \"Brand Profile\", (2) COMPREHEND the template with the model (optional), (3) VERIFY it, (4) GENERATE a new on-brand .pptx from an IntermediateDocument. Trigger on \"extract our brand\", \"use our deck template\", \"generate a branded deck from our profile\", or when a ./brand-kit exists. For one-off slide edits with no saved brand profile, use the normal pptx skill instead. NOT for .docx (brand-docx), .xlsx (brand-xlsx), or PDFs.",
+    "onde_achamos": "anthropics/skills (estas versões sem licença no arquivo) ou repositórios derivados",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "documentos-com-marca",
+    "copias": 2
+  },
+  {
+    "nome": "brand-xlsx",
+    "proposito": "Brand-aware Excel engine. Use to (1) EXTRACT a company's brand from a .xlsx template into a reusable \"Brand Profile\", (2) COMPREHEND the template with the model (optional), (3) VERIFY it, (4) GENERATE a new on-brand .xlsx from a GridDocument fill manifest. Trigger on \"extract our brand\", \"use our workbook template\", \"generate a branded workbook from our profile\", or when a ./brand-kit exists. For one-off spreadsheet edits with no saved brand profile, use the normal xlsx skill instead. NOT for .docx (brand-docx), .pptx (brand-pptx), or PDFs.",
+    "onde_achamos": "anthropics/skills (estas versões sem licença no arquivo) ou repositórios derivados",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "documentos-com-marca",
+    "copias": 2
+  },
+  {
+    "nome": "docs",
+    "proposito": "docs (editable docs people share and comment on; the default for any document, named as a doc or not: a document, report, proposal, resume, cover letter, letter, contract, policy, form, template, worksheet, essay, handbook, guide, how-to, cheat sheet, SOP or other writing to keep, share, collaborate on, send, submit, print or sign; a doc exports to Word, PDF, Markdown or Google Docs, so needing a file to send, attach, upload, submit or print is no reason to pick Word, and a file nobody asked for is a doc, not Word; a plan, comparison, summary or notes asked in chat stays in chat; a pasted claude.ai artifact link may be a doc: check with docs tools first; Word or another file format named, tracked changes wanted, or a .docx to change or use as a template → that format's skill): making one → if no docs-connector instructions are in context, call its `guide` (topic.instructions) first; then create the doc (headings only, no body) before any search, file read or plan, even with files attached.",
+    "onde_achamos": "skills embutidas num produto de assistente de IA (Anthropic/Claude), sem licença de redistribuição publicada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "documentos-com-marca",
+    "copias": 2
+  },
+  {
+    "nome": "template-skill",
+    "proposito": "Replace with description of the skill and when Claude should use it.",
+    "onde_achamos": "anthropics/skills (estas versões sem licença no arquivo) ou repositórios derivados",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "documentos-com-marca",
+    "copias": 2
+  },
+  {
+    "nome": "writing-guidelines",
+    "proposito": "Review docs/prose for Writing Guidelines compliance. Use when asked to \"review my docs\", \"check writing style\", \"audit prose\", \"review docs voice and tone\", or \"check this page against the writing handbook\".",
+    "onde_achamos": "https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/writing-guidelines",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "documentos-com-marca",
+    "copias": 1
+  },
+  {
+    "nome": "reverse-engineer-anything",
+    "proposito": "Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA. Use shipped-artifact or requested runtime evidence to explain features, compare versions, decompile code, or guide a reconstruction. Skip REA for ordinary source-repository architecture analysis.",
+    "onde_achamos": "acervo pessoal do fundador; origem pública não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "engenharia-reversa-responsavel",
+    "copias": 1
+  },
+  {
+    "nome": "rea-analysis-optimization",
+    "proposito": "Optimize REA providers and shared analysis workflows for agent context, latency, CPU, and memory while preserving correctness and Evidence. Use for analysis bottlenecks and cache or query design; CI/test-suite optimization belongs to rea-ci-tests-audit.",
+    "onde_achamos": "skills internas de uma ferramenta chamada REA; origem pública não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "ferramentas-para-agentes",
+    "copias": 1
+  },
+  {
+    "nome": "rea-tool-design",
+    "proposito": "Design or change REA investigation tools, CLI/MCP contracts, provider capabilities, and Evidence semantics.",
+    "onde_achamos": "skills internas de uma ferramenta chamada REA; origem pública não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "ferramentas-para-agentes",
+    "copias": 1
+  },
+  {
+    "nome": "figma-code-connect",
+    "proposito": "Creates and maintains Figma Code Connect template files that map Figma components to code snippets. Use when the user mentions Code Connect, Figma component mapping, design-to-code translation, or asks to create/update .figma.ts or .figma.js files.",
+    "onde_achamos": "plugin oficial do Figma para assistentes de IA (Figma); algumas cópias vieram do repositório openai/skills, sem licença aberta",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "figma-com-ia",
+    "copias": 1
+  },
+  {
+    "nome": "figma-code-workflows",
+    "proposito": "Import or upload local HTML or project files into Figma, choose editable Design frames, runnable Code Layers or standalone Code (also known as Make), and repair imported previews. Use only when the user explicitly names editable Design layers, a runnable Code Layer, or a standalone Code/Make file, or supplies a Figma file key/link as the import destination. Generic code or code-component requests need output clarification before using this workflow.",
+    "onde_achamos": "plugin oficial do Figma para assistentes de IA (Figma); algumas cópias vieram do repositório openai/skills, sem licença aberta",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "figma-com-ia",
+    "copias": 1
+  },
+  {
+    "nome": "figma-create-new-file",
+    "proposito": "Always use this skill when the user wants to create a new Figma Design, FigJam, or Slides file. You MUST invoke this skill BEFORE every `create_new_file` tool call.",
+    "onde_achamos": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma-create-new-file",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "figma-com-ia",
+    "copias": 1
+  },
+  {
+    "nome": "figma-design-to-code",
+    "proposito": "**MANDATORY prerequisite** — you MUST invoke this skill BEFORE calling the `get_design_context` Figma MCP tool. You MUST trigger this skill whenever the user wants to implement, build, port, or code up a Figma design as code. Example prompts (not exhaustive) are 'implement this Figma design', 'build this screen from Figma', 'turn this Figma into code', 'design to code'. This skill provides critical instructions and steps to the agent on how to correctly implement Figma designs in code and must NOT be skipped.",
+    "onde_achamos": "plugin oficial do Figma para assistentes de IA (Figma); algumas cópias vieram do repositório openai/skills, sem licença aberta",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "figma-com-ia",
+    "copias": 1
+  },
+  {
+    "nome": "figma-generate-design",
+    "proposito": "Use this skill alongside figma-use when the task involves translating an application page, view, or multi-section layout into Figma. Triggers: 'write to Figma', 'create in Figma from code', 'push page to Figma', 'take this app/page and build it in Figma', 'create a screen', 'build a landing page in Figma', 'update the Figma screen to match code', 'convert this modal/dialog/drawer/panel to Figma'. This is the preferred workflow skill whenever the user wants to build or update a full page, modal, dialog, drawer, sidebar, panel, form, dashboard, list, table, card, header, message preview, or other composed product UI in Figma from code or a description—even when the user calls that composed UI a component. Discovers design system components, variables, and styles from Code Connect files, existing screens, and library search, then imports them and assembles views incrementally section-by-section using design system tokens instead of hardcoded values.",
+    "onde_achamos": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma-generate-design",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "figma-com-ia",
+    "copias": 2
+  },
+  {
+    "nome": "figma-generate-diagram",
+    "proposito": "MANDATORY prerequisite — load this skill BEFORE every `generate_diagram` tool call. NEVER call `generate_diagram` directly without loading this skill first. Trigger whenever the user asks to create, generate, draw, render, sketch, or build a diagram — flowchart, architecture diagram, sequence diagram, ERD or entity-relationship diagram, state diagram or state machine, gantt chart, or timeline. Also trigger when the user mentions Mermaid syntax or wants a system architecture, decision tree, dependency graph, API call flow, auth handshake, schema, or pipeline visualized in FigJam. Routes to type-specific guidance, sets universal Mermaid constraints, and tells you when to use a different diagram type or skip the tool entirely (mindmaps, pie charts, class diagrams, etc.).",
+    "onde_achamos": "plugin oficial do Figma para assistentes de IA (Figma); algumas cópias vieram do repositório openai/skills, sem licença aberta",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "figma-com-ia",
+    "copias": 1
+  },
+  {
+    "nome": "figma-generate-library",
+    "proposito": "Build or update a professional-grade design system in Figma from a codebase. Use when the user wants to create variables/tokens, build component libraries, create individual components with proper variant sets and variable bindings, set up theming (light/dark modes), document foundations, or reconcile gaps between code and Figma. Also use when the user asks to create or generate any component in Figma — even a single one — since components require proper variable foundations, variant states, and design token bindings to be production-quality. This skill teaches WHAT to build and in WHAT ORDER — it complements the `figma-use` skill which teaches HOW to call the Plugin API. Both skills should be loaded together.",
+    "onde_achamos": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma-generate-library",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "figma-com-ia",
+    "copias": 2
+  },
+  {
+    "nome": "figma-generative-plugins",
+    "proposito": "**MANDATORY prerequisite** — load this skill before calling `create_generative_plugin` or `update_generative_plugin`. Use when the user asks to create, author, change, fix, or extend a reusable generative Figma plugin.",
+    "onde_achamos": "plugin oficial do Figma para assistentes de IA (Figma); algumas cópias vieram do repositório openai/skills, sem licença aberta",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "figma-com-ia",
+    "copias": 1
+  },
+  {
+    "nome": "figma-implement-motion",
+    "proposito": "Translates Figma motion and animations into production-ready application code. Use when implementing animation/motion from a Figma design — user mentions \"implement this motion\", \"add animation from Figma\", \"animate this component\", provides a Figma URL whose node is animated, or when `get_design_context` returns motion data or instructs you to call `get_motion_context`.",
+    "onde_achamos": "plugin oficial do Figma para assistentes de IA (Figma); algumas cópias vieram do repositório openai/skills, sem licença aberta",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "figma-com-ia",
+    "copias": 2
+  },
+  {
+    "nome": "figma-shaders",
+    "proposito": "**MANDATORY prerequisite** — load this skill before calling `create_shader` or `update_shader`. Use when the user asks to create, author, change, fix, or iterate on a shader effect, shader fill, custom effect, custom fill, or procedural shader in Figma.",
+    "onde_achamos": "plugin oficial do Figma para assistentes de IA (Figma); algumas cópias vieram do repositório openai/skills, sem licença aberta",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "figma-com-ia",
+    "copias": 1
+  },
+  {
+    "nome": "figma-spec",
+    "proposito": "This skill is required to create, read, edit, review, or comment on Figma specs. You must read it when working on a PRD, brief, RFC or any kind of document in either a standalone Figma spec or a Figma spec embedded in a Figma Design or Figjam file.",
+    "onde_achamos": "plugin oficial do Figma para assistentes de IA (Figma); algumas cópias vieram do repositório openai/skills, sem licença aberta",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "figma-com-ia",
+    "copias": 1
+  },
+  {
+    "nome": "figma-swiftui",
+    "proposito": "SwiftUI ↔ Figma translation. Use whenever the user mentions Swift, SwiftUI, iOS, iPhone, or iPad — in EITHER direction — translating a Figma design into SwiftUI (design → code), or pushing SwiftUI views / screens / tokens back into a Figma file (code → design). Triggers on phrases like 'implement this Figma design in SwiftUI', 'build this screen in Swift', 'push this SwiftUI view to Figma', 'mirror my Swift code in a Figma file', or whenever a Figma URL appears alongside `.swift` files / an `.xcodeproj`. Routes to a direction-specific reference doc; loads alongside `figma-use` for the code → design path.",
+    "onde_achamos": "plugin oficial do Figma para assistentes de IA (Figma); algumas cópias vieram do repositório openai/skills, sem licença aberta",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "figma-com-ia",
+    "copias": 2
+  },
+  {
+    "nome": "figma-use",
+    "proposito": "**MANDATORY prerequisite** — you MUST invoke this skill BEFORE every `use_figma` tool call. NEVER call `use_figma` directly without loading this skill first. Skipping it causes common, hard-to-debug failures. Trigger whenever the user wants to perform a write action or a unique read action that requires JavaScript execution in the Figma file context — e.g. create/edit/delete nodes, set up variables or tokens, build components and variants, modify auto-layout or fills, bind variables to properties, or inspect file structure programmatically.",
+    "onde_achamos": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma-use",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "figma-com-ia",
+    "copias": 2
+  },
+  {
+    "nome": "figma-use-figjam",
+    "proposito": "This skill helps agents use Figma's use_figma MCP tool in the FigJam context. Can be used alongside figma-use which has foundational context for using the use_figma tool.",
+    "onde_achamos": "plugin oficial do Figma para assistentes de IA (Figma); algumas cópias vieram do repositório openai/skills, sem licença aberta",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "figma-com-ia",
+    "copias": 2
+  },
+  {
+    "nome": "figma-use-motion",
+    "proposito": "Motion / animation context for the `use_figma` MCP tool — animating Figma nodes via manual keyframes, animation styles, easing, and timeline duration. Load alongside figma-use whenever a task involves adding, editing, or inspecting animation on a node. Also covers working with custom animation styles.",
+    "onde_achamos": "plugin oficial do Figma para assistentes de IA (Figma); algumas cópias vieram do repositório openai/skills, sem licença aberta",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "figma-com-ia",
+    "copias": 2
+  },
+  {
+    "nome": "figma-use-slides",
+    "proposito": "This skill helps agents use Figma's use_figma MCP tool in the Slides context. Can be used alongside figma-use which has foundational context for using the use_figma tool.",
+    "onde_achamos": "plugin oficial do Figma para assistentes de IA (Figma); algumas cópias vieram do repositório openai/skills, sem licença aberta",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "figma-com-ia",
+    "copias": 2
+  },
+  {
+    "nome": "generate-project-plan",
+    "proposito": "Generate a FigJam project plan board from a PRD plus codebase context. Interactive flow: research → propose sections → per-section deep research → per-section content + block-shape proposal → create FigJam → skeleton → fill → diagrams → wrap. Each content block (section, nested section, intro callout, table, multi-column text, sticky column, diagram section, metadata strip) has its own subskill reference file. Use when the user asks for 'project plan in FigJam', 'interactive project plan', '/generate-project-plan', or provides a PRD and wants per-section confirmation on content + rendering.",
+    "onde_achamos": "plugin oficial do Figma para assistentes de IA (Figma); algumas cópias vieram do repositório openai/skills, sem licença aberta",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "figma-com-ia",
+    "copias": 1
+  },
+  {
+    "nome": "financas-pessoais",
+    "proposito": "Finanças pessoais — registrar gastos e receitas, analisar extratos e faturas, montar orçamento, acompanhar metas e fazer cálculos (juros, parcelamentos, investimentos, IR). Use quando o assunto for dinheiro pessoal, contas, extrato, fatura, orçamento, gastos, economia ou investimentos. Para dúvida conceitual curta, responder direto sem carregar arquivos.",
+    "onde_achamos": "criada pelo fundador do Kanex Snowball",
+    "motivo": "do próprio fundador: publicada como skill Kanex, sem dados pessoais",
+    "substituta_kanex": "financas-pessoais",
+    "copias": 2
+  },
+  {
+    "nome": "gda",
+    "proposito": "Use the gda CLI to build, inspect, validate, and export Godot projects without opening the editor, or to inspect and control a running game through gda-daemon. Use when an agent builds or modifies a Godot game, or the user asks for gda or Godot automation.",
+    "onde_achamos": "pasta de skills de um projeto de jogo do fundador; origem pública não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "godot-do-zero-ao-jogavel",
+    "copias": 1
+  },
+  {
+    "nome": "godot-3d-essentials",
+    "proposito": "Set up a Godot 4.x 3D scene: Node3D transforms, Camera3D, lighting (DirectionalLight3D/OmniLight3D), WorldEnvironment for sky/ambient/tonemap/post, MeshInstance3D materials, and GridMap/Modular track segments for 3D levels. Use when building a 3D scene in a Godot project, placing cameras/lights, configuring environment and post-processing, or working with Node3D/.tscn 3D content.",
+    "onde_achamos": "pasta de skills de um projeto de jogo do fundador; origem pública não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "godot-do-zero-ao-jogavel",
+    "copias": 1
+  },
+  {
+    "nome": "godot-animation",
+    "proposito": "Animate in Godot 4.x three ways: AnimationPlayer for keyframed clips (incl. call and signal tracks), AnimationTree with state machines and blend spaces for 3D character animation, and Tween for short procedural/UI tweens via create_tween(). Use when working with AnimationPlayer/AnimationTree nodes, blending 3D candidate runner animations (idle, run, boost, stumble, victory), or code-driven UI Tweens.",
+    "onde_achamos": "pasta de skills de um projeto de jogo do fundador; origem pública não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "godot-do-zero-ao-jogavel",
+    "copias": 1
+  },
+  {
+    "nome": "godot-audio",
+    "proposito": "Play and mix audio in Godot 4.x: AudioStreamPlayer (2D/3D variants), audio buses (Master, Music, SFX, Announcer, Crowd) with compressor/ducking effects, db/linear volume, and polyphonic live stream gift sound cues without clipping.",
+    "onde_achamos": "pasta de skills de um projeto de jogo do fundador; origem pública não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "godot-do-zero-ao-jogavel",
+    "copias": 1
+  },
+  {
+    "nome": "godot-autoload-architecture",
+    "proposito": "Expert patterns for Godot 4.x AutoLoad (singleton) architecture including global event buses (LiveEventBus), match orchestration (GameManager), audio controllers, initialization order, and anti-patterns to avoid.",
+    "onde_achamos": "pasta de skills de um projeto de jogo do fundador; origem pública não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "godot-do-zero-ao-jogavel",
+    "copias": 1
+  },
+  {
+    "nome": "godot-debugging-profiling",
+    "proposito": "Expert debugging workflows for Godot 4.x including structured logging (push_warning, push_error, assert), breakpoints, Godot Debugger (stack trace, remote debug), profiler (time profiler, memory monitor, orphan nodes), Performance.get_monitor(), and gda diag.",
+    "onde_achamos": "pasta de skills de um projeto de jogo do fundador; origem pública não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "godot-do-zero-ao-jogavel",
+    "copias": 1
+  },
+  {
+    "nome": "godot-gdscript",
+    "proposito": "Write idiomatic GDScript for Godot 4.x: static typing, the node lifecycle (_ready/_process/_physics_process), @export/@onready/@tool annotations, signals, and await for asynchronous flow. Use when editing .gd scripts in a Godot project (project.godot), writing or debugging GDScript, or porting 3.x GDScript to 4.x.",
+    "onde_achamos": "pasta de skills de um projeto de jogo do fundador; origem pública não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "godot-do-zero-ao-jogavel",
+    "copias": 1
+  },
+  {
+    "nome": "godot-nodes-scenes",
+    "proposito": "Structure a Godot 4.x project with the scene tree and node composition: build reusable scenes, instance PackedScenes at runtime, navigate the tree safely, and register autoload singletons. Use when designing .tscn scenes, deciding how to split nodes, spawning instances with instantiate(), wiring autoloads, or fixing \"node not found\"/freed-node errors in a Godot project.",
+    "onde_achamos": "pasta de skills de um projeto de jogo do fundador; origem pública não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "godot-do-zero-ao-jogavel",
+    "copias": 1
+  },
+  {
+    "nome": "godot-performance-optimization",
+    "proposito": "Expert blueprint for Godot 4.x performance profiling and optimization (60 FPS live broadcast target, frame drops, memory leaks, draw calls) using object pooling, MultiMeshInstance3D, VisibleOnScreenNotifier3D, staggered updates, and PhysicsServer3D.",
+    "onde_achamos": "pasta de skills de um projeto de jogo do fundador; origem pública não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "godot-do-zero-ao-jogavel",
+    "copias": 1
+  },
+  {
+    "nome": "godot-physics-3d",
+    "proposito": "Expert patterns for Godot 4.x 3D physics (Jolt/GodotPhysics3D), including CharacterBody3D, RigidBody3D, Area3D triggers, PhysicalBones/Ragdolls, Joint3D constraints, ShapeCast3D/RayCast3D optimizations, and collision layers/masks. Use for 3D character controllers, obstacle physics, ragdoll knockbacks, and trigger zones.",
+    "onde_achamos": "pasta de skills de um projeto de jogo do fundador; origem pública não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "godot-do-zero-ao-jogavel",
+    "copias": 1
+  },
+  {
+    "nome": "godot-resources",
+    "proposito": "Design data-driven Godot 4.x games with custom Resource classes: define typed data with class_name + @export, save/load .tres/.res files, instance and duplicate resources, and load on demand with ResourceLoader. Use when modeling candidate profiles, live gift action tables, obstacle definitions, or race configs as .tres data in Godot.",
+    "onde_achamos": "pasta de skills de um projeto de jogo do fundador; origem pública não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "godot-do-zero-ao-jogavel",
+    "copias": 1
+  },
+  {
+    "nome": "godot-shaders",
+    "proposito": "Write Godot 4.x shaders in the Godot Shading Language: canvas_item shaders for 2D HUD effects and spatial shaders for 3D track/character materials, with vertex/fragment functions, uniforms (source_color, hint_range), TIME/UV animation (scrolling speed pads, finish line ribbons, boost aura/outline).",
+    "onde_achamos": "pasta de skills de um projeto de jogo do fundador; origem pública não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "godot-do-zero-ao-jogavel",
+    "copias": 1
+  },
+  {
+    "nome": "godot-signals-groups",
+    "proposito": "Build event-driven, decoupled Godot 4.x gameplay with signals and node groups: declare and emit custom typed signals, connect with Callables (incl. bind/one-shot), and broadcast to many nodes via groups and call_group. Use when wiring node communication in a Godot project, routing live stream gift/like/comment events, or decoupling HUD from 3D race entities.",
+    "onde_achamos": "pasta de skills de um projeto de jogo do fundador; origem pública não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "godot-do-zero-ao-jogavel",
+    "copias": 1
+  },
+  {
+    "nome": "godot-state-machine-advanced",
+    "proposito": "Expert blueprint for hierarchical finite state machines (HSM) and pushdown automata for complex AI, race lifecycle, and character behaviors in Godot 4.x. Covers state stacks, sub-states, transition validation, and state context passing. Use when implementing race states (Lobby, Countdown, Racing, PhotoFinish, Podium) or candidate runner AI states.",
+    "onde_achamos": "pasta de skills de um projeto de jogo do fundador; origem pública não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "godot-do-zero-ao-jogavel",
+    "copias": 1
+  },
+  {
+    "nome": "godot-testing-patterns",
+    "proposito": "Expert blueprint for automated testing in Godot 4.x using headless test scripts, gda script run / scene preflight, GUT (Godot Unit Test), signal assertions, mock live stream event injection, and orphan node leak checks.",
+    "onde_achamos": "pasta de skills de um projeto de jogo do fundador; origem pública não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "godot-do-zero-ao-jogavel",
+    "copias": 1
+  },
+  {
+    "nome": "godot-ui-control",
+    "proposito": "Build Godot 4.x user interfaces and 9:16 vertical broadcast HUDs with Control nodes: anchors and offsets for responsive layout, Container nodes (VBox/HBox/Grid/Margin) for automatic arrangement, Theme resources for consistent styling, and safe-zone positioning for TikTok/Kwai live overlays.",
+    "onde_achamos": "pasta de skills de um projeto de jogo do fundador; origem pública não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "godot-do-zero-ao-jogavel",
+    "copias": 1
+  },
+  {
+    "nome": "audit-hosting",
+    "proposito": "Audit a Hostinger web hosting account (Shared, Cloud and Agency plans) and report what needs attention: every plan and website, SSL problems, broken or vulnerable WordPress installs, failed Node.js builds and vulnerable npm packages, databases and Agency Plan orders near their limits, and hosting plans about to lapse. Read-only; produces a prioritised to-do list and names the skill that fixes each item. Triggers: what do I have on Hostinger, audit my hosting, check all my websites, what needs attention, health check my sites, are any of my sites broken, which of my sites are insecure.",
+    "onde_achamos": "skills da Hostinger para agentes (repositório não encontrado publicamente)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "hospedagem-de-site",
+    "copias": 1
+  },
+  {
+    "nome": "connect-domain",
+    "proposito": "Connect a custom domain to a website on Hostinger web hosting (Shared, Cloud or Agency plans) end to end: attach the domain to the site, point DNS at Hostinger without breaking existing email or verification records, install SSL, turn on the HTTPS redirect, and verify it resolves. Handles domains registered at Hostinger or elsewhere, moving a site off its free *.hostingersite.com subdomain, subdomains and aliases. Triggers: connect my domain, point my domain to my site, use my own domain, move off the free subdomain, add a subdomain, park a domain, add a domain alias, my domain is not working.",
+    "onde_achamos": "skills da Hostinger para agentes (repositório não encontrado publicamente)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "hospedagem-de-site",
+    "copias": 1
+  },
+  {
+    "nome": "deploy-to-hosting",
+    "proposito": "Deploy an existing project to a website on Hostinger web hosting (Shared, Cloud or Agency plans) and keep it deployed: picks the right deploy for static sites, Node.js apps (Next.js, Nuxt, Express, Vite and similar), PHP apps and WordPress plugins or themes, sets up auto-deploy from GitHub or GitLab, manages Node.js environment variables and MySQL databases, and verifies the live site. Triggers: deploy this project, deploy to Hostinger, push my app live, redeploy, set up auto-deploy, connect my GitHub repo, add environment variables, my app needs a database, deploy my WordPress plugin or theme.",
+    "onde_achamos": "skills da Hostinger para agentes (repositório não encontrado publicamente)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "hospedagem-de-site",
+    "copias": 1
+  },
+  {
+    "nome": "hostinger-headless",
+    "proposito": "Build, connect, or iterate on a website hosted on Hostinger — provision hosting and a domain, optionally seed an ecommerce store with a real hosted checkout or a WordPress content backend (headless CMS/blog), build the frontend, deploy, and verify. Requires an authenticated Hostinger MCP session (see entry/skill.md). Triggers: build me a site on Hostinger, deploy this to Hostinger, connect this project to Hostinger, add a store to my Hostinger site, add a blog to my Hostinger site, update my Hostinger site.",
+    "onde_achamos": "skills da Hostinger para agentes (repositório não encontrado publicamente)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "hospedagem-de-site",
+    "copias": 1
+  },
+  {
+    "nome": "maintain-wordpress",
+    "proposito": "Keep WordPress sites on Hostinger web hosting updated and secure: checks core, plugin and theme versions, known vulnerabilities and install health on one site or every site in the account, reports what needs doing, applies updates in a safe order, and confirms each site still loads. Also covers cache purges, the Memcached object cache, maintenance mode and one-click wp-admin login links. Triggers: update my WordPress, update plugins, are my WordPress sites secure, WordPress vulnerabilities, outdated plugins or themes, WordPress maintenance, speed up WordPress, log me into wp-admin.",
+    "onde_achamos": "skills da Hostinger para agentes (repositório não encontrado publicamente)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "hospedagem-de-site",
+    "copias": 1
+  },
+  {
+    "nome": "migrate-to-hosting",
+    "proposito": "Move an existing website from another host to Hostinger web hosting (Shared, Cloud or Agency plans) without downtime: WordPress sites from a files archive and SQL dump, static and PHP sites from an archive, Node.js apps from source. Creates the website on the real domain, imports files and database, tests the copy before any DNS change, then switches the domain and SSL. Triggers: migrate my site to Hostinger, move my website from another host, transfer my WordPress site, import my website, switch hosting to Hostinger.",
+    "onde_achamos": "skills da Hostinger para agentes (repositório não encontrado publicamente)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "hospedagem-de-site",
+    "copias": 1
+  },
+  {
+    "nome": "troubleshoot-website",
+    "proposito": "Diagnose and fix a website on Hostinger web hosting (Shared, Cloud or Agency plans) that is down, slow, erroring, insecure or failing to build. Checks the site from outside, reads builds, runtime logs, WordPress health, SSL, cache and PHP settings through the Hostinger MCP, names the cause with evidence, and applies the fix once the user agrees. Triggers: my site is down, site not loading, 500 / 502 / 503 error, white screen, error establishing a database connection, site is slow, SSL or certificate warning, not secure, changes not showing, Node.js build failed, app keeps crashing.",
+    "onde_achamos": "skills da Hostinger para agentes (repositório não encontrado publicamente)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "hospedagem-de-site",
+    "copias": 1
+  },
+  {
+    "nome": "api-integration-specialist",
+    "proposito": "Expert in integrating third-party APIs with proper authentication, error handling, rate limiting, and retry logic. Use when integrating REST APIs, GraphQL endpoints, webhooks, or external services. Specializes in OAuth flows, API key management, request/response transformation, and building robust API clients.",
+    "onde_achamos": "acervo pessoal do fundador; origem pública não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "integrar-api-de-terceiros",
+    "copias": 1
+  },
+  {
+    "nome": "antfu-design",
+    "proposito": "antfu-style design conventions, broadened. UnoCSS-first, class-based semantic tokens with dual light/dark for tooling and devtools UIs, plus design-read, anti-slop, and micro-interaction polish for landing pages and product surfaces. Use when building or refactoring any interface with UnoCSS.",
+    "onde_achamos": "skills da comunidade antfu (versão não encontrada)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "interface-sem-desleixo",
+    "copias": 1
+  },
+  {
+    "nome": "baseline-ui",
+    "proposito": "Quickly deslop UI code by fixing spacing, hierarchy, typography, and small layout issues. Use when the interface needs a fast cleanup or polish pass.",
+    "onde_achamos": "acervo pessoal do fundador; origem pública não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "interface-sem-desleixo",
+    "copias": 1
+  },
+  {
+    "nome": "create-design-md",
+    "proposito": "Create or update a DESIGN.md from an existing product repository or public website. Use when asked to document an interface's design language, reconstruct its visual system, extract design tokens and guidance from current evidence, or give coding agents persistent UI context. Do not modify product source or promote accidental implementation patterns into design decisions.",
+    "onde_achamos": "acervo pessoal do fundador; origem pública não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "interface-sem-desleixo",
+    "copias": 1
+  },
+  {
+    "nome": "fixing-accessibility",
+    "proposito": "Audit and fix HTML accessibility issues including ARIA labels, keyboard navigation, focus management, color contrast, and form errors. Use when adding interactive controls, forms, dialogs, or reviewing WCAG compliance.",
+    "onde_achamos": "acervo pessoal do fundador; origem pública não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "interface-sem-desleixo",
+    "copias": 1
+  },
+  {
+    "nome": "fixing-metadata",
+    "proposito": "Audit and fix HTML metadata including page titles, meta descriptions, canonical URLs, Open Graph tags, Twitter cards, favicons, JSON-LD structured data, and robots directives. Use when adding SEO metadata, fixing social share previews, reviewing Open Graph tags, setting up canonical URLs, or shipping new pages that need correct meta tags.",
+    "onde_achamos": "acervo pessoal do fundador; origem pública não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "interface-sem-desleixo",
+    "copias": 1
+  },
+  {
+    "nome": "fixing-motion-performance",
+    "proposito": "Audit and fix animation performance issues including layout thrashing, compositor properties, scroll-linked motion, and blur effects. Use when animations stutter, transitions jank, or reviewing CSS/JS animation performance.",
+    "onde_achamos": "acervo pessoal do fundador; origem pública não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "interface-sem-desleixo",
+    "copias": 1
+  },
+  {
+    "nome": "generative_ui",
+    "proposito": "How to render rich interactive HTML widgets inline in the chat or as standalone artifacts. Use this skill when you want to show the user diagrams, data visualizations, interactive controls, educational walkthroughs, or any rich visual content beyond plain text and markdown.",
+    "onde_achamos": "skills embutidas num produto de assistente de IA (Anthropic/Claude), sem licença de redistribuição publicada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "interface-sem-desleixo",
+    "copias": 1
+  },
+  {
+    "nome": "improve-ui",
+    "proposito": "Audit an existing product surface against its own design evidence, identify verified UI problems, and write self-contained implementation plans for another agent. Strictly read-only on product source. Use when asked to review, refine, improve, or clean up an interface without replacing its identity; investigate design-system drift; or prepare a design handoff.",
+    "onde_achamos": "acervo pessoal do fundador; origem pública não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "interface-sem-desleixo",
+    "copias": 1
+  },
+  {
+    "nome": "prototype-emilkowalski",
+    "proposito": "Build multiple genuinely different versions of a UI piece you describe, rendered behind a visual picker so you can flip through them live and promote the one that feels right. Only runs when explicitly invoked; it does not trigger on its own.",
+    "onde_achamos": "skills de Emil Kowalski (versão não encontrada)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "interface-sem-desleixo",
+    "copias": 1
+  },
+  {
+    "nome": "ui-plugin-navigation",
+    "proposito": "Discover UI plugin panels relevant to the current task and surface a one-click pill in chat to open (toggle) them in the side pane. Use when a running UI plugin's panel would help with what the user is doing, or right after the user enables a new UI plugin pane and a shortcut to open it is handy.",
+    "onde_achamos": "skills embutidas num produto de assistente de IA (Anthropic/Claude), sem licença de redistribuição publicada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "interface-sem-desleixo",
+    "copias": 1
+  },
+  {
+    "nome": "ui-skills-root",
+    "proposito": "Use before UI-related work to select the smallest useful UI Skills context through the ui-skills CLI.",
+    "onde_achamos": "acervo pessoal do fundador; origem pública não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "interface-sem-desleixo",
+    "copias": 2
+  },
+  {
+    "nome": "video-interaction-mapper",
+    "proposito": "This skill should be used when the user asks to analyze a UI screen recording and map interaction states into Figma. Trigger for requests such as \"put video frames in Figma\", \"extract states from my recording\", \"map interactions from video to Figma\", \"analyze this screen recording\", \"create a storyboard from my video\", \"deconstruct this interaction in Figma\", \"annotate the UI states in my recording\", or \"pull the key moments from this video into Figma\". Also trigger when the user references a video file (.mp4, .mov, .webm, .avi) together with Figma, design review, interaction analysis, prototypes, or UI states. The skill extracts key visual moments from a video, infers interaction triggers, and builds an annotated Figma Design storyboard using native Figma annotations and uploaded screenshot assets.",
+    "onde_achamos": "plugin oficial do Figma para assistentes de IA (Figma); algumas cópias vieram do repositório openai/skills, sem licença aberta",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "interface-sem-desleixo",
+    "copias": 1
+  },
+  {
+    "nome": "web-design-guidelines",
+    "proposito": "Review and build web UI code (such as the Corrida dos Candidatos Live Admin & Control Panel) for compliance with Vercel Web Interface Guidelines: accessibility, keyboard navigation, focus states, tabular numbers, responsive layouts, form usability, and performance.",
+    "onde_achamos": "https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/web-design-guidelines",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "interface-sem-desleixo",
+    "copias": 2
+  },
+  {
+    "nome": "web-design-guidelines-antfu",
+    "proposito": "Review UI code for Web Interface Guidelines compliance. Use when asked to \"review my UI\", \"check accessibility\", \"audit design\", \"review UX\", or \"check my site against best practices\".",
+    "onde_achamos": "vercel-labs/agent-skills (sem licença publicada)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "interface-sem-desleixo",
+    "copias": 1
+  },
+  {
+    "nome": "better-auth-best-practices",
+    "proposito": "Configure Better Auth server and client, set up database adapters, manage sessions, add plugins, and handle environment variables. Use when users mention Better Auth, betterauth, auth.ts, or need to set up TypeScript authentication with email/password, OAuth, or plugin configuration.",
+    "onde_achamos": "better-auth/skills (sem licença publicada)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "login-seguro",
+    "copias": 1
+  },
+  {
+    "nome": "better-auth-security-best-practices",
+    "proposito": "Configure rate limiting, manage auth secrets, set up CSRF protection, define trusted origins, secure sessions and cookies, encrypt OAuth tokens, track IP addresses, and implement audit logging for Better Auth. Use when users need to secure their auth setup, prevent brute force attacks, or harden a Better Auth deployment.",
+    "onde_achamos": "https://github.com/better-auth/skills/tree/20c9e88a5c007461a703f1c213572b073196113e/security",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "login-seguro",
+    "copias": 1
+  },
+  {
+    "nome": "create-auth",
+    "proposito": "Scaffold and implement authentication in TypeScript/JavaScript apps using Better Auth. Detect frameworks, configure database adapters, set up route handlers, add OAuth providers, and create auth UI pages. Use when users want to add login, sign-up, or authentication to a new or existing project with Better Auth.",
+    "onde_achamos": "https://github.com/better-auth/skills/tree/20c9e88a5c007461a703f1c213572b073196113e/better-auth/create-auth",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "login-seguro",
+    "copias": 1
+  },
+  {
+    "nome": "doc-coauthoring",
+    "proposito": "Guide users through a structured workflow for co-authoring documentation. Use when user wants to write documentation, proposals, technical specs, decision docs, or similar structured content. This workflow helps users efficiently transfer context, refine content through iteration, and verify the doc works for readers. Trigger when user mentions writing docs, creating proposals, drafting specs, or similar documentation tasks.",
+    "onde_achamos": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/doc-coauthoring",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "login-seguro",
+    "copias": 2
+  },
+  {
+    "nome": "doc-coauthoring-sentry",
+    "proposito": "Guide users through a structured workflow for co-authoring documentation. Use when user wants to write documentation, proposals, technical specs, decision docs, or similar structured content. This workflow helps users efficiently transfer context, refine content through iteration, and verify the doc works for readers. Trigger when user mentions writing docs, creating proposals, drafting specs, or similar documentation tasks.",
+    "onde_achamos": "skills de engenharia da Sentry",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "login-seguro",
+    "copias": 2
+  },
+  {
+    "nome": "email-and-password-best-practices",
+    "proposito": "Configure email verification, implement password reset flows, set password policies, and customise hashing algorithms for Better Auth email/password authentication. Use when users need to set up login, sign-in, sign-up, credential authentication, or password security with Better Auth.",
+    "onde_achamos": "better-auth/skills (sem licença publicada)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "login-seguro",
+    "copias": 1
+  },
+  {
+    "nome": "organization-best-practices",
+    "proposito": "Configure multi-tenant organizations, manage members and invitations, define custom roles and permissions, set up teams, and implement RBAC using Better Auth's organization plugin. Use when users need org setup, team management, member roles, access control, or the Better Auth organization plugin.",
+    "onde_achamos": "better-auth/skills (sem licença publicada)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "login-seguro",
+    "copias": 1
+  },
+  {
+    "nome": "two-factor-authentication-best-practices",
+    "proposito": "Configure TOTP authenticator apps, send OTP codes via email/SMS, manage backup codes, handle trusted devices, and implement 2FA sign-in flows using Better Auth's twoFactor plugin. Use when users need MFA, multi-factor authentication, authenticator setup, or login security with Better Auth.",
+    "onde_achamos": "better-auth/skills (sem licença publicada)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "login-seguro",
+    "copias": 1
+  },
+  {
+    "nome": "agy-customizations",
+    "proposito": "Comprehensive guide and reference for the Antigravity Customization System. Use to explain how customizations work, their loading priority, discovery mechanisms, and to guide the creation of skills, rules, plugins, hooks, and MCP servers.",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "manutencao-de-skills",
+    "copias": 2
+  },
+  {
+    "nome": "analyze-prompt",
+    "proposito": "Runs Chat Customizations Evaluations analysis for the active customization file and summarizes the findings from the Problems panel.",
+    "onde_achamos": "skills de sessão do GitHub Copilot / VS Code",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "manutencao-de-skills",
+    "copias": 1
+  },
+  {
+    "nome": "antigravity_guide",
+    "proposito": "Provides a comprehensive guide, quick reference, and sitemap for Google Antigravity (AGY), including the Antigravity CLI (agy), Antigravity 2.0, Antigravity IDE, Python SDK, slash commands, keybindings, and customizations (skills, rules, MCP, sidecars). Activate this skill when the user asks questions about how to use, configure, or customize Antigravity, AGY, the agy CLI, the Antigravity IDE, or Antigravity 2.0.",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "manutencao-de-skills",
+    "copias": 2
+  },
+  {
+    "nome": "fix-customization-evaluation-diagnostics",
+    "proposito": "Fixes diagnostics reported by the Chat Customizations Evaluations extension on the active prompt file. Reads the current diagnostics from the editor and applies suggested improvements.",
+    "onde_achamos": "skills de sessão do GitHub Copilot / VS Code",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "manutencao-de-skills",
+    "copias": 1
+  },
+  {
+    "nome": "migrate-workflows",
+    "proposito": "Automatically migrate legacy workflows to modern skills across global and workspace configurations. Scans for existing workflows, creates target SKILL.md files, and safely archives old workflow files.",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "manutencao-de-skills",
+    "copias": 1
+  },
+  {
+    "nome": "plugin",
+    "proposito": "How to manage and create plugins — namespaced bundles of skills, agents, rules, MCP servers and hooks that install, enable and disable as a single unit. Use this skill when the user wants to enable, disable, install or uninstall a plugin, when they want to create a new plugin, or when a new customization should be packaged into a plugin rather than left loose. Also triggered by the /plugin slash command. Don't use for the underlying customization system itself — discovery roots, loading priority, or authoring a standalone skill, agent, rule, hook or MCP server outside a plugin; see the customizations guide skill for those.",
+    "onde_achamos": "skills embutidas num produto de assistente de IA (Anthropic/Claude), sem licença de redistribuição publicada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "manutencao-de-skills",
+    "copias": 1
+  },
+  {
+    "nome": "run-workflow",
+    "proposito": "How to write and run a dynamic workflow script with the `run_workflow` tool: a Python script that orchestrates many agents with `agent`, `parallel`, `pipeline`, and `phase`. Use when a task splits into many independent or staged pieces of agent work (fan out over files, modules, bugs, or review angles, then aggregate), or when the user asks for a workflow. Don't use for a single delegated task (use a subagent) or for legacy workflow files (see migrate-workflows).",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "manutencao-de-skills",
+    "copias": 1
+  },
+  {
+    "nome": "skill-repair",
+    "proposito": "Use this to fix and re-install agent skills that have failed installation. This skill provides the necessary context and permissions to surgically update the `manifest.json` after a fix has been applied.",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "manutencao-de-skills",
+    "copias": 1
+  },
+  {
+    "nome": "update-skills",
+    "proposito": "Create or update repository skills and instructions when major learnings are discovered during a session. Use when the user says \"learn!\", when a significant pattern or pitfall is identified, or when reusable domain knowledge should be captured for future sessions.",
+    "onde_achamos": "skills de sessão do GitHub Copilot / VS Code",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "manutencao-de-skills",
+    "copias": 1
+  },
+  {
+    "nome": "tripo-cli",
+    "proposito": "Official Tripo 3D AI CLI (tripo-cli v0.7.0) skill for generating, texturing, rigging, retargeting animations, and converting production-ready 3D assets (.glb, .fbx) from text prompts or images using `tripo make`. Includes zero-credit `--dry-run --json` validation.",
+    "onde_achamos": "acervo pessoal do fundador; origem pública não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "modelo-3d-por-ia",
+    "copias": 1
+  },
+  {
+    "nome": "nota-rapida",
+    "proposito": "Registra de forma enxuta uma decisão, fato importante, ideia ou lembrete, no arquivo certo e sem inflar o contexto. Use quando o usuário pedir para anotar, registrar, lembrar ou guardar algo, ou quando surgir uma decisão durável que precise de continuidade. Não use para perguntas pontuais.",
+    "onde_achamos": "criada pelo fundador do Kanex Snowball",
+    "motivo": "do próprio fundador: publicada como skill Kanex, sem dados pessoais",
+    "substituta_kanex": "nota-rapida",
+    "copias": 2
+  },
+  {
+    "nome": "claude-devfleet",
+    "proposito": "Orchestrate multi-agent coding tasks via Claude DevFleet — plan projects, dispatch parallel agents in isolated worktrees, monitor progress, and read structured reports. Use when dispatching parallel coding agents across isolated worktrees and tracking their reports.",
+    "onde_achamos": "skill de orquestração multiagente traduzida (inglês, chinês, japonês); origem não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "orquestrar-varios-agentes",
+    "copias": 3
+  },
+  {
+    "nome": "claimable-postgres",
+    "proposito": "Provision instant temporary Postgres databases via Claimable Postgres by Neon (neon.new) with no login, signup, or credit card. Supports REST API, CLI, and SDK. Use when users ask for a quick Postgres environment, a throwaway DATABASE_URL for prototyping/tests, or \"just give me a DB now\". Triggers include: \"quick postgres\", \"temporary postgres\", \"no signup database\", \"no credit card database\", \"instant DATABASE_URL\", \"npx neon-new\", \"neon.new\", \"neon.new API\", \"claimable postgres API\".",
+    "onde_achamos": "skills da Neon de versão antiga",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "postgres-sem-servidor",
+    "copias": 1
+  },
+  {
+    "nome": "firebase-data-connect",
+    "proposito": "Builds and deploys Firebase SQL Connect (aka Firebase Data Connect) backends with PostgreSQL securely. Use when designing schemas with tables and relations, writing authorized queries and mutations, configuring real-time data updates, or generating type-safe SDKs. Use when you need a relational database with Firebase, or when the user mentions SQL Connect or Data Connect.",
+    "onde_achamos": "acervo pessoal do fundador; origem pública não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "postgres-sem-servidor",
+    "copias": 1
+  },
+  {
+    "nome": "neon-postgres-branches",
+    "proposito": "Choose and create the right Neon branch type for testing and development. Use when users ask about Neon branching, migration testing with real data, isolated test environments, schema-only branch workflows for sensitive data, resetting a branch from its parent, branch expiration and CI/CD branch lifecycles, or branch creation via Neon CLI or Neon MCP. Triggers include \"Neon branch\", \"test migrations safely\", \"branch production data\", \"schema-only branch\", \"reset branch\", \"branch per PR\" and \"sensitive data testing\".",
+    "onde_achamos": "skills da Neon de versão antiga",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "postgres-sem-servidor",
+    "copias": 1
+  },
+  {
+    "nome": "neon-postgres-egress-optimizer",
+    "proposito": "Diagnose and fix excessive Postgres egress (network data transfer) in a codebase. Use when a user mentions high database bills, unexpected data transfer costs, network transfer charges, egress spikes, \"why is my Neon bill so high\", \"database costs jumped\", SELECT * optimization, query overfetching, reduce Neon costs, optimize database usage, or wants to reduce data sent from their database to their application. Also use when reviewing query patterns for cost efficiency, even if the user doesn't explicitly mention egress or data transfer.",
+    "onde_achamos": "skills da Neon de versão antiga",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "postgres-sem-servidor",
+    "copias": 1
+  },
+  {
+    "nome": "accidental-data-loss-prevention",
+    "proposito": "**STOP AND VERIFY**: Before running any command or tool that results in irreversible data loss, you MUST obtain explicit user consent. When in doubt, ask. It is better to wait for confirmation than to accidentally delete production data or critical project assets. Use this for: - SQL: DROP TABLE/VIEW/SCHEMA/DATABASE, TRUNCATE, or broad DELETE (missing WHERE or using 1=1). - Cloud Storage: gsutil rm or gcloud storage rm targeting production data or critical buckets. - Infrastructure: gcloud projects delete, deleting Spanner/BigQuery/Dataproc resources, deleting secrets, or KMS key destruction.",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "pr-do-comeco-ao-merge",
+    "copias": 1
+  },
+  {
+    "nome": "act-on-feedback",
+    "proposito": "Act on user feedback attached to the current session. Use when the user submits feedback on the session's changes via the Submit Feedback button.",
+    "onde_achamos": "skills de sessão do GitHub Copilot / VS Code",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "pr-do-comeco-ao-merge",
+    "copias": 1
+  },
+  {
+    "nome": "create-draft-pr",
+    "proposito": "Create a draft pull request for the current session. Use when the user wants to open a draft PR with the session's changes.",
+    "onde_achamos": "skills de sessão do GitHub Copilot / VS Code",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "pr-do-comeco-ao-merge",
+    "copias": 1
+  },
+  {
+    "nome": "create-pr",
+    "proposito": "Create a pull request for the current session. Use when the user wants to open a PR with the session's changes.",
+    "onde_achamos": "skills de sessão do GitHub Copilot / VS Code",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "pr-do-comeco-ao-merge",
+    "copias": 1
+  },
+  {
+    "nome": "fix-ci",
+    "proposito": "Fix the failed CI checks for the current session. Use when the user requests a CI fix via the Fix Checks button in the Changes toolbar.",
+    "onde_achamos": "skills de sessão do GitHub Copilot / VS Code",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "pr-do-comeco-ao-merge",
+    "copias": 1
+  },
+  {
+    "nome": "generate-run-commands",
+    "proposito": "Generate or modify run commands for the current session. Use when the user wants to set up or update run commands that appear in the session's Run button.",
+    "onde_achamos": "skills de sessão do GitHub Copilot / VS Code",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "pr-do-comeco-ao-merge",
+    "copias": 1
+  },
+  {
+    "nome": "merge",
+    "proposito": "Merge changes from the topic branch to the merge base branch. Use when the user wants to merge their session's work back to the base branch.",
+    "onde_achamos": "skills de sessão do GitHub Copilot / VS Code",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "pr-do-comeco-ao-merge",
+    "copias": 1
+  },
+  {
+    "nome": "permissioned-github",
+    "proposito": "Guidelines for interacting with GitHub and request permissions from the user when commands fail due to restrictions in the agent environment.",
+    "onde_achamos": "skills de dados e de agente do Google Cloud / Antigravity (frontmatter diz Apache-2.0, mas o repositório não foi encontrado)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "pr-do-comeco-ao-merge",
+    "copias": 2
+  },
+  {
+    "nome": "rea-changelog-update",
+    "proposito": "Prepare or rewrite REA release changelogs and GitHub release notes from pinned Git history, with verified contributor thanks and Release Please synchronization.",
+    "onde_achamos": "skills internas de uma ferramenta chamada REA; origem pública não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "pr-do-comeco-ao-merge",
+    "copias": 1
+  },
+  {
+    "nome": "resolving-merge-conflicts",
+    "proposito": "Use when you need to resolve an in-progress git merge/rebase conflict.",
+    "onde_achamos": "acervo pessoal do fundador; origem pública não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "pr-do-comeco-ao-merge",
+    "copias": 1
+  },
+  {
+    "nome": "sync",
+    "proposito": "Sync the current session branch with its upstream branch, or publish the current session branch to a remote. Use when the user asks to sync a branch, pull latest changes, rebase onto upstream, push current branch, publish branch, or set upstream.",
+    "onde_achamos": "skills de sessão do GitHub Copilot / VS Code",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "pr-do-comeco-ao-merge",
+    "copias": 1
+  },
+  {
+    "nome": "sync-upstream",
+    "proposito": "Update a stale session branch by rebasing onto the latest origin. Use when the upstream has moved significantly and the session needs to catch up, resolving conflicts by preserving upstream changes and adapting session work to fit.",
+    "onde_achamos": "skills de sessão do GitHub Copilot / VS Code",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "pr-do-comeco-ao-merge",
+    "copias": 1
+  },
+  {
+    "nome": "troubleshoot",
+    "proposito": "Investigate unexpected behavior in the current Copilot agent session by analyzing its event log. Use when the user asks why something happened, why a request was slow, why a tool was or was not used, or why instructions/skills/agents did not load.",
+    "onde_achamos": "skills de sessão do GitHub Copilot / VS Code",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "pr-do-comeco-ao-merge",
+    "copias": 1
+  },
+  {
+    "nome": "update-pr",
+    "proposito": "Update the pull request for the current session. Use when the user wants to push new changes to an existing PR.",
+    "onde_achamos": "skills de sessão do GitHub Copilot / VS Code",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "pr-do-comeco-ao-merge",
+    "copias": 1
+  },
+  {
+    "nome": "deploy-to-vercel",
+    "proposito": "Deploy applications and websites to Vercel. Use when the user requests deployment actions like \"deploy my app\", \"deploy and give me the link\", \"push this live\", or \"create a preview deployment\".",
+    "onde_achamos": "https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/deploy-to-vercel",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "publicar-na-vercel",
+    "copias": 2
+  },
+  {
+    "nome": "turborepo",
+    "proposito": "Turborepo monorepo build system guidance. Triggers on: turbo.json, task pipelines, dependsOn, caching, remote cache, the \"turbo\" CLI, --filter, --affected, CI optimization, environment variables, internal packages, monorepo structure/best practices, and boundaries. Use when user: configures tasks/workflows/pipelines, creates packages, sets up monorepo, shares code between apps, runs changed/affected packages, debugs cache, or has apps/packages directories.",
+    "onde_achamos": "vercel-labs/agent-skills (sem licença publicada)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "publicar-na-vercel",
+    "copias": 1
+  },
+  {
+    "nome": "vercel-cli-with-tokens",
+    "proposito": "Deploy and manage projects on Vercel using token-based authentication. Use when working with Vercel CLI using access tokens rather than interactive login — e.g. \"deploy to vercel\", \"set up vercel\", \"add environment variables to vercel\".",
+    "onde_achamos": "https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/vercel-cli-with-tokens",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "publicar-na-vercel",
+    "copias": 1
+  },
+  {
+    "nome": "vercel-optimize",
+    "proposito": "Use for Vercel cost and performance optimization on deployed projects, especially Next.js, SvelteKit, Nuxt, and limited Astro apps. Collect Vercel metrics, usage, project config, and code scan results first; investigate only metric-backed candidates; produce ranked recommendations grounded in verified files and version-aware Vercel/framework docs. Trigger for Vercel bill reduction, slow or expensive routes, caching opportunities, Function Invocations, Build Minutes, Fast Data Transfer, Core Web Vitals, Bot Management, Fluid compute, or cost breakdown requests.",
+    "onde_achamos": "https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/vercel-optimize",
+    "motivo": "sem licença aberta: catalogada só com link",
+    "substituta_kanex": "publicar-na-vercel",
+    "copias": 1
+  },
+  {
+    "nome": "vercel-composition-patterns",
+    "proposito": "React composition patterns that scale. Use when refactoring components with boolean prop proliferation, building flexible component libraries, or designing reusable APIs. Triggers on tasks involving compound components, render props, context providers, or component architecture. Includes React 19 API changes.",
+    "onde_achamos": "vercel-labs/agent-skills (sem licença publicada)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "react-que-voa",
+    "copias": 1
+  },
+  {
+    "nome": "vercel-react-best-practices",
+    "proposito": "React and Next.js performance optimization guidelines from Vercel Engineering. This skill should be used when writing, reviewing, or refactoring React/Next.js code to ensure optimal performance patterns. Triggers on tasks involving React components, Next.js pages, data fetching, bundle optimization, or performance improvements.",
+    "onde_achamos": "vercel-labs/agent-skills (sem licença publicada)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "react-que-voa",
+    "copias": 1
+  },
+  {
+    "nome": "vercel-react-native-skills",
+    "proposito": "React Native and Expo best practices for building performant mobile apps. Use when building React Native components, optimizing list performance, implementing animations, or working with native modules. Triggers on tasks involving React Native, Expo, mobile performance, or native platform APIs.",
+    "onde_achamos": "vercel-labs/agent-skills (sem licença publicada)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "react-que-voa",
+    "copias": 1
+  },
+  {
+    "nome": "vercel-react-view-transitions",
+    "proposito": "Guide for implementing smooth, native-feeling animations using React's View Transition API (`<ViewTransition>` component, `addTransitionType`, and CSS view transition pseudo-elements). Use this skill whenever the user wants to add page transitions, animate route changes, create shared element animations, animate enter/exit of components, animate list reorder, implement directional (forward/back) navigation animations, or integrate view transitions in Next.js. Also use when the user mentions view transitions, `startViewTransition`, `ViewTransition`, transition types, or asks about animating between UI states in React without third-party animation libraries.",
+    "onde_achamos": "vercel-labs/agent-skills (sem licença publicada)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "react-que-voa",
+    "copias": 1
+  },
+  {
+    "nome": "vueuse-functions",
+    "proposito": "Apply VueUse composables where appropriate to build concise, maintainable Vue.js / Nuxt features.",
+    "onde_achamos": "skills da comunidade antfu (versão não encontrada)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "react-que-voa",
+    "copias": 1
+  },
+  {
+    "nome": "code-review-sentry",
+    "proposito": "Perform code reviews following Sentry engineering practices. Use when reviewing pull requests, examining code changes, or providing feedback on code quality. Covers security, performance, testing, and design review.",
+    "onde_achamos": "skills de engenharia da Sentry",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "revisao-defeito-primeiro",
+    "copias": 1
+  },
+  {
+    "nome": "playwright-best-practices",
+    "proposito": "Use when writing Playwright tests, fixing flaky tests, debugging failures, implementing Page Object Model, configuring CI/CD, optimizing performance, mocking APIs, handling authentication or OAuth, testing accessibility (axe-core), file uploads/downloads, date/time mocking, WebSockets, geolocation, permissions, multi-tab/popup flows, mobile/responsive layouts, touch gestures, GraphQL, error handling, offline mode, multi-user collaboration, third-party services (payments, email verification), console error monitoring, global setup/teardown, test annotations (skip, fixme, slow), test tags (@smoke, @fast, @critical, filtering with --grep), project dependencies, security testing (XSS, CSRF, auth), performance budgets (Web Vitals, Lighthouse), iframes, component testing, canvas/WebGL, service workers/PWA, test coverage, i18n/localization, Electron apps, or browser extension testing. Covers E2E, component, API, visual, accessibility, security, Electron, and extension testing.",
+    "onde_achamos": "acervo pessoal do fundador; origem pública não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "revisao-defeito-primeiro",
+    "copias": 1
+  },
+  {
+    "nome": "rea-ci-tests-audit",
+    "proposito": "Audit REA CI and test suites for correctness, fixture drift, false passes, and measured performance; use for suite or workflow investigations and efficiency changes, rather than ordinary feature testing or a single test failure.",
+    "onde_achamos": "skills internas de uma ferramenta chamada REA; origem pública não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "revisao-defeito-primeiro",
+    "copias": 1
+  },
+  {
+    "nome": "review-agent",
+    "proposito": "Perform a read-only, defect-first review of a specified code change and return every actionable finding. Use when another agent delegates review of uncommitted changes, a base-branch diff, a commit, or custom review instructions.",
+    "onde_achamos": "acervo pessoal do fundador; origem pública não encontrada",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "revisao-defeito-primeiro",
+    "copias": 1
+  },
+  {
+    "nome": "test-driven-development-addyosmani",
+    "proposito": "Drives development with tests. Use when implementing any logic, fixing any bug, or changing any behavior. Use when you need to prove that code works, when a bug report arrives, or when you're about to modify existing functionality.",
+    "onde_achamos": "addyosmani/agent-skills (versão não encontrada)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "revisao-defeito-primeiro",
+    "copias": 1
+  }
+]

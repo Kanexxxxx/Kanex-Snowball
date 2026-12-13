@@ -1,3 +1,6 @@
 nuvem-com-teto
 ensaio-modelo-local
 pesquisa-de-ferramenta
+azure-sem-susto
+aws-operacao-assistida
+dados-no-google-cloud

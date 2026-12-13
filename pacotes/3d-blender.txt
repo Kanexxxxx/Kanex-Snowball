@@ -4,3 +4,4 @@ scenario-blender-previs-storyboard
 scenario-blender-animation
 scenario-blender-lighting-rendering
 scenario-blender-export
+modelo-3d-por-ia
