@@ -23,7 +23,7 @@ def _classificar_skill(nome: str, uso: str) -> str:
     txt = f"{nome.replace('-', ' ')} {uso}".lower()
     regras = [
         ("Segurança & Licenças", r"seguranc|security|secure|vulnerab|licenc|license|auditoria|audit|privacid|privacy|pentest|threat|owasp|secret|malware|exploit|forens|compliance|semgrep|codeql|fuzz"),
-        ("Jogos", r"jogo|game|godot|roblox|unity|unreal|mecanica|gameplay|sprite|level design"),
+        ("Jogos", r"jogo|game|godot|roblox|unity|unreal|mecanica|gameplay|level design"),
         ("Animação & 3D", r"blender|animac|animation|motion\b|rossark|hyperframes|3d|rig\b|sculpt|retopo|groom|uv\b|shader|texture|previs|three\.?js|webgl|remotion"),
         ("Produção Audiovisual", r"video|audio|voz|voice|speech|narrac|legend|subtitle|som\b|sound|music|musica|mixag|clipe|corte|quadrinho|faceless|thumbnail|youtube|tiktok|reels|transcri|podcast|elevenlabs"),
         ("Marketing & Negócios", r"marketing|loja|store|shop|ecommerce|crm|pagamento|payment|checkout|stripe|venda|sales|nicho|metrica|seo\b|ads\b|campanha|campaign|custo|orcamento|negocio|business|finance|invoice|pricing|copywrit|newsletter|social media|instagram|linkedin"),
@@ -145,7 +145,7 @@ def gerar() -> dict:
 
         if cat == "skill instalável":
             meta_atrib = atribuicoes.get(nome, {})
-            dom = _classificar_skill(nome, uso)
+            dom = _classificar_skill(nome, f"{uso} {uso_en}")
             sk_md = KIT / "skills" / nome / "SKILL.md"
             profundidade = sk_md.stat().st_size if sk_md.is_file() else 0
             rec = {

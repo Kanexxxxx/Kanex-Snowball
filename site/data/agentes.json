@@ -1,6 +1,6 @@
 {
-  "gerado_em": "2026-12-13T03:48:56.331811+00:00",
-  "revisao_git": "a96f8013321d0a0a34ad6959f00760ecf94205ea",
+  "gerado_em": "2026-12-13T03:55:20.904090+00:00",
+  "revisao_git": "3962a07b283facb704b6542dfe3b00e8bb63166c",
   "totais": {
     "skills": 864,
     "agentes": 112,
@@ -1138,7 +1138,7 @@
       "arquetipo": "Curadoria & Conhecimento",
       "cor": "sky",
       "icone": "sparkles",
-      "uso": "Simplifies and refines code for clarity, consistency, and maintainability while preserving behavior. Focus on recently modified code unless instructed otherwise.",
+      "uso": "Refina código para clareza, consistência e manutenção preservando toda a funcionalidade.",
       "ferramentas": [
         "Read",
         "Write",
