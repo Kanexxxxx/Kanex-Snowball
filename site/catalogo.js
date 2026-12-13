@@ -131,7 +131,23 @@
     head.appendChild(titulo);
     art.appendChild(head);
 
-    art.appendChild(el("p", "cat-desc", item.descricao));
+    const desc = el("p", "cat-desc", item.descricao);
+    art.appendChild(desc);
+    if (item.descricao_en) {
+      // descrição traduzida; o original em inglês fica a um clique, porque muita gente conhece a skill por ele
+      desc.lang = "pt-BR";
+      const troca = el("button", "troca-lingua", "Ver original em inglês");
+      troca.type = "button";
+      troca.setAttribute("aria-pressed", "false");
+      troca.addEventListener("click", () => {
+        const ingles = troca.getAttribute("aria-pressed") !== "true";
+        troca.setAttribute("aria-pressed", String(ingles));
+        desc.textContent = ingles ? item.descricao_en : item.descricao;
+        desc.lang = ingles ? "en" : "pt-BR";
+        troca.textContent = ingles ? "Voltar ao português" : "Ver original em inglês";
+      });
+      art.appendChild(troca);
+    }
     const dl = el("dl", "cat-facts");
     [["Precisa de", item.requisitos], ["Licença", item.licenca]].forEach(([k, v]) => {
       if (!v) return;
@@ -322,7 +338,7 @@
     .then((json) => {
       dados = json;
       dados.itens.forEach((it) => {
-        it._busca = norm([it.nome, it.descricao, it.tipo, TIPOS[it.tipo], it.requisitos, it.setor, it.id].join(" "));
+        it._busca = norm([it.nome, it.descricao, it.descricao_en || "", it.tipo, TIPOS[it.tipo], it.requisitos, it.setor, it.id].join(" "));
       });
       $("cat-total").textContent = `${json.totais.itens} itens · ${json.totais.setores} setores · ${json.totais.proprios} do Kanex Snowball`;
       montarFiltros();

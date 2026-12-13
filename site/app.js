@@ -988,6 +988,70 @@
 
   /* Nome legível a partir do identificador (o identificador continua no comando de instalação). */
   const ACENTOS = { automacao: "automação", comentarios: "comentários", critica: "crítica", metricas: "métricas", titulos: "títulos", publico: "público", acao: "ação", reacao: "reação", animacao: "animação", episodio: "episódio", diagnostico: "diagnóstico", generico: "genérico", direcao: "direção", consequencia: "consequência", documentacao: "documentação", referencia: "referência", referencias: "referências", licenca: "licença", nivel: "nível", economica: "econômica", prototipo: "protótipo", narracao: "narração", revisao: "revisão", proposito: "propósito", simulacao: "simulação", estrategia: "estratégia", transcricao: "transcrição", creditos: "créditos", vocabulario: "vocabulário", edicao: "edição", video: "vídeo", contribuicoes: "contribuições", seguranca: "segurança", comunitaria: "comunitária", dependencias: "dependências", orcamento: "orçamento", mecanica: "mecânica", psicologia: "psicologia", conteudo: "conteúdo", estrategista: "estrategista", pagina: "página", grafico: "gráfico", audio: "áudio", musica: "música", ia: "IA", qa: "QA", api: "API", cli: "CLI", crm: "CRM", seo: "SEO", gpu: "GPU", uv: "UV", "3d": "3D" };
+
+  // Cada área tem um tom e um sinal desenhado à mão, para os cards não parecerem todos iguais.
+  const AREAS = {
+    "Animação & 3D": { tom: "#e6a57e", sinal: "M4 17l8 4 8-4V7l-8-4-8 4z M4 7l8 4 8-4 M12 11v10" },
+    "Design & UI/UX": { tom: "#f4dfb0", sinal: "M4 20l4-1 11-11-3-3L5 16z M14 7l3 3" },
+    "Desenvolvimento & Web": { tom: "#8fd0c4", sinal: "M8 7l-5 5 5 5 M16 7l5 5-5 5 M13.5 5l-3 14" },
+    "Produção Audiovisual": { tom: "#f2948a", sinal: "M3 7h12v10H3z M15 10l6-3v10l-6-3" },
+    "Produtividade & Métodos": { tom: "#a9c1dc", sinal: "M5 6h14 M5 12h14 M5 18h9 M3 6h0 M3 12h0" },
+    "Automação & IA": { tom: "#b9c6ff", sinal: "M12 3v4 M12 17v4 M3 12h4 M17 12h4 M7 7l2 2 M15 15l2 2 M7 17l2-2 M15 9l2-2 M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6" },
+    "Segurança & Licenças": { tom: "#e8c35a", sinal: "M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z M9 12l2 2 4-4" },
+    "Marketing & Negócios": { tom: "#a6dc8f", sinal: "M4 19V11 M10 19V7 M16 19v-5 M3 19h18" },
+    "Jogos": { tom: "#ffb86b", sinal: "M6 9h12a3 3 0 0 1 3 3v2a3 3 0 0 1-5 2l-1-1H9l-1 1a3 3 0 0 1-5-2v-2a3 3 0 0 1 3-3z M8 11v3 M6.5 12.5h3" },
+  };
+  const ARQUETIPOS = {
+    sky: { tom: "#9cc7ec", lema: "lê, separa e organiza" },
+    indigo: { tom: "#b9c6ff", lema: "monta e mantém de pé" },
+    cyan: { tom: "#f2948a", lema: "dirige o que vai para a tela" },
+    emerald: { tom: "#a6dc8f", lema: "descobre para quem é" },
+    amber: { tom: "#e8c35a", lema: "confere antes de soltar" },
+  };
+  function sinalSvg(d) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("class", "sinal");
+    const path = document.createElementNS(ns, "path");
+    path.setAttribute("d", d);
+    svg.appendChild(path);
+    return svg;
+  }
+  // "Agente / Kanex" vira "Feita aqui"; um link do GitHub vira o nome de quem publicou, para dar o crédito.
+  function origemCurta(origem) {
+    const m = /github\.com\/([^/]+)/.exec(origem || "");
+    return m ? `Trazida de ${m[1]}` : "Feita no Kanex Snowball";
+  }
+  // Texto em português com um botão que mostra o original em inglês, quando ele existe.
+  function textoBilingue(pt, en, classe, limite) {
+    const wrap = document.createElement("div");
+    wrap.className = "bilingue";
+    const p = document.createElement("p");
+    if (classe) p.className = classe;
+    const corta = (t) => (limite && t.length > limite ? t.slice(0, limite) + "…" : t);
+    p.textContent = corta(pt);
+    wrap.appendChild(p);
+    if (!en) return wrap;
+    p.lang = "pt-BR";
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "troca-lingua";
+    b.setAttribute("aria-pressed", "false");
+    b.textContent = "Ver original em inglês";
+    b.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const ingles = b.getAttribute("aria-pressed") !== "true";
+      b.setAttribute("aria-pressed", String(ingles));
+      p.textContent = corta(ingles ? en : pt);
+      p.lang = ingles ? "en" : "pt-BR";
+      b.textContent = ingles ? "Voltar ao português" : "Ver original em inglês";
+      wrap.classList.toggle("em-ingles", ingles);
+    });
+    wrap.appendChild(b);
+    return wrap;
+  }
   const nomeHumano = (slug) => {
     const t = String(slug || "").split("-").map((w) => ACENTOS[w] || w).join(" ");
     return t.charAt(0).toUpperCase() + t.slice(1);
@@ -1023,13 +1087,12 @@
         b.textContent = t;
         bRow.appendChild(b);
       });
-      const desc = document.createElement("p");
-      desc.textContent = sk.uso;
+      const desc = textoBilingue(sk.uso, sk.uso_en, "", 0);
 
       const meta = document.createElement("dl");
       meta.style.margin = "0";
       [
-        ["Origem", sk.origem],
+        ["Origem", sk.origem === "Agente / Kanex" ? "Feita no Kanex Snowball" : sk.origem],
         ["Compatibilidade", sk.compatibilidade],
         ["Validação", sk.validacao],
         ["Pacotes relacionados", (sk.pacotes || []).join(", ") || "Instalação avulsa"],
@@ -1099,7 +1162,7 @@
           if (!base.length) return { score: 1 + (sk.maturidade || 0) * 0.1, sk };
           const nNome = norm(sk.nome);
           const nCat = norm(sk.categoria_dominio);
-          const nUso = norm(sk.uso);
+          const nUso = norm(sk.uso + " " + (sk.uso_en || ""));
           const all = `${nNome} ${nCat} ${nUso}`;
           let sc = 0;
           base.forEach((w) => {
@@ -1118,18 +1181,20 @@
         : "Nenhuma skill encontrada. Tente outra busca ou categoria.";
       grid.textContent = "";
       filtered.forEach(({ sk }) => {
+        const area = AREAS[sk.categoria_dominio] || { tom: "#a9c1dc", sinal: "M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16" };
         const card = document.createElement("article");
-        card.className = "glass-card";
+        card.className = "ficha-skill";
+        card.style.setProperty("--tom", area.tom);
 
-        const badges = document.createElement("div");
-        badges.className = "badge-row";
-        const b1 = document.createElement("span");
-        b1.className = "badge";
-        b1.textContent = sk.categoria_dominio;
-        const b2 = document.createElement("span");
-        b2.className = "badge badge-emerald";
-        b2.textContent = sk.licenca;
-        badges.append(b1, b2);
+        const topo = document.createElement("div");
+        topo.className = "ficha-topo";
+        const cat = document.createElement("span");
+        cat.className = "ficha-area";
+        cat.append(sinalSvg(area.sinal), document.createTextNode(sk.categoria_dominio));
+        const orig = document.createElement("span");
+        orig.className = "ficha-origem" + (sk.origem === "Agente / Kanex" ? " casa" : "");
+        orig.textContent = origemCurta(sk.origem);
+        topo.append(cat, orig);
 
         const h3 = document.createElement("h3");
         const detail = document.createElement("button");
@@ -1139,22 +1204,24 @@
         detail.setAttribute("aria-haspopup", "dialog");
         detail.addEventListener("click", () => openDetail(sk));
         h3.appendChild(detail);
-        const p = document.createElement("p");
-        p.className = "muted";
-        p.textContent = sk.uso.slice(0, 165) + (sk.uso.length > 165 ? "…" : "");
+        const texto = textoBilingue(sk.uso, sk.uso_en, "ficha-texto", 170);
 
-        const cmd = document.createElement("div");
-        cmd.className = "cmd-strip";
+        const pe = document.createElement("div");
+        pe.className = "ficha-pe";
         const code = document.createElement("code");
         code.textContent = sk.comando_cli;
         const cp = document.createElement("button");
         cp.type = "button";
         cp.className = "btn btn-sm";
         cp.textContent = "Copiar";
+        cp.setAttribute("aria-label", `Copiar o comando que instala ${nomeHumano(sk.nome)}`);
         cp.addEventListener("click", (e) => { e.stopPropagation(); copyText(sk.comando_cli); });
-        cmd.append(code, cp);
+        const lic = document.createElement("span");
+        lic.className = "ficha-lic";
+        lic.textContent = sk.licenca === "Aviso permissivo próprio" ? "Licença própria, livre" : sk.licenca;
+        pe.append(code, cp);
 
-        card.append(badges, h3, p, cmd);
+        card.append(topo, h3, texto, lic, pe);
         grid.appendChild(card);
       });
     }
@@ -1200,47 +1267,56 @@
 
     function render() {
       const list = active === "Todos" ? all : all.filter((a) => a.arquetipo === active);
-      if (countEl) countEl.textContent = `${list.length} especialista(s) exibidos de ${all.length}.`;
+      if (countEl) countEl.textContent = `${list.length} de ${all.length} especialistas. Cada um orienta a IA num papel; a decisão final continua sendo sua.`;
       grid.textContent = "";
       list.forEach((ag) => {
+        const arq = ARQUETIPOS[ag.cor] || ARQUETIPOS.sky;
         const card = document.createElement("article");
-        card.className = `glass-card arch-${ag.cor || "cyan"}`;
-        const bRow = document.createElement("div");
-        bRow.className = "badge-row";
-        const b = document.createElement("span");
-        b.className = "badge";
-        b.textContent = ag.arquetipo;
-        bRow.appendChild(b);
+        card.className = "cracha";
+        card.style.setProperty("--tom", arq.tom);
 
+        const nome = nomeHumano(ag.nome);
+        const mono = document.createElement("span");
+        mono.className = "cracha-mono";
+        mono.setAttribute("aria-hidden", "true");
+        mono.textContent = ag.nome.split("-").filter((w) => w.length > 2).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
+
+        const cab = document.createElement("div");
+        cab.className = "cracha-cab";
         const h3 = document.createElement("h3");
         const link = document.createElement("a");
         link.href = resolveSourceUrl(ag.fonte);
         link.target = "_blank";
         link.rel = "noopener noreferrer";
-        link.textContent = nomeHumano(ag.nome);
+        link.textContent = nome;
         h3.appendChild(link);
+        const papel = document.createElement("p");
+        papel.className = "cracha-papel";
+        papel.textContent = `${ag.arquetipo} · ${arq.lema}`;
+        cab.append(h3, papel);
 
         const p = document.createElement("p");
-        p.className = "muted";
+        p.className = "cracha-faz";
         p.textContent = ag.uso;
 
-        const lim = document.createElement("p");
-        lim.className = "muted";
-        lim.style.fontSize = "0.82rem";
-        lim.textContent = `Pacotes: ${(ag.pacotes || []).join(", ") || "uso direto"} · Limite: papel orientador, não substitui validação humana.`;
+        const onde = document.createElement("p");
+        onde.className = "cracha-onde";
+        const pac = (ag.pacotes || []).map(nomeHumano);
+        onde.textContent = pac.length ? `Já vem nos pacotes: ${pac.join(", ")}.` : "Instala sozinho, fora de pacote.";
 
         const cmd = document.createElement("div");
-        cmd.className = "cmd-strip";
+        cmd.className = "ficha-pe";
         const code = document.createElement("code");
         code.textContent = ag.comando_cli;
         const cp = document.createElement("button");
         cp.type = "button";
         cp.className = "btn btn-sm";
         cp.textContent = "Copiar";
+        cp.setAttribute("aria-label", `Copiar o comando que instala ${nome}`);
         cp.addEventListener("click", () => copyText(ag.comando_cli));
         cmd.append(code, cp);
 
-        card.append(bRow, h3, p, lim, cmd);
+        card.append(mono, cab, p, onde, cmd);
         grid.appendChild(card);
       });
     }

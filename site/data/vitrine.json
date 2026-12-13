@@ -17,7 +17,7 @@
     "chefe de produção",
     "planejador"
    ],
-   "total": 37
+   "total": 38
   },
   {
    "id": "produto-design",
@@ -41,7 +41,7 @@
     "landing pages",
     "transições"
    ],
-   "total": 59
+   "total": 55
   },
   {
    "id": "ti-backend",
@@ -52,7 +52,7 @@
     "desenvolvedor back-end",
     "arquiteto"
    ],
-   "total": 41
+   "total": 42
   },
   {
    "id": "ti-dados",
@@ -75,7 +75,7 @@
     "auditor",
     "revisor"
    ],
-   "total": 58
+   "total": 56
   },
   {
    "id": "ti-infra",
@@ -187,7 +187,7 @@
     "editor",
     "motion designer"
    ],
-   "total": 46
+   "total": 48
   },
   {
    "id": "audio",
@@ -210,7 +210,7 @@
     "artista 3D",
     "programador de jogos"
    ],
-   "total": 63
+   "total": 65
   },
   {
    "id": "marketing",
@@ -915,11 +915,12 @@
    "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/defuddle/SKILL.md",
    "instalar": "snowball install skill defuddle",
    "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "Extract clean Markdown from HTML pages with Defuddle CLI.",
+   "descricao": "Tira o texto limpo, em Markdown, de páginas da web, sem menus, anúncios e outros enfeites, usando a linha de comando do Defuddle.",
    "icone": "",
    "origem": "kanex-snowball",
    "snowball": "snowball install skill defuddle",
-   "slug": "defuddle"
+   "slug": "defuddle",
+   "descricao_en": "Extract clean Markdown from HTML pages with Defuddle CLI."
   },
   {
    "id": "kanex-documentador-de-processos",
@@ -963,11 +964,12 @@
    "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/writing-plans/SKILL.md",
    "instalar": "snowball install skill writing-plans",
    "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "Use when you have a spec or requirements for a multi-step task, before touching code",
+   "descricao": "Para quando já existe o pedido ou a especificação de uma tarefa com várias etapas: escrever o plano antes de mexer no código.",
    "icone": "",
    "origem": "kanex-snowball",
    "snowball": "snowball install skill writing-plans",
-   "slug": "writing-plans"
+   "slug": "writing-plans",
+   "descricao_en": "Use when you have a spec or requirements for a multi-step task, before touching code"
   },
   {
    "id": "amazonkdp",
@@ -1956,6 +1958,23 @@
    "origem": "kanex-snowball",
    "snowball": "snowball install skill ritmo-com-impacto",
    "slug": "ritmo-com-impacto"
+  },
+  {
+   "id": "kanex-webapp-testing",
+   "nome": "Web Application Testing",
+   "tipo": "skill",
+   "setor": "direcao",
+   "custo": "grátis",
+   "licenca": "Apache-2.0",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/webapp-testing/SKILL.md",
+   "instalar": "snowball install skill webapp-testing",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Testa apps web locais com o Playwright: confere se a tela funciona, investiga comportamento estranho, tira prints do navegador e lê os registros do console.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill webapp-testing",
+   "slug": "webapp-testing",
+   "descricao_en": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs."
   },
   {
    "id": "anytype",
@@ -3171,22 +3190,6 @@
    "slug": "acao-com-reacao"
   },
   {
-   "id": "kanex-obsidian-bases",
-   "nome": "Obsidian Bases Skill",
-   "tipo": "skill",
-   "setor": "ia-ferramentas",
-   "custo": "grátis",
-   "licenca": "MIT",
-   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/obsidian-bases/SKILL.md",
-   "instalar": "snowball install skill obsidian-bases",
-   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "Create and edit Obsidian Bases (.base files) with views, filters, formulas, and summaries. Use when working with .base files, creating database-like views of notes, or when the user mentions Bases, table views, card views, kanban boards, filters, or formulas in Obsidian.",
-   "icone": "",
-   "origem": "kanex-snowball",
-   "snowball": "snowball install skill obsidian-bases",
-   "slug": "obsidian-bases"
-  },
-  {
    "id": "kanex-obsidian-cli",
    "nome": "Obsidian CLI",
    "tipo": "skill",
@@ -3196,11 +3199,29 @@
    "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/obsidian-cli/SKILL.md",
    "instalar": "snowball install skill obsidian-cli",
    "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "Interact with Obsidian vaults using the Obsidian CLI to read, create, search, and manage notes, tasks, properties, and more. Also supports plugin and theme development with commands to reload plugins, run JavaScript, capture errors, take screenshots, and inspect the DOM. Use when the user asks to interact with their Obsidian vault, manage notes, search vault content, perform vault operations from the command line, or develop and debug Obsidian plugins and themes.",
+   "descricao": "Usa a linha de comando do Obsidian para ler, criar, procurar e organizar notas, tarefas e propriedades do seu cofre. Também ajuda a desenvolver plugins e temas: recarrega plugins, roda JavaScript, captura erros e tira prints.",
    "icone": "",
    "origem": "kanex-snowball",
    "snowball": "snowball install skill obsidian-cli",
-   "slug": "obsidian-cli"
+   "slug": "obsidian-cli",
+   "descricao_en": "Interact with Obsidian vaults using the Obsidian CLI to read, create, search, and manage notes, tasks, properties, and more. Also supports plugin and theme development with commands to reload plugins, run JavaScript, capture errors, take screenshots, and inspect the DOM. Use when the user asks to interact with their Obsidian vault, manage notes, search vault content, perform vault operations from the command line, or develop and debug Obsidian plugins and themes."
+  },
+  {
+   "id": "kanex-obsidian-markdown",
+   "nome": "Obsidian Flavored Markdown Skill",
+   "tipo": "skill",
+   "setor": "ia-ferramentas",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/obsidian-markdown/SKILL.md",
+   "instalar": "snowball install skill obsidian-markdown",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Escreve no Markdown do Obsidian com links entre notas ([[assim]]), notas incorporadas, caixas de destaque, propriedades e etiquetas.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill obsidian-markdown",
+   "slug": "obsidian-markdown",
+   "descricao_en": "Create and edit Obsidian Flavored Markdown with wikilinks, embeds, callouts, properties, and other Obsidian-specific syntax. Use when working with .md files in Obsidian, or when the user mentions wikilinks, callouts, frontmatter, tags, embeds, or Obsidian notes."
   },
   {
    "id": "kanex-otimizador-de-contexto",
@@ -5610,11 +5631,46 @@
    "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/scenario-blender-animation/SKILL.md",
    "instalar": "snowball install skill scenario-blender-animation",
    "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "\"Use when animating characters or objects in Blender through Python, a bouncing ball, walk or run cycle, jump, acting shot, lip sync, eye darts or facial animation, blocking in stepped keys, splining, polish, timing and spacing, arcs, overlap, squash and stretch, graph editor handles, slotted actions or NLA layers, staging a playblast, or when animation looks floaty, stiff, slides, pops, chatters, the subject is too small in frame, or a knee pops and needs an expert review.\"",
+   "descricao": "Animação de personagens e objetos no Blender por Python: bola quicando, ciclo de caminhada ou corrida, pulo, atuação, sincronia labial e expressões. Cobre blocking, refinamento, timing, arcos, sobreposição e comprime-e-estica, e ajuda a corrigir animação que flutua, desliza, trava ou estoura.",
    "icone": "",
    "origem": "kanex-snowball",
    "snowball": "snowball install skill scenario-blender-animation",
-   "slug": "scenario-blender-animation"
+   "slug": "scenario-blender-animation",
+   "descricao_en": "\"Use when animating characters or objects in Blender through Python, a bouncing ball, walk or run cycle, jump, acting shot, lip sync, eye darts or facial animation, blocking in stepped keys, splining, polish, timing and spacing, arcs, overlap, squash and stretch, graph editor handles, slotted actions or NLA layers, staging a playblast, or when animation looks floaty, stiff, slides, pops, chatters, the subject is too small in frame, or a knee pops and needs an expert review.\""
+  },
+  {
+   "id": "kanex-scenario-blender-blockout",
+   "nome": "Blender blockout for a render-to-real video pass",
+   "tipo": "skill",
+   "setor": "jogos-3d",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/scenario-blender-blockout/SKILL.md",
+   "instalar": "snowball install skill scenario-blender-blockout",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Transforma um texto ou uma imagem de referência num rascunho de cena no Blender (formas simples em escala real, câmera e lentes por plano) cuja prévia em vídeo guia um modelo de IA de vídeo. Inclui a ficha de entrega para o prompt do vídeo e correções quando o modelo erra o que vê.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill scenario-blender-blockout",
+   "slug": "scenario-blender-blockout",
+   "descricao_en": "\"Use when a text brief or a reference image must become a Blender blockout whose playblast guides a render-to-real video pass (a video model that takes a reference clip, such as Seedance, or the Render Video lane of the Scenario Blender Plugin): graybox or previs built for a video model, color-coded proxies at metric scale from rough to detailed, density levels from a simple shot to an expert scene with crowds, traffic and many cuts, character stand-ins chosen per video model (colored capsules, capsules with signature features, rigged gray mannequins), a camera locked to the timeline, rail or tracking camera rigs, lens per shot, framing and occlusion checks, a playblast, a hand-off sheet for the video prompt. Also when a render-to-real pass renders the proxies as boxes, reads one figure as two people, gives runners a stiff, lockstep or sliding gait, swaps a car's front and rear, drifts at the end, or the guide camera pops on a cut.\""
+  },
+  {
+   "id": "kanex-scenario-blender-expert",
+   "nome": "Blender expert (router and agent protocol)",
+   "tipo": "skill",
+   "setor": "jogos-3d",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/scenario-blender-expert/SKILL.md",
+   "instalar": "snowball install skill scenario-blender-expert",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Base para qualquer trabalho 3D no Blender por Python ou por uma ponte MCP: modelagem, escultura, retopologia, UV, texturas, rig, animação, luz e render. Também confere se um modelo está pronto para jogo, render ou impressão 3D e resolve erros das mudanças do Blender 5.x.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill scenario-blender-expert",
+   "slug": "scenario-blender-expert",
+   "descricao_en": "\"Use when doing any 3D work in Blender through Python or an MCP bridge, headless or in a live session: modeling, sculpting a character or head, retopology, UV unwrapping, baking, texturing, rigging, animating, previs, geometry nodes, lighting and rendering, grease pencil, or finishing an AI-generated mesh into a production asset. Also before exporting or handing off an asset, to check it is ready for a game engine, a render or a 3D print (floating parts, z-fighting, inside-out normals, unapplied scale, missing UVs). Also when a bpy script fails on Blender 5.x API changes, a brush or sculpt operator fails or crashes headless, or a result has to be judged like a professional 3D artist would.\""
   },
   {
    "id": "kanex-scenario-blender-export",
@@ -5626,11 +5682,12 @@
    "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/scenario-blender-export/SKILL.md",
    "instalar": "snowball install skill scenario-blender-export",
    "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "\"Use when exporting a model, character or animation from Blender to a game engine, the web or a 3D printer: FBX, glTF/GLB, USD/USDZ or STL for Unity, Unreal Engine, Godot, Roblox, three.js or Apple AR Quick Look. Also when an export arrives at the wrong scale (100x, 0.01), rotated 90 degrees, facing backwards, with extra leaf bones, without its animation, blend shapes or textures; when an FBX loses its metallic or roughness map; when a generated model needs its real size and its pivot on the floor; when making LODs or collision meshes (UCX_, -colonly) for an engine; when converting a folder of models in batch; or when checking an exported file by re-importing it.\"",
+   "descricao": "Exporta modelos, personagens e animações do Blender para Unity, Unreal, Godot, Roblox, three.js, AR da Apple ou impressora 3D (FBX, glTF, USD, STL). Corrige escala errada, rotação, animação ou texturas perdidas, ossos sobrando e pivô fora do chão, e confere o arquivo reimportando.",
    "icone": "",
    "origem": "kanex-snowball",
    "snowball": "snowball install skill scenario-blender-export",
-   "slug": "scenario-blender-export"
+   "slug": "scenario-blender-export",
+   "descricao_en": "\"Use when exporting a model, character or animation from Blender to a game engine, the web or a 3D printer: FBX, glTF/GLB, USD/USDZ or STL for Unity, Unreal Engine, Godot, Roblox, three.js or Apple AR Quick Look. Also when an export arrives at the wrong scale (100x, 0.01), rotated 90 degrees, facing backwards, with extra leaf bones, without its animation, blend shapes or textures; when an FBX loses its metallic or roughness map; when a generated model needs its real size and its pivot on the floor; when making LODs or collision meshes (UCX_, -colonly) for an engine; when converting a folder of models in batch; or when checking an exported file by re-importing it.\""
   },
   {
    "id": "kanex-scenario-blender-geometry-nodes",
@@ -5642,11 +5699,12 @@
    "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/scenario-blender-geometry-nodes/SKILL.md",
    "instalar": "snowball install skill scenario-blender-geometry-nodes",
    "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "\"Use when building or debugging Geometry Nodes, headless or live: procedural modeling, scattering objects on a surface, arrays along a curve, repeat or for-each loops, simulation zones, 5.2 physics (cloth, colliders, forces, effectors), closures, bundles, matrices, node-group assets with gizmos. Also when a GN script links nothing, shows red links, ignores modifier inputs, loses instances in a bounding box, or a simulation resets or jumps.\"",
+   "descricao": "Geometry Nodes no Blender: modelagem procedural, espalhar objetos numa superfície, repetir ao longo de uma curva, laços, simulações e física (tecido, colisão, forças). Também depura nós que não conectam, entradas ignoradas e simulações que reiniciam.",
    "icone": "",
    "origem": "kanex-snowball",
    "snowball": "snowball install skill scenario-blender-geometry-nodes",
-   "slug": "scenario-blender-geometry-nodes"
+   "slug": "scenario-blender-geometry-nodes",
+   "descricao_en": "\"Use when building or debugging Geometry Nodes, headless or live: procedural modeling, scattering objects on a surface, arrays along a curve, repeat or for-each loops, simulation zones, 5.2 physics (cloth, colliders, forces, effectors), closures, bundles, matrices, node-group assets with gizmos. Also when a GN script links nothing, shows red links, ignores modifier inputs, loses instances in a bounding box, or a simulation resets or jumps.\""
   },
   {
    "id": "kanex-scenario-blender-hard-surface",
@@ -5658,11 +5716,12 @@
    "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/scenario-blender-hard-surface/SKILL.md",
    "instalar": "snowball install skill scenario-blender-hard-surface",
    "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "\"Use when modeling hard-surface objects in Blender (sci-fi panels, props, weapons, vehicles, robots, machined or product parts) with booleans and cutters, bevel modifiers, weighted normals, or subdivision with support loops or creases. Also when shading is broken (smears on flat faces, stretching near a cut, pinching), a bevel shrinks or vanishes after a boolean, a boolean empties the mesh or leaves holes, choosing n-gons vs quads, or making a game-ready mid-poly.\"",
+   "descricao": "Modelagem de objetos rígidos no Blender (painéis, armas, veículos, robôs, peças de produto) com booleanos, chanfros e subdivisão. Corrige sombreamento quebrado, chanfros que somem, booleanos que furam a malha e prepara versões leves para jogo.",
    "icone": "",
    "origem": "kanex-snowball",
    "snowball": "snowball install skill scenario-blender-hard-surface",
-   "slug": "scenario-blender-hard-surface"
+   "slug": "scenario-blender-hard-surface",
+   "descricao_en": "\"Use when modeling hard-surface objects in Blender (sci-fi panels, props, weapons, vehicles, robots, machined or product parts) with booleans and cutters, bevel modifiers, weighted normals, or subdivision with support loops or creases. Also when shading is broken (smears on flat faces, stretching near a cut, pinching), a bevel shrinks or vanishes after a boolean, a boolean empties the mesh or leaves holes, choosing n-gons vs quads, or making a game-ready mid-poly.\""
   },
   {
    "id": "kanex-scenario-blender-retopology",
@@ -5674,11 +5733,12 @@
    "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/scenario-blender-retopology/SKILL.md",
    "instalar": "snowball install skill scenario-blender-retopology",
    "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "\"Use when turning a dense sculpt, scan or AI-generated mesh into clean topology in Blender, for animation, subdivision or a game low poly with a triangle budget. Also when choosing between QuadriFlow or voxel remesh and manual retopo, placing loops around eyes, mouth and joints, deciding pole placement, setting up a Shrinkwrap cage, fixing volume loss after subdivision, preparing a low poly for baking, or auditing topology for spirals, 6-poles and triangles. Keywords: retopo, retopology, quad remesh, clean up an AI mesh, edge flow, low poly, bake prep.\"",
+   "descricao": "Transforma uma escultura, um escaneamento ou uma malha gerada por IA em topologia limpa no Blender, para animação, subdivisão ou jogo com limite de triângulos. Ajuda a posicionar os laços nos olhos, boca e articulações e a preparar o bake.",
    "icone": "",
    "origem": "kanex-snowball",
    "snowball": "snowball install skill scenario-blender-retopology",
-   "slug": "scenario-blender-retopology"
+   "slug": "scenario-blender-retopology",
+   "descricao_en": "\"Use when turning a dense sculpt, scan or AI-generated mesh into clean topology in Blender, for animation, subdivision or a game low poly with a triangle budget. Also when choosing between QuadriFlow or voxel remesh and manual retopo, placing loops around eyes, mouth and joints, deciding pole placement, setting up a Shrinkwrap cage, fixing volume loss after subdivision, preparing a low poly for baking, or auditing topology for spirals, 6-poles and triangles. Keywords: retopo, retopology, quad remesh, clean up an AI mesh, edge flow, low poly, bake prep.\""
   },
   {
    "id": "kanex-scenario-blender-rigging",
@@ -5690,11 +5750,12 @@
    "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/scenario-blender-rigging/SKILL.md",
    "instalar": "snowball install skill scenario-blender-rigging",
    "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "'Use when rigging a character, creature or prop in Blender through Python: \"rig this character\", Rigify metarig fitting or generation errors, automatic weights or \"Bone Heat Weighting failed\", weight painting fixes, clothes that do not follow, IK/FK switch, foot roll, twist bones, drivers and custom properties, corrective shape keys, a stylized face rig, ARKit 52 blend shapes or viseme shape keys for face capture, lip sync or a game engine, a mechanical or hard-surface rig, or testing how a rig deforms.'",
+   "descricao": "Rig de personagens, criaturas e objetos no Blender por Python: Rigify, pesos automáticos e correção de pintura de pesos, roupa que não acompanha, IK e FK, pé, ossos de torção, drivers, formas corretivas, rig facial e as 52 formas do ARKit para captura de rosto e sincronia labial.",
    "icone": "",
    "origem": "kanex-snowball",
    "snowball": "snowball install skill scenario-blender-rigging",
-   "slug": "scenario-blender-rigging"
+   "slug": "scenario-blender-rigging",
+   "descricao_en": "'Use when rigging a character, creature or prop in Blender through Python: \"rig this character\", Rigify metarig fitting or generation errors, automatic weights or \"Bone Heat Weighting failed\", weight painting fixes, clothes that do not follow, IK/FK switch, foot roll, twist bones, drivers and custom properties, corrective shape keys, a stylized face rig, ARKit 52 blend shapes or viseme shape keys for face capture, lip sync or a game engine, a mechanical or hard-surface rig, or testing how a rig deforms.'"
   },
   {
    "id": "kanex-designer-de-jogos",
@@ -5738,11 +5799,12 @@
    "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/scenario-blender-grease-pencil/SKILL.md",
    "instalar": "snowball install skill scenario-blender-grease-pencil",
    "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "\"Use when drawing or animating with Grease Pencil in Blender 5.x from Python: 2D or 2.5D illustration, frame-by-frame animation, a cutout or part-based 2D character, strokes with pressure, filled shapes with holes, in-betweens and interpolation, onion skin, Line Art outlines, strokes on 3D meshes, NPR or hybrid motion graphics. Also when GP code fails (GPENCIL, frame.strokes, grease_pencil_modifiers), fills do not show, colors render dark, or draw brushes will not run from a script.\"",
+   "descricao": "Desenho e animação 2D com Grease Pencil no Blender 5.x por Python: ilustração, animação quadro a quadro, personagem recortado em partes, preenchimentos, intercalação, contornos sobre 3D e misturas de 2D com 3D. Corrige códigos antigos que pararam de funcionar.",
    "icone": "",
    "origem": "kanex-snowball",
    "snowball": "snowball install skill scenario-blender-grease-pencil",
-   "slug": "scenario-blender-grease-pencil"
+   "slug": "scenario-blender-grease-pencil",
+   "descricao_en": "\"Use when drawing or animating with Grease Pencil in Blender 5.x from Python: 2D or 2.5D illustration, frame-by-frame animation, a cutout or part-based 2D character, strokes with pressure, filled shapes with holes, in-betweens and interpolation, onion skin, Line Art outlines, strokes on 3D meshes, NPR or hybrid motion graphics. Also when GP code fails (GPENCIL, frame.strokes, grease_pencil_modifiers), fills do not show, colors render dark, or draw brushes will not run from a script.\""
   },
   {
    "id": "kanex-scenario-blender-hair",
@@ -5754,11 +5816,12 @@
    "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/scenario-blender-hair/SKILL.md",
    "instalar": "snowball install skill scenario-blender-hair",
    "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "\"Use when grooming hair or fur in Blender with hair curves, such as a character hairstyle, animal fur, procedural fur in geometry nodes, or hair cards and mesh hair for games. Also covers the Essentials hair node assets (Interpolate, Clump, Curl, Frizz, Noise, Trim), density masks, bald spots, parting lines, strand shading in Cycles or EEVEE, and slow grooms. Use it too when a hair script misbehaves headless, for example stale modifier inputs or curve sculpt brushes that do nothing.\"",
+   "descricao": "Cabelo e pelos no Blender com curvas: penteados de personagem, pelagem de animal, pelos procedurais e cabelo em cartões para jogos. Cobre os nós prontos de cabelo (cachos, frizz, aparar), máscaras de densidade, divisão do cabelo e sombreamento dos fios.",
    "icone": "",
    "origem": "kanex-snowball",
    "snowball": "snowball install skill scenario-blender-hair",
-   "slug": "scenario-blender-hair"
+   "slug": "scenario-blender-hair",
+   "descricao_en": "\"Use when grooming hair or fur in Blender with hair curves, such as a character hairstyle, animal fur, procedural fur in geometry nodes, or hair cards and mesh hair for games. Also covers the Essentials hair node assets (Interpolate, Clump, Curl, Frizz, Noise, Trim), density masks, bald spots, parting lines, strand shading in Cycles or EEVEE, and slow grooms. Use it too when a hair script misbehaves headless, for example stale modifier inputs or curve sculpt brushes that do nothing.\""
   },
   {
    "id": "kanex-hyperframes-registry",
@@ -5770,11 +5833,12 @@
    "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/hyperframes-registry/SKILL.md",
    "instalar": "snowball install skill hyperframes-registry",
    "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "About 450 ready-made HyperFrames blocks and components installed as editable source - transitions, overlays, titles, kinetic type, captions, charts, map overlays, 3D, camera moves. Use it before hand-building any named visual (CRT scanlines, glitch, film grain, a chart); also for hyperframes add and catalog.",
+   "descricao": "Cerca de 450 blocos prontos para HyperFrames, instalados como código que você pode editar: transições, sobreposições, títulos, texto animado, legendas, gráficos, mapas, 3D e movimentos de câmera. Use antes de construir à mão um efeito que já tem nome (chuvisco de TV antiga, glitch, granulado de filme, um gráfico).",
    "icone": "",
    "origem": "kanex-snowball",
    "snowball": "snowball install skill hyperframes-registry",
-   "slug": "hyperframes-registry"
+   "slug": "hyperframes-registry",
+   "descricao_en": "About 450 ready-made HyperFrames blocks and components installed as editable source - transitions, overlays, titles, kinetic type, captions, charts, map overlays, 3D, camera moves. Use it before hand-building any named visual (CRT scanlines, glitch, film grain, a chart); also for hyperframes add and catalog."
   },
   {
    "id": "kanex-pipeline-de-assets-3d",
@@ -5802,11 +5866,12 @@
    "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/scenario-blender-lighting-rendering/SKILL.md",
    "instalar": "snowball install skill scenario-blender-lighting-rendering",
    "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "\"Use when lighting, rendering or compositing in Blender: light a character, product or hero shot, interior at dusk or night, three-point or motivated lighting, sun and sky, HDRI, EEVEE vs Cycles settings, light leaks or noise, flat or muddy renders, subject not standing out, AgX/ACES color management, render passes, EXR, light groups, bloom and vignette in the 5.x compositor, rule of thirds and value checks, toon/NPR looks, or judging a render like a lighter.\"",
+   "descricao": "Luz, render e composição no Blender: iluminar personagem, produto ou interior, três pontos, sol e céu, HDRI, EEVEE ou Cycles, ruído, gestão de cor, passes de render, brilho e vinheta. Ajuda a resolver render chapado ou sem destaque e a avaliar como um iluminador avaliaria.",
    "icone": "",
    "origem": "kanex-snowball",
    "snowball": "snowball install skill scenario-blender-lighting-rendering",
-   "slug": "scenario-blender-lighting-rendering"
+   "slug": "scenario-blender-lighting-rendering",
+   "descricao_en": "\"Use when lighting, rendering or compositing in Blender: light a character, product or hero shot, interior at dusk or night, three-point or motivated lighting, sun and sky, HDRI, EEVEE vs Cycles settings, light leaks or noise, flat or muddy renders, subject not standing out, AgX/ACES color management, render passes, EXR, light groups, bloom and vignette in the 5.x compositor, rule of thirds and value checks, toon/NPR looks, or judging a render like a lighter.\""
   },
   {
    "id": "kanex-pagamento-em-sandbox",
@@ -5850,11 +5915,12 @@
    "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/scenario-blender-sculpting/SKILL.md",
    "instalar": "snowball install skill scenario-blender-sculpting",
    "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "\"Use when sculpting in Blender through Python: sculpt a head, face or bust, a stylized or cartoon character, a creature or a realistic portrait; block out from primitives; cut planes, a jaw or gonial angle, cheekbones; fix a jaw or face that looks like a ball or balloon; stylized hair clumps; eyelids; an expression or smirk; plan remesh or multires resolution; reproduce Clay Strips, Crease, Draw Sharp, Scrape, Grab or mask moves without a tablet; final clay renders; or when a sculpt operator crashes headless.\"",
+   "descricao": "Escultura no Blender por Python: cabeça, rosto, busto, personagem estilizado, criatura ou retrato realista. Cobre o bloqueio a partir de formas simples, planos do rosto, mandíbula, maçãs, pálpebras e expressões, e reproduz pincéis sem precisar de mesa digitalizadora.",
    "icone": "",
    "origem": "kanex-snowball",
    "snowball": "snowball install skill scenario-blender-sculpting",
-   "slug": "scenario-blender-sculpting"
+   "slug": "scenario-blender-sculpting",
+   "descricao_en": "\"Use when sculpting in Blender through Python: sculpt a head, face or bust, a stylized or cartoon character, a creature or a realistic portrait; block out from primitives; cut planes, a jaw or gonial angle, cheekbones; fix a jaw or face that looks like a ball or balloon; stylized hair clumps; eyelids; an expression or smirk; plan remesh or multires resolution; reproduce Clay Strips, Crease, Draw Sharp, Scrape, Grab or mask moves without a tablet; final clay renders; or when a sculpt operator crashes headless.\""
   },
   {
    "id": "kanex-scenario-blender-texturing-shading",
@@ -5866,11 +5932,12 @@
    "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/scenario-blender-texturing-shading/SKILL.md",
    "instalar": "snowball install skill scenario-blender-texturing-shading",
    "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "\"Use when texturing, shading or look-developing in Blender: building a PBR material from a texture set, displacement, procedural materials, edge wear, dirt, grime, color variation, decals, box or triplanar mapping on meshes without UVs, stylized character skin (subsurface, pores), eyes and cornea, hand-painted stylized textures, texture painting or painting masks headless. Also when a material looks plastic, CG, waxy or blown out, color spaces are wrong, or EEVEE and Cycles disagree.\"",
+   "descricao": "Texturas e materiais no Blender: material PBR a partir de um conjunto de texturas, deslocamento, materiais procedurais, desgaste, sujeira, decalques, pele de personagem, olhos e textura pintada à mão. Corrige material com cara de plástico, cera ou estourado.",
    "icone": "",
    "origem": "kanex-snowball",
    "snowball": "snowball install skill scenario-blender-texturing-shading",
-   "slug": "scenario-blender-texturing-shading"
+   "slug": "scenario-blender-texturing-shading",
+   "descricao_en": "\"Use when texturing, shading or look-developing in Blender: building a PBR material from a texture set, displacement, procedural materials, edge wear, dirt, grime, color variation, decals, box or triplanar mapping on meshes without UVs, stylized character skin (subsurface, pores), eyes and cornea, hand-painted stylized textures, texture painting or painting masks headless. Also when a material looks plastic, CG, waxy or blown out, color spaces are wrong, or EEVEE and Cycles disagree.\""
   },
   {
    "id": "kanex-scenario-blender-uv-baking",
@@ -5882,11 +5949,12 @@
    "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/scenario-blender-uv-baking/SKILL.md",
    "instalar": "snowball install skill scenario-blender-uv-baking",
    "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "\"Use when UV unwrapping, placing seams, straightening or packing UVs, setting texel density, laying out UDIMs or mirrored UVs, or baking normal, AO, curvature, ID or displacement maps from a sculpt or high poly onto a low poly or retopo in Blender, including Multires bakes. Also when a bake has black or inverted patches, flat areas, cracks, seams, wavy lines or AO ghosts, bpy.ops.object.bake returns CANCELED, or uv.unwrap silently fails.\"",
+   "descricao": "UV e bake no Blender: abrir a malha, posicionar costuras, organizar as ilhas, densidade de textura e UDIMs, e transferir normal, oclusão, curvatura e deslocamento de uma malha detalhada para uma leve. Resolve manchas pretas, costuras aparentes e bakes que falham.",
    "icone": "",
    "origem": "kanex-snowball",
    "snowball": "snowball install skill scenario-blender-uv-baking",
-   "slug": "scenario-blender-uv-baking"
+   "slug": "scenario-blender-uv-baking",
+   "descricao_en": "\"Use when UV unwrapping, placing seams, straightening or packing UVs, setting texel density, laying out UDIMs or mirrored UVs, or baking normal, AO, curvature, ID or displacement maps from a sculpt or high poly onto a low poly or retopo in Blender, including Multires bakes. Also when a bake has black or inverted patches, flat areas, cracks, seams, wavy lines or AO ghosts, bpy.ops.object.bake returns CANCELED, or uv.unwrap silently fails.\""
   },
   {
    "id": "substance",
@@ -7473,11 +7541,12 @@
    "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/algorithmic-art/SKILL.md",
    "instalar": "snowball install skill algorithmic-art",
    "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather than copying existing artists' work to avoid copyright violations.",
+   "descricao": "Arte feita com código no p5.js: padrões que mudam a cada semente, campos de fluxo e sistemas de partículas, com controles para explorar variações. Serve para criar arte generativa original, sem copiar a obra de outros artistas.",
    "icone": "",
    "origem": "kanex-snowball",
    "snowball": "snowball install skill algorithmic-art",
-   "slug": "algorithmic-art"
+   "slug": "algorithmic-art",
+   "descricao_en": "Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather than copying existing artists' work to avoid copyright violations."
   },
   {
    "id": "kanex-mapa-de-referencias",
@@ -7811,6 +7880,23 @@
    "origem": "kanex-snowball",
    "snowball": "snowball install skill contrato-de-api",
    "slug": "contrato-de-api"
+  },
+  {
+   "id": "kanex-obsidian-bases",
+   "nome": "Obsidian Bases Skill",
+   "tipo": "skill",
+   "setor": "ti-backend",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/obsidian-bases/SKILL.md",
+   "instalar": "snowball install skill obsidian-bases",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Cria e edita Bases do Obsidian (arquivos .base): visões de notas como se fossem um banco de dados, em tabela, cartões ou quadro kanban, com filtros, fórmulas e resumos.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill obsidian-bases",
+   "slug": "obsidian-bases",
+   "descricao_en": "Create and edit Obsidian Bases (.base files) with views, filters, formulas, and summaries. Use when working with .base files, creating database-like views of notes, or when the user mentions Bases, table views, card views, kanban boards, filters, or formulas in Obsidian."
   },
   {
    "id": "dotnet",
@@ -8829,27 +8915,12 @@
    "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/frontend-design/SKILL.md",
    "instalar": "snowball install skill frontend-design",
    "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.",
+   "descricao": "Orientação para um visual com personalidade ao criar ou refazer uma tela: direção estética, escolha de fontes e decisões que não pareçam saídas de um modelo pronto.",
    "icone": "",
    "origem": "kanex-snowball",
    "snowball": "snowball install skill frontend-design",
-   "slug": "frontend-design"
-  },
-  {
-   "id": "kanex-obsidian-markdown",
-   "nome": "Obsidian Flavored Markdown Skill",
-   "tipo": "skill",
-   "setor": "ti-frontend",
-   "custo": "grátis",
-   "licenca": "MIT",
-   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/obsidian-markdown/SKILL.md",
-   "instalar": "snowball install skill obsidian-markdown",
-   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "Create and edit Obsidian Flavored Markdown with wikilinks, embeds, callouts, properties, and other Obsidian-specific syntax. Use when working with .md files in Obsidian, or when the user mentions wikilinks, callouts, frontmatter, tags, embeds, or Obsidian notes.",
-   "icone": "",
-   "origem": "kanex-snowball",
-   "snowball": "snowball install skill obsidian-markdown",
-   "slug": "obsidian-markdown"
+   "slug": "frontend-design",
+   "descricao_en": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults."
   },
   {
    "id": "kanex-pinia",
@@ -8861,27 +8932,12 @@
    "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/pinia/SKILL.md",
    "instalar": "snowball install skill pinia",
    "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "Pinia official Vue state management library, type-safe and extensible. Use when defining stores, working with state/getters/actions, or implementing store patterns in Vue apps.",
+   "descricao": "Pinia, a biblioteca oficial do Vue para guardar o estado do app, com tipos e fácil de estender. Para criar stores e trabalhar com state, getters e actions.",
    "icone": "",
    "origem": "kanex-snowball",
    "snowball": "snowball install skill pinia",
-   "slug": "pinia"
-  },
-  {
-   "id": "kanex-vite",
-   "nome": "Vite",
-   "tipo": "skill",
-   "setor": "ti-frontend",
-   "custo": "grátis",
-   "licenca": "MIT",
-   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/vite/SKILL.md",
-   "instalar": "snowball install skill vite",
-   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "Vite build tool configuration, plugin API, SSR, and Vite 8 Rolldown migration. Use when working with Vite projects, vite.config.ts, Vite plugins, or building libraries/SSR apps with Vite.",
-   "icone": "",
-   "origem": "kanex-snowball",
-   "snowball": "snowball install skill vite",
-   "slug": "vite"
+   "slug": "pinia",
+   "descricao_en": "Pinia official Vue state management library, type-safe and extensible. Use when defining stores, working with state/getters/actions, or implementing store patterns in Vue apps."
   },
   {
    "id": "kanex-vitepress",
@@ -8893,27 +8949,12 @@
    "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/vitepress/SKILL.md",
    "instalar": "snowball install skill vitepress",
    "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "VitePress static site generator powered by Vite and Vue. Use when building documentation sites, configuring themes, or writing Markdown with Vue components.",
+   "descricao": "VitePress, gerador de sites estáticos feito com Vite e Vue. Para sites de documentação, temas e Markdown com componentes Vue.",
    "icone": "",
    "origem": "kanex-snowball",
    "snowball": "snowball install skill vitepress",
-   "slug": "vitepress"
-  },
-  {
-   "id": "kanex-vitest",
-   "nome": "vitest",
-   "tipo": "skill",
-   "setor": "ti-frontend",
-   "custo": "grátis",
-   "licenca": "MIT",
-   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/vitest/SKILL.md",
-   "instalar": "snowball install skill vitest",
-   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "Vitest fast unit testing framework powered by Vite with Jest-compatible API. Use when writing tests, mocking, configuring coverage, or working with test filtering and fixtures.",
-   "icone": "",
-   "origem": "kanex-snowball",
-   "snowball": "snowball install skill vitest",
-   "slug": "vitest"
+   "slug": "vitepress",
+   "descricao_en": "VitePress static site generator powered by Vite and Vue. Use when building documentation sites, configuring themes, or writing Markdown with Vue components."
   },
   {
    "id": "kanex-vue",
@@ -8925,27 +8966,12 @@
    "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/vue/SKILL.md",
    "instalar": "snowball install skill vue",
    "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "Vue 3 Composition API, script setup macros, reactivity system, and built-in components. Use when writing Vue SFCs, defineProps/defineEmits/defineModel, watchers, or using Transition/Teleport/Suspense/KeepAlive.",
+   "descricao": "Vue 3 com Composition API, script setup, reatividade e componentes nativos. Para componentes .vue, defineProps, defineEmits, defineModel, watchers, Transition, Teleport, Suspense e KeepAlive.",
    "icone": "",
    "origem": "kanex-snowball",
    "snowball": "snowball install skill vue",
-   "slug": "vue"
-  },
-  {
-   "id": "kanex-webapp-testing",
-   "nome": "Web Application Testing",
-   "tipo": "skill",
-   "setor": "ti-frontend",
-   "custo": "grátis",
-   "licenca": "Apache-2.0",
-   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/webapp-testing/SKILL.md",
-   "instalar": "snowball install skill webapp-testing",
-   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.",
-   "icone": "",
-   "origem": "kanex-snowball",
-   "snowball": "snowball install skill webapp-testing",
-   "slug": "webapp-testing"
+   "slug": "vue",
+   "descricao_en": "Vue 3 Composition API, script setup macros, reactivity system, and built-in components. Use when writing Vue SFCs, defineProps/defineEmits/defineModel, watchers, or using Transition/Teleport/Suspense/KeepAlive."
   },
   {
    "id": "alpinedotjs",
@@ -9708,11 +9734,12 @@
    "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/pnpm/SKILL.md",
    "instalar": "snowball install skill pnpm",
    "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "Node.js package manager with strict dependency resolution. Use when running pnpm specific commands, configuring workspaces via pnpm-workspace.yaml, or managing dependencies with catalogs, patches, overrides, config dependencies, or the global virtual store.",
+   "descricao": "pnpm, o gerenciador de pacotes do Node.js que controla as dependências com rigor. Para comandos próprios do pnpm, workspaces (pnpm-workspace.yaml), catálogos, patches e overrides.",
    "icone": "",
    "origem": "kanex-snowball",
    "snowball": "snowball install skill pnpm",
-   "slug": "pnpm"
+   "slug": "pnpm",
+   "descricao_en": "Node.js package manager with strict dependency resolution. Use when running pnpm specific commands, configuring workspaces via pnpm-workspace.yaml, or managing dependencies with catalogs, patches, overrides, config dependencies, or the global virtual store."
   },
   {
    "id": "kanex-gpu-em-compartilhamento",
@@ -10738,38 +10765,6 @@
    "slug": "avaliador-de-contribuicoes"
   },
   {
-   "id": "kanex-scenario-blender-blockout",
-   "nome": "Blender blockout for a render-to-real video pass",
-   "tipo": "skill",
-   "setor": "ti-testes",
-   "custo": "grátis",
-   "licenca": "MIT",
-   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/scenario-blender-blockout/SKILL.md",
-   "instalar": "snowball install skill scenario-blender-blockout",
-   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "\"Use when a text brief or a reference image must become a Blender blockout whose playblast guides a render-to-real video pass (a video model that takes a reference clip, such as Seedance, or the Render Video lane of the Scenario Blender Plugin): graybox or previs built for a video model, color-coded proxies at metric scale from rough to detailed, density levels from a simple shot to an expert scene with crowds, traffic and many cuts, character stand-ins chosen per video model (colored capsules, capsules with signature features, rigged gray mannequins), a camera locked to the timeline, rail or tracking camera rigs, lens per shot, framing and occlusion checks, a playblast, a hand-off sheet for the video prompt. Also when a render-to-real pass renders the proxies as boxes, reads one figure as two people, gives runners a stiff, lockstep or sliding gait, swaps a car's front and rear, drifts at the end, or the guide camera pops on a cut.\"",
-   "icone": "",
-   "origem": "kanex-snowball",
-   "snowball": "snowball install skill scenario-blender-blockout",
-   "slug": "scenario-blender-blockout"
-  },
-  {
-   "id": "kanex-scenario-blender-expert",
-   "nome": "Blender expert (router and agent protocol)",
-   "tipo": "skill",
-   "setor": "ti-testes",
-   "custo": "grátis",
-   "licenca": "MIT",
-   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/scenario-blender-expert/SKILL.md",
-   "instalar": "snowball install skill scenario-blender-expert",
-   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "\"Use when doing any 3D work in Blender through Python or an MCP bridge, headless or in a live session: modeling, sculpting a character or head, retopology, UV unwrapping, baking, texturing, rigging, animating, previs, geometry nodes, lighting and rendering, grease pencil, or finishing an AI-generated mesh into a production asset. Also before exporting or handing off an asset, to check it is ready for a game engine, a render or a 3D print (floating parts, z-fighting, inside-out normals, unapplied scale, missing UVs). Also when a bpy script fails on Blender 5.x API changes, a brush or sculpt operator fails or crashes headless, or a result has to be judged like a professional 3D artist would.\"",
-   "icone": "",
-   "origem": "kanex-snowball",
-   "snowball": "snowball install skill scenario-blender-expert",
-   "slug": "scenario-blender-expert"
-  },
-  {
    "id": "kanex-briefing-do-canal",
    "nome": "Conduzir a entrevista do primeiro canal",
    "tipo": "skill",
@@ -10923,11 +10918,12 @@
    "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/scenario-blender-previs-storyboard/SKILL.md",
    "instalar": "snowball install skill scenario-blender-previs-storyboard",
    "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "\"Use when turning a script or story into previs, layout, storyboards or an animatic in Blender: beats to shot list, camera and lens per shot, staging, camera height, 180-degree rule, screen direction, shot sizes, when to cut, camera moves, timing stills in the Video Sequencer, markers bound to cameras, Story Tools, Grease Pencil or 2D/3D hybrid boards. Also when an animatic shows the wrong frame, blocking keys are not stepped, Rigify operators are missing, or viewport render fails headless.\"",
+   "descricao": "Transforma um roteiro em prévia de filmagem no Blender: lista de planos, câmera e lente por plano, encenação, regra dos 180 graus, tamanhos de plano, cortes, movimentos de câmera e animatic montado no editor de vídeo.",
    "icone": "",
    "origem": "kanex-snowball",
    "snowball": "snowball install skill scenario-blender-previs-storyboard",
-   "slug": "scenario-blender-previs-storyboard"
+   "slug": "scenario-blender-previs-storyboard",
+   "descricao_en": "\"Use when turning a script or story into previs, layout, storyboards or an animatic in Blender: beats to shot list, camera and lens per shot, staging, camera height, 180-degree rule, screen direction, shot sizes, when to cut, camera moves, timing stills in the Video Sequencer, markers bound to cameras, Story Tools, Grease Pencil or 2D/3D hybrid boards. Also when an animatic shows the wrong frame, blocking keys are not stepped, Rigify operators are missing, or viewport render fails headless.\""
   },
   {
    "id": "kanex-qualidade-de-planilha",
@@ -11090,22 +11086,6 @@
    "slug": "revisor-de-video"
   },
   {
-   "id": "kanex-seam-craft",
-   "nome": "Seam Craft — render prerequisites for scene-to-scene transitions",
-   "tipo": "skill",
-   "setor": "ti-testes",
-   "custo": "grátis",
-   "licenca": "Apache-2.0",
-   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/seam-craft/SKILL.md",
-   "instalar": "snowball install skill seam-craft",
-   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "Render-correctness doctrine for scene-to-scene seams in HyperFrames launch videos — the prerequisites that make transitions composite correctly on the master timeline. Load when assembling the master timeline / index.html, when a white flash appears at a cut or crossfade seam (especially on dark films), when reasoning about why a transition opacity dip shows through, or when verifying the render-side mechanics of how overlapping scene wrappers blend. Covers the opaque stage-ground (#root background) white-flash guard and how the injector overlaps wrappers, holds final frames, ping-pongs tracks, and stamps lint-clean template code onto the master timeline. Does NOT contain the per-transition catalog — see the transition registry for individual transition entries.",
-   "icone": "",
-   "origem": "kanex-snowball",
-   "snowball": "snowball install skill seam-craft",
-   "slug": "seam-craft"
-  },
-  {
    "id": "kanex-experimento-de-loja",
    "nome": "Testar busca, filtro e intenção de compra numa loja",
    "tipo": "skill",
@@ -11227,11 +11207,29 @@
    "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/verification-before-completion/SKILL.md",
    "instalar": "snowball install skill verification-before-completion",
    "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always",
+   "descricao": "Antes de dizer que algo está pronto, corrigido ou passando nos testes, rode a verificação e confira o resultado. Primeiro a prova, depois a afirmação.",
    "icone": "",
    "origem": "kanex-snowball",
    "snowball": "snowball install skill verification-before-completion",
-   "slug": "verification-before-completion"
+   "slug": "verification-before-completion",
+   "descricao_en": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always"
+  },
+  {
+   "id": "kanex-vitest",
+   "nome": "vitest",
+   "tipo": "skill",
+   "setor": "ti-testes",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/vitest/SKILL.md",
+   "instalar": "snowball install skill vitest",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Vitest, o framework rápido de testes do ecossistema Vite, compatível com o Jest. Para escrever testes, simular dependências, medir cobertura e filtrar testes.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill vitest",
+   "slug": "vitest",
+   "descricao_en": "Vitest fast unit testing framework powered by Vite with Jest-compatible API. Use when writing tests, mocking, configuring coverage, or working with test filtering and fixtures."
   },
   {
    "id": "axe",
@@ -11997,11 +11995,12 @@
    "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/captions-overlay/SKILL.md",
    "instalar": "snowball install skill captions-overlay",
    "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "Overlay doctrine for captions in HyperFrames videos — the caption MODEL (drop / rail / embed) and the rule that captions are an OVERLAY composited on top of the film, never a reserved bottom band you shift content up to avoid. Load when adding captions/subtitles to a talking-head or launch video, when deciding whether a phrase should be dropped, ride the verbatim rail, or be promoted to a scarce embedded climax, when laying out a composition that will carry captions (do NOT reserve a keep-out band), or when centering a composition on the true frame center under captions. Applies ON TOP of the `/hyperframes` skill's references/captions.md.",
+   "descricao": "Regras para legendas em vídeos feitos com HyperFrames. A legenda fica por cima do vídeo e não ocupa uma faixa fixa embaixo. Ajuda a decidir quando uma frase sai, quando acompanha a fala palavra por palavra e quando vira destaque no meio da cena.",
    "icone": "",
    "origem": "kanex-snowball",
    "snowball": "snowball install skill captions-overlay",
-   "slug": "captions-overlay"
+   "slug": "captions-overlay",
+   "descricao_en": "Overlay doctrine for captions in HyperFrames videos — the caption MODEL (drop / rail / embed) and the rule that captions are an OVERLAY composited on top of the film, never a reserved bottom band you shift content up to avoid. Load when adding captions/subtitles to a talking-head or launch video, when deciding whether a phrase should be dropped, ride the verbatim rail, or be promoted to a scarce embedded climax, when laying out a composition that will carry captions (do NOT reserve a keep-out band), or when centering a composition on the true frame center under captions. Applies ON TOP of the `/hyperframes` skill's references/captions.md."
   },
   {
    "id": "kanex-metricas-por-coorte",
@@ -12093,11 +12092,12 @@
    "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/hyperframes-cli/SKILL.md",
    "instalar": "snowball install skill hyperframes-cli",
    "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project history; read JSON and recover from failures.",
+   "descricao": "A linha de comando do HyperFrames: cria o projeto, confere quadros, edita a linha do tempo, mostra a prévia, renderiza, compartilha e recupera o histórico quando algo falha.",
    "icone": "",
    "origem": "kanex-snowball",
    "snowball": "snowball install skill hyperframes-cli",
-   "slug": "hyperframes-cli"
+   "slug": "hyperframes-cli",
+   "descricao_en": "HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project history; read JSON and recover from failures."
   },
   {
    "id": "kanex-nuxt",
@@ -12109,11 +12109,12 @@
    "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/nuxt/SKILL.md",
    "instalar": "snowball install skill nuxt",
    "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "Nuxt full-stack Vue framework with SSR, auto-imports, and file-based routing. Use when working with Nuxt apps, server routes, useFetch, middleware, or hybrid rendering.",
+   "descricao": "Nuxt, o framework completo baseado em Vue, com renderização no servidor, importações automáticas e rotas criadas a partir das pastas. Para trabalhar com apps Nuxt, rotas de servidor, useFetch, middleware e renderização híbrida.",
    "icone": "",
    "origem": "kanex-snowball",
    "snowball": "snowball install skill nuxt",
-   "slug": "nuxt"
+   "slug": "nuxt",
+   "descricao_en": "Nuxt full-stack Vue framework with SSR, auto-imports, and file-based routing. Use when working with Nuxt apps, server routes, useFetch, middleware, or hybrid rendering."
   },
   {
    "id": "kanex-ficha-de-bichos",
@@ -12157,11 +12158,12 @@
    "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/https://github.com/rossark0/rossark-motion-skill/tree/9b20964e32f07f8ac7e2948cd175746fa4a7712f",
    "instalar": "snowball install skill rossark-motion-skill",
    "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "Bring anything drawn to life with calm, believable motion. It covers characters and creatures (gliding pupils, blinks, breathing, head tilts), full-body acting (landing, waving, leaning, levitating, kicking a ball), plants, fabric, fire, smoke, water, weather, lights, machines, vehicles, icons, logos, charts and whole scenes. Use it whenever someone asks to animate an illustration, an icon, a mascot or a scene, to make something \"feel alive\", to add idle motion, to turn a static drawing into a living one, or to recreate the motion of a reference video. Comes with a small motion engine and templates for React Native (react-native-svg + Reanimated) and SwiftUI (TimelineView + Canvas), tools that measure a reference video frame by frame, and offline rendering to video, in a phone frame too. The method also works on the web.",
+   "descricao": "Dá vida a qualquer desenho com movimento calmo e convincente: personagens que piscam, respiram e inclinam a cabeça; corpo inteiro (pousar, acenar, chutar uma bola); plantas, tecido, fogo, fumaça, água, clima, luzes, máquinas, ícones, logos, gráficos e cenas. Traz um pequeno motor de animação, modelos para React Native e SwiftUI, ferramentas que medem um vídeo de referência quadro a quadro e exportação em vídeo. O método também funciona na web.",
    "icone": "",
    "origem": "kanex-snowball",
    "snowball": "snowball install skill rossark-motion-skill",
-   "slug": "rossark-motion-skill"
+   "slug": "rossark-motion-skill",
+   "descricao_en": "Bring anything drawn to life with calm, believable motion. It covers characters and creatures (gliding pupils, blinks, breathing, head tilts), full-body acting (landing, waving, leaning, levitating, kicking a ball), plants, fabric, fire, smoke, water, weather, lights, machines, vehicles, icons, logos, charts and whole scenes. Use it whenever someone asks to animate an illustration, an icon, a mascot or a scene, to make something \"feel alive\", to add idle motion, to turn a static drawing into a living one, or to recreate the motion of a reference video. Comes with a small motion engine and templates for React Native (react-native-svg + Reanimated) and SwiftUI (TimelineView + Canvas), tools that measure a reference video frame by frame, and offline rendering to video, in a phone frame too. The method also works on the web."
   },
   {
    "id": "kanex-roteirista",
@@ -12178,6 +12180,23 @@
    "origem": "kanex-snowball",
    "snowball": "snowball install agent roteirista",
    "slug": "roteirista"
+  },
+  {
+   "id": "kanex-seam-craft",
+   "nome": "Seam Craft — render prerequisites for scene-to-scene transitions",
+   "tipo": "skill",
+   "setor": "video-motion",
+   "custo": "grátis",
+   "licenca": "Apache-2.0",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/seam-craft/SKILL.md",
+   "instalar": "snowball install skill seam-craft",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Regras para que as passagens entre cenas em vídeos do HyperFrames saiam certas no render: evita o clarão branco no corte (principalmente em vídeos escuros) e explica como as cenas se sobrepõem, seguram o último quadro e entram na linha do tempo principal.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill seam-craft",
+   "slug": "seam-craft",
+   "descricao_en": "Render-correctness doctrine for scene-to-scene seams in HyperFrames launch videos — the prerequisites that make transitions composite correctly on the master timeline. Load when assembling the master timeline / index.html, when a white flash appears at a cut or crossfade seam (especially on dark films), when reasoning about why a transition opacity dip shows through, or when verifying the render-side mechanics of how overlapping scene wrappers blend. Covers the opaque stage-ground (#root background) white-flash guard and how the injector overlaps wrappers, holds final frames, ping-pongs tracks, and stamps lint-clean template code onto the master timeline. Does NOT contain the per-transition catalog — see the transition registry for individual transition entries."
   },
   {
    "id": "kanex-prompt-de-clipe",
@@ -12210,6 +12229,23 @@
    "origem": "kanex-snowball",
    "snowball": "snowball install skill animacao-infantil",
    "slug": "animacao-infantil"
+  },
+  {
+   "id": "kanex-vite",
+   "nome": "Vite",
+   "tipo": "skill",
+   "setor": "video-motion",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/vite/SKILL.md",
+   "instalar": "snowball install skill vite",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Vite, a ferramenta de build: configuração, plugins, renderização no servidor e a migração para o Vite 8 com Rolldown. Para projetos Vite, vite.config.ts e bibliotecas.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill vite",
+   "slug": "vite",
+   "descricao_en": "Vite build tool configuration, plugin API, SSR, and Vite 8 Rolldown migration. Use when working with Vite projects, vite.config.ts, Vite plugins, or building libraries/SSR apps with Vite."
   },
   {
    "id": "adobeaftereffects",

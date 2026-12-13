@@ -1230,3 +1230,142 @@ html[data-contraste="alto"] a { text-decoration: underline; }
 }
 .matcher-box select:hover, .matcher-box select:focus-visible, .cat-tools select:focus-visible { border-color: var(--estrela); outline: none; }
 .matcher-box label { font-weight: 600; font-size: .9rem; }
+
+/* ---------- Fichas de skill: cada área com o seu tom, um sulco à esquerda e a bola que desce no hover ---------- */
+.ficha-skill {
+  --tom: #a9c1dc;
+  --tom-texto: var(--tom);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.15rem 1.15rem 1rem 1.55rem;
+  border-radius: var(--radius);
+  background:
+    radial-gradient(120% 60% at 0% 0%, color-mix(in srgb, var(--tom) 13%, transparent), transparent 60%),
+    var(--surface);
+  border: 1px solid var(--border);
+  transition: transform 0.35s var(--ease-out), border-color 0.35s, box-shadow 0.35s;
+}
+:root[data-theme="light"] .ficha-skill,
+:root[data-theme="light"] .cracha { --tom-texto: color-mix(in srgb, var(--tom) 42%, #0d1624); }
+.ficha-skill::before {
+  content: "";
+  position: absolute;
+  left: 0.7rem; top: 1rem; bottom: 1rem;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(var(--tom), color-mix(in srgb, var(--tom) 10%, transparent));
+  opacity: 0.55;
+}
+.ficha-skill::after {
+  content: "";
+  position: absolute;
+  left: calc(0.7rem - 4px); top: 1rem;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, var(--tom) 70%);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--tom) 60%, transparent);
+  transition: top 0.7s var(--ease-io);
+}
+.ficha-skill:hover, .ficha-skill:focus-within {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--tom) 45%, transparent);
+  box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--tom) 70%, transparent);
+}
+.ficha-skill:hover::after, .ficha-skill:focus-within::after { top: calc(100% - 1rem - 10px); }
+.ficha-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 0.8rem; }
+.ficha-area {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.02em;
+  color: var(--tom-texto);
+}
+.sinal { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.ficha-origem { font-size: 0.74rem; color: var(--muted); }
+.ficha-origem.casa { color: var(--accent-strong); }
+:root[data-theme="light"] .ficha-origem.casa { color: #8a6324; }
+.ficha-skill h3 { margin: 0; font-size: 1.05rem; line-height: 1.25; }
+.ficha-texto { margin: 0; color: var(--muted); line-height: 1.5; }
+.ficha-lic { font-size: 0.74rem; color: var(--muted); margin-top: auto; }
+.ficha-lic::before { content: "Licença: "; opacity: 0.75; }
+.ficha-pe {
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.45rem 0.45rem 0.45rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px dashed color-mix(in srgb, var(--tom) 30%, var(--border));
+}
+:root[data-theme="light"] .ficha-pe { background: rgba(13, 22, 36, 0.04); }
+.ficha-pe code { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.78rem; }
+
+/* botão que troca entre a tradução e o original em inglês */
+.troca-lingua {
+  align-self: flex-start;
+  margin-top: 0.35rem;
+  padding: 0.15rem 0;
+  background: none; border: 0;
+  font: inherit; font-size: 0.78rem;
+  color: var(--accent-strong);
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+:root[data-theme="light"] .troca-lingua { color: #8a6324; }
+.troca-lingua::before { content: "EN "; font-family: var(--font-mono); font-size: 0.68rem; padding: 0.05rem 0.3rem; margin-right: 0.35rem; border: 1px solid currentColor; border-radius: 4px; text-decoration: none; display: inline-block; }
+.troca-lingua[aria-pressed="true"]::before { content: "PT "; }
+.troca-lingua:hover { text-decoration-style: solid; }
+.bilingue { display: flex; flex-direction: column; }
+.bilingue.em-ingles p { font-style: italic; }
+
+/* ---------- Crachás dos especialistas: monograma, papel e o furo do cordão ---------- */
+.cracha {
+  --tom: #9cc7ec;
+  --tom-texto: var(--tom);
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.9rem;
+  row-gap: 0.55rem;
+  align-items: start;
+  padding: 1.55rem 1.15rem 1rem;
+  border-radius: var(--radius);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--tom) 16%, transparent) 0 4.6rem, transparent 4.6rem),
+    var(--surface);
+  border: 1px solid var(--border);
+  transition: transform 0.4s var(--ease-out), border-color 0.4s;
+  transform-origin: 50% -1.5rem;
+}
+.cracha::before { /* o furo por onde passa o cordão */
+  content: "";
+  position: absolute;
+  top: 0.55rem; left: 50%;
+  width: 2.4rem; height: 0.42rem;
+  margin-left: -1.2rem;
+  border-radius: 1rem;
+  background: var(--bg);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+.cracha:hover, .cracha:focus-within { transform: rotate(-1.2deg); border-color: color-mix(in srgb, var(--tom) 50%, transparent); }
+@media (prefers-reduced-motion: reduce) {
+  .cracha:hover, .cracha:focus-within, .ficha-skill:hover, .ficha-skill:focus-within { transform: none; }
+  .ficha-skill::after { transition: none; }
+}
+.cracha-mono {
+  display: grid; place-items: center;
+  width: 3.1rem; height: 3.1rem;
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 1rem; font-weight: 700;
+  color: var(--accent-ink);
+  background: radial-gradient(circle at 35% 30%, #fff 0, var(--tom) 65%);
+  box-shadow: 0 0 0 3px var(--surface-solid), 0 0 0 4px color-mix(in srgb, var(--tom) 55%, transparent);
+}
+.cracha-cab h3 { margin: 0; font-size: 1.02rem; line-height: 1.25; }
+.cracha-cab h3 a { color: inherit; text-decoration: none; }
+.cracha-cab h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.cracha-papel { margin: 0.2rem 0 0; font-size: 0.76rem; color: var(--tom-texto); font-weight: 700; }
+.cracha-faz { grid-column: 1 / -1; margin: 0; line-height: 1.5; }
+.cracha-faz::before { content: "Faz: "; color: var(--muted); font-weight: 700; }
+.cracha-onde { grid-column: 1 / -1; margin: 0; font-size: 0.8rem; color: var(--muted); }
+.cracha .ficha-pe { grid-column: 1 / -1; }

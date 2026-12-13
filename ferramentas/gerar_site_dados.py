@@ -119,10 +119,17 @@ def gerar() -> dict:
             }
         )
 
+    trad_path = KIT / "recursos/traducoes-pt.json"
+    traducoes = json.loads(trad_path.read_text(encoding="utf-8")) if trad_path.is_file() else {}
+
     for x in indice:
         cat = x.get("categoria", "")
         nome = x["nome"]
         uso = x.get("uso", "")
+        # descrição em português quando a original veio em inglês; a original segue junto
+        uso_en = ""
+        if nome in traducoes and not nome.startswith("_"):
+            uso_en, uso = uso, traducoes[nome]
         fonte = x.get("fonte", "")
         mat = x.get("nivel_maturidade")
         if mat is None:
@@ -147,6 +154,8 @@ def gerar() -> dict:
                 "fonte": fonte,
                 "comando_cli": f"snowball install skill {nome}",
             }
+            if uso_en:
+                rec["uso_en"] = uso_en
             skills_out.append(rec)
             itens_combinados.append({
                 "nome": nome, "tipo": "skill", "categoria": dom, "uso": uso,

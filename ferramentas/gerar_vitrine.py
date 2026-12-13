@@ -112,7 +112,11 @@ def setor_por_texto(texto: str) -> str:
     return "direcao"
 
 
+TRADUCOES = RAIZ / "recursos" / "traducoes-pt.json"
+
+
 def itens_proprios(indice: list[dict]) -> list[dict]:
+    traducoes = json.loads(TRADUCOES.read_text(encoding="utf-8")) if TRADUCOES.is_file() else {}
     saida = []
     for it in indice:
         if it.get("gerado_por") == "vitrine":
@@ -135,11 +139,13 @@ def itens_proprios(indice: list[dict]) -> list[dict]:
                 nome = titulo.group(1).strip().strip("*`")
         saida.append({
             "id": f"kanex-{it['nome']}", "nome": nome, "tipo": tipo,
-            "setor": setor_por_texto(it["nome"] + " " + it.get("uso", "")),
+            "setor": setor_por_texto(it["nome"] + " " + traducoes.get(it["nome"], it.get("uso", ""))),
             "custo": "grátis", "licenca": it.get("licenca") or "MIT", "site": f"https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/{it['fonte']}",
             "instalar": cmd, "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-            "descricao": it.get("uso", ""), "icone": "", "origem": "kanex-snowball", "snowball": cmd, "slug": it["nome"],
+            "descricao": traducoes.get(it["nome"], it.get("uso", "")), "icone": "", "origem": "kanex-snowball", "snowball": cmd, "slug": it["nome"],
         })
+        if it["nome"] in traducoes:
+            saida[-1]["descricao_en"] = it.get("uso", "")
     return saida
 
 

@@ -1,8 +1,8 @@
 {
-  "gerado_em": "2026-12-07T19:42:29.218576+00:00",
-  "revisao_git": "25baed3fe044633c2aabf9cbbb03d9d693aa0685",
+  "gerado_em": "2026-12-13T00:52:34.192049+00:00",
+  "revisao_git": "0e6d563ca64bcb49ef2472a097beddecaa62450c",
   "totais": {
-    "skills": 105,
+    "skills": 110,
     "agentes": 40,
     "modelos": 14,
     "ferramentas": 45,
@@ -456,7 +456,7 @@
       "nome": "algorithmic-art",
       "tipo": "skill",
       "categoria": "Animação & 3D",
-      "uso": "Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather than copying existing artists' work to avoid copyright violations.",
+      "uso": "Arte feita com código no p5.js: padrões que mudam a cada semente, campos de fluxo e sistemas de partículas, com controles para explorar variações. Serve para criar arte generativa original, sem copiar a obra de outros artistas.",
       "fonte": "skills/algorithmic-art/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill algorithmic-art"
@@ -537,7 +537,7 @@
       "nome": "captions-overlay",
       "tipo": "skill",
       "categoria": "Animação & 3D",
-      "uso": "Overlay doctrine for captions in HyperFrames videos — the caption MODEL (drop / rail / embed) and the rule that captions are an OVERLAY composited on top of the film, never a reserved bottom band you shift content up to avoid. Load when adding captions/subtitles to a talking-head or launch video, when deciding whether a phrase should be dropped, ride the verbatim rail, or be promoted to a scarce embedded climax, when laying out a composition that will carry captions (do NOT reserve a keep-out band), or when centering a composition on the true frame center under captions. Applies ON TOP of the `/hyperframes` skill's references/captions.md.",
+      "uso": "Regras para legendas em vídeos feitos com HyperFrames. A legenda fica por cima do vídeo e não ocupa uma faixa fixa embaixo. Ajuda a decidir quando uma frase sai, quando acompanha a fala palavra por palavra e quando vira destaque no meio da cena.",
       "fonte": "skills/captions-overlay/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill captions-overlay"
@@ -662,8 +662,8 @@
     {
       "nome": "defuddle",
       "tipo": "skill",
-      "categoria": "Produtividade & Métodos",
-      "uso": "Extract clean Markdown from HTML pages with Defuddle CLI.",
+      "categoria": "Desenvolvimento & Web",
+      "uso": "Tira o texto limpo, em Markdown, de páginas da web, sem menus, anúncios e outros enfeites, usando a linha de comando do Defuddle.",
       "fonte": "skills/defuddle/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill defuddle"
@@ -771,7 +771,7 @@
       "nome": "frontend-design",
       "tipo": "skill",
       "categoria": "Design & UI/UX",
-      "uso": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.",
+      "uso": "Orientação para um visual com personalidade ao criar ou refazer uma tela: direção estética, escolha de fontes e decisões que não pareçam saídas de um modelo pronto.",
       "fonte": "skills/frontend-design/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill frontend-design"
@@ -789,7 +789,7 @@
       "nome": "hyperframes-cli",
       "tipo": "skill",
       "categoria": "Animação & 3D",
-      "uso": "HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project history; read JSON and recover from failures.",
+      "uso": "A linha de comando do HyperFrames: cria o projeto, confere quadros, edita a linha do tempo, mostra a prévia, renderiza, compartilha e recupera o histórico quando algo falha.",
       "fonte": "skills/hyperframes-cli/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill hyperframes-cli"
@@ -798,7 +798,7 @@
       "nome": "hyperframes-registry",
       "tipo": "skill",
       "categoria": "Animação & 3D",
-      "uso": "About 450 ready-made HyperFrames blocks and components installed as editable source - transitions, overlays, titles, kinetic type, captions, charts, map overlays, 3D, camera moves. Use it before hand-building any named visual (CRT scanlines, glitch, film grain, a chart); also for hyperframes add and catalog.",
+      "uso": "Cerca de 450 blocos prontos para HyperFrames, instalados como código que você pode editar: transições, sobreposições, títulos, texto animado, legendas, gráficos, mapas, 3D e movimentos de câmera. Use antes de construir à mão um efeito que já tem nome (chuvisco de TV antiga, glitch, granulado de filme, um gráfico).",
       "fonte": "skills/hyperframes-registry/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill hyperframes-registry"
@@ -888,7 +888,7 @@
       "nome": "nuxt",
       "tipo": "skill",
       "categoria": "Design & UI/UX",
-      "uso": "Nuxt full-stack Vue framework with SSR, auto-imports, and file-based routing. Use when working with Nuxt apps, server routes, useFetch, middleware, or hybrid rendering.",
+      "uso": "Nuxt, o framework completo baseado em Vue, com renderização no servidor, importações automáticas e rotas criadas a partir das pastas. Para trabalhar com apps Nuxt, rotas de servidor, useFetch, middleware e renderização híbrida.",
       "fonte": "skills/nuxt/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill nuxt"
@@ -896,8 +896,8 @@
     {
       "nome": "obsidian-bases",
       "tipo": "skill",
-      "categoria": "Automação & IA",
-      "uso": "Create and edit Obsidian Bases (.base files) with views, filters, formulas, and summaries. Use when working with .base files, creating database-like views of notes, or when the user mentions Bases, table views, card views, kanban boards, filters, or formulas in Obsidian.",
+      "categoria": "Design & UI/UX",
+      "uso": "Cria e edita Bases do Obsidian (arquivos .base): visões de notas como se fossem um banco de dados, em tabela, cartões ou quadro kanban, com filtros, fórmulas e resumos.",
       "fonte": "skills/obsidian-bases/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill obsidian-bases"
@@ -905,8 +905,8 @@
     {
       "nome": "obsidian-cli",
       "tipo": "skill",
-      "categoria": "Design & UI/UX",
-      "uso": "Interact with Obsidian vaults using the Obsidian CLI to read, create, search, and manage notes, tasks, properties, and more. Also supports plugin and theme development with commands to reload plugins, run JavaScript, capture errors, take screenshots, and inspect the DOM. Use when the user asks to interact with their Obsidian vault, manage notes, search vault content, perform vault operations from the command line, or develop and debug Obsidian plugins and themes.",
+      "categoria": "Desenvolvimento & Web",
+      "uso": "Usa a linha de comando do Obsidian para ler, criar, procurar e organizar notas, tarefas e propriedades do seu cofre. Também ajuda a desenvolver plugins e temas: recarrega plugins, roda JavaScript, captura erros e tira prints.",
       "fonte": "skills/obsidian-cli/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill obsidian-cli"
@@ -915,7 +915,7 @@
       "nome": "obsidian-markdown",
       "tipo": "skill",
       "categoria": "Automação & IA",
-      "uso": "Create and edit Obsidian Flavored Markdown with wikilinks, embeds, callouts, properties, and other Obsidian-specific syntax. Use when working with .md files in Obsidian, or when the user mentions wikilinks, callouts, frontmatter, tags, embeds, or Obsidian notes.",
+      "uso": "Escreve no Markdown do Obsidian com links entre notas ([[assim]]), notas incorporadas, caixas de destaque, propriedades e etiquetas.",
       "fonte": "skills/obsidian-markdown/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill obsidian-markdown"
@@ -960,7 +960,7 @@
       "nome": "pinia",
       "tipo": "skill",
       "categoria": "Desenvolvimento & Web",
-      "uso": "Pinia official Vue state management library, type-safe and extensible. Use when defining stores, working with state/getters/actions, or implementing store patterns in Vue apps.",
+      "uso": "Pinia, a biblioteca oficial do Vue para guardar o estado do app, com tipos e fácil de estender. Para criar stores e trabalhar com state, getters e actions.",
       "fonte": "skills/pinia/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill pinia"
@@ -977,8 +977,8 @@
     {
       "nome": "pnpm",
       "tipo": "skill",
-      "categoria": "Produtividade & Métodos",
-      "uso": "Node.js package manager with strict dependency resolution. Use when running pnpm specific commands, configuring workspaces via pnpm-workspace.yaml, or managing dependencies with catalogs, patches, overrides, config dependencies, or the global virtual store.",
+      "categoria": "Animação & 3D",
+      "uso": "pnpm, o gerenciador de pacotes do Node.js que controla as dependências com rigor. Para comandos próprios do pnpm, workspaces (pnpm-workspace.yaml), catálogos, patches e overrides.",
       "fonte": "skills/pnpm/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill pnpm"
@@ -1077,8 +1077,8 @@
       "nome": "rossark-motion-skill",
       "tipo": "skill",
       "categoria": "Animação & 3D",
-      "uso": "Bring anything drawn to life with calm, believable motion. It covers characters and creatures (gliding pupils, blinks, breathing, head tilts), full-body acting (landing, waving, leaning, levitating, kicking a ball), plants, fabric, fire, smoke, water, weather, lights, machines, vehicles, icons, logos, charts and whole scenes. Use it whenever someone asks to animate an illustration, an icon, a mascot or a scene, to make something \"feel alive\", to add idle motion, to turn a static drawing into a living one, or to recreate the motion of a reference video. Comes with a small motion engine and templates for React Native (react-native-svg + Reanimated) and SwiftUI (TimelineView + Canvas), tools that measure a reference video frame by frame, and offline rendering to video, in a phone frame too. The method also works on the web.",
-      "fonte": "skills/rossark-motion-skill/SKILL.md",
+      "uso": "Dá vida a qualquer desenho com movimento calmo e convincente: personagens que piscam, respiram e inclinam a cabeça; corpo inteiro (pousar, acenar, chutar uma bola); plantas, tecido, fogo, fumaça, água, clima, luzes, máquinas, ícones, logos, gráficos e cenas. Traz um pequeno motor de animação, modelos para React Native e SwiftUI, ferramentas que medem um vídeo de referência quadro a quadro e exportação em vídeo. O método também funciona na web.",
+      "fonte": "https://github.com/rossark0/rossark-motion-skill/tree/9b20964e32f07f8ac7e2948cd175746fa4a7712f",
       "maturidade": 2,
       "comando": "snowball install skill rossark-motion-skill"
     },
@@ -1104,7 +1104,7 @@
       "nome": "scenario-blender-animation",
       "tipo": "skill",
       "categoria": "Animação & 3D",
-      "uso": "\"Use when animating characters or objects in Blender through Python, a bouncing ball, walk or run cycle, jump, acting shot, lip sync, eye darts or facial animation, blocking in stepped keys, splining, polish, timing and spacing, arcs, overlap, squash and stretch, graph editor handles, slotted actions or NLA layers, staging a playblast, or when animation looks floaty, stiff, slides, pops, chatters, the subject is too small in frame, or a knee pops and needs an expert review.\"",
+      "uso": "Animação de personagens e objetos no Blender por Python: bola quicando, ciclo de caminhada ou corrida, pulo, atuação, sincronia labial e expressões. Cobre blocking, refinamento, timing, arcos, sobreposição e comprime-e-estica, e ajuda a corrigir animação que flutua, desliza, trava ou estoura.",
       "fonte": "skills/scenario-blender-animation/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill scenario-blender-animation"
@@ -1113,7 +1113,7 @@
       "nome": "scenario-blender-blockout",
       "tipo": "skill",
       "categoria": "Animação & 3D",
-      "uso": "\"Use when a text brief or a reference image must become a Blender blockout whose playblast guides a render-to-real video pass (a video model that takes a reference clip, such as Seedance, or the Render Video lane of the Scenario Blender Plugin): graybox or previs built for a video model, color-coded proxies at metric scale from rough to detailed, density levels from a simple shot to an expert scene with crowds, traffic and many cuts, character stand-ins chosen per video model (colored capsules, capsules with signature features, rigged gray mannequins), a camera locked to the timeline, rail or tracking camera rigs, lens per shot, framing and occlusion checks, a playblast, a hand-off sheet for the video prompt. Also when a render-to-real pass renders the proxies as boxes, reads one figure as two people, gives runners a stiff, lockstep or sliding gait, swaps a car's front and rear, drifts at the end, or the guide camera pops on a cut.\"",
+      "uso": "Transforma um texto ou uma imagem de referência num rascunho de cena no Blender (formas simples em escala real, câmera e lentes por plano) cuja prévia em vídeo guia um modelo de IA de vídeo. Inclui a ficha de entrega para o prompt do vídeo e correções quando o modelo erra o que vê.",
       "fonte": "skills/scenario-blender-blockout/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill scenario-blender-blockout"
@@ -1122,7 +1122,7 @@
       "nome": "scenario-blender-expert",
       "tipo": "skill",
       "categoria": "Animação & 3D",
-      "uso": "\"Use when doing any 3D work in Blender through Python or an MCP bridge, headless or in a live session: modeling, sculpting a character or head, retopology, UV unwrapping, baking, texturing, rigging, animating, previs, geometry nodes, lighting and rendering, grease pencil, or finishing an AI-generated mesh into a production asset. Also before exporting or handing off an asset, to check it is ready for a game engine, a render or a 3D print (floating parts, z-fighting, inside-out normals, unapplied scale, missing UVs). Also when a bpy script fails on Blender 5.x API changes, a brush or sculpt operator fails or crashes headless, or a result has to be judged like a professional 3D artist would.\"",
+      "uso": "Base para qualquer trabalho 3D no Blender por Python ou por uma ponte MCP: modelagem, escultura, retopologia, UV, texturas, rig, animação, luz e render. Também confere se um modelo está pronto para jogo, render ou impressão 3D e resolve erros das mudanças do Blender 5.x.",
       "fonte": "skills/scenario-blender-expert/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill scenario-blender-expert"
@@ -1131,7 +1131,7 @@
       "nome": "scenario-blender-export",
       "tipo": "skill",
       "categoria": "Animação & 3D",
-      "uso": "\"Use when exporting a model, character or animation from Blender to a game engine, the web or a 3D printer: FBX, glTF/GLB, USD/USDZ or STL for Unity, Unreal Engine, Godot, Roblox, three.js or Apple AR Quick Look. Also when an export arrives at the wrong scale (100x, 0.01), rotated 90 degrees, facing backwards, with extra leaf bones, without its animation, blend shapes or textures; when an FBX loses its metallic or roughness map; when a generated model needs its real size and its pivot on the floor; when making LODs or collision meshes (UCX_, -colonly) for an engine; when converting a folder of models in batch; or when checking an exported file by re-importing it.\"",
+      "uso": "Exporta modelos, personagens e animações do Blender para Unity, Unreal, Godot, Roblox, three.js, AR da Apple ou impressora 3D (FBX, glTF, USD, STL). Corrige escala errada, rotação, animação ou texturas perdidas, ossos sobrando e pivô fora do chão, e confere o arquivo reimportando.",
       "fonte": "skills/scenario-blender-export/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill scenario-blender-export"
@@ -1140,7 +1140,7 @@
       "nome": "scenario-blender-geometry-nodes",
       "tipo": "skill",
       "categoria": "Animação & 3D",
-      "uso": "\"Use when building or debugging Geometry Nodes, headless or live: procedural modeling, scattering objects on a surface, arrays along a curve, repeat or for-each loops, simulation zones, 5.2 physics (cloth, colliders, forces, effectors), closures, bundles, matrices, node-group assets with gizmos. Also when a GN script links nothing, shows red links, ignores modifier inputs, loses instances in a bounding box, or a simulation resets or jumps.\"",
+      "uso": "Geometry Nodes no Blender: modelagem procedural, espalhar objetos numa superfície, repetir ao longo de uma curva, laços, simulações e física (tecido, colisão, forças). Também depura nós que não conectam, entradas ignoradas e simulações que reiniciam.",
       "fonte": "skills/scenario-blender-geometry-nodes/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill scenario-blender-geometry-nodes"
@@ -1149,7 +1149,7 @@
       "nome": "scenario-blender-grease-pencil",
       "tipo": "skill",
       "categoria": "Animação & 3D",
-      "uso": "\"Use when drawing or animating with Grease Pencil in Blender 5.x from Python: 2D or 2.5D illustration, frame-by-frame animation, a cutout or part-based 2D character, strokes with pressure, filled shapes with holes, in-betweens and interpolation, onion skin, Line Art outlines, strokes on 3D meshes, NPR or hybrid motion graphics. Also when GP code fails (GPENCIL, frame.strokes, grease_pencil_modifiers), fills do not show, colors render dark, or draw brushes will not run from a script.\"",
+      "uso": "Desenho e animação 2D com Grease Pencil no Blender 5.x por Python: ilustração, animação quadro a quadro, personagem recortado em partes, preenchimentos, intercalação, contornos sobre 3D e misturas de 2D com 3D. Corrige códigos antigos que pararam de funcionar.",
       "fonte": "skills/scenario-blender-grease-pencil/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill scenario-blender-grease-pencil"
@@ -1158,7 +1158,7 @@
       "nome": "scenario-blender-hair",
       "tipo": "skill",
       "categoria": "Animação & 3D",
-      "uso": "\"Use when grooming hair or fur in Blender with hair curves, such as a character hairstyle, animal fur, procedural fur in geometry nodes, or hair cards and mesh hair for games. Also covers the Essentials hair node assets (Interpolate, Clump, Curl, Frizz, Noise, Trim), density masks, bald spots, parting lines, strand shading in Cycles or EEVEE, and slow grooms. Use it too when a hair script misbehaves headless, for example stale modifier inputs or curve sculpt brushes that do nothing.\"",
+      "uso": "Cabelo e pelos no Blender com curvas: penteados de personagem, pelagem de animal, pelos procedurais e cabelo em cartões para jogos. Cobre os nós prontos de cabelo (cachos, frizz, aparar), máscaras de densidade, divisão do cabelo e sombreamento dos fios.",
       "fonte": "skills/scenario-blender-hair/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill scenario-blender-hair"
@@ -1167,7 +1167,7 @@
       "nome": "scenario-blender-hard-surface",
       "tipo": "skill",
       "categoria": "Animação & 3D",
-      "uso": "\"Use when modeling hard-surface objects in Blender (sci-fi panels, props, weapons, vehicles, robots, machined or product parts) with booleans and cutters, bevel modifiers, weighted normals, or subdivision with support loops or creases. Also when shading is broken (smears on flat faces, stretching near a cut, pinching), a bevel shrinks or vanishes after a boolean, a boolean empties the mesh or leaves holes, choosing n-gons vs quads, or making a game-ready mid-poly.\"",
+      "uso": "Modelagem de objetos rígidos no Blender (painéis, armas, veículos, robôs, peças de produto) com booleanos, chanfros e subdivisão. Corrige sombreamento quebrado, chanfros que somem, booleanos que furam a malha e prepara versões leves para jogo.",
       "fonte": "skills/scenario-blender-hard-surface/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill scenario-blender-hard-surface"
@@ -1176,7 +1176,7 @@
       "nome": "scenario-blender-lighting-rendering",
       "tipo": "skill",
       "categoria": "Animação & 3D",
-      "uso": "\"Use when lighting, rendering or compositing in Blender: light a character, product or hero shot, interior at dusk or night, three-point or motivated lighting, sun and sky, HDRI, EEVEE vs Cycles settings, light leaks or noise, flat or muddy renders, subject not standing out, AgX/ACES color management, render passes, EXR, light groups, bloom and vignette in the 5.x compositor, rule of thirds and value checks, toon/NPR looks, or judging a render like a lighter.\"",
+      "uso": "Luz, render e composição no Blender: iluminar personagem, produto ou interior, três pontos, sol e céu, HDRI, EEVEE ou Cycles, ruído, gestão de cor, passes de render, brilho e vinheta. Ajuda a resolver render chapado ou sem destaque e a avaliar como um iluminador avaliaria.",
       "fonte": "skills/scenario-blender-lighting-rendering/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill scenario-blender-lighting-rendering"
@@ -1185,7 +1185,7 @@
       "nome": "scenario-blender-previs-storyboard",
       "tipo": "skill",
       "categoria": "Animação & 3D",
-      "uso": "\"Use when turning a script or story into previs, layout, storyboards or an animatic in Blender: beats to shot list, camera and lens per shot, staging, camera height, 180-degree rule, screen direction, shot sizes, when to cut, camera moves, timing stills in the Video Sequencer, markers bound to cameras, Story Tools, Grease Pencil or 2D/3D hybrid boards. Also when an animatic shows the wrong frame, blocking keys are not stepped, Rigify operators are missing, or viewport render fails headless.\"",
+      "uso": "Transforma um roteiro em prévia de filmagem no Blender: lista de planos, câmera e lente por plano, encenação, regra dos 180 graus, tamanhos de plano, cortes, movimentos de câmera e animatic montado no editor de vídeo.",
       "fonte": "skills/scenario-blender-previs-storyboard/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill scenario-blender-previs-storyboard"
@@ -1194,7 +1194,7 @@
       "nome": "scenario-blender-retopology",
       "tipo": "skill",
       "categoria": "Animação & 3D",
-      "uso": "\"Use when turning a dense sculpt, scan or AI-generated mesh into clean topology in Blender, for animation, subdivision or a game low poly with a triangle budget. Also when choosing between QuadriFlow or voxel remesh and manual retopo, placing loops around eyes, mouth and joints, deciding pole placement, setting up a Shrinkwrap cage, fixing volume loss after subdivision, preparing a low poly for baking, or auditing topology for spirals, 6-poles and triangles. Keywords: retopo, retopology, quad remesh, clean up an AI mesh, edge flow, low poly, bake prep.\"",
+      "uso": "Transforma uma escultura, um escaneamento ou uma malha gerada por IA em topologia limpa no Blender, para animação, subdivisão ou jogo com limite de triângulos. Ajuda a posicionar os laços nos olhos, boca e articulações e a preparar o bake.",
       "fonte": "skills/scenario-blender-retopology/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill scenario-blender-retopology"
@@ -1203,7 +1203,7 @@
       "nome": "scenario-blender-rigging",
       "tipo": "skill",
       "categoria": "Animação & 3D",
-      "uso": "'Use when rigging a character, creature or prop in Blender through Python: \"rig this character\", Rigify metarig fitting or generation errors, automatic weights or \"Bone Heat Weighting failed\", weight painting fixes, clothes that do not follow, IK/FK switch, foot roll, twist bones, drivers and custom properties, corrective shape keys, a stylized face rig, ARKit 52 blend shapes or viseme shape keys for face capture, lip sync or a game engine, a mechanical or hard-surface rig, or testing how a rig deforms.'",
+      "uso": "Rig de personagens, criaturas e objetos no Blender por Python: Rigify, pesos automáticos e correção de pintura de pesos, roupa que não acompanha, IK e FK, pé, ossos de torção, drivers, formas corretivas, rig facial e as 52 formas do ARKit para captura de rosto e sincronia labial.",
       "fonte": "skills/scenario-blender-rigging/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill scenario-blender-rigging"
@@ -1212,7 +1212,7 @@
       "nome": "scenario-blender-sculpting",
       "tipo": "skill",
       "categoria": "Animação & 3D",
-      "uso": "\"Use when sculpting in Blender through Python: sculpt a head, face or bust, a stylized or cartoon character, a creature or a realistic portrait; block out from primitives; cut planes, a jaw or gonial angle, cheekbones; fix a jaw or face that looks like a ball or balloon; stylized hair clumps; eyelids; an expression or smirk; plan remesh or multires resolution; reproduce Clay Strips, Crease, Draw Sharp, Scrape, Grab or mask moves without a tablet; final clay renders; or when a sculpt operator crashes headless.\"",
+      "uso": "Escultura no Blender por Python: cabeça, rosto, busto, personagem estilizado, criatura ou retrato realista. Cobre o bloqueio a partir de formas simples, planos do rosto, mandíbula, maçãs, pálpebras e expressões, e reproduz pincéis sem precisar de mesa digitalizadora.",
       "fonte": "skills/scenario-blender-sculpting/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill scenario-blender-sculpting"
@@ -1221,7 +1221,7 @@
       "nome": "scenario-blender-texturing-shading",
       "tipo": "skill",
       "categoria": "Animação & 3D",
-      "uso": "\"Use when texturing, shading or look-developing in Blender: building a PBR material from a texture set, displacement, procedural materials, edge wear, dirt, grime, color variation, decals, box or triplanar mapping on meshes without UVs, stylized character skin (subsurface, pores), eyes and cornea, hand-painted stylized textures, texture painting or painting masks headless. Also when a material looks plastic, CG, waxy or blown out, color spaces are wrong, or EEVEE and Cycles disagree.\"",
+      "uso": "Texturas e materiais no Blender: material PBR a partir de um conjunto de texturas, deslocamento, materiais procedurais, desgaste, sujeira, decalques, pele de personagem, olhos e textura pintada à mão. Corrige material com cara de plástico, cera ou estourado.",
       "fonte": "skills/scenario-blender-texturing-shading/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill scenario-blender-texturing-shading"
@@ -1230,7 +1230,7 @@
       "nome": "scenario-blender-uv-baking",
       "tipo": "skill",
       "categoria": "Animação & 3D",
-      "uso": "\"Use when UV unwrapping, placing seams, straightening or packing UVs, setting texel density, laying out UDIMs or mirrored UVs, or baking normal, AO, curvature, ID or displacement maps from a sculpt or high poly onto a low poly or retopo in Blender, including Multires bakes. Also when a bake has black or inverted patches, flat areas, cracks, seams, wavy lines or AO ghosts, bpy.ops.object.bake returns CANCELED, or uv.unwrap silently fails.\"",
+      "uso": "UV e bake no Blender: abrir a malha, posicionar costuras, organizar as ilhas, densidade de textura e UDIMs, e transferir normal, oclusão, curvatura e deslocamento de uma malha detalhada para uma leve. Resolve manchas pretas, costuras aparentes e bakes que falham.",
       "fonte": "skills/scenario-blender-uv-baking/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill scenario-blender-uv-baking"
@@ -1239,7 +1239,7 @@
       "nome": "seam-craft",
       "tipo": "skill",
       "categoria": "Animação & 3D",
-      "uso": "Render-correctness doctrine for scene-to-scene seams in HyperFrames launch videos — the prerequisites that make transitions composite correctly on the master timeline. Load when assembling the master timeline / index.html, when a white flash appears at a cut or crossfade seam (especially on dark films), when reasoning about why a transition opacity dip shows through, or when verifying the render-side mechanics of how overlapping scene wrappers blend. Covers the opaque stage-ground (#root background) white-flash guard and how the injector overlaps wrappers, holds final frames, ping-pongs tracks, and stamps lint-clean template code onto the master timeline. Does NOT contain the per-transition catalog — see the transition registry for individual transition entries.",
+      "uso": "Regras para que as passagens entre cenas em vídeos do HyperFrames saiam certas no render: evita o clarão branco no corte (principalmente em vídeos escuros) e explica como as cenas se sobrepõem, seguram o último quadro e entram na linha do tempo principal.",
       "fonte": "skills/seam-craft/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill seam-craft"
@@ -1310,8 +1310,8 @@
     {
       "nome": "verification-before-completion",
       "tipo": "skill",
-      "categoria": "Design & UI/UX",
-      "uso": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always",
+      "categoria": "Animação & 3D",
+      "uso": "Antes de dizer que algo está pronto, corrigido ou passando nos testes, rode a verificação e confira o resultado. Primeiro a prova, depois a afirmação.",
       "fonte": "skills/verification-before-completion/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill verification-before-completion"
@@ -1320,7 +1320,7 @@
       "nome": "vite",
       "tipo": "skill",
       "categoria": "Design & UI/UX",
-      "uso": "Vite build tool configuration, plugin API, SSR, and Vite 8 Rolldown migration. Use when working with Vite projects, vite.config.ts, Vite plugins, or building libraries/SSR apps with Vite.",
+      "uso": "Vite, a ferramenta de build: configuração, plugins, renderização no servidor e a migração para o Vite 8 com Rolldown. Para projetos Vite, vite.config.ts e bibliotecas.",
       "fonte": "skills/vite/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill vite"
@@ -1328,8 +1328,8 @@
     {
       "nome": "vitepress",
       "tipo": "skill",
-      "categoria": "Design & UI/UX",
-      "uso": "VitePress static site generator powered by Vite and Vue. Use when building documentation sites, configuring themes, or writing Markdown with Vue components.",
+      "categoria": "Desenvolvimento & Web",
+      "uso": "VitePress, gerador de sites estáticos feito com Vite e Vue. Para sites de documentação, temas e Markdown com componentes Vue.",
       "fonte": "skills/vitepress/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill vitepress"
@@ -1338,7 +1338,7 @@
       "nome": "vitest",
       "tipo": "skill",
       "categoria": "Desenvolvimento & Web",
-      "uso": "Vitest fast unit testing framework powered by Vite with Jest-compatible API. Use when writing tests, mocking, configuring coverage, or working with test filtering and fixtures.",
+      "uso": "Vitest, o framework rápido de testes do ecossistema Vite, compatível com o Jest. Para escrever testes, simular dependências, medir cobertura e filtrar testes.",
       "fonte": "skills/vitest/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill vitest"
@@ -1364,8 +1364,8 @@
     {
       "nome": "vue",
       "tipo": "skill",
-      "categoria": "Design & UI/UX",
-      "uso": "Vue 3 Composition API, script setup macros, reactivity system, and built-in components. Use when writing Vue SFCs, defineProps/defineEmits/defineModel, watchers, or using Transition/Teleport/Suspense/KeepAlive.",
+      "categoria": "Desenvolvimento & Web",
+      "uso": "Vue 3 com Composition API, script setup, reatividade e componentes nativos. Para componentes .vue, defineProps, defineEmits, defineModel, watchers, Transition, Teleport, Suspense e KeepAlive.",
       "fonte": "skills/vue/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill vue"
@@ -1374,7 +1374,7 @@
       "nome": "webapp-testing",
       "tipo": "skill",
       "categoria": "Animação & 3D",
-      "uso": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.",
+      "uso": "Testa apps web locais com o Playwright: confere se a tela funciona, investiga comportamento estranho, tira prints do navegador e lê os registros do console.",
       "fonte": "skills/webapp-testing/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill webapp-testing"
@@ -1382,8 +1382,8 @@
     {
       "nome": "writing-plans",
       "tipo": "skill",
-      "categoria": "Design & UI/UX",
-      "uso": "Use when you have a spec or requirements for a multi-step task, before touching code",
+      "categoria": "Desenvolvimento & Web",
+      "uso": "Para quando já existe o pedido ou a especificação de uma tarefa com várias etapas: escrever o plano antes de mexer no código.",
       "fonte": "skills/writing-plans/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill writing-plans"
@@ -1765,6 +1765,51 @@
       "fonte": "recursos/agentes/recuperador-de-projetos.md",
       "maturidade": 2,
       "comando": "snowball install agent recuperador-de-projetos"
+    },
+    {
+      "nome": "integracao-whatsapp",
+      "tipo": "skill",
+      "categoria": "Desenvolvimento & Web",
+      "uso": "Conectar ao WhatsApp oficial (Cloud API): cadastro na Meta, número, token permanente, webhook, modelos e verificação.",
+      "fonte": "skills/integracao-whatsapp/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill integracao-whatsapp"
+    },
+    {
+      "nome": "integracao-meta",
+      "tipo": "skill",
+      "categoria": "Desenvolvimento & Web",
+      "uso": "Conectar Instagram e Facebook pela API oficial: conta profissional, portfólio, permissões, revisão do app e verificação.",
+      "fonte": "skills/integracao-meta/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill integracao-meta"
+    },
+    {
+      "nome": "integracao-aws",
+      "tipo": "skill",
+      "categoria": "Produtividade & Métodos",
+      "uso": "Usar a AWS com segurança e sem susto na fatura: MFA, alerta de gastos, usuário SSO, região e serviço certo.",
+      "fonte": "skills/integracao-aws/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill integracao-aws"
+    },
+    {
+      "nome": "integracao-mercado-pago",
+      "tipo": "skill",
+      "categoria": "Design & UI/UX",
+      "uso": "Receber Pix, cartão e boleto pelo Mercado Pago: link sem código, Checkout Pro, webhook e ida para produção.",
+      "fonte": "skills/integracao-mercado-pago/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill integracao-mercado-pago"
+    },
+    {
+      "nome": "integracao-google",
+      "tipo": "skill",
+      "categoria": "Produção Audiovisual",
+      "uso": "Conectar aos serviços do Google: login, Maps, Sheets, Drive e YouTube com OAuth, chaves restritas e verificação.",
+      "fonte": "skills/integracao-google/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill integracao-google"
     },
     {
       "nome": "Qwen 2.5 7B Instruct (via Ollama)",
