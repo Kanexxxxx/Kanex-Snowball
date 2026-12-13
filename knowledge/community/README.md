@@ -20,4 +20,4 @@ etapas de revisão. O que ainda está em análise fica fora desta pasta e **nunc
 | o arquivo mudou depois da aprovação | ele volta para a quarentena |
 | você quer ser creditado de outro jeito | o crédito pode ser nome, codinome ou anônimo (`docs/comunidade/creditos.md`) |
 
-Nunca envie senhas, chaves, documentos pessoais ou dados de clientes. Se aparecerem, são removidos antes de qualquer etapa.
+Senhas, chaves, documentos pessoais e dados de clientes nunca fazem parte de uma contribuição. Se aparecerem, são removidos antes de qualquer etapa.

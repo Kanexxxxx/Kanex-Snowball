@@ -97,7 +97,7 @@ def ler_itens(ids_setor: set[str]) -> list[dict]:
             vistos.add(ident)
             itens.append({
                 "id": ident, "nome": nome, "tipo": tipo, "setor": setor, "custo": CUSTOS[custo],
-                "licenca": licenca, "site": site, "instalar": instalar, "requisitos": requisitos,
+                "licenca": licenca, "site": site, "instalar": instalar_seguro(instalar), "requisitos": requisitos,
                 "descricao": descricao, "icone": icone or ident, "origem": "externo",
                 "snowball": f'snowball search "{nome}"',
             })
@@ -177,6 +177,18 @@ def copiar_icones(itens: list[dict], pacote: Path | None) -> None:
         f"Copiados do [Simple Icons](https://simpleicons.org) v{versao}, licença CC0-1.0 (domínio público).\n"
         "As marcas pertencem aos seus donos e aparecem só para identificar cada ferramenta.\n"
         "Gerado por `ferramentas/gerar_vitrine.py`.\n", encoding="utf-8")
+
+
+PIPE_SHELL = re.compile(r"^\s*curl\s+(?P<flags>[^|]*?)(?P<url>https?://\S+)(?P<resto>[^|]*)\|\s*(?P<sh>ba)?sh\b.*$")
+
+
+def instalar_seguro(cmd: str) -> str:
+    """Troca "curl … | sh" por baixar, ler e só então rodar, como o kit pede em AGENTS.md (seção 11)."""
+    m = PIPE_SHELL.match(cmd or "")
+    if not m:
+        return cmd
+    shell = "bash" if m.group("sh") else "sh"
+    return f"curl -fsSL {m.group('url')} -o instalar.sh && less instalar.sh && {shell} instalar.sh"
 
 
 def catalogo_externo(externos: list[dict], setores: dict) -> list[dict]:
