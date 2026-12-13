@@ -1367,7 +1367,7 @@
         if (m.tipo_execucao === "local" && (Number(m.vram_min_gb || 0) > vram || Number(m.ram_min_gb || 0) > ram)) return false;
         return true;
       });
-      if (countEl) countEl.textContent = `${list.length} modelo(s) compatíveis com o perfil escolhido (de ${all.length} fichas técnicas).`;
+      if (countEl) countEl.textContent = (list.length === 1 ? `1 modelo cabe no perfil que você escolheu` : `${list.length} modelos cabem no perfil que você escolheu`) + ` (de ${all.length} fichas). Cada ficha diz quanto custa e o que pede da sua máquina.`;
       grid.textContent = "";
       list.forEach((m) => {
         const card = document.createElement("article");
@@ -1423,7 +1423,7 @@
     function render() {
       const q = norm(search ? search.value : "");
       const list = !q ? all : all.filter((p) => norm(`${p.id} ${p.objetivo} ${p.skills.join(" ")} ${p.agentes.join(" ")}`).includes(q));
-      if (countEl) countEl.textContent = `${list.length} pacote(s) orientados por objetivo humano.`;
+      if (countEl) countEl.textContent = `${list.length} pacotes, cada um montado a partir de um objetivo, como abrir uma loja ou gravar o primeiro vídeo.`;
       grid.textContent = "";
       list.forEach((p) => {
         const card = document.createElement("article");
