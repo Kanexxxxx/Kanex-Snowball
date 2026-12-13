@@ -35,5 +35,11 @@
   "vitest": "Vitest, o framework rápido de testes do ecossistema Vite, compatível com o Jest. Para escrever testes, simular dependências, medir cobertura e filtrar testes.",
   "vue": "Vue 3 com Composition API, script setup, reatividade e componentes nativos. Para componentes .vue, defineProps, defineEmits, defineModel, watchers, Transition, Teleport, Suspense e KeepAlive.",
   "webapp-testing": "Testa apps web locais com o Playwright: confere se a tela funciona, investiga comportamento estranho, tira prints do navegador e lê os registros do console.",
-  "writing-plans": "Para quando já existe o pedido ou a especificação de uma tarefa com várias etapas: escrever o plano antes de mexer no código."
+  "writing-plans": "Para quando já existe o pedido ou a especificação de uma tarefa com várias etapas: escrever o plano antes de mexer no código.",
+  "canvas-design": "Cria cartazes, capas e peças visuais estáticas em PNG ou PDF partindo de uma filosofia de design escrita antes: primeiro a ideia visual, depois a peça. Traz fontes livres (licença OFL) para usar nas artes.",
+  "theme-factory": "Aplica um tema pronto, com cores e fontes que combinam, a slides, documentos, relatórios e páginas. Tem 10 temas de partida e cria um novo na hora a partir do que você descrever.",
+  "skill-creator": "Ajuda a criar uma skill nova ou melhorar uma que já existe: escreve o SKILL.md, monta testes com exemplos, compara os resultados e ajusta a descrição para a IA saber quando usar.",
+  "slack-gif-creator": "Faz GIFs animados pequenos e leves, no tamanho que o Slack aceita, com ferramentas para conferir tamanho, quadros e cores. Serve também para figurinhas e reações em outros apps.",
+  "slidev": "Monta apresentações escritas em Markdown que abrem no navegador, com código destacado, animações e componentes interativos (Slidev). Boa para aulas, palestras e explicações passo a passo.",
+  "text-to-speech": "Transforma texto em fala com as vozes da ElevenLabs, em mais de 90 idiomas, para narração, locução e apps de voz. Precisa de conta e chave de API da ElevenLabs; o plano gratuito tem cota limitada."
 }

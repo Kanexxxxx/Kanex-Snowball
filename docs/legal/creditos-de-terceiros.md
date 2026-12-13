@@ -15,11 +15,12 @@ Esta página diz **de onde cada coisa veio**, quem é o titular e qual licença 
 4. Marcas citadas (nomes de empresas, produtos e plataformas) pertencem aos seus donos e aparecem só para identificação.
 5. Se você é titular de algo aqui e quer correção de crédito ou remoção, abra uma issue ou siga [SECURITY.md](../../.github/SECURITY.md).
 
-## Skills de terceiros (36)
+## Skills de terceiros (42)
 
 | Skill | Titular | Licença | Origem |
 |---|---|---|---|
 | `algorithmic-art` | @anthropics | Apache-2.0 | [versão copiada](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/algorithmic-art) |
+| `canvas-design` | @anthropics | Apache-2.0 | [versão copiada](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design) |
 | `captions-overlay` | @heygen-com | Apache-2.0 | [versão copiada](https://github.com/heygen-com/hyperframes/tree/c328763ae0f2a1eac694273d1e92cd7d3062bbe6/.claude/skills/captions-overlay) |
 | `defuddle` | Steph Ango (@kepano) | MIT | [versão copiada](https://github.com/obsidianmd/obsidian-skills/tree/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian/skills/defuddle) |
 | `frontend-design` | @anthropics | Apache-2.0 | [versão copiada](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design) |
@@ -48,6 +49,11 @@ Esta página diz **de onde cada coisa veio**, quem é o titular e qual licença 
 | `scenario-blender-texturing-shading` | Scenario Inc | MIT | [versão copiada](https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-texturing-shading) |
 | `scenario-blender-uv-baking` | Scenario Inc | MIT | [versão copiada](https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-uv-baking) |
 | `seam-craft` | @heygen-com | Apache-2.0 | [versão copiada](https://github.com/heygen-com/hyperframes/tree/c328763ae0f2a1eac694273d1e92cd7d3062bbe6/.claude/skills/seam-craft) |
+| `skill-creator` | @anthropics | Apache-2.0 | [versão copiada](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator) |
+| `slack-gif-creator` | @anthropics | Apache-2.0 | [versão copiada](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/slack-gif-creator) |
+| `slidev` | Anthony Fu | MIT | [versão copiada](https://github.com/slidevjs/slidev/tree/dd05e1d93e4fd1aa23ff68714f25886abac92be2/skills/slidev) |
+| `text-to-speech` | ElevenLabs | MIT | [versão copiada](https://github.com/elevenlabs/skills/tree/19f67eb4da5a6f66466f2f57baf01909d137241f/text-to-speech) |
+| `theme-factory` | @anthropics | Apache-2.0 | [versão copiada](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/theme-factory) |
 | `verification-before-completion` | Jesse Vincent | MIT | [versão copiada](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion) |
 | `vite` | Anthony Fu <https://github.com/antfu> | MIT | [versão copiada](https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/vite) |
 | `vitepress` | Anthony Fu <https://github.com/antfu> | MIT | [versão copiada](https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/vitepress) |

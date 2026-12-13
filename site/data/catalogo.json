@@ -1,8 +1,8 @@
 {
-  "gerado_em": "2026-12-13T00:52:34.192049+00:00",
-  "revisao_git": "0e6d563ca64bcb49ef2472a097beddecaa62450c",
+  "gerado_em": "2026-12-13T01:14:49.437651+00:00",
+  "revisao_git": "42cef13a7f62b52ec8742f3f1b9d5460870719dd",
   "totais": {
-    "skills": 110,
+    "skills": 116,
     "agentes": 40,
     "modelos": 14,
     "ferramentas": 45,
@@ -1810,6 +1810,60 @@
       "fonte": "skills/integracao-google/SKILL.md",
       "maturidade": 2,
       "comando": "snowball install skill integracao-google"
+    },
+    {
+      "nome": "canvas-design",
+      "tipo": "skill",
+      "categoria": "Design & UI/UX",
+      "uso": "Cria cartazes, capas e peças visuais estáticas em PNG ou PDF partindo de uma filosofia de design escrita antes: primeiro a ideia visual, depois a peça. Traz fontes livres (licença OFL) para usar nas artes.",
+      "fonte": "skills/canvas-design/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill canvas-design"
+    },
+    {
+      "nome": "theme-factory",
+      "tipo": "skill",
+      "categoria": "Design & UI/UX",
+      "uso": "Aplica um tema pronto, com cores e fontes que combinam, a slides, documentos, relatórios e páginas. Tem 10 temas de partida e cria um novo na hora a partir do que você descrever.",
+      "fonte": "skills/theme-factory/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill theme-factory"
+    },
+    {
+      "nome": "skill-creator",
+      "tipo": "skill",
+      "categoria": "Desenvolvimento & Web",
+      "uso": "Ajuda a criar uma skill nova ou melhorar uma que já existe: escreve o SKILL.md, monta testes com exemplos, compara os resultados e ajusta a descrição para a IA saber quando usar.",
+      "fonte": "skills/skill-creator/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill skill-creator"
+    },
+    {
+      "nome": "slack-gif-creator",
+      "tipo": "skill",
+      "categoria": "Automação & IA",
+      "uso": "Faz GIFs animados pequenos e leves, no tamanho que o Slack aceita, com ferramentas para conferir tamanho, quadros e cores. Serve também para figurinhas e reações em outros apps.",
+      "fonte": "skills/slack-gif-creator/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill slack-gif-creator"
+    },
+    {
+      "nome": "slidev",
+      "tipo": "skill",
+      "categoria": "Produtividade & Métodos",
+      "uso": "Monta apresentações escritas em Markdown que abrem no navegador, com código destacado, animações e componentes interativos (Slidev). Boa para aulas, palestras e explicações passo a passo.",
+      "fonte": "skills/slidev/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill slidev"
+    },
+    {
+      "nome": "text-to-speech",
+      "tipo": "skill",
+      "categoria": "Produção Audiovisual",
+      "uso": "Transforma texto em fala com as vozes da ElevenLabs, em mais de 90 idiomas, para narração, locução e apps de voz. Precisa de conta e chave de API da ElevenLabs; o plano gratuito tem cota limitada.",
+      "fonte": "skills/text-to-speech/SKILL.md",
+      "maturidade": 2,
+      "comando": "snowball install skill text-to-speech"
     },
     {
       "nome": "Qwen 2.5 7B Instruct (via Ollama)",

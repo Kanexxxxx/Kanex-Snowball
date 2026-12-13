@@ -127,8 +127,9 @@ def gerar() -> dict:
         nome = x["nome"]
         uso = x.get("uso", "")
         # descrição em português quando a original veio em inglês; a original segue junto
-        uso_en = ""
-        if nome in traducoes and not nome.startswith("_"):
+        uso_en = x.get("uso_en", "")
+        if not uso_en and nome in traducoes and not nome.startswith("_") and uso != traducoes[nome]:
+            # índice ainda sem a tradução aplicada (ferramentas/aplicar_traducoes.py não rodou)
             uso_en, uso = uso, traducoes[nome]
         fonte = x.get("fonte", "")
         mat = x.get("nivel_maturidade")

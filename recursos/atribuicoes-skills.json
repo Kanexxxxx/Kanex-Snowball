@@ -1428,5 +1428,83 @@
     "caminho": "skills/integracao-google/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "fonte": "Agente / Kanex"
+  },
+  {
+    "nome": "canvas-design",
+    "categoria": "skill instalável",
+    "uso": "Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create original visual designs, never copying existing artists' work to avoid copyright violations.",
+    "fonte": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design",
+    "versao": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "licenca": "Apache-2.0",
+    "sha256_manifesto": "a1f288079624402f30682753c1d43920b6664785698d21d3e7aa197450a6448b",
+    "validacao": "Procedência e licença conferidas na revisão fixada; arquivos copiados sem alteração.",
+    "aviso": "skills/canvas-design/LICENSE",
+    "caminho": "skills/canvas-design/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
+  },
+  {
+    "nome": "theme-factory",
+    "categoria": "skill instalável",
+    "uso": "Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly.",
+    "fonte": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/theme-factory",
+    "versao": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "licenca": "Apache-2.0",
+    "sha256_manifesto": "c35893e221e28895c52143cc11bf30e41a44817796b39d4b15727dadc9796552",
+    "validacao": "Procedência e licença conferidas na revisão fixada; arquivos copiados sem alteração.",
+    "aviso": "skills/theme-factory/LICENSE",
+    "caminho": "skills/theme-factory/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
+  },
+  {
+    "nome": "skill-creator",
+    "categoria": "skill instalável",
+    "uso": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy.",
+    "fonte": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator",
+    "versao": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "licenca": "Apache-2.0",
+    "sha256_manifesto": "dcd4803e61e913e6fc27294184cd3a71f09f5e924ff20c8a9a20173e7b3c2bcf",
+    "validacao": "Procedência e licença conferidas na revisão fixada; arquivos copiados sem alteração.",
+    "aviso": "skills/skill-creator/LICENSE",
+    "caminho": "skills/skill-creator/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
+  },
+  {
+    "nome": "slack-gif-creator",
+    "categoria": "skill instalável",
+    "uso": "Knowledge and utilities for creating animated GIFs optimized for Slack. Provides constraints, validation tools, and animation concepts. Use when users request animated GIFs for Slack like \"make me a GIF of X doing Y for Slack.",
+    "fonte": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/slack-gif-creator",
+    "versao": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "licenca": "Apache-2.0",
+    "sha256_manifesto": "2efca615ce55a3edd8fc05c779068a8085816617991987e446606403cd3abb22",
+    "validacao": "Procedência e licença conferidas na revisão fixada; arquivos copiados sem alteração.",
+    "aviso": "skills/slack-gif-creator/LICENSE",
+    "caminho": "skills/slack-gif-creator/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
+  },
+  {
+    "nome": "slidev",
+    "categoria": "skill instalável",
+    "uso": "Create and present web-based slidedecks for developers using Slidev with Markdown, Vue components, code highlighting, animations, and interactive features. Use when building technical presentations, conference talks, code walkthroughs, teaching materials, or developer decks.",
+    "fonte": "https://github.com/slidevjs/slidev/tree/dd05e1d93e4fd1aa23ff68714f25886abac92be2/skills/slidev",
+    "versao": "dd05e1d93e4fd1aa23ff68714f25886abac92be2",
+    "licenca": "MIT",
+    "sha256_manifesto": "1191181966c0fa9c0fe5706cf9ee6e2354d79acef36364f6a713954cf93300c4",
+    "validacao": "Procedência e licença conferidas na revisão fixada; arquivos copiados sem alteração.",
+    "aviso": "skills/slidev/LICENSE",
+    "caminho": "skills/slidev/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
+  },
+  {
+    "nome": "text-to-speech",
+    "categoria": "skill instalável",
+    "uso": "Convert text to speech using ElevenLabs voice AI. Use when generating audio from text, creating voiceovers, building voice apps, or synthesizing speech in 90+ languages.",
+    "fonte": "https://github.com/elevenlabs/skills/tree/19f67eb4da5a6f66466f2f57baf01909d137241f/text-to-speech",
+    "versao": "19f67eb4da5a6f66466f2f57baf01909d137241f",
+    "licenca": "MIT",
+    "sha256_manifesto": "416fac1344b8d6c833cf339c5353fd421a34cf1d01bb3c0ff1a8bc7fc53cb03c",
+    "validacao": "Procedência e licença conferidas na revisão fixada. Uma alteração de segurança em references/installation.md, descrita em skills/ORIGENS.md.",
+    "aviso": "skills/text-to-speech/LICENSE",
+    "caminho": "skills/text-to-speech/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   }
 ]

@@ -2,3 +2,4 @@ registro-de-aprendizado
 auditoria-de-fontes
 pesquisa-de-ferramenta
 ficha-de-documentacao
+skill-creator

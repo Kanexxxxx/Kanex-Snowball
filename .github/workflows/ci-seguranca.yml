@@ -42,6 +42,11 @@ jobs:
           PYTHONUTF8: "1"
         run: python ferramentas/gerar_catalogo.py
 
+      - name: Conferir se as descrições traduzidas estão aplicadas ao índice
+        env:
+          PYTHONUTF8: "1"
+        run: python ferramentas/aplicar_traducoes.py --checar
+
       - name: Scanner estático de segredos, caminhos pessoais e prompt injection
         env:
           PYTHONUTF8: "1"

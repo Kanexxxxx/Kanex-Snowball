@@ -1,8 +1,8 @@
 {
-  "gerado_em": "2026-12-13T00:52:34.192049+00:00",
-  "revisao_git": "0e6d563ca64bcb49ef2472a097beddecaa62450c",
+  "gerado_em": "2026-12-13T01:14:49.437651+00:00",
+  "revisao_git": "42cef13a7f62b52ec8742f3f1b9d5460870719dd",
   "totais": {
-    "skills": 110,
+    "skills": 116,
     "agentes": 40,
     "modelos": 14,
     "ferramentas": 45,
@@ -61,13 +61,14 @@
         "voz-do-criador",
         "som-e-mixagem",
         "transcricao-local",
-        "custo-por-episodio"
+        "custo-por-episodio",
+        "text-to-speech"
       ],
       "agentes": [
         "revisor-de-sincronia",
         "especialista-em-edicao"
       ],
-      "total_skills": 4,
+      "total_skills": 5,
       "total_agentes": 2,
       "comando_cli": "snowball install pack audio",
       "comando_init": "snowball init MeuProjeto --pack audio",
@@ -163,14 +164,15 @@
         "registro-de-aprendizado",
         "auditoria-de-fontes",
         "pesquisa-de-ferramenta",
-        "ficha-de-documentacao"
+        "ficha-de-documentacao",
+        "skill-creator"
       ],
       "agentes": [
         "avaliador-de-contribuicoes",
         "auditor-de-seguranca-comunitaria",
         "curador-de-conhecimento-coletivo"
       ],
-      "total_skills": 4,
+      "total_skills": 5,
       "total_agentes": 3,
       "comando_cli": "snowball install pack curadoria-comunitaria",
       "comando_init": "snowball init MeuProjeto --pack curadoria-comunitaria",
@@ -229,14 +231,15 @@
         "critica-de-tipografia",
         "ensaio-de-interface",
         "webapp-testing",
-        "algorithmic-art"
+        "algorithmic-art",
+        "theme-factory"
       ],
       "agentes": [
         "arquiteto-de-site",
         "editor-de-originalidade",
         "psicologia-do-publico"
       ],
-      "total_skills": 5,
+      "total_skills": 6,
       "total_agentes": 3,
       "comando_cli": "snowball install pack design-e-interface",
       "comando_init": "snowball init MeuProjeto --pack design-e-interface",
@@ -289,13 +292,14 @@
       "skills": [
         "ficha-de-documentacao",
         "qualidade-de-planilha",
-        "qa-documento-e-idioma"
+        "qa-documento-e-idioma",
+        "slidev"
       ],
       "agentes": [
         "revisor-de-documentos",
         "documentador-de-processos"
       ],
-      "total_skills": 3,
+      "total_skills": 4,
       "total_agentes": 2,
       "comando_cli": "snowball install pack documentos-para-entrega",
       "comando_init": "snowball init MeuProjeto --pack documentos-para-entrega",
@@ -539,13 +543,14 @@
         "hyperframes-registry",
         "captions-overlay",
         "seam-craft",
-        "rossark-motion-skill"
+        "rossark-motion-skill",
+        "slack-gif-creator"
       ],
       "agentes": [
         "especialista-em-edicao",
         "revisor-de-continuidade"
       ],
-      "total_skills": 5,
+      "total_skills": 6,
       "total_agentes": 2,
       "comando_cli": "snowball install pack motion",
       "comando_init": "snowball init MeuProjeto --pack motion",
@@ -817,13 +822,14 @@
       "skills": [
         "carrossel-visual",
         "repurpose-com-proposito",
-        "licenca-por-insumo"
+        "licenca-por-insumo",
+        "canvas-design"
       ],
       "agentes": [
         "especialista-de-posts",
         "psicologia-do-publico"
       ],
-      "total_skills": 3,
+      "total_skills": 4,
       "total_agentes": 2,
       "comando_cli": "snowball install pack social-carrossel",
       "comando_init": "snowball init MeuProjeto --pack social-carrossel",

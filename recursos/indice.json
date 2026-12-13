@@ -317,7 +317,7 @@
   {
     "nome": "algorithmic-art",
     "categoria": "skill instalável",
-    "uso": "Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather than copying existing artists' work to avoid copyright violations.",
+    "uso": "Arte feita com código no p5.js: padrões que mudam a cada semente, campos de fluxo e sistemas de partículas, com controles para explorar variações. Serve para criar arte generativa original, sem copiar a obra de outros artistas.",
     "fonte": "skills/algorithmic-art/SKILL.md",
     "versao": "c82f95bc9d46711013adb11f692bcd915f559ce0",
     "licenca": "Apache-2.0",
@@ -326,7 +326,8 @@
     "aviso": "skills/algorithmic-art/LICENSE",
     "caminho": "skills/algorithmic-art/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/algorithmic-art"
+    "origem": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/algorithmic-art",
+    "uso_en": "Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather than copying existing artists' work to avoid copyright violations."
   },
   {
     "nome": "animacao-infantil",
@@ -443,7 +444,7 @@
   {
     "nome": "captions-overlay",
     "categoria": "skill instalável",
-    "uso": "Overlay doctrine for captions in HyperFrames videos — the caption MODEL (drop / rail / embed) and the rule that captions are an OVERLAY composited on top of the film, never a reserved bottom band you shift content up to avoid. Load when adding captions/subtitles to a talking-head or launch video, when deciding whether a phrase should be dropped, ride the verbatim rail, or be promoted to a scarce embedded climax, when laying out a composition that will carry captions (do NOT reserve a keep-out band), or when centering a composition on the true frame center under captions. Applies ON TOP of the `/hyperframes` skill's references/captions.md.",
+    "uso": "Regras para legendas em vídeos feitos com HyperFrames. A legenda fica por cima do vídeo e não ocupa uma faixa fixa embaixo. Ajuda a decidir quando uma frase sai, quando acompanha a fala palavra por palavra e quando vira destaque no meio da cena.",
     "fonte": "skills/captions-overlay/SKILL.md",
     "versao": "c328763ae0f2a1eac694273d1e92cd7d3062bbe6",
     "licenca": "Apache-2.0",
@@ -452,7 +453,8 @@
     "aviso": "skills/captions-overlay/LICENSE",
     "caminho": "skills/captions-overlay/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/heygen-com/hyperframes/tree/c328763ae0f2a1eac694273d1e92cd7d3062bbe6/.claude/skills/captions-overlay"
+    "origem": "https://github.com/heygen-com/hyperframes/tree/c328763ae0f2a1eac694273d1e92cd7d3062bbe6/.claude/skills/captions-overlay",
+    "uso_en": "Overlay doctrine for captions in HyperFrames videos — the caption MODEL (drop / rail / embed) and the rule that captions are an OVERLAY composited on top of the film, never a reserved bottom band you shift content up to avoid. Load when adding captions/subtitles to a talking-head or launch video, when deciding whether a phrase should be dropped, ride the verbatim rail, or be promoted to a scarce embedded climax, when laying out a composition that will carry captions (do NOT reserve a keep-out band), or when centering a composition on the true frame center under captions. Applies ON TOP of the `/hyperframes` skill's references/captions.md."
   },
   {
     "nome": "carrossel-visual",
@@ -639,7 +641,7 @@
   {
     "nome": "defuddle",
     "categoria": "skill instalável",
-    "uso": "Extract clean Markdown from HTML pages with Defuddle CLI.",
+    "uso": "Tira o texto limpo, em Markdown, de páginas da web, sem menus, anúncios e outros enfeites, usando a linha de comando do Defuddle.",
     "fonte": "skills/defuddle/SKILL.md",
     "versao": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
     "licenca": "MIT",
@@ -648,7 +650,8 @@
     "aviso": "skills/defuddle/LICENSE",
     "caminho": "skills/defuddle/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/obsidianmd/obsidian-skills/tree/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian/skills/defuddle"
+    "origem": "https://github.com/obsidianmd/obsidian-skills/tree/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian/skills/defuddle",
+    "uso_en": "Extract clean Markdown from HTML pages with Defuddle CLI."
   },
   {
     "nome": "diagnostico-de-generico",
@@ -807,7 +810,7 @@
   {
     "nome": "frontend-design",
     "categoria": "skill instalável",
-    "uso": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.",
+    "uso": "Orientação para um visual com personalidade ao criar ou refazer uma tela: direção estética, escolha de fontes e decisões que não pareçam saídas de um modelo pronto.",
     "fonte": "skills/frontend-design/SKILL.md",
     "versao": "c82f95bc9d46711013adb11f692bcd915f559ce0",
     "licenca": "Apache-2.0",
@@ -816,7 +819,8 @@
     "aviso": "skills/frontend-design/LICENSE",
     "caminho": "skills/frontend-design/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design"
+    "origem": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design",
+    "uso_en": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults."
   },
   {
     "nome": "gpu-em-compartilhamento",
@@ -835,7 +839,7 @@
   {
     "nome": "hyperframes-cli",
     "categoria": "skill instalável",
-    "uso": "HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project history; read JSON and recover from failures.",
+    "uso": "A linha de comando do HyperFrames: cria o projeto, confere quadros, edita a linha do tempo, mostra a prévia, renderiza, compartilha e recupera o histórico quando algo falha.",
     "fonte": "skills/hyperframes-cli/SKILL.md",
     "versao": "c328763ae0f2a1eac694273d1e92cd7d3062bbe6",
     "licenca": "Apache-2.0",
@@ -844,12 +848,13 @@
     "aviso": "skills/hyperframes-cli/LICENSE",
     "caminho": "skills/hyperframes-cli/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/heygen-com/hyperframes/tree/c328763ae0f2a1eac694273d1e92cd7d3062bbe6/skills/hyperframes-cli"
+    "origem": "https://github.com/heygen-com/hyperframes/tree/c328763ae0f2a1eac694273d1e92cd7d3062bbe6/skills/hyperframes-cli",
+    "uso_en": "HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project history; read JSON and recover from failures."
   },
   {
     "nome": "hyperframes-registry",
     "categoria": "skill instalável",
-    "uso": "About 450 ready-made HyperFrames blocks and components installed as editable source - transitions, overlays, titles, kinetic type, captions, charts, map overlays, 3D, camera moves. Use it before hand-building any named visual (CRT scanlines, glitch, film grain, a chart); also for hyperframes add and catalog.",
+    "uso": "Cerca de 450 blocos prontos para HyperFrames, instalados como código que você pode editar: transições, sobreposições, títulos, texto animado, legendas, gráficos, mapas, 3D e movimentos de câmera. Use antes de construir à mão um efeito que já tem nome (chuvisco de TV antiga, glitch, granulado de filme, um gráfico).",
     "fonte": "skills/hyperframes-registry/SKILL.md",
     "versao": "c328763ae0f2a1eac694273d1e92cd7d3062bbe6",
     "licenca": "Apache-2.0",
@@ -858,7 +863,8 @@
     "aviso": "skills/hyperframes-registry/LICENSE",
     "caminho": "skills/hyperframes-registry/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/heygen-com/hyperframes/tree/c328763ae0f2a1eac694273d1e92cd7d3062bbe6/skills/hyperframes-registry"
+    "origem": "https://github.com/heygen-com/hyperframes/tree/c328763ae0f2a1eac694273d1e92cd7d3062bbe6/skills/hyperframes-registry",
+    "uso_en": "About 450 ready-made HyperFrames blocks and components installed as editable source - transitions, overlays, titles, kinetic type, captions, charts, map overlays, 3D, camera moves. Use it before hand-building any named visual (CRT scanlines, glitch, film grain, a chart); also for hyperframes add and catalog."
   },
   {
     "nome": "ideia-em-uma-frase",
@@ -989,7 +995,7 @@
   {
     "nome": "nuxt",
     "categoria": "skill instalável",
-    "uso": "Nuxt full-stack Vue framework with SSR, auto-imports, and file-based routing. Use when working with Nuxt apps, server routes, useFetch, middleware, or hybrid rendering.",
+    "uso": "Nuxt, o framework completo baseado em Vue, com renderização no servidor, importações automáticas e rotas criadas a partir das pastas. Para trabalhar com apps Nuxt, rotas de servidor, useFetch, middleware e renderização híbrida.",
     "fonte": "skills/nuxt/SKILL.md",
     "versao": "891e3274dce6202665d6ad8bf5c5e629c102f31f",
     "licenca": "MIT",
@@ -998,12 +1004,13 @@
     "aviso": "skills/nuxt/LICENSE",
     "caminho": "skills/nuxt/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/nuxt"
+    "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/nuxt",
+    "uso_en": "Nuxt full-stack Vue framework with SSR, auto-imports, and file-based routing. Use when working with Nuxt apps, server routes, useFetch, middleware, or hybrid rendering."
   },
   {
     "nome": "obsidian-bases",
     "categoria": "skill instalável",
-    "uso": "Create and edit Obsidian Bases (.base files) with views, filters, formulas, and summaries. Use when working with .base files, creating database-like views of notes, or when the user mentions Bases, table views, card views, kanban boards, filters, or formulas in Obsidian.",
+    "uso": "Cria e edita Bases do Obsidian (arquivos .base): visões de notas como se fossem um banco de dados, em tabela, cartões ou quadro kanban, com filtros, fórmulas e resumos.",
     "fonte": "skills/obsidian-bases/SKILL.md",
     "versao": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
     "licenca": "MIT",
@@ -1012,12 +1019,13 @@
     "aviso": "skills/obsidian-bases/LICENSE",
     "caminho": "skills/obsidian-bases/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/obsidianmd/obsidian-skills/tree/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian/skills/obsidian-bases"
+    "origem": "https://github.com/obsidianmd/obsidian-skills/tree/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian/skills/obsidian-bases",
+    "uso_en": "Create and edit Obsidian Bases (.base files) with views, filters, formulas, and summaries. Use when working with .base files, creating database-like views of notes, or when the user mentions Bases, table views, card views, kanban boards, filters, or formulas in Obsidian."
   },
   {
     "nome": "obsidian-cli",
     "categoria": "skill instalável",
-    "uso": "Interact with Obsidian vaults using the Obsidian CLI to read, create, search, and manage notes, tasks, properties, and more. Also supports plugin and theme development with commands to reload plugins, run JavaScript, capture errors, take screenshots, and inspect the DOM. Use when the user asks to interact with their Obsidian vault, manage notes, search vault content, perform vault operations from the command line, or develop and debug Obsidian plugins and themes.",
+    "uso": "Usa a linha de comando do Obsidian para ler, criar, procurar e organizar notas, tarefas e propriedades do seu cofre. Também ajuda a desenvolver plugins e temas: recarrega plugins, roda JavaScript, captura erros e tira prints.",
     "fonte": "skills/obsidian-cli/SKILL.md",
     "versao": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
     "licenca": "MIT",
@@ -1026,12 +1034,13 @@
     "aviso": "skills/obsidian-cli/LICENSE",
     "caminho": "skills/obsidian-cli/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/obsidianmd/obsidian-skills/tree/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian/skills/obsidian-cli"
+    "origem": "https://github.com/obsidianmd/obsidian-skills/tree/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian/skills/obsidian-cli",
+    "uso_en": "Interact with Obsidian vaults using the Obsidian CLI to read, create, search, and manage notes, tasks, properties, and more. Also supports plugin and theme development with commands to reload plugins, run JavaScript, capture errors, take screenshots, and inspect the DOM. Use when the user asks to interact with their Obsidian vault, manage notes, search vault content, perform vault operations from the command line, or develop and debug Obsidian plugins and themes."
   },
   {
     "nome": "obsidian-markdown",
     "categoria": "skill instalável",
-    "uso": "Create and edit Obsidian Flavored Markdown with wikilinks, embeds, callouts, properties, and other Obsidian-specific syntax. Use when working with .md files in Obsidian, or when the user mentions wikilinks, callouts, frontmatter, tags, embeds, or Obsidian notes.",
+    "uso": "Escreve no Markdown do Obsidian com links entre notas ([[assim]]), notas incorporadas, caixas de destaque, propriedades e etiquetas.",
     "fonte": "skills/obsidian-markdown/SKILL.md",
     "versao": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
     "licenca": "MIT",
@@ -1040,7 +1049,8 @@
     "aviso": "skills/obsidian-markdown/LICENSE",
     "caminho": "skills/obsidian-markdown/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/obsidianmd/obsidian-skills/tree/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian/skills/obsidian-markdown"
+    "origem": "https://github.com/obsidianmd/obsidian-skills/tree/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian/skills/obsidian-markdown",
+    "uso_en": "Create and edit Obsidian Flavored Markdown with wikilinks, embeds, callouts, properties, and other Obsidian-specific syntax. Use when working with .md files in Obsidian, or when the user mentions wikilinks, callouts, frontmatter, tags, embeds, or Obsidian notes."
   },
   {
     "nome": "pagamento-em-sandbox",
@@ -1101,7 +1111,7 @@
   {
     "nome": "pinia",
     "categoria": "skill instalável",
-    "uso": "Pinia official Vue state management library, type-safe and extensible. Use when defining stores, working with state/getters/actions, or implementing store patterns in Vue apps.",
+    "uso": "Pinia, a biblioteca oficial do Vue para guardar o estado do app, com tipos e fácil de estender. Para criar stores e trabalhar com state, getters e actions.",
     "fonte": "skills/pinia/SKILL.md",
     "versao": "891e3274dce6202665d6ad8bf5c5e629c102f31f",
     "licenca": "MIT",
@@ -1110,7 +1120,8 @@
     "aviso": "skills/pinia/LICENSE",
     "caminho": "skills/pinia/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/pinia"
+    "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/pinia",
+    "uso_en": "Pinia official Vue state management library, type-safe and extensible. Use when defining stores, working with state/getters/actions, or implementing store patterns in Vue apps."
   },
   {
     "nome": "pipeline-de-assets-3d",
@@ -1129,7 +1140,7 @@
   {
     "nome": "pnpm",
     "categoria": "skill instalável",
-    "uso": "Node.js package manager with strict dependency resolution. Use when running pnpm specific commands, configuring workspaces via pnpm-workspace.yaml, or managing dependencies with catalogs, patches, overrides, config dependencies, or the global virtual store.",
+    "uso": "pnpm, o gerenciador de pacotes do Node.js que controla as dependências com rigor. Para comandos próprios do pnpm, workspaces (pnpm-workspace.yaml), catálogos, patches e overrides.",
     "fonte": "skills/pnpm/SKILL.md",
     "versao": "891e3274dce6202665d6ad8bf5c5e629c102f31f",
     "licenca": "MIT",
@@ -1138,7 +1149,8 @@
     "aviso": "skills/pnpm/LICENSE",
     "caminho": "skills/pnpm/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/pnpm"
+    "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/pnpm",
+    "uso_en": "Node.js package manager with strict dependency resolution. Use when running pnpm specific commands, configuring workspaces via pnpm-workspace.yaml, or managing dependencies with catalogs, patches, overrides, config dependencies, or the global virtual store."
   },
   {
     "nome": "prompt-de-clipe",
@@ -1283,7 +1295,7 @@
   {
     "nome": "rossark-motion-skill",
     "categoria": "skill instalável",
-    "uso": "Bring anything drawn to life with calm, believable motion. It covers characters and creatures (gliding pupils, blinks, breathing, head tilts), full-body acting (landing, waving, leaning, levitating, kicking a ball), plants, fabric, fire, smoke, water, weather, lights, machines, vehicles, icons, logos, charts and whole scenes. Use it whenever someone asks to animate an illustration, an icon, a mascot or a scene, to make something \"feel alive\", to add idle motion, to turn a static drawing into a living one, or to recreate the motion of a reference video. Comes with a small motion engine and templates for React Native (react-native-svg + Reanimated) and SwiftUI (TimelineView + Canvas), tools that measure a reference video frame by frame, and offline rendering to video, in a phone frame too. The method also works on the web.",
+    "uso": "Dá vida a qualquer desenho com movimento calmo e convincente: personagens que piscam, respiram e inclinam a cabeça; corpo inteiro (pousar, acenar, chutar uma bola); plantas, tecido, fogo, fumaça, água, clima, luzes, máquinas, ícones, logos, gráficos e cenas. Traz um pequeno motor de animação, modelos para React Native e SwiftUI, ferramentas que medem um vídeo de referência quadro a quadro e exportação em vídeo. O método também funciona na web.",
     "fonte": "https://github.com/rossark0/rossark-motion-skill/tree/9b20964e32f07f8ac7e2948cd175746fa4a7712f",
     "versao": "9b20964e32f07f8ac7e2948cd175746fa4a7712f",
     "licenca": "MIT",
@@ -1292,7 +1304,8 @@
     "aviso": "skills/rossark-motion-skill/LICENSE",
     "caminho": "skills/rossark-motion-skill/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Acervo redistribuível Rossark"
+    "origem": "Acervo redistribuível Rossark",
+    "uso_en": "Bring anything drawn to life with calm, believable motion. It covers characters and creatures (gliding pupils, blinks, breathing, head tilts), full-body acting (landing, waving, leaning, levitating, kicking a ball), plants, fabric, fire, smoke, water, weather, lights, machines, vehicles, icons, logos, charts and whole scenes. Use it whenever someone asks to animate an illustration, an icon, a mascot or a scene, to make something \"feel alive\", to add idle motion, to turn a static drawing into a living one, or to recreate the motion of a reference video. Comes with a small motion engine and templates for React Native (react-native-svg + Reanimated) and SwiftUI (TimelineView + Canvas), tools that measure a reference video frame by frame, and offline rendering to video, in a phone frame too. The method also works on the web."
   },
   {
     "nome": "roteiro-com-voz-humana",
@@ -1325,7 +1338,7 @@
   {
     "nome": "scenario-blender-animation",
     "categoria": "skill instalável",
-    "uso": "\"Use when animating characters or objects in Blender through Python, a bouncing ball, walk or run cycle, jump, acting shot, lip sync, eye darts or facial animation, blocking in stepped keys, splining, polish, timing and spacing, arcs, overlap, squash and stretch, graph editor handles, slotted actions or NLA layers, staging a playblast, or when animation looks floaty, stiff, slides, pops, chatters, the subject is too small in frame, or a knee pops and needs an expert review.\"",
+    "uso": "Animação de personagens e objetos no Blender por Python: bola quicando, ciclo de caminhada ou corrida, pulo, atuação, sincronia labial e expressões. Cobre blocking, refinamento, timing, arcos, sobreposição e comprime-e-estica, e ajuda a corrigir animação que flutua, desliza, trava ou estoura.",
     "fonte": "skills/scenario-blender-animation/SKILL.md",
     "versao": "65cdc363ac004173c644c0758265946c1fcdef22",
     "licenca": "MIT",
@@ -1334,12 +1347,13 @@
     "aviso": "skills/scenario-blender-animation/LICENSE",
     "caminho": "skills/scenario-blender-animation/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-animation"
+    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-animation",
+    "uso_en": "\"Use when animating characters or objects in Blender through Python, a bouncing ball, walk or run cycle, jump, acting shot, lip sync, eye darts or facial animation, blocking in stepped keys, splining, polish, timing and spacing, arcs, overlap, squash and stretch, graph editor handles, slotted actions or NLA layers, staging a playblast, or when animation looks floaty, stiff, slides, pops, chatters, the subject is too small in frame, or a knee pops and needs an expert review.\""
   },
   {
     "nome": "scenario-blender-blockout",
     "categoria": "skill instalável",
-    "uso": "\"Use when a text brief or a reference image must become a Blender blockout whose playblast guides a render-to-real video pass (a video model that takes a reference clip, such as Seedance, or the Render Video lane of the Scenario Blender Plugin): graybox or previs built for a video model, color-coded proxies at metric scale from rough to detailed, density levels from a simple shot to an expert scene with crowds, traffic and many cuts, character stand-ins chosen per video model (colored capsules, capsules with signature features, rigged gray mannequins), a camera locked to the timeline, rail or tracking camera rigs, lens per shot, framing and occlusion checks, a playblast, a hand-off sheet for the video prompt. Also when a render-to-real pass renders the proxies as boxes, reads one figure as two people, gives runners a stiff, lockstep or sliding gait, swaps a car's front and rear, drifts at the end, or the guide camera pops on a cut.\"",
+    "uso": "Transforma um texto ou uma imagem de referência num rascunho de cena no Blender (formas simples em escala real, câmera e lentes por plano) cuja prévia em vídeo guia um modelo de IA de vídeo. Inclui a ficha de entrega para o prompt do vídeo e correções quando o modelo erra o que vê.",
     "fonte": "skills/scenario-blender-blockout/SKILL.md",
     "versao": "65cdc363ac004173c644c0758265946c1fcdef22",
     "licenca": "MIT",
@@ -1348,12 +1362,13 @@
     "aviso": "skills/scenario-blender-blockout/LICENSE",
     "caminho": "skills/scenario-blender-blockout/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-blockout"
+    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-blockout",
+    "uso_en": "\"Use when a text brief or a reference image must become a Blender blockout whose playblast guides a render-to-real video pass (a video model that takes a reference clip, such as Seedance, or the Render Video lane of the Scenario Blender Plugin): graybox or previs built for a video model, color-coded proxies at metric scale from rough to detailed, density levels from a simple shot to an expert scene with crowds, traffic and many cuts, character stand-ins chosen per video model (colored capsules, capsules with signature features, rigged gray mannequins), a camera locked to the timeline, rail or tracking camera rigs, lens per shot, framing and occlusion checks, a playblast, a hand-off sheet for the video prompt. Also when a render-to-real pass renders the proxies as boxes, reads one figure as two people, gives runners a stiff, lockstep or sliding gait, swaps a car's front and rear, drifts at the end, or the guide camera pops on a cut.\""
   },
   {
     "nome": "scenario-blender-expert",
     "categoria": "skill instalável",
-    "uso": "\"Use when doing any 3D work in Blender through Python or an MCP bridge, headless or in a live session: modeling, sculpting a character or head, retopology, UV unwrapping, baking, texturing, rigging, animating, previs, geometry nodes, lighting and rendering, grease pencil, or finishing an AI-generated mesh into a production asset. Also before exporting or handing off an asset, to check it is ready for a game engine, a render or a 3D print (floating parts, z-fighting, inside-out normals, unapplied scale, missing UVs). Also when a bpy script fails on Blender 5.x API changes, a brush or sculpt operator fails or crashes headless, or a result has to be judged like a professional 3D artist would.\"",
+    "uso": "Base para qualquer trabalho 3D no Blender por Python ou por uma ponte MCP: modelagem, escultura, retopologia, UV, texturas, rig, animação, luz e render. Também confere se um modelo está pronto para jogo, render ou impressão 3D e resolve erros das mudanças do Blender 5.x.",
     "fonte": "skills/scenario-blender-expert/SKILL.md",
     "versao": "65cdc363ac004173c644c0758265946c1fcdef22",
     "licenca": "MIT",
@@ -1362,12 +1377,13 @@
     "aviso": "skills/scenario-blender-expert/LICENSE",
     "caminho": "skills/scenario-blender-expert/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-expert"
+    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-expert",
+    "uso_en": "\"Use when doing any 3D work in Blender through Python or an MCP bridge, headless or in a live session: modeling, sculpting a character or head, retopology, UV unwrapping, baking, texturing, rigging, animating, previs, geometry nodes, lighting and rendering, grease pencil, or finishing an AI-generated mesh into a production asset. Also before exporting or handing off an asset, to check it is ready for a game engine, a render or a 3D print (floating parts, z-fighting, inside-out normals, unapplied scale, missing UVs). Also when a bpy script fails on Blender 5.x API changes, a brush or sculpt operator fails or crashes headless, or a result has to be judged like a professional 3D artist would.\""
   },
   {
     "nome": "scenario-blender-export",
     "categoria": "skill instalável",
-    "uso": "\"Use when exporting a model, character or animation from Blender to a game engine, the web or a 3D printer: FBX, glTF/GLB, USD/USDZ or STL for Unity, Unreal Engine, Godot, Roblox, three.js or Apple AR Quick Look. Also when an export arrives at the wrong scale (100x, 0.01), rotated 90 degrees, facing backwards, with extra leaf bones, without its animation, blend shapes or textures; when an FBX loses its metallic or roughness map; when a generated model needs its real size and its pivot on the floor; when making LODs or collision meshes (UCX_, -colonly) for an engine; when converting a folder of models in batch; or when checking an exported file by re-importing it.\"",
+    "uso": "Exporta modelos, personagens e animações do Blender para Unity, Unreal, Godot, Roblox, three.js, AR da Apple ou impressora 3D (FBX, glTF, USD, STL). Corrige escala errada, rotação, animação ou texturas perdidas, ossos sobrando e pivô fora do chão, e confere o arquivo reimportando.",
     "fonte": "skills/scenario-blender-export/SKILL.md",
     "versao": "65cdc363ac004173c644c0758265946c1fcdef22",
     "licenca": "MIT",
@@ -1376,12 +1392,13 @@
     "aviso": "skills/scenario-blender-export/LICENSE",
     "caminho": "skills/scenario-blender-export/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-export"
+    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-export",
+    "uso_en": "\"Use when exporting a model, character or animation from Blender to a game engine, the web or a 3D printer: FBX, glTF/GLB, USD/USDZ or STL for Unity, Unreal Engine, Godot, Roblox, three.js or Apple AR Quick Look. Also when an export arrives at the wrong scale (100x, 0.01), rotated 90 degrees, facing backwards, with extra leaf bones, without its animation, blend shapes or textures; when an FBX loses its metallic or roughness map; when a generated model needs its real size and its pivot on the floor; when making LODs or collision meshes (UCX_, -colonly) for an engine; when converting a folder of models in batch; or when checking an exported file by re-importing it.\""
   },
   {
     "nome": "scenario-blender-geometry-nodes",
     "categoria": "skill instalável",
-    "uso": "\"Use when building or debugging Geometry Nodes, headless or live: procedural modeling, scattering objects on a surface, arrays along a curve, repeat or for-each loops, simulation zones, 5.2 physics (cloth, colliders, forces, effectors), closures, bundles, matrices, node-group assets with gizmos. Also when a GN script links nothing, shows red links, ignores modifier inputs, loses instances in a bounding box, or a simulation resets or jumps.\"",
+    "uso": "Geometry Nodes no Blender: modelagem procedural, espalhar objetos numa superfície, repetir ao longo de uma curva, laços, simulações e física (tecido, colisão, forças). Também depura nós que não conectam, entradas ignoradas e simulações que reiniciam.",
     "fonte": "skills/scenario-blender-geometry-nodes/SKILL.md",
     "versao": "65cdc363ac004173c644c0758265946c1fcdef22",
     "licenca": "MIT",
@@ -1390,12 +1407,13 @@
     "aviso": "skills/scenario-blender-geometry-nodes/LICENSE",
     "caminho": "skills/scenario-blender-geometry-nodes/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-geometry-nodes"
+    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-geometry-nodes",
+    "uso_en": "\"Use when building or debugging Geometry Nodes, headless or live: procedural modeling, scattering objects on a surface, arrays along a curve, repeat or for-each loops, simulation zones, 5.2 physics (cloth, colliders, forces, effectors), closures, bundles, matrices, node-group assets with gizmos. Also when a GN script links nothing, shows red links, ignores modifier inputs, loses instances in a bounding box, or a simulation resets or jumps.\""
   },
   {
     "nome": "scenario-blender-grease-pencil",
     "categoria": "skill instalável",
-    "uso": "\"Use when drawing or animating with Grease Pencil in Blender 5.x from Python: 2D or 2.5D illustration, frame-by-frame animation, a cutout or part-based 2D character, strokes with pressure, filled shapes with holes, in-betweens and interpolation, onion skin, Line Art outlines, strokes on 3D meshes, NPR or hybrid motion graphics. Also when GP code fails (GPENCIL, frame.strokes, grease_pencil_modifiers), fills do not show, colors render dark, or draw brushes will not run from a script.\"",
+    "uso": "Desenho e animação 2D com Grease Pencil no Blender 5.x por Python: ilustração, animação quadro a quadro, personagem recortado em partes, preenchimentos, intercalação, contornos sobre 3D e misturas de 2D com 3D. Corrige códigos antigos que pararam de funcionar.",
     "fonte": "skills/scenario-blender-grease-pencil/SKILL.md",
     "versao": "65cdc363ac004173c644c0758265946c1fcdef22",
     "licenca": "MIT",
@@ -1404,12 +1422,13 @@
     "aviso": "skills/scenario-blender-grease-pencil/LICENSE",
     "caminho": "skills/scenario-blender-grease-pencil/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-grease-pencil"
+    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-grease-pencil",
+    "uso_en": "\"Use when drawing or animating with Grease Pencil in Blender 5.x from Python: 2D or 2.5D illustration, frame-by-frame animation, a cutout or part-based 2D character, strokes with pressure, filled shapes with holes, in-betweens and interpolation, onion skin, Line Art outlines, strokes on 3D meshes, NPR or hybrid motion graphics. Also when GP code fails (GPENCIL, frame.strokes, grease_pencil_modifiers), fills do not show, colors render dark, or draw brushes will not run from a script.\""
   },
   {
     "nome": "scenario-blender-hair",
     "categoria": "skill instalável",
-    "uso": "\"Use when grooming hair or fur in Blender with hair curves, such as a character hairstyle, animal fur, procedural fur in geometry nodes, or hair cards and mesh hair for games. Also covers the Essentials hair node assets (Interpolate, Clump, Curl, Frizz, Noise, Trim), density masks, bald spots, parting lines, strand shading in Cycles or EEVEE, and slow grooms. Use it too when a hair script misbehaves headless, for example stale modifier inputs or curve sculpt brushes that do nothing.\"",
+    "uso": "Cabelo e pelos no Blender com curvas: penteados de personagem, pelagem de animal, pelos procedurais e cabelo em cartões para jogos. Cobre os nós prontos de cabelo (cachos, frizz, aparar), máscaras de densidade, divisão do cabelo e sombreamento dos fios.",
     "fonte": "skills/scenario-blender-hair/SKILL.md",
     "versao": "65cdc363ac004173c644c0758265946c1fcdef22",
     "licenca": "MIT",
@@ -1418,12 +1437,13 @@
     "aviso": "skills/scenario-blender-hair/LICENSE",
     "caminho": "skills/scenario-blender-hair/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-hair"
+    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-hair",
+    "uso_en": "\"Use when grooming hair or fur in Blender with hair curves, such as a character hairstyle, animal fur, procedural fur in geometry nodes, or hair cards and mesh hair for games. Also covers the Essentials hair node assets (Interpolate, Clump, Curl, Frizz, Noise, Trim), density masks, bald spots, parting lines, strand shading in Cycles or EEVEE, and slow grooms. Use it too when a hair script misbehaves headless, for example stale modifier inputs or curve sculpt brushes that do nothing.\""
   },
   {
     "nome": "scenario-blender-hard-surface",
     "categoria": "skill instalável",
-    "uso": "\"Use when modeling hard-surface objects in Blender (sci-fi panels, props, weapons, vehicles, robots, machined or product parts) with booleans and cutters, bevel modifiers, weighted normals, or subdivision with support loops or creases. Also when shading is broken (smears on flat faces, stretching near a cut, pinching), a bevel shrinks or vanishes after a boolean, a boolean empties the mesh or leaves holes, choosing n-gons vs quads, or making a game-ready mid-poly.\"",
+    "uso": "Modelagem de objetos rígidos no Blender (painéis, armas, veículos, robôs, peças de produto) com booleanos, chanfros e subdivisão. Corrige sombreamento quebrado, chanfros que somem, booleanos que furam a malha e prepara versões leves para jogo.",
     "fonte": "skills/scenario-blender-hard-surface/SKILL.md",
     "versao": "65cdc363ac004173c644c0758265946c1fcdef22",
     "licenca": "MIT",
@@ -1432,12 +1452,13 @@
     "aviso": "skills/scenario-blender-hard-surface/LICENSE",
     "caminho": "skills/scenario-blender-hard-surface/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-hard-surface"
+    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-hard-surface",
+    "uso_en": "\"Use when modeling hard-surface objects in Blender (sci-fi panels, props, weapons, vehicles, robots, machined or product parts) with booleans and cutters, bevel modifiers, weighted normals, or subdivision with support loops or creases. Also when shading is broken (smears on flat faces, stretching near a cut, pinching), a bevel shrinks or vanishes after a boolean, a boolean empties the mesh or leaves holes, choosing n-gons vs quads, or making a game-ready mid-poly.\""
   },
   {
     "nome": "scenario-blender-lighting-rendering",
     "categoria": "skill instalável",
-    "uso": "\"Use when lighting, rendering or compositing in Blender: light a character, product or hero shot, interior at dusk or night, three-point or motivated lighting, sun and sky, HDRI, EEVEE vs Cycles settings, light leaks or noise, flat or muddy renders, subject not standing out, AgX/ACES color management, render passes, EXR, light groups, bloom and vignette in the 5.x compositor, rule of thirds and value checks, toon/NPR looks, or judging a render like a lighter.\"",
+    "uso": "Luz, render e composição no Blender: iluminar personagem, produto ou interior, três pontos, sol e céu, HDRI, EEVEE ou Cycles, ruído, gestão de cor, passes de render, brilho e vinheta. Ajuda a resolver render chapado ou sem destaque e a avaliar como um iluminador avaliaria.",
     "fonte": "skills/scenario-blender-lighting-rendering/SKILL.md",
     "versao": "65cdc363ac004173c644c0758265946c1fcdef22",
     "licenca": "MIT",
@@ -1446,12 +1467,13 @@
     "aviso": "skills/scenario-blender-lighting-rendering/LICENSE",
     "caminho": "skills/scenario-blender-lighting-rendering/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-lighting-rendering"
+    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-lighting-rendering",
+    "uso_en": "\"Use when lighting, rendering or compositing in Blender: light a character, product or hero shot, interior at dusk or night, three-point or motivated lighting, sun and sky, HDRI, EEVEE vs Cycles settings, light leaks or noise, flat or muddy renders, subject not standing out, AgX/ACES color management, render passes, EXR, light groups, bloom and vignette in the 5.x compositor, rule of thirds and value checks, toon/NPR looks, or judging a render like a lighter.\""
   },
   {
     "nome": "scenario-blender-previs-storyboard",
     "categoria": "skill instalável",
-    "uso": "\"Use when turning a script or story into previs, layout, storyboards or an animatic in Blender: beats to shot list, camera and lens per shot, staging, camera height, 180-degree rule, screen direction, shot sizes, when to cut, camera moves, timing stills in the Video Sequencer, markers bound to cameras, Story Tools, Grease Pencil or 2D/3D hybrid boards. Also when an animatic shows the wrong frame, blocking keys are not stepped, Rigify operators are missing, or viewport render fails headless.\"",
+    "uso": "Transforma um roteiro em prévia de filmagem no Blender: lista de planos, câmera e lente por plano, encenação, regra dos 180 graus, tamanhos de plano, cortes, movimentos de câmera e animatic montado no editor de vídeo.",
     "fonte": "skills/scenario-blender-previs-storyboard/SKILL.md",
     "versao": "65cdc363ac004173c644c0758265946c1fcdef22",
     "licenca": "MIT",
@@ -1460,12 +1482,13 @@
     "aviso": "skills/scenario-blender-previs-storyboard/LICENSE",
     "caminho": "skills/scenario-blender-previs-storyboard/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-previs-storyboard"
+    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-previs-storyboard",
+    "uso_en": "\"Use when turning a script or story into previs, layout, storyboards or an animatic in Blender: beats to shot list, camera and lens per shot, staging, camera height, 180-degree rule, screen direction, shot sizes, when to cut, camera moves, timing stills in the Video Sequencer, markers bound to cameras, Story Tools, Grease Pencil or 2D/3D hybrid boards. Also when an animatic shows the wrong frame, blocking keys are not stepped, Rigify operators are missing, or viewport render fails headless.\""
   },
   {
     "nome": "scenario-blender-retopology",
     "categoria": "skill instalável",
-    "uso": "\"Use when turning a dense sculpt, scan or AI-generated mesh into clean topology in Blender, for animation, subdivision or a game low poly with a triangle budget. Also when choosing between QuadriFlow or voxel remesh and manual retopo, placing loops around eyes, mouth and joints, deciding pole placement, setting up a Shrinkwrap cage, fixing volume loss after subdivision, preparing a low poly for baking, or auditing topology for spirals, 6-poles and triangles. Keywords: retopo, retopology, quad remesh, clean up an AI mesh, edge flow, low poly, bake prep.\"",
+    "uso": "Transforma uma escultura, um escaneamento ou uma malha gerada por IA em topologia limpa no Blender, para animação, subdivisão ou jogo com limite de triângulos. Ajuda a posicionar os laços nos olhos, boca e articulações e a preparar o bake.",
     "fonte": "skills/scenario-blender-retopology/SKILL.md",
     "versao": "65cdc363ac004173c644c0758265946c1fcdef22",
     "licenca": "MIT",
@@ -1474,12 +1497,13 @@
     "aviso": "skills/scenario-blender-retopology/LICENSE",
     "caminho": "skills/scenario-blender-retopology/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-retopology"
+    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-retopology",
+    "uso_en": "\"Use when turning a dense sculpt, scan or AI-generated mesh into clean topology in Blender, for animation, subdivision or a game low poly with a triangle budget. Also when choosing between QuadriFlow or voxel remesh and manual retopo, placing loops around eyes, mouth and joints, deciding pole placement, setting up a Shrinkwrap cage, fixing volume loss after subdivision, preparing a low poly for baking, or auditing topology for spirals, 6-poles and triangles. Keywords: retopo, retopology, quad remesh, clean up an AI mesh, edge flow, low poly, bake prep.\""
   },
   {
     "nome": "scenario-blender-rigging",
     "categoria": "skill instalável",
-    "uso": "'Use when rigging a character, creature or prop in Blender through Python: \"rig this character\", Rigify metarig fitting or generation errors, automatic weights or \"Bone Heat Weighting failed\", weight painting fixes, clothes that do not follow, IK/FK switch, foot roll, twist bones, drivers and custom properties, corrective shape keys, a stylized face rig, ARKit 52 blend shapes or viseme shape keys for face capture, lip sync or a game engine, a mechanical or hard-surface rig, or testing how a rig deforms.'",
+    "uso": "Rig de personagens, criaturas e objetos no Blender por Python: Rigify, pesos automáticos e correção de pintura de pesos, roupa que não acompanha, IK e FK, pé, ossos de torção, drivers, formas corretivas, rig facial e as 52 formas do ARKit para captura de rosto e sincronia labial.",
     "fonte": "skills/scenario-blender-rigging/SKILL.md",
     "versao": "65cdc363ac004173c644c0758265946c1fcdef22",
     "licenca": "MIT",
@@ -1488,12 +1512,13 @@
     "aviso": "skills/scenario-blender-rigging/LICENSE",
     "caminho": "skills/scenario-blender-rigging/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-rigging"
+    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-rigging",
+    "uso_en": "'Use when rigging a character, creature or prop in Blender through Python: \"rig this character\", Rigify metarig fitting or generation errors, automatic weights or \"Bone Heat Weighting failed\", weight painting fixes, clothes that do not follow, IK/FK switch, foot roll, twist bones, drivers and custom properties, corrective shape keys, a stylized face rig, ARKit 52 blend shapes or viseme shape keys for face capture, lip sync or a game engine, a mechanical or hard-surface rig, or testing how a rig deforms.'"
   },
   {
     "nome": "scenario-blender-sculpting",
     "categoria": "skill instalável",
-    "uso": "\"Use when sculpting in Blender through Python: sculpt a head, face or bust, a stylized or cartoon character, a creature or a realistic portrait; block out from primitives; cut planes, a jaw or gonial angle, cheekbones; fix a jaw or face that looks like a ball or balloon; stylized hair clumps; eyelids; an expression or smirk; plan remesh or multires resolution; reproduce Clay Strips, Crease, Draw Sharp, Scrape, Grab or mask moves without a tablet; final clay renders; or when a sculpt operator crashes headless.\"",
+    "uso": "Escultura no Blender por Python: cabeça, rosto, busto, personagem estilizado, criatura ou retrato realista. Cobre o bloqueio a partir de formas simples, planos do rosto, mandíbula, maçãs, pálpebras e expressões, e reproduz pincéis sem precisar de mesa digitalizadora.",
     "fonte": "skills/scenario-blender-sculpting/SKILL.md",
     "versao": "65cdc363ac004173c644c0758265946c1fcdef22",
     "licenca": "MIT",
@@ -1502,12 +1527,13 @@
     "aviso": "skills/scenario-blender-sculpting/LICENSE",
     "caminho": "skills/scenario-blender-sculpting/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-sculpting"
+    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-sculpting",
+    "uso_en": "\"Use when sculpting in Blender through Python: sculpt a head, face or bust, a stylized or cartoon character, a creature or a realistic portrait; block out from primitives; cut planes, a jaw or gonial angle, cheekbones; fix a jaw or face that looks like a ball or balloon; stylized hair clumps; eyelids; an expression or smirk; plan remesh or multires resolution; reproduce Clay Strips, Crease, Draw Sharp, Scrape, Grab or mask moves without a tablet; final clay renders; or when a sculpt operator crashes headless.\""
   },
   {
     "nome": "scenario-blender-texturing-shading",
     "categoria": "skill instalável",
-    "uso": "\"Use when texturing, shading or look-developing in Blender: building a PBR material from a texture set, displacement, procedural materials, edge wear, dirt, grime, color variation, decals, box or triplanar mapping on meshes without UVs, stylized character skin (subsurface, pores), eyes and cornea, hand-painted stylized textures, texture painting or painting masks headless. Also when a material looks plastic, CG, waxy or blown out, color spaces are wrong, or EEVEE and Cycles disagree.\"",
+    "uso": "Texturas e materiais no Blender: material PBR a partir de um conjunto de texturas, deslocamento, materiais procedurais, desgaste, sujeira, decalques, pele de personagem, olhos e textura pintada à mão. Corrige material com cara de plástico, cera ou estourado.",
     "fonte": "skills/scenario-blender-texturing-shading/SKILL.md",
     "versao": "65cdc363ac004173c644c0758265946c1fcdef22",
     "licenca": "MIT",
@@ -1516,12 +1542,13 @@
     "aviso": "skills/scenario-blender-texturing-shading/LICENSE",
     "caminho": "skills/scenario-blender-texturing-shading/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-texturing-shading"
+    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-texturing-shading",
+    "uso_en": "\"Use when texturing, shading or look-developing in Blender: building a PBR material from a texture set, displacement, procedural materials, edge wear, dirt, grime, color variation, decals, box or triplanar mapping on meshes without UVs, stylized character skin (subsurface, pores), eyes and cornea, hand-painted stylized textures, texture painting or painting masks headless. Also when a material looks plastic, CG, waxy or blown out, color spaces are wrong, or EEVEE and Cycles disagree.\""
   },
   {
     "nome": "scenario-blender-uv-baking",
     "categoria": "skill instalável",
-    "uso": "\"Use when UV unwrapping, placing seams, straightening or packing UVs, setting texel density, laying out UDIMs or mirrored UVs, or baking normal, AO, curvature, ID or displacement maps from a sculpt or high poly onto a low poly or retopo in Blender, including Multires bakes. Also when a bake has black or inverted patches, flat areas, cracks, seams, wavy lines or AO ghosts, bpy.ops.object.bake returns CANCELED, or uv.unwrap silently fails.\"",
+    "uso": "UV e bake no Blender: abrir a malha, posicionar costuras, organizar as ilhas, densidade de textura e UDIMs, e transferir normal, oclusão, curvatura e deslocamento de uma malha detalhada para uma leve. Resolve manchas pretas, costuras aparentes e bakes que falham.",
     "fonte": "skills/scenario-blender-uv-baking/SKILL.md",
     "versao": "65cdc363ac004173c644c0758265946c1fcdef22",
     "licenca": "MIT",
@@ -1530,12 +1557,13 @@
     "aviso": "skills/scenario-blender-uv-baking/LICENSE",
     "caminho": "skills/scenario-blender-uv-baking/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-uv-baking"
+    "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-uv-baking",
+    "uso_en": "\"Use when UV unwrapping, placing seams, straightening or packing UVs, setting texel density, laying out UDIMs or mirrored UVs, or baking normal, AO, curvature, ID or displacement maps from a sculpt or high poly onto a low poly or retopo in Blender, including Multires bakes. Also when a bake has black or inverted patches, flat areas, cracks, seams, wavy lines or AO ghosts, bpy.ops.object.bake returns CANCELED, or uv.unwrap silently fails.\""
   },
   {
     "nome": "seam-craft",
     "categoria": "skill instalável",
-    "uso": "Render-correctness doctrine for scene-to-scene seams in HyperFrames launch videos — the prerequisites that make transitions composite correctly on the master timeline. Load when assembling the master timeline / index.html, when a white flash appears at a cut or crossfade seam (especially on dark films), when reasoning about why a transition opacity dip shows through, or when verifying the render-side mechanics of how overlapping scene wrappers blend. Covers the opaque stage-ground (#root background) white-flash guard and how the injector overlaps wrappers, holds final frames, ping-pongs tracks, and stamps lint-clean template code onto the master timeline. Does NOT contain the per-transition catalog — see the transition registry for individual transition entries.",
+    "uso": "Regras para que as passagens entre cenas em vídeos do HyperFrames saiam certas no render: evita o clarão branco no corte (principalmente em vídeos escuros) e explica como as cenas se sobrepõem, seguram o último quadro e entram na linha do tempo principal.",
     "fonte": "skills/seam-craft/SKILL.md",
     "versao": "c328763ae0f2a1eac694273d1e92cd7d3062bbe6",
     "licenca": "Apache-2.0",
@@ -1544,7 +1572,8 @@
     "aviso": "skills/seam-craft/LICENSE",
     "caminho": "skills/seam-craft/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/heygen-com/hyperframes/tree/c328763ae0f2a1eac694273d1e92cd7d3062bbe6/.claude/skills/seam-craft"
+    "origem": "https://github.com/heygen-com/hyperframes/tree/c328763ae0f2a1eac694273d1e92cd7d3062bbe6/.claude/skills/seam-craft",
+    "uso_en": "Render-correctness doctrine for scene-to-scene seams in HyperFrames launch videos — the prerequisites that make transitions composite correctly on the master timeline. Load when assembling the master timeline / index.html, when a white flash appears at a cut or crossfade seam (especially on dark films), when reasoning about why a transition opacity dip shows through, or when verifying the render-side mechanics of how overlapping scene wrappers blend. Covers the opaque stage-ground (#root background) white-flash guard and how the injector overlaps wrappers, holds final frames, ping-pongs tracks, and stamps lint-clean template code onto the master timeline. Does NOT contain the per-transition catalog — see the transition registry for individual transition entries."
   },
   {
     "nome": "simulacao-de-estrategia",
@@ -1647,7 +1676,7 @@
   {
     "nome": "verification-before-completion",
     "categoria": "skill instalável",
-    "uso": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always",
+    "uso": "Antes de dizer que algo está pronto, corrigido ou passando nos testes, rode a verificação e confira o resultado. Primeiro a prova, depois a afirmação.",
     "fonte": "skills/verification-before-completion/SKILL.md",
     "versao": "22f0b463e7a5e579904dd6211a520321035526f7",
     "licenca": "MIT",
@@ -1656,12 +1685,13 @@
     "aviso": "skills/verification-before-completion/LICENSE",
     "caminho": "skills/verification-before-completion/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion"
+    "origem": "https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion",
+    "uso_en": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always"
   },
   {
     "nome": "vite",
     "categoria": "skill instalável",
-    "uso": "Vite build tool configuration, plugin API, SSR, and Vite 8 Rolldown migration. Use when working with Vite projects, vite.config.ts, Vite plugins, or building libraries/SSR apps with Vite.",
+    "uso": "Vite, a ferramenta de build: configuração, plugins, renderização no servidor e a migração para o Vite 8 com Rolldown. Para projetos Vite, vite.config.ts e bibliotecas.",
     "fonte": "skills/vite/SKILL.md",
     "versao": "891e3274dce6202665d6ad8bf5c5e629c102f31f",
     "licenca": "MIT",
@@ -1670,12 +1700,13 @@
     "aviso": "skills/vite/LICENSE",
     "caminho": "skills/vite/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/vite"
+    "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/vite",
+    "uso_en": "Vite build tool configuration, plugin API, SSR, and Vite 8 Rolldown migration. Use when working with Vite projects, vite.config.ts, Vite plugins, or building libraries/SSR apps with Vite."
   },
   {
     "nome": "vitepress",
     "categoria": "skill instalável",
-    "uso": "VitePress static site generator powered by Vite and Vue. Use when building documentation sites, configuring themes, or writing Markdown with Vue components.",
+    "uso": "VitePress, gerador de sites estáticos feito com Vite e Vue. Para sites de documentação, temas e Markdown com componentes Vue.",
     "fonte": "skills/vitepress/SKILL.md",
     "versao": "891e3274dce6202665d6ad8bf5c5e629c102f31f",
     "licenca": "MIT",
@@ -1684,12 +1715,13 @@
     "aviso": "skills/vitepress/LICENSE",
     "caminho": "skills/vitepress/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/vitepress"
+    "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/vitepress",
+    "uso_en": "VitePress static site generator powered by Vite and Vue. Use when building documentation sites, configuring themes, or writing Markdown with Vue components."
   },
   {
     "nome": "vitest",
     "categoria": "skill instalável",
-    "uso": "Vitest fast unit testing framework powered by Vite with Jest-compatible API. Use when writing tests, mocking, configuring coverage, or working with test filtering and fixtures.",
+    "uso": "Vitest, o framework rápido de testes do ecossistema Vite, compatível com o Jest. Para escrever testes, simular dependências, medir cobertura e filtrar testes.",
     "fonte": "skills/vitest/SKILL.md",
     "versao": "891e3274dce6202665d6ad8bf5c5e629c102f31f",
     "licenca": "MIT",
@@ -1698,7 +1730,8 @@
     "aviso": "skills/vitest/LICENSE",
     "caminho": "skills/vitest/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/vitest"
+    "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/vitest",
+    "uso_en": "Vitest fast unit testing framework powered by Vite with Jest-compatible API. Use when writing tests, mocking, configuring coverage, or working with test filtering and fixtures."
   },
   {
     "nome": "vocabulario-da-marca",
@@ -1731,7 +1764,7 @@
   {
     "nome": "vue",
     "categoria": "skill instalável",
-    "uso": "Vue 3 Composition API, script setup macros, reactivity system, and built-in components. Use when writing Vue SFCs, defineProps/defineEmits/defineModel, watchers, or using Transition/Teleport/Suspense/KeepAlive.",
+    "uso": "Vue 3 com Composition API, script setup, reatividade e componentes nativos. Para componentes .vue, defineProps, defineEmits, defineModel, watchers, Transition, Teleport, Suspense e KeepAlive.",
     "fonte": "skills/vue/SKILL.md",
     "versao": "891e3274dce6202665d6ad8bf5c5e629c102f31f",
     "licenca": "MIT",
@@ -1740,12 +1773,13 @@
     "aviso": "skills/vue/LICENSE",
     "caminho": "skills/vue/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/vue"
+    "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/vue",
+    "uso_en": "Vue 3 Composition API, script setup macros, reactivity system, and built-in components. Use when writing Vue SFCs, defineProps/defineEmits/defineModel, watchers, or using Transition/Teleport/Suspense/KeepAlive."
   },
   {
     "nome": "webapp-testing",
     "categoria": "skill instalável",
-    "uso": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.",
+    "uso": "Testa apps web locais com o Playwright: confere se a tela funciona, investiga comportamento estranho, tira prints do navegador e lê os registros do console.",
     "fonte": "skills/webapp-testing/SKILL.md",
     "versao": "c82f95bc9d46711013adb11f692bcd915f559ce0",
     "licenca": "Apache-2.0",
@@ -1754,12 +1788,13 @@
     "aviso": "skills/webapp-testing/LICENSE",
     "caminho": "skills/webapp-testing/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing"
+    "origem": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing",
+    "uso_en": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs."
   },
   {
     "nome": "writing-plans",
     "categoria": "skill instalável",
-    "uso": "Use when you have a spec or requirements for a multi-step task, before touching code",
+    "uso": "Para quando já existe o pedido ou a especificação de uma tarefa com várias etapas: escrever o plano antes de mexer no código.",
     "fonte": "skills/writing-plans/SKILL.md",
     "versao": "22f0b463e7a5e579904dd6211a520321035526f7",
     "licenca": "MIT",
@@ -1768,7 +1803,8 @@
     "aviso": "skills/writing-plans/LICENSE",
     "caminho": "skills/writing-plans/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-plans"
+    "origem": "https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-plans",
+    "uso_en": "Use when you have a spec or requirements for a multi-step task, before touching code"
   },
   {
     "nome": "analista-de-canal",
@@ -2175,5 +2211,95 @@
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "fonte": "skills/integracao-google/SKILL.md",
     "origem": "Agente / Kanex"
+  },
+  {
+    "nome": "canvas-design",
+    "categoria": "skill instalável",
+    "uso": "Cria cartazes, capas e peças visuais estáticas em PNG ou PDF partindo de uma filosofia de design escrita antes: primeiro a ideia visual, depois a peça. Traz fontes livres (licença OFL) para usar nas artes.",
+    "fonte": "skills/canvas-design/SKILL.md",
+    "versao": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "licenca": "Apache-2.0",
+    "sha256_manifesto": "a1f288079624402f30682753c1d43920b6664785698d21d3e7aa197450a6448b",
+    "validacao": "Procedência e licença conferidas na revisão fixada; arquivos copiados sem alteração.",
+    "aviso": "skills/canvas-design/LICENSE",
+    "caminho": "skills/canvas-design/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design",
+    "uso_en": "Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create original visual designs, never copying existing artists' work to avoid copyright violations."
+  },
+  {
+    "nome": "theme-factory",
+    "categoria": "skill instalável",
+    "uso": "Aplica um tema pronto, com cores e fontes que combinam, a slides, documentos, relatórios e páginas. Tem 10 temas de partida e cria um novo na hora a partir do que você descrever.",
+    "fonte": "skills/theme-factory/SKILL.md",
+    "versao": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "licenca": "Apache-2.0",
+    "sha256_manifesto": "c35893e221e28895c52143cc11bf30e41a44817796b39d4b15727dadc9796552",
+    "validacao": "Procedência e licença conferidas na revisão fixada; arquivos copiados sem alteração.",
+    "aviso": "skills/theme-factory/LICENSE",
+    "caminho": "skills/theme-factory/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/theme-factory",
+    "uso_en": "Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly."
+  },
+  {
+    "nome": "skill-creator",
+    "categoria": "skill instalável",
+    "uso": "Ajuda a criar uma skill nova ou melhorar uma que já existe: escreve o SKILL.md, monta testes com exemplos, compara os resultados e ajusta a descrição para a IA saber quando usar.",
+    "fonte": "skills/skill-creator/SKILL.md",
+    "versao": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "licenca": "Apache-2.0",
+    "sha256_manifesto": "dcd4803e61e913e6fc27294184cd3a71f09f5e924ff20c8a9a20173e7b3c2bcf",
+    "validacao": "Procedência e licença conferidas na revisão fixada; arquivos copiados sem alteração.",
+    "aviso": "skills/skill-creator/LICENSE",
+    "caminho": "skills/skill-creator/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator",
+    "uso_en": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy."
+  },
+  {
+    "nome": "slack-gif-creator",
+    "categoria": "skill instalável",
+    "uso": "Faz GIFs animados pequenos e leves, no tamanho que o Slack aceita, com ferramentas para conferir tamanho, quadros e cores. Serve também para figurinhas e reações em outros apps.",
+    "fonte": "skills/slack-gif-creator/SKILL.md",
+    "versao": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "licenca": "Apache-2.0",
+    "sha256_manifesto": "2efca615ce55a3edd8fc05c779068a8085816617991987e446606403cd3abb22",
+    "validacao": "Procedência e licença conferidas na revisão fixada; arquivos copiados sem alteração.",
+    "aviso": "skills/slack-gif-creator/LICENSE",
+    "caminho": "skills/slack-gif-creator/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/slack-gif-creator",
+    "uso_en": "Knowledge and utilities for creating animated GIFs optimized for Slack. Provides constraints, validation tools, and animation concepts. Use when users request animated GIFs for Slack like \"make me a GIF of X doing Y for Slack."
+  },
+  {
+    "nome": "slidev",
+    "categoria": "skill instalável",
+    "uso": "Monta apresentações escritas em Markdown que abrem no navegador, com código destacado, animações e componentes interativos (Slidev). Boa para aulas, palestras e explicações passo a passo.",
+    "fonte": "skills/slidev/SKILL.md",
+    "versao": "dd05e1d93e4fd1aa23ff68714f25886abac92be2",
+    "licenca": "MIT",
+    "sha256_manifesto": "1191181966c0fa9c0fe5706cf9ee6e2354d79acef36364f6a713954cf93300c4",
+    "validacao": "Procedência e licença conferidas na revisão fixada; arquivos copiados sem alteração.",
+    "aviso": "skills/slidev/LICENSE",
+    "caminho": "skills/slidev/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/slidevjs/slidev/tree/dd05e1d93e4fd1aa23ff68714f25886abac92be2/skills/slidev",
+    "uso_en": "Create and present web-based slidedecks for developers using Slidev with Markdown, Vue components, code highlighting, animations, and interactive features. Use when building technical presentations, conference talks, code walkthroughs, teaching materials, or developer decks."
+  },
+  {
+    "nome": "text-to-speech",
+    "categoria": "skill instalável",
+    "uso": "Transforma texto em fala com as vozes da ElevenLabs, em mais de 90 idiomas, para narração, locução e apps de voz. Precisa de conta e chave de API da ElevenLabs; o plano gratuito tem cota limitada.",
+    "fonte": "skills/text-to-speech/SKILL.md",
+    "versao": "19f67eb4da5a6f66466f2f57baf01909d137241f",
+    "licenca": "MIT",
+    "sha256_manifesto": "416fac1344b8d6c833cf339c5353fd421a34cf1d01bb3c0ff1a8bc7fc53cb03c",
+    "validacao": "Procedência e licença conferidas na revisão fixada. Uma alteração de segurança em references/installation.md, descrita em skills/ORIGENS.md.",
+    "aviso": "skills/text-to-speech/LICENSE",
+    "caminho": "skills/text-to-speech/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+    "origem": "https://github.com/elevenlabs/skills/tree/19f67eb4da5a6f66466f2f57baf01909d137241f/text-to-speech",
+    "uso_en": "Convert text to speech using ElevenLabs voice AI. Use when generating audio from text, creating voiceovers, building voice apps, or synthesizing speech in 90+ languages."
   }
 ]

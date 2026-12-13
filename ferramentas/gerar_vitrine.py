@@ -144,8 +144,9 @@ def itens_proprios(indice: list[dict]) -> list[dict]:
             "instalar": cmd, "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
             "descricao": traducoes.get(it["nome"], it.get("uso", "")), "icone": "", "origem": "kanex-snowball", "snowball": cmd, "slug": it["nome"],
         })
-        if it["nome"] in traducoes:
-            saida[-1]["descricao_en"] = it.get("uso", "")
+        original = it.get("uso_en") or (it.get("uso", "") if it["nome"] in traducoes else "")
+        if original and original != saida[-1]["descricao"]:
+            saida[-1]["descricao_en"] = original
     return saida
 
 

@@ -3,3 +3,4 @@ critica-de-tipografia
 ensaio-de-interface
 webapp-testing
 algorithmic-art
+theme-factory

@@ -2,3 +2,4 @@ voz-do-criador
 som-e-mixagem
 transcricao-local
 custo-por-episodio
+text-to-speech

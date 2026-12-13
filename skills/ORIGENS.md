@@ -46,3 +46,19 @@ No HyperFrames CLI e Registry, os links para componentes separados apontam para 
 - [webapp-testing](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing) · Apache-2.0. Licença original preservada.
 
 Exemplos de sintaxe e endereços reservados foram conferidos nas cópias de Nuxt, pnpm e webapp-testing. A referência VitePress mantém o marcador genérico para a chave do projeto. O visualizador algorithmic-art fixa a integridade SHA-384 do p5.js 1.7.0. Consulte o aviso individual em cada pacote.
+
+## Importações do acervo pessoal, conferidas na origem (dezembro de 2026)
+
+O acervo pessoal do fundador tinha cópias destas skills. Só entraram as que trazem licença aberta; cada uma foi
+baixada de novo do repositório público, na revisão abaixo, e copiada sem alteração, salvo a exceção indicada.
+
+- [canvas-design](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design) · Apache-2.0. As fontes em `canvas-fonts/` têm cada uma o seu arquivo de licença OFL ao lado.
+- [theme-factory](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/theme-factory) · Apache-2.0.
+- [skill-creator](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator) · Apache-2.0.
+- [slack-gif-creator](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/slack-gif-creator) · Apache-2.0.
+- [slidev](https://github.com/slidevjs/slidev/tree/dd05e1d93e4fd1aa23ff68714f25886abac92be2/skills/slidev) · MIT. A licença está na raiz do repositório de origem e foi copiada para `skills/slidev/LICENSE`.
+- [text-to-speech](https://github.com/elevenlabs/skills/tree/19f67eb4da5a6f66466f2f57baf01909d137241f/text-to-speech) · MIT. Licença da raiz do repositório copiada para `skills/text-to-speech/LICENSE`. Usa a API paga da ElevenLabs, com cota gratuita. Única alteração: em `references/installation.md`, o instalador que era baixado e executado direto (`curl … | sh`) passou a ser baixado, lido e só então executado.
+
+Ficaram de fora: as skills marcadas como "All rights reserved" (docx, pdf, pptx, xlsx, computer-use, chrome-browser,
+built-in-browser), as que tratam de uma marca específica (brand-guidelines, internal-comms) e as 1.600 e tantas sem
+licença, que só podem ser citadas como referência.

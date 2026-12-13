@@ -57,7 +57,7 @@ class IntegracaoCliUnificadaTest(unittest.TestCase):
                 dest = kit_copia / rel
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(RAIZ / rel, dest)
-            for sk in ("hyperframes-cli", "hyperframes-registry", "captions-overlay", "seam-craft", "rossark-motion-skill", "algorithmic-art"):
+            for sk in ("hyperframes-cli", "hyperframes-registry", "captions-overlay", "seam-craft", "rossark-motion-skill", "slack-gif-creator", "algorithmic-art"):
                 shutil.copytree(RAIZ / "skills" / sk, kit_copia / "skills" / sk)
             for ag in ("especialista-em-edicao.md", "revisor-de-continuidade.md"):
                 dest = kit_copia / "recursos/agentes" / ag

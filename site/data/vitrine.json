@@ -1,9 +1,9 @@
 {
  "gerado_por": "ferramentas/gerar_vitrine.py",
  "totais": {
-  "itens": 815,
+  "itens": 821,
   "externos": 665,
-  "proprios": 150,
+  "proprios": 156,
   "setores": 24
  },
  "setores": [
@@ -75,7 +75,7 @@
     "auditor",
     "revisor"
    ],
-   "total": 56
+   "total": 57
   },
   {
    "id": "ti-infra",
@@ -142,7 +142,7 @@
     "engenheiro de IA",
     "operador de agentes"
    ],
-   "total": 55
+   "total": 56
   },
   {
    "id": "ia-imagem",
@@ -176,7 +176,7 @@
     "trilha",
     "legendas"
    ],
-   "total": 29
+   "total": 30
   },
   {
    "id": "video-motion",
@@ -187,7 +187,7 @@
     "editor",
     "motion designer"
    ],
-   "total": 48
+   "total": 50
   },
   {
    "id": "audio",
@@ -270,7 +270,7 @@
     "direitos autorais",
     "LGPD"
    ],
-   "total": 25
+   "total": 26
   },
   {
    "id": "dados-analise",
@@ -2656,6 +2656,23 @@
    "slug": "transcricao-local"
   },
   {
+   "id": "kanex-text-to-speech",
+   "nome": "ElevenLabs Text-to-Speech",
+   "tipo": "skill",
+   "setor": "ia-audio",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/text-to-speech/SKILL.md",
+   "instalar": "snowball install skill text-to-speech",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Transforma texto em fala com as vozes da ElevenLabs, em mais de 90 idiomas, para narração, locução e apps de voz. Precisa de conta e chave de API da ElevenLabs; o plano gratuito tem cota limitada.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill text-to-speech",
+   "slug": "text-to-speech",
+   "descricao_en": "Convert text to speech using ElevenLabs voice AI. Use when generating audio from text, creating voiceovers, building voice apps, or synthesizing speech in 90+ languages."
+  },
+  {
    "id": "kanex-som-e-mixagem",
    "nome": "Misturar narração e efeito local",
    "tipo": "skill",
@@ -3318,6 +3335,23 @@
    "origem": "kanex-snowball",
    "snowball": "snowball install skill ensaio-modelo-local",
    "slug": "ensaio-modelo-local"
+  },
+  {
+   "id": "kanex-theme-factory",
+   "nome": "Theme Factory Skill",
+   "tipo": "skill",
+   "setor": "ia-ferramentas",
+   "custo": "grátis",
+   "licenca": "Apache-2.0",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/theme-factory/SKILL.md",
+   "instalar": "snowball install skill theme-factory",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Aplica um tema pronto, com cores e fontes que combinam, a slides, documentos, relatórios e páginas. Tem 10 temas de partida e cria um novo na hora a partir do que você descrever.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill theme-factory",
+   "slug": "theme-factory",
+   "descricao_en": "Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly."
   },
   {
    "id": "kanex-briefing-de-projeto",
@@ -6678,6 +6712,23 @@
    "origem": "kanex-snowball",
    "snowball": "snowball install agent auditor-de-dependencias",
    "slug": "auditor-de-dependencias"
+  },
+  {
+   "id": "kanex-canvas-design",
+   "nome": "canvas-design",
+   "tipo": "skill",
+   "setor": "juridico-direitos",
+   "custo": "grátis",
+   "licenca": "Apache-2.0",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/canvas-design/SKILL.md",
+   "instalar": "snowball install skill canvas-design",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Cria cartazes, capas e peças visuais estáticas em PNG ou PDF partindo de uma filosofia de design escrita antes: primeiro a ideia visual, depois a peça. Traz fontes livres (licença OFL) para usar nas artes.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill canvas-design",
+   "slug": "canvas-design",
+   "descricao_en": "Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create original visual designs, never copying existing artists' work to avoid copyright violations."
   },
   {
    "id": "kanex-curador-visual",
@@ -11086,6 +11137,23 @@
    "slug": "revisor-de-video"
   },
   {
+   "id": "kanex-skill-creator",
+   "nome": "Skill Creator",
+   "tipo": "skill",
+   "setor": "ti-testes",
+   "custo": "grátis",
+   "licenca": "Apache-2.0",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/skill-creator/SKILL.md",
+   "instalar": "snowball install skill skill-creator",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Ajuda a criar uma skill nova ou melhorar uma que já existe: escreve o SKILL.md, monta testes com exemplos, compara os resultados e ajusta a descrição para a IA saber quando usar.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill skill-creator",
+   "slug": "skill-creator",
+   "descricao_en": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy."
+  },
+  {
    "id": "kanex-experimento-de-loja",
    "nome": "Testar busca, filtro e intenção de compra numa loja",
    "tipo": "skill",
@@ -12197,6 +12265,40 @@
    "snowball": "snowball install skill seam-craft",
    "slug": "seam-craft",
    "descricao_en": "Render-correctness doctrine for scene-to-scene seams in HyperFrames launch videos — the prerequisites that make transitions composite correctly on the master timeline. Load when assembling the master timeline / index.html, when a white flash appears at a cut or crossfade seam (especially on dark films), when reasoning about why a transition opacity dip shows through, or when verifying the render-side mechanics of how overlapping scene wrappers blend. Covers the opaque stage-ground (#root background) white-flash guard and how the injector overlaps wrappers, holds final frames, ping-pongs tracks, and stamps lint-clean template code onto the master timeline. Does NOT contain the per-transition catalog — see the transition registry for individual transition entries."
+  },
+  {
+   "id": "kanex-slack-gif-creator",
+   "nome": "Slack GIF Creator",
+   "tipo": "skill",
+   "setor": "video-motion",
+   "custo": "grátis",
+   "licenca": "Apache-2.0",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/slack-gif-creator/SKILL.md",
+   "instalar": "snowball install skill slack-gif-creator",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Faz GIFs animados pequenos e leves, no tamanho que o Slack aceita, com ferramentas para conferir tamanho, quadros e cores. Serve também para figurinhas e reações em outros apps.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill slack-gif-creator",
+   "slug": "slack-gif-creator",
+   "descricao_en": "Knowledge and utilities for creating animated GIFs optimized for Slack. Provides constraints, validation tools, and animation concepts. Use when users request animated GIFs for Slack like \"make me a GIF of X doing Y for Slack."
+  },
+  {
+   "id": "kanex-slidev",
+   "nome": "Slidev - Presentation Slides for Developers",
+   "tipo": "skill",
+   "setor": "video-motion",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/skills/slidev/SKILL.md",
+   "instalar": "snowball install skill slidev",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Monta apresentações escritas em Markdown que abrem no navegador, com código destacado, animações e componentes interativos (Slidev). Boa para aulas, palestras e explicações passo a passo.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill slidev",
+   "slug": "slidev",
+   "descricao_en": "Create and present web-based slidedecks for developers using Slidev with Markdown, Vue components, code highlighting, animations, and interactive features. Use when building technical presentations, conference talks, code walkthroughs, teaching materials, or developer decks."
   },
   {
    "id": "kanex-prompt-de-clipe",
