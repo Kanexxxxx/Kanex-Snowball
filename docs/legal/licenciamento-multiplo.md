@@ -4,7 +4,9 @@
 
 ## O que já existe
 
-O manifesto registra 105 skills, das quais 80 são MIT, sete são Apache-2.0 e 18 têm aviso permissivo próprio. As origens declaradas incluem 69 skills do próprio Snowball e 36 importadas. [Atribuições por skill](../../recursos/atribuicoes-skills.json)
+O manifesto registra 864 skills: 617 MIT, 228 Apache-2.0, 18 com aviso permissivo próprio e uma CC-BY-SA-4.0 (que exige crédito e a mesma licença em obras derivadas dela). São 100 skills do próprio Snowball e 764 trazidas de outros projetos, cada uma com o `LICENSE` da origem na pasta. [Atribuições por skill](../../recursos/atribuicoes-skills.json)
+
+Em 13 de dezembro de 2026 entraram 722 skills do acervo do fundador, copiadas da revisão fixada de cada origem ([lista com links](../../skills/ORIGENS-ACERVO.md)). As 211 encontradas sem licença aberta ou sem origem confirmada **não foram copiadas**: estão só citadas, com o lugar onde foram achadas, em [recursos/acervo-referencias.json](../../recursos/acervo-referencias.json), e o kit tem skills próprias, escritas do zero a partir apenas do propósito, que fazem o mesmo trabalho.
 
 ## Conferência em 8 de dezembro de 2026
 

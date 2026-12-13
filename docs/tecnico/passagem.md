@@ -1,6 +1,6 @@
 # Passagem do Kanex Snowball
 
-## 13 de dezembro de 2026: portal novo, guias expandidos e skills do acervo (branch `claude/pensive-cannon-k1qr59`, sem PR)
+## 13 de dezembro de 2026: portal novo, guias expandidos e acervo completo (branch `claude/pensive-cannon-k1qr59`, sem PR)
 
 - **Onde ver:** prévia privada do portal no Claude (artefato "Kanex Snowball — prévia do portal"). O GitHub Pages só muda quando o fundador juntar na `main` e rodar `pages-portal.yml`.
 - **Portal.**
@@ -10,17 +10,20 @@
   - O catálogo mostra um setor por vez, como abas.
   - Cards de skill com tom e sinal por área (`AREAS` em `site/app.js`); especialistas em crachá (`ARQUETIPOS`).
 - **Português com original em inglês.**
-  - `recursos/traducoes-pt.json` guarda as descrições traduzidas (42 skills).
+  - `recursos/traducoes-pt.json` guarda as descrições traduzidas (764 skills).
   - `ferramentas/aplicar_traducoes.py` grava a tradução em `uso` no índice e o original em `uso_en`. Rode antes dos geradores. A CI confere com `--checar`.
   - O portal mostra o botão "Ver original em inglês".
   - **Não rode `ferramentas/conciliar_inventario.py`**: ele está desatualizado e reescreveria o índice inteiro a partir dos cabeçalhos em inglês.
 - **Guias expandidos:** jogos, sites, negócios, primeira conversa, economia de tokens, contexto e rotina, IA local e nuvem, glossário, créditos, mantenedor e identidade. `docs/README.md` virou um índice por momento.
-- **Acervo `grok`.** Entraram seis skills com licença aberta, baixadas de novo da origem pública e fixadas em `skills/ORIGENS.md`: canvas-design, theme-factory, skill-creator, slack-gif-creator, slidev e text-to-speech.
-  - Ficaram de fora:
-    - as "All rights reserved" (docx, pdf, pptx, xlsx e as de navegador);
-    - as de marca alheia (brand-guidelines, internal-comms);
-    - as que não têm licença;
-    - os 71 agentes de `biblioteca/agentes`, voltados a programadores e fora do formato dos especialistas do kit.
+- **Acervo `grok` (tudo entrou, de um jeito ou de outro).**
+  - 6 skills com licença aberta em `skills/ORIGENS.md` (canvas-design, theme-factory, skill-creator, slack-gif-creator, slidev, text-to-speech).
+  - **722 skills** de licença aberta copiadas da revisão fixada de cada origem, cada uma com `LICENSE` e link em `skills/ORIGENS-ACERVO.md`. Ficam em `recursos/acervo.json` (fora do `indice.json`, que continua só com o núcleo); CLIs Python, Node e Go, catálogo, créditos e portal leem os dois.
+  - **72 especialistas** do everything-claude-code (MIT) em `recursos/agentes/`, com aviso de origem no topo e a licença em `recursos/agentes/LICENSE-everything-claude-code`.
+  - **211 sem licença aberta ou sem origem confirmada**: catalogadas em `recursos/acervo-referencias.json` (propósito, onde achamos, motivo) e cobertas por **22 skills Kanex escritas do zero** a partir só do propósito (godot-do-zero-ao-jogavel, figma-com-ia, hospedagem-de-site, azure-sem-susto, login-seguro, direcao-de-arte-para-interface…). A tabela "substitui" está no fim de `skills/ORIGENS-ACERVO.md`.
+  - nota-rapida e financas-pessoais, do fundador, entraram como skills Kanex, sem caminhos nem dados pessoais. A skill de anúncios de um cliente virou `auditoria-de-anuncios-meta`, genérica, sem nome nem dado do cliente.
+  - As 722 descrições foram traduzidas; `aplicar_traducoes.py` grava nos dois arquivos.
+  - Segurança: instaladores `curl | sh` dentro das skills copiadas (agents-debug, aws-transform, rds-db2) viraram "baixar, ler, rodar"; links bit.ly ganharam aviso. O scanner nas 722 só acusou texto defensivo de skills de segurança, e-mails de exemplo e um placeholder de chave.
+  - O repositório cresceu: `skills/` tem cerca de 55 MB de arquivos (a taste-skill entrou sem a pasta `assets/` de 38 MB). Os instaladores baixam o repositório inteiro; se ficar pesado, dá para mover o acervo para um pacote opcional.
 - **Segurança.** Links quebrados da política de segurança e do código de conduta corrigidos. O scanner (`security/scanner.py`) acusa os `LICENSE.txt` das skills de terceiros por regra, e os e-mails dos autores dentro das licenças OFL das fontes. Os dois são esperados.
 - **Testes:** 87 em Python (5 pulados) e `go test`, todos passando.
 - **Falta, por decisão do fundador:**
