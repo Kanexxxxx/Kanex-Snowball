@@ -1,5 +1,36 @@
 # Passagem do Kanex Snowball
 
+## 13 de dezembro de 2026: portal novo, guias expandidos e skills do acervo (branch `claude/pensive-cannon-k1qr59`, sem PR)
+
+- **Onde ver:** prévia privada do portal no Claude (artefato "Kanex Snowball — prévia do portal"). O GitHub Pages só muda quando o fundador juntar na `main` e rodar `pages-portal.yml`.
+- **Portal.**
+  - Noite como padrão; topo com estrelas e links em que a bola rola no hover.
+  - Céu vivo nas aberturas (`initCeu`), rodapé novo com o morro e "Subir o morro".
+  - Páginas longas viram abas (`initAbasSecoes`, rótulo em `data-aba` ou no `h2`); listas grandes paginam com "Ver mais" (`initMaisRolar`).
+  - O catálogo mostra um setor por vez, como abas.
+  - Cards de skill com tom e sinal por área (`AREAS` em `site/app.js`); especialistas em crachá (`ARQUETIPOS`).
+- **Português com original em inglês.**
+  - `recursos/traducoes-pt.json` guarda as descrições traduzidas (42 skills).
+  - `ferramentas/aplicar_traducoes.py` grava a tradução em `uso` no índice e o original em `uso_en`. Rode antes dos geradores. A CI confere com `--checar`.
+  - O portal mostra o botão "Ver original em inglês".
+  - **Não rode `ferramentas/conciliar_inventario.py`**: ele está desatualizado e reescreveria o índice inteiro a partir dos cabeçalhos em inglês.
+- **Guias expandidos:** jogos, sites, negócios, primeira conversa, economia de tokens, contexto e rotina, IA local e nuvem, glossário, créditos, mantenedor e identidade. `docs/README.md` virou um índice por momento.
+- **Acervo `grok`.** Entraram seis skills com licença aberta, baixadas de novo da origem pública e fixadas em `skills/ORIGENS.md`: canvas-design, theme-factory, skill-creator, slack-gif-creator, slidev e text-to-speech.
+  - Ficaram de fora:
+    - as "All rights reserved" (docx, pdf, pptx, xlsx e as de navegador);
+    - as de marca alheia (brand-guidelines, internal-comms);
+    - as que não têm licença;
+    - os 71 agentes de `biblioteca/agentes`, voltados a programadores e fora do formato dos especialistas do kit.
+- **Segurança.** Links quebrados da política de segurança e do código de conduta corrigidos. O scanner (`security/scanner.py`) acusa os `LICENSE.txt` das skills de terceiros por regra, e os e-mails dos autores dentro das licenças OFL das fontes. Os dois são esperados.
+- **Testes:** 87 em Python (5 pulados) e `go test`, todos passando.
+- **Falta, por decisão do fundador:**
+  - juntar na `main` e rodar `pages-portal.yml`;
+  - nova release, se quiser.
+- **Falta de trabalho:**
+  - a maturidade aparece como N0 em todas as skills na busca da CLI, porque o índice não tem `nivel_maturidade`; decidir a regra e preencher;
+  - as 44 skills próprias mais curtas ainda podem ser aprofundadas;
+  - revisar o que sobrou do Xinka (`ferramentas/xinka/`, `exemplos/xinka/`), com o fundador, porque `compor_paineis.py` é usado pela skill `curadoria-de-quadrinhos`.
+
 ## 12 de dezembro de 2026: reorganização pela essência (branch `claude/pensive-cannon-k1qr59`, sem PR)
 
 - **Essência.** `AGENTS.md` novo e universal, com a regra zero (a primeira resposta é uma pergunta sobre a ideia), quatro leis, árvore de decisão, entrevista, seis etapas e contra a desistência. `CLAUDE.md` só importa o `AGENTS.md`.

@@ -2,6 +2,11 @@
 
 ## Próxima versão
 
+- Portal mais escuro e com movimento: céu com estrelas que cintilam e estrelas cadentes, topo em que a bola rola sob o link, rodapé com o morro, páginas longas divididas em abas e listas que carregam aos poucos.
+- Skills que vieram em inglês agora aparecem em português, com o original a um clique ("Ver original em inglês"). A CLI também busca e mostra em português.
+- Cards de skills com cor e sinal por área e crédito de quem publicou; especialistas em formato de crachá.
+- Seis skills novas com licença aberta: canvas-design, theme-factory, skill-creator, slack-gif-creator, slidev e text-to-speech. Origem e revisão em `skills/ORIGENS.md`.
+- Guias de jogos, sites, negócios, IA local, primeira conversa, economia de tokens e glossário reescritos por etapa, e um índice da documentação por momento.
 - Animação de abertura refeita (10 s): um floco pousa no alto da encosta, vira uma bolinha, desce juntando os montinhos do caminho, cresce, balança e para; no fim aparece o nome. A câmera acompanha a bola e o cenário tem profundidade (estrelas, cordilheira, morros com pinheiros). Fonte: `ferramentas/animacao-marca/cena.html`; render: `gerar.mjs`.
 - Fonte nova nos títulos do portal, no nome da animação e no banner: Unbounded (OFL), escolhida pelo fundador e servida pelo próprio site. A comparação com as outras quatro candidatas está em `assets/brand/propostas-fonte/`.
 - Banner social refeito com a bola nova à esquerda e a frase à direita.
