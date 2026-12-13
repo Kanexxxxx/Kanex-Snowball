@@ -9,7 +9,7 @@ O **Kanex Snowball** é um ecossistema voltado a transformar experiências indiv
 - Criticar ideias, métodos e códigos com evidências — nunca atacar pessoas.
 - Reconhecer limitações, incertezas e autoria de terceiros.
 - Respeitar a privacidade de todos: não publicar dados pessoais, credenciais, capturas sensíveis ou informações confidenciais de terceiros.
-- Comunicar vulnerabilidades de segurança exclusivamente pelo canal privado indicado em [SECURITY.md](SECURITY.md).
+- Comunicar vulnerabilidades de segurança exclusivamente pelo canal privado indicado em [segurança](SECURITY.md).
 
 ## Comportamento inaceitável
 - Assédio, discriminação, intimidação, doxxing ou ataques pessoais.
@@ -19,4 +19,4 @@ O **Kanex Snowball** é um ecossistema voltado a transformar experiências indiv
 - Uso do espaço comunitário para spam comercial, autopromoção disfarçada ou revenda não autorizada.
 
 ## Aplicação e decisões
-A moderação e as decisões definitivas no repositório oficial pertencem ao fundador e mantenedor único ([@Kanexxxxx](https://github.com/Kanexxxxx)), conforme [GOVERNANCE.md](GOVERNANCE.md). Reincidências ou condutas maliciosas podem resultar em recusa de contribuições, encerramento de issues/PRs ou bloqueio no repositório oficial.
+A moderação e as decisões definitivas no repositório oficial pertencem ao fundador e mantenedor único ([@Kanexxxxx](https://github.com/Kanexxxxx)), conforme [governança](../docs/comunidade/governanca.md). Reincidências ou condutas maliciosas podem resultar em recusa de contribuições, encerramento de issues/PRs ou bloqueio no repositório oficial.

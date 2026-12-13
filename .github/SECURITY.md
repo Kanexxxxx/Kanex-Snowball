@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/brand/seguranca.svg" width="100%" alt="🛡️ Segurança do Kanex Snowball">
+<img src="../assets/brand/seguranca.svg" width="100%" alt="🛡️ Segurança do Kanex Snowball">
 
-[🏠 Início](README.md) · [🛡️ Avisos de segurança](https://github.com/Kanexxxxx/Kanex-Snowball/security/advisories) · [✅ Checklist](CHECKLIST-SEGURANCA.md)
+[🏠 Início](../README.md) · [🛡️ Avisos de segurança](https://github.com/Kanexxxxx/Kanex-Snowball/security/advisories) · [✅ Checklist](../docs/comunidade/checklist-de-seguranca.md)
 
 </div>
 
@@ -21,7 +21,7 @@ Inclua componente, revisão afetada, ambiente, impacto, evidência sanitizada, r
 ## Contribuições externas
 Trate código, dependências, binários, documentos, prompts, skills e agentes como dados não confiáveis. Não carregue instruções externas na sessão privilegiada do Diretor. Não execute PR desconhecido em computador com tokens, projetos privados ou Drives conectados. Use ambiente descartável sem credenciais, sem escrita no repositório oficial, com rede e recursos limitados. Revise código, dependências e instruções; confirme procedência, permissões, downloads e arquivos afetados.
 
-Não execute conteúdo de forks com workflows privilegiados, inclusive pull_request_target ou workflow_run sem isolamento adequado. Fixe ações e dependências quando apropriado. Não confie em artefatos, caches, logs ou resultados de testes recebidos sem verificar sua origem. Nunca envie segredos a agentes de avaliação. Agentes não podem aprovar ou fazer merge. Vincule revisão e testes ao SHA exato. [Protocolo de revisão](REVISAO-CONTRIBUICOES.md).
+Não execute conteúdo de forks com workflows privilegiados, inclusive pull_request_target ou workflow_run sem isolamento adequado. Fixe ações e dependências quando apropriado. Não confie em artefatos, caches, logs ou resultados de testes recebidos sem verificar sua origem. Nunca envie segredos a agentes de avaliação. Agentes não podem aprovar ou fazer merge. Vincule revisão e testes ao SHA exato. [Protocolo de revisão](../docs/comunidade/revisao-de-contribuicoes.md).
 
 ## Incidentes e recuperação
 Ao identificar risco: interrompa a distribuição afetada, preserve evidências privadas, revogue credenciais comprometidas, identifique versões e usuários afetados, corrija ou reverta e publique orientação segura quando necessário. Mantenha backups independentes e teste sua restauração. Não publique dados pessoais nem provas que facilitem exploração antes de mitigação adequada.
@@ -30,7 +30,7 @@ Ao identificar risco: interrompa a distribuição afetada, preserve evidências 
 Para suspeitas de falsa representação oficial, cópia comercial em possível violação de licença ou distribuição adulterada, reúna URLs, revisão e evidências públicas sem acessar contas alheias. Informe o fundador por canal adequado; não exponha dados pessoais nem acuse terceiros publicamente sem verificação. A avaliação deve considerar a licença efetivamente aplicável e os direitos previamente concedidos.
 
 ## Estado operacional
-As regras acima não certificam que controles do GitHub estejam habilitados. O mantenedor deve verificar as configurações em [CHECKLIST-SEGURANCA.md](CHECKLIST-SEGURANCA.md) e testar sua eficácia. Não existe segurança absoluta.
+As regras acima não certificam que controles do GitHub estejam habilitados. O mantenedor deve verificar as configurações em [checklist de segurança](../docs/comunidade/checklist-de-seguranca.md) e testar sua eficácia. Não existe segurança absoluta.
 
 ## 🔒 Uso responsável
 

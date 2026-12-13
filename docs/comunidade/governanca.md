@@ -27,4 +27,4 @@ Este documento define a política pretendida; não certifica que as configuraç�
 
 ## Direitos e independência
 
-Esta governança vale para o repositório oficial. Forks e cópias licenciadas podem seguir suas próprias regras dentro dos direitos concedidos pela licença. Consulte [LICENCAS.md](../legal/licencas.md) e [IDENTIDADE.md](identidade.md).
+Esta governança vale para o repositório oficial. Forks e cópias licenciadas podem seguir suas próprias regras dentro dos direitos concedidos pela licença. Consulte [licenças](../legal/licencas.md) e [identidade](identidade.md).

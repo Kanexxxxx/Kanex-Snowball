@@ -27,7 +27,7 @@ O projeto oficial é disponibilizado gratuitamente por Kanex. O código, os mode
 
 A gratuidade da distribuição oficial não implica gratuidade de APIs, computação, serviços externos, modelos ou recursos de terceiros. O software MIT é fornecido sem garantias, conforme seu texto.
 
-O projeto incentiva o compartilhamento gratuito, mas isso não constitui uma proibição de comercialização do material MIT. A licença não concede autorização para se passar pelo mantenedor, sugerir endosso inexistente ou utilizar sinais distintivos além dos direitos aplicáveis. Consulte [IDENTIDADE.md](../comunidade/identidade.md).
+O projeto incentiva o compartilhamento gratuito, mas isso não constitui uma proibição de comercialização do material MIT. A licença não concede autorização para se passar pelo mantenedor, sugerir endosso inexistente ou utilizar sinais distintivos além dos direitos aplicáveis. Consulte [identidade](../comunidade/identidade.md).
 
 ## Em uma frase, para quem tem pressa
 
@@ -67,7 +67,7 @@ Preserve os avisos específicos de terceiros. Os registros por skill indicam aut
 
 Envie somente conteúdo que tenha direito de compartilhar e licenciar. Identifique autoria, origem, modificações, termos de terceiros e evidências. A contribuição original segue a licença aplicável à área em que será incorporada, salvo acordo explícito diferente antes da incorporação. Não transfere automaticamente a titularidade autoral ao fundador, nem concede participação societária, remuneração ou autoridade administrativa.
 
-Não publique dados pessoais, conversas privadas, credenciais ou material de clientes. Generalize o aprendizado e use exemplos sintéticos. Consulte [CONTRIBUINDO.md](../../CONTRIBUTING.md) e [GOVERNANCE.md](../comunidade/governanca.md).
+Não publique dados pessoais, conversas privadas, credenciais ou material de clientes. Generalize o aprendizado e use exemplos sintéticos. Consulte [como contribuir](../../CONTRIBUTING.md) e [governança](../comunidade/governanca.md).
 
 ## Mudanças futuras de licença
 
@@ -79,7 +79,7 @@ Qualquer proposta de alteração deve identificar titulares, componentes afetado
 
 ## Direção futura: proteção contra revenda
 
-O fundador deseja permitir projetos lucrativos independentes e restringir a comercialização do próprio ecossistema, inclusive cópias renomeadas e serviços de IA que vendam acesso à biblioteca coberta. A [minuta de licença](proposta-de-licenca.md) explica essa distinção e os passos para eventual adoção. Ela **não está em vigor** e não altera os direitos da MIT atual. Nenhuma pessoa deve interpretar a proposta como proibição retroativa. A proteção da identidade oficial é tratada separadamente em [IDENTIDADE.md](../comunidade/identidade.md).
+O fundador deseja permitir projetos lucrativos independentes e restringir a comercialização do próprio ecossistema, inclusive cópias renomeadas e serviços de IA que vendam acesso à biblioteca coberta. A [minuta de licença](proposta-de-licenca.md) explica essa distinção e os passos para eventual adoção. Ela **não está em vigor** e não altera os direitos da MIT atual. Nenhuma pessoa deve interpretar a proposta como proibição retroativa. A proteção da identidade oficial é tratada separadamente em [identidade](../comunidade/identidade.md).
 
 ## 🧩 Licenças por componente
 

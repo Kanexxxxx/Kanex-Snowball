@@ -1,20 +1,94 @@
-# Documentação Centralizada — Kanex Snowball
+# Documentação do Kanex Snowball
 
-Cada assunto possui **uma única fonte canônica** abaixo. Documentos históricos preservados por compatibilidade redirecionam para sua referência atual.
+A documentação está organizada pelo momento em que você está, não pelo tipo de arquivo.
+Cada assunto tem um texto principal; os demais o complementam.
 
-| Área | Fonte Canônica | Complementos / Referências |
-| :--- | :--- | :--- |
-| **1. Primeiros passos** | [COMECE-AQUI.md](comecar/comece-aqui.md) | [Exemplos práticos](../exemplos/tres-pessoas.md) · [24-entrada-e-perfis.md](comecar/primeira-conversa.md) |
-| **2. Instalação** | [INSTALACAO-UNIFICADA.md](comecar/instalacao.md) | [setup/instalar.ps1](../setup/instalar.ps1) · [setup/instalar.sh](../setup/instalar.sh) |
-| **3. Guias de utilização** | [18-qualidade-e-gosto.md](essencia/gosto-e-identidade.md) | [GUIA-SITES-E-SISTEMAS.md](guias/sites-e-sistemas.md) · [GUIA-JOGOS.md](guias/jogos.md) · [GUIA-NEGOCIOS-E-MARKETING.md](guias/negocios-e-marketing.md) · [GUIA-IA-NUVEM.md](guias/ia-local-e-nuvem.md) · [25-piloto-audiovisual.md](guias/video-piloto.md) |
-| **4. Referência do CLI** | [ARQUITETURA-CLI.md](tecnico/arquitetura-cli.md) | [cli/go/main.go](../cli/go/main.go) · [cli/snowball.mjs](../cli/snowball.mjs) · [snowball_cli/cli.py](../snowball_cli/cli.py) |
-| **5. Biblioteca** | [23-arquitetura-da-biblioteca.md](tecnico/arquitetura-da-biblioteca.md) | [Pacotes](../pacotes/README.md) · [Modelos IA](../models/README.md) · [Conhecimento](../knowledge/README.md) · [22-pesquisar-ferramentas.md](guias/pesquisar-ferramentas.md) |
-| **6. Compatibilidade multi-IA** | [38-compatibilidade-multi-ia-real.md](tecnico/compatibilidade-multi-ia.md) | [29-compatibilidade.md](guias/compatibilidade.md) · [19-ia-editor-e-dispositivo.md](guias/ia-editor-e-dispositivo.md) |
-| **7. Arquitetura & Núcleo** | [28-diretor-universal.md](guias/diretor-universal.md) | [core/orquestrador.py](../core/orquestrador.py) · [core/diretor.py](../core/diretor.py) · [core/assinatura.py](../core/assinatura.py) · [36-continuidade-multiagentes.md](historico/36-continuidade-multiagentes.md) |
-| **8. Desenvolvimento & Identidade** | [SITE-OFICIAL.md](tecnico/site.md) | [FILOSOFIA-ALGORITMICA-SNOWBALL.md](essencia/filosofia-da-bola-de-neve.md) · [QUALIDADE-SEM-GENERICIDADE.md](essencia/qualidade-sem-generico.md) · [35-prova-blender.md](guias/blender.md) |
-| **9. Segurança & Privacidade** | [SECURITY.md](../.github/SECURITY.md) | [PRIVACY.md](comunidade/privacidade.md) · [CHECKLIST-SEGURANCA.md](comunidade/checklist-de-seguranca.md) · [05-permissoes-e-seguranca.md](historico/05-permissoes-e-seguranca.md) |
-| **10. Licenças & Governança** | [LICENCAS.md](legal/licencas.md) | [LICENSE](../LICENSE) · [GOVERNANCE.md](comunidade/governanca.md) · [LICENCIAMENTO-MULTIPLO.md](legal/licenciamento-multiplo.md) · [PROPOSTA-LICENCA.md](legal/proposta-de-licenca.md) *(rascunho não vigente)* |
-| **11. Comunidade** | [CONTRIBUTING.md](../CONTRIBUTING.md) | [CODE_OF_CONDUCT.md](../.github/CODE_OF_CONDUCT.md) · [34-curadoria-comunitaria.md](comunidade/curadoria.md) · [ACKNOWLEDGMENTS.md](comunidade/creditos.md) |
-| **12. Histórico & Retomada** | [CHANGELOG.md](../CHANGELOG.md) | [PASSAGEM.md](tecnico/passagem.md) · [RETOMAR-EM-PC-NOVO.md](tecnico/desenvolver-em-pc-novo.md) · [37-diario-reconstrucao-portal.md](historico/37-diario-reconstrucao-portal.md) |
-| **13. Auditorias & Aceitação** | [AUDITORIA-INTEGRAL-REPOSITORIO.md](historico/AUDITORIA-INTEGRAL-REPOSITORIO.md) | [30-matriz-de-auditorias.md](historico/30-matriz-de-auditorias.md) · [AUDITORIA-CONCILIACAO.md](historico/AUDITORIA-CONCILIACAO.md) · [39-checklist-aceitacao-humana.md](historico/39-checklist-aceitacao-humana.md) · [Comparação da agenda de oficinas](../exemplos/agenda-oficinas/README.md) |
-| **14. Solução de problemas** | [INSTALACAO-UNIFICADA.md](comecar/instalacao.md) | [31-modelos-locais.md](guias/modelos-locais.md) · [15-custos-e-creditos.md](historico/15-custos-e-creditos.md) · [16-glossario.md](comecar/glossario.md) |
+Se é a sua primeira vez, leia só o primeiro bloco. O resto você abre quando precisar.
+
+---
+
+## 1. Estou começando
+
+| Texto | Para quê |
+|---|---|
+| [Comece aqui](comecar/comece-aqui.md) | o caminho mais curto do zero ao primeiro resultado |
+| [A primeira conversa e como retomar](comecar/primeira-conversa.md) | como falar com a IA, o que ela pergunta e como voltar outro dia |
+| [Instalação](comecar/instalacao.md) | Windows, Linux, Mac e Android, e como usar sem instalar nada |
+| [Glossário](comecar/glossario.md) | as palavras técnicas que podem aparecer, explicadas |
+| [Três pessoas, três projetos](../exemplos/tres-pessoas.md) | exemplos de como o kit se adapta a quem usa |
+
+## 2. Estou fazendo o meu projeto
+
+| Área | Guia |
+|---|---|
+| Site, loja, sistema, integração | [Sites e sistemas](guias/sites-e-sistemas.md) |
+| Jogo | [Jogos](guias/jogos.md) |
+| Vender, divulgar, abrir um negócio | [Negócios e marketing](guias/negocios-e-marketing.md) |
+| Vídeo e canal | [Vídeo piloto](guias/video-piloto.md) · [Voz e vídeo](guias/voz-e-video.md) |
+| 3D | [Blender](guias/blender.md) |
+| Escolher uma IA | [IA local e na nuvem](guias/ia-local-e-nuvem.md) · [Modelos locais](guias/modelos-locais.md) · [Editor e dispositivo](guias/ia-editor-e-dispositivo.md) |
+| Achar a ferramenta certa | [Pesquisar ferramentas](guias/pesquisar-ferramentas.md) |
+| Gastar menos do plano | [Economia de tokens](guias/economia-de-tokens.md) · [Contexto e rotina](guias/contexto-e-rotina.md) |
+| Projetos longos, com várias etapas | [Diretor universal](guias/diretor-universal.md) |
+| Usar com outra IA | [Compatibilidade](guias/compatibilidade.md) |
+
+## 3. Quero que fique bom, não genérico
+
+| Texto | Para quê |
+|---|---|
+| [Qualidade sem genérico](essencia/qualidade-sem-generico.md) | como reconhecer e refazer o que serviria para qualquer projeto |
+| [Gosto e identidade](essencia/gosto-e-identidade.md) | transformar o gosto da pessoa em decisões concretas |
+| [Contra a desistência](essencia/contra-a-desistencia.md) | o que dizer e fazer quando a vontade acaba no meio |
+| [Filosofia da bola de neve](essencia/filosofia-da-bola-de-neve.md) | a ideia por trás do nome e da marca |
+| [História do fundador](essencia/historia-do-fundador.md) | por que o projeto existe |
+
+## 4. Quero contribuir
+
+| Texto | Para quê |
+|---|---|
+| [Contribuir com conhecimento](comunidade/contribuir-com-conhecimento.md) | o passo a passo, com nome, codinome ou anônimo |
+| [Créditos](comunidade/creditos.md) | como o crédito funciona e quem já contribuiu |
+| [Como contribuir com código](../CONTRIBUTING.md) | regras para pull requests |
+| [Revisão de contribuições](comunidade/revisao-de-contribuicoes.md) | o que é conferido antes de aceitar |
+| [Curadoria](comunidade/curadoria.md) | como skills e ferramentas entram no catálogo |
+| [Código de conduta](../.github/CODE_OF_CONDUCT.md) | como a comunidade se trata |
+
+## 5. Segurança, privacidade e direitos
+
+| Texto | Para quê |
+|---|---|
+| [Privacidade](comunidade/privacidade.md) | o que nunca entra no projeto: credenciais, dados pessoais, dados de clientes |
+| [Política de segurança](../.github/SECURITY.md) | como avisar uma falha em particular |
+| [Checklist de segurança](comunidade/checklist-de-seguranca.md) | o que o mantenedor confere no repositório |
+| [Licenças](legal/licencas.md) | o que você pode fazer com o kit |
+| [Créditos de terceiros](legal/creditos-de-terceiros.md) | de onde veio cada material de fora |
+| [Licenciamento múltiplo](legal/licenciamento-multiplo.md) | quando partes do projeto têm licenças diferentes |
+| [Proposta de licença](legal/proposta-de-licenca.md) | rascunho em estudo, **não está em vigor** |
+| [Licença MIT](../LICENSE) | o texto oficial |
+
+## 6. Sobre o projeto
+
+| Texto | Para quê |
+|---|---|
+| [Quem mantém](comunidade/mantenedores.md) | o mantenedor e o que só ele decide |
+| [Governança](comunidade/governanca.md) | como as decisões são tomadas |
+| [Identidade](comunidade/identidade.md) | versão oficial, forks e uso da marca |
+| [O que mudou](../CHANGELOG.md) | o histórico de versões |
+
+## 7. Para quem desenvolve o próprio kit
+
+| Texto | Para quê |
+|---|---|
+| [Desenvolver num PC novo](tecnico/desenvolver-em-pc-novo.md) | preparar o ambiente e rodar os testes |
+| [Passagem](tecnico/passagem.md) | onde o desenvolvimento parou e o que vem depois |
+| [Arquitetura da CLI](tecnico/arquitetura-cli.md) | como o comando `snowball` funciona |
+| [Arquitetura da biblioteca](tecnico/arquitetura-da-biblioteca.md) | skills, especialistas, pacotes e índice |
+| [Compatibilidade entre IAs](tecnico/compatibilidade-multi-ia.md) | o que foi testado em cada ferramenta |
+| [O site](tecnico/site.md) | como o portal é gerado e publicado |
+| [Pacotes](../pacotes/README.md) · [Modelos de IA](../models/README.md) · [Conhecimento](../knowledge/README.md) | os catálogos |
+
+## 8. Arquivo histórico
+
+A pasta [historico/](historico/) guarda os textos das primeiras versões, as auditorias e o diário de reconstrução
+do portal. Eles ficam como registro e não são a referência atual: quando um assunto aparece aqui e no histórico,
+vale o texto deste índice.
