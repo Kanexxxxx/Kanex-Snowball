@@ -9,7 +9,8 @@
     mcp: "Servidor MCP", extensao: "Extensão",
   };
   const CUSTO_CLASSE = { "grátis": "c-free", "grátis com limite": "c-limit", "pago": "c-paid" };
-  const LOTE = 24;
+  const LOTE = () => (matchMedia("(max-width: 700px)").matches ? 6 : 12);
+  const semEmoji = (t) => String(t || "").replace(/^[^\p{L}\p{N}]+/u, "").trim();
 
   const $ = (id) => document.getElementById(id);
   const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -24,6 +25,7 @@
   if (!lista) return;
 
   let dados = null;
+  lista.setAttribute("role", "tabpanel");
   const estado = { q: "", setor: "", custo: "", tipo: "", proprio: false };
 
   function lerUrl() {
@@ -145,8 +147,12 @@
     return art;
   }
 
+  // Um setor por vez, como abas. Numa busca por texto, a busca atravessa todos os setores.
+  const setorVisivel = (palavras) => estado.setor || (palavras.length ? "" : dados.setores[0].id);
+
   function combina(item, palavras) {
-    if (estado.setor && item.setor !== estado.setor) return false;
+    const setor = setorVisivel(palavras);
+    if (setor && item.setor !== setor) return false;
     if (estado.custo && item.custo !== estado.custo) return false;
     if (estado.tipo && item.tipo !== estado.tipo) return false;
     if (estado.proprio && item.origem !== "kanex-snowball") return false;
@@ -155,12 +161,22 @@
     return palavras.every((p) => alvo.includes(p));
   }
 
+  function combinaSemSetor(item, palavras) {
+    if (estado.custo && item.custo !== estado.custo) return false;
+    if (estado.tipo && item.tipo !== estado.tipo) return false;
+    if (estado.proprio && item.origem !== "kanex-snowball") return false;
+    return palavras.every((p) => item._busca.includes(p));
+  }
+
   function render() {
     gravarUrl();
     const palavras = norm(estado.q).split(/\s+/).filter((w) => w.length > 1);
     const porSetor = new Map();
+    const contagem = new Map();
     let total = 0;
+    const setorAtivo = setorVisivel(palavras);
     dados.itens.forEach((it) => {
+      if (combinaSemSetor(it, palavras)) contagem.set(it.setor, (contagem.get(it.setor) || 0) + 1);
       if (!combina(it, palavras)) return;
       if (!porSetor.has(it.setor)) porSetor.set(it.setor, []);
       porSetor.get(it.setor).push(it);
@@ -169,11 +185,16 @@
 
     document.querySelectorAll("#cat-setores button").forEach((b) => {
       const id = b.dataset.setor;
-      const n = id ? (porSetor.get(id) || []).length : total;
+      const n = contagem.get(id) || 0;
       b.querySelector(".n").textContent = n;
-      b.setAttribute("aria-pressed", String(estado.setor === id));
-      b.disabled = !!id && n === 0 && estado.setor !== id;
-      if (estado.setor && estado.setor === id) b.scrollIntoView({ block: "nearest", inline: "center" });
+      const ativo = setorAtivo === id;
+      b.setAttribute("aria-selected", String(ativo));
+      b.tabIndex = ativo ? 0 : -1;
+      b.disabled = n === 0 && !ativo;
+      if (ativo) {
+        const trilho = b.closest("ul");
+        if (trilho && trilho.scrollWidth > trilho.clientWidth) trilho.scrollTo({ left: b.parentElement.offsetLeft - 16, behavior: "smooth" });
+      }
     });
 
     lista.replaceChildren();
@@ -190,7 +211,7 @@
       sec.id = "setor-" + s.id;
       sec.setAttribute("aria-labelledby", "h-" + s.id);
       const head = el("header", "cat-setor-head");
-      const h2 = el("h2", null, `${s.emoji} ${s.nome}`);
+      const h2 = el("h2", null, semEmoji(s.nome));
       h2.id = "h-" + s.id;
       head.appendChild(h2);
       head.appendChild(el("p", "cat-pergunta", s.pergunta));
@@ -201,46 +222,77 @@
       const mostrar = (ate) => {
         itens.slice(grid.children.length, ate).forEach((it) => grid.appendChild(card(it)));
       };
-      const limite = estado.setor || palavras.length ? itens.length : LOTE;
+      const limite = palavras.length ? Math.max(LOTE(), 6) : LOTE();
       mostrar(limite);
       if (itens.length > grid.children.length) {
-        const mais = el("button", "btn btn-ghost btn-sm cat-more", `Ver os outros ${itens.length - grid.children.length} de ${s.nome}`);
-        mais.type = "button";
-        mais.addEventListener("click", () => {
+        sec.appendChild(maisRolar(itens.length, () => grid.children.length, (passo) => {
           const primeiroNovo = grid.children.length;
-          mostrar(itens.length);
-          mais.remove();
+          mostrar(primeiroNovo + passo);
           grid.children[primeiroNovo]?.querySelector("a")?.focus();
-        });
-        sec.appendChild(mais);
+        }));
       }
       lista.appendChild(sec);
     });
 
-    const partes = [`${total} ${total === 1 ? "item" : "itens"}`];
-    if (porSetor.size) partes.push(`em ${porSetor.size} ${porSetor.size === 1 ? "setor" : "setores"}`);
-    $("cat-status").textContent = partes.join(" ") + ".";
+    $("cat-status").textContent = setorAtivo
+      ? `${total} ${total === 1 ? "opção" : "opções"} neste setor. Escolha outro setor na lista ou procure pelo que você precisa.`
+      : `${total} ${total === 1 ? "resultado" : "resultados"} em ${porSetor.size} ${porSetor.size === 1 ? "setor" : "setores"}.`;
+  }
+
+  // "Ver mais" com o sulco: a bola avança conforme você abre mais itens.
+  function maisRolar(total, visiveis, abrir) {
+    const caixa = el("div", "mais-rolar");
+    const conta = el("p", "mais-conta");
+    const sulco = el("span", "mais-sulco");
+    sulco.setAttribute("aria-hidden", "true");
+    const b = el("button", "mais-btn");
+    b.type = "button";
+    const atualizar = () => {
+      const v = visiveis();
+      conta.textContent = `Mostrando ${v} de ${total}`;
+      caixa.style.setProperty("--feito", (v / total).toFixed(3));
+      const falta = total - v;
+      b.textContent = `Ver mais ${Math.min(falta, LOTE())}`;
+      caixa.hidden = falta <= 0;
+    };
+    b.addEventListener("click", () => { abrir(LOTE()); atualizar(); });
+    caixa.append(conta, sulco, b);
+    atualizar();
+    return caixa;
   }
 
   function montarFiltros() {
     const ul = $("cat-setores");
+    ul.setAttribute("role", "tablist");
+    ul.setAttribute("aria-label", "Setores do catálogo");
+    ul.addEventListener("keydown", (e) => {
+      if (!["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(e.key)) return;
+      const bs = [...ul.querySelectorAll("button:not(:disabled)")];
+      const i = bs.indexOf(document.activeElement);
+      if (i < 0) return;
+      e.preventDefault();
+      const prox = bs[(i + (e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : bs.length - 1)) % bs.length];
+      prox.focus(); prox.click();
+    });
     const mk = (id, rotulo) => {
       const li = el("li");
+      li.setAttribute("role", "presentation");
       const b = el("button", "cat-rail-btn");
       b.type = "button";
+      b.setAttribute("role", "tab");
       b.dataset.setor = id;
       b.appendChild(el("span", "t", rotulo));
       b.appendChild(el("span", "n", ""));
       b.addEventListener("click", () => {
-        estado.setor = estado.setor === id ? "" : id;
+        estado.setor = id;
         render();
-        if (id) $("setor-" + id)?.scrollIntoView({ block: "start" });
+        const topo = lista.getBoundingClientRect().top;
+        if (topo < 0 || topo > innerHeight * 0.6) lista.scrollIntoView({ block: "start", behavior: "smooth" });
       });
       li.appendChild(b);
       ul.appendChild(li);
     };
-    mk("", "Todos os setores");
-    dados.setores.forEach((s) => mk(s.id, `${s.emoji} ${s.nome}`));
+    dados.setores.forEach((s) => mk(s.id, semEmoji(s.nome)));
 
     const tipos = [...new Set(dados.itens.map((i) => i.tipo))].sort((a, b) => (TIPOS[a] || a).localeCompare(TIPOS[b] || b, "pt"));
     tipos.forEach((t) => {
@@ -257,7 +309,7 @@
     let espera;
     $("cat-q").addEventListener("input", (e) => {
       clearTimeout(espera);
-      espera = setTimeout(() => { estado.q = e.target.value; render(); }, 160);
+      espera = setTimeout(() => { estado.q = e.target.value; if (estado.q.trim()) estado.setor = ""; render(); }, 160);
     });
     $("cat-custo").addEventListener("change", (e) => { estado.custo = e.target.value; render(); });
     $("cat-tipo").addEventListener("change", (e) => { estado.tipo = e.target.value; render(); });

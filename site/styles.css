@@ -990,3 +990,207 @@ html[data-contraste="alto"] a { text-decoration: underline; }
   .topbar-actions { gap: .3rem; }
   .topbar-inner { padding: .6rem 0; }
 }
+
+/* ======================================================================
+   Listas em blocos: "Ver mais" com o sulco. A bola avança conforme abre.
+   ====================================================================== */
+.catalog-grid > [hidden], .cat-grid > [hidden] { display: none !important; }
+.mais-rolar {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1.1rem;
+  margin: 1.8rem 0 .5rem; --feito: 0;
+}
+.mais-rolar[hidden] { display: none; }
+.mais-conta { margin: 0; font-size: .88rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mais-sulco {
+  position: relative; height: 4px; border-radius: 4px; background: color-mix(in srgb, var(--sulco) 22%, transparent);
+}
+.mais-sulco::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--feito) * 100%); border-radius: inherit;
+  background: linear-gradient(90deg, var(--sulco-fundo), var(--sulco)); transition: width .7s var(--ease-out);
+}
+.mais-sulco::after {
+  content: ""; position: absolute; top: 50%; left: calc(var(--feito) * 100%);
+  width: calc(10px + var(--feito) * 10px); aspect-ratio: 1; border-radius: 50%;
+  transform: translate(-50%, -62%) rotate(calc(var(--feito) * 720deg));
+  background: radial-gradient(circle at 34% 30%, #fff 0 28%, #dfe8f1 60%, #9cb3cc);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .35);
+  transition: left .7s var(--ease-out), width .7s var(--ease-out), transform .7s var(--ease-out);
+}
+.mais-btn {
+  font: 600 .9rem var(--font-body); color: var(--text); cursor: pointer; white-space: nowrap;
+  background: transparent; border: 1.5px solid var(--sulco); border-radius: 999px; padding: .6rem 1.15rem; min-height: 44px;
+  transition: background .25s var(--ease-out), color .25s var(--ease-out), transform .2s var(--ease-out);
+}
+.mais-btn:hover, .mais-btn:focus-visible { background: var(--sulco); color: #08121f; outline: none; }
+.mais-btn:active { transform: scale(.97); }
+@media (max-width: 560px) {
+  .mais-rolar { grid-template-columns: minmax(0, 1fr) auto; }
+  .mais-sulco { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* Catálogo: os setores viram abas. Um setor por vez, com a pergunta que ele responde. */
+.cat-rail-btn { position: relative; transition: color .25s var(--ease-out), background .25s var(--ease-out), padding .25s var(--ease-out); }
+.cat-rail-btn[aria-selected="true"] {
+  color: var(--text); background: var(--surface); font-weight: 700; border-left-color: var(--estrela);
+  padding-left: 1.05rem;
+}
+.cat-rail-btn[aria-selected="true"]::before {
+  content: ""; position: absolute; left: -5px; top: 50%; width: 8px; height: 8px; border-radius: 50%; transform: translateY(-50%);
+  background: radial-gradient(circle at 35% 30%, #fff 0 35%, var(--estrela)); box-shadow: 0 0 8px rgba(244, 223, 176, .7);
+}
+.cat-setor { animation: subir .5s var(--ease-out) both; }
+.cat-setor-head h2 { font-size: clamp(1.4rem, 2.6vw, 2rem); }
+.cat-pergunta { font-size: 1.05rem; color: var(--text); max-width: 60ch; }
+@media (max-width: 900px) {
+  .cat-rail { position: sticky; top: 56px; z-index: 5; margin: 0 -3vw; padding: .4rem 3vw; background: var(--bg); }
+  .cat-rail-btn[aria-selected="true"] { border-bottom-color: var(--estrela); padding-left: .8rem; }
+  .cat-rail-btn[aria-selected="true"]::before { left: 50%; top: auto; bottom: -5px; transform: translateX(-50%); }
+}
+
+/* Céu vivo (desenhado pelo app.js) no topo das páginas, no anoitecer e no rodapé */
+.ceu { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.page-hero > .container::before { display: none; }
+.page-hero::before, .page-hero::after { z-index: 1; }
+.page-hero > .container, .anoitecer > .container, .footer > .container { position: relative; z-index: 2; }
+.anoitecer, .footer { position: relative; isolation: isolate; overflow: hidden; }
+
+/* ======================================================================
+   Rodapé: o pé do morro. Céu em cima, mapa do portal, e a neve no chão com
+   a bola parada no fim do sulco. "Subir o morro" faz a bola rolar de volta.
+   ====================================================================== */
+.footer { --chao-rodape: #dfe8f1; padding: 0; border-top: 0; background: linear-gradient(180deg, #050b14 0%, #0b1a2b 100%); }
+:root:not([data-theme="light"]) .footer { --chao-rodape: #1a2d44; }
+.inicio .footer, :root:not([data-theme="light"]) .inicio .footer { background: linear-gradient(180deg, #050b14 0%, #0b1a2b 100%); }
+.rodape {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr); gap: clamp(2rem, 5vw, 5rem);
+  padding: clamp(3rem, 7vw, 4.5rem) 0 clamp(1.5rem, 3vw, 2.2rem);
+}
+.rodape-marca .brand { font-size: 1.15rem; }
+.rodape-marca .brand-crystal { width: 34px; height: 34px; }
+.rodape-marca p { color: #a9b8ca; line-height: 1.65; margin: 1rem 0 0; max-width: 40ch; font-size: .95rem; }
+.rodape-colunas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.rodape-titulo { font: 600 .82rem var(--font-display); color: var(--estrela); margin: 0 0 .9rem; letter-spacing: .01em; }
+.rodape-colunas ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .15rem; }
+.rodape-colunas a {
+  display: inline-block; color: #c9d5e3; text-decoration: none; font-size: .93rem; padding: .32rem 0;
+  background: linear-gradient(var(--sulco), var(--sulco)) 0 100% / 0 2px no-repeat;
+  transition: color .25s var(--ease-out), background-size .4s var(--ease-out), transform .3s var(--ease-out);
+}
+.rodape-colunas a:hover, .rodape-colunas a:focus-visible { color: #fff; background-size: 100% 2px; transform: translateX(3px); outline: none; }
+.rodape-colunas a[aria-current="page"] { color: var(--estrela); }
+.rodape-chao { position: relative; height: clamp(110px, 14vw, 150px); }
+.rodape-chao svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.rodape-bola {
+  position: absolute; right: 6%; bottom: calc(clamp(110px, 14vw, 150px) * .095 + 14px); width: 34px; height: 34px; border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fff 0 26%, #e6edf4 55%, #9cb3cc 100%);
+  box-shadow: 0 6px 10px -4px rgba(0, 0, 0, .45), 0 0 24px rgba(238, 243, 248, .18);
+  transition: transform .9s cubic-bezier(.55, 0, .3, 1);
+}
+.rodape-bola::after { content: ""; position: absolute; left: 22%; top: 20%; width: 18%; height: 18%; border-radius: 50%; background: rgba(255, 255, 255, .9); }
+.footer.subindo .rodape-bola { transform: translate(calc(-88vw + 60px), -70px) rotate(-900deg) scale(.55); }
+.rodape-lema {
+  position: absolute; left: 0; right: 0; bottom: .9rem; margin: 0 auto; width: min(1220px, 94%);
+  font-size: .82rem; color: #4b5c72;
+}
+:root:not([data-theme="light"]) .rodape-lema { color: #8ea2b9; }
+.rodape-subir {
+  position: absolute; right: calc(6% + 46px); bottom: calc(clamp(110px, 14vw, 150px) * .095 + 16px);
+  font: 600 .82rem var(--font-body); color: #eef3f8; background: rgba(5, 11, 20, .55); cursor: pointer;
+  border: 1px solid rgba(156, 179, 204, .35); border-radius: 999px; padding: .45rem .95rem; min-height: 36px;
+  transition: border-color .25s, background .25s;
+}
+.rodape-subir:hover, .rodape-subir:focus-visible { border-color: var(--estrela); background: rgba(244, 223, 176, .12); outline: none; }
+@media (max-width: 860px) {
+  .rodape { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .rodape-colunas { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .rodape-colunas > div:last-child { grid-column: 1 / -1; }
+  .rodape-colunas a { padding: .5rem 0; }
+  .rodape-chao { height: 128px; }
+  .rodape-bola { right: 5%; width: 28px; height: 28px; bottom: 26px; }
+  .rodape-subir { right: calc(5% + 38px); bottom: 26px; }
+  .rodape-lema { bottom: .55rem; font-size: .76rem; }
+  .footer.subindo .rodape-bola { transform: translate(calc(-80vw + 40px), -50px) rotate(-900deg) scale(.55); }
+}
+
+/* A descida acompanha a leitura: cada etapa acende quando a bola chega nela */
+.trilha.com-rolagem li .bola { transition: box-shadow .6s var(--ease-out), transform .6s var(--ease-out), filter .6s; filter: saturate(.6) brightness(.82); }
+.trilha.com-rolagem li h3, .trilha.com-rolagem li p { transition: opacity .6s var(--ease-out), color .6s; opacity: .55; }
+.trilha.com-rolagem li.alcancada .bola { filter: none; box-shadow: inset -.12em -.16em 0 rgba(143, 166, 191, .45), 0 0 26px rgba(244, 223, 176, .35); }
+.trilha.com-rolagem li.alcancada h3, .trilha.com-rolagem li.alcancada p { opacity: 1; }
+.trilha-sulco .viva circle:first-child { filter: drop-shadow(0 0 6px rgba(238, 243, 248, .6)); }
+@media (max-width: 960px) {
+  .trilha::after {
+    content: ""; position: absolute; left: 38px; top: 10px; width: 2px; border-radius: 2px;
+    height: calc((100% - 20px) * var(--feito, 0)); background: #f4dfb0; box-shadow: 0 0 8px rgba(244, 223, 176, .6);
+  }
+  .trilha.com-rolagem::after { content: ""; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trilha.com-rolagem li .bola, .trilha.com-rolagem li h3, .trilha.com-rolagem li p { filter: none; opacity: 1; }
+}
+@media (max-width: 560px) {
+  .rodape-lema { width: auto; left: 5%; right: auto; max-width: 52%; margin: 0; line-height: 1.35; }
+}
+
+/* ======================================================================
+   Abas das páginas: as partes ficam num sulco; a bola rola até a aba aberta.
+   ====================================================================== */
+.abas-secoes {
+  position: sticky; top: 52px; z-index: 30;
+  background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px);
+  border-bottom: 1px solid color-mix(in srgb, var(--sulco) 18%, transparent);
+}
+.abas-lista {
+  position: relative; display: flex; gap: .25rem; overflow-x: auto; scrollbar-width: none;
+  padding: .7rem 0 1.05rem;
+}
+.abas-lista::-webkit-scrollbar { display: none; }
+.abas-lista::after {
+  content: ""; position: absolute; left: 0; bottom: .55rem; height: 2px; min-width: 100%;
+  width: var(--largura, 100%); background: color-mix(in srgb, var(--sulco) 25%, transparent); border-radius: 2px;
+}
+.aba {
+  display: inline-flex; align-items: center; gap: .55rem; flex: none; min-height: 44px;
+  font: 600 .92rem var(--font-body); color: var(--muted); background: transparent; border: 0; cursor: pointer;
+  padding: .45rem .9rem; border-radius: 10px; transition: color .3s var(--ease-out), background .3s var(--ease-out);
+}
+.aba:hover, .aba:focus-visible { color: var(--text); background: color-mix(in srgb, var(--sulco) 10%, transparent); outline: none; }
+.aba:focus-visible { box-shadow: 0 0 0 2px var(--estrela); }
+.aba-n {
+  display: inline-grid; place-items: center; width: 1.55rem; height: 1.55rem; border-radius: 50%;
+  font: 600 .72rem var(--font-display); color: var(--muted);
+  border: 1.5px solid color-mix(in srgb, var(--sulco) 50%, transparent);
+  transition: background .3s, color .3s, border-color .3s;
+}
+.aba[aria-selected="true"] { color: var(--text); }
+.aba[aria-selected="true"] .aba-n { background: var(--estrela); border-color: var(--estrela); color: #0b1622; }
+.abas-bola {
+  position: absolute; left: 0; bottom: calc(.55rem - 5px); width: 12px; height: 12px; border-radius: 50%; z-index: 1;
+  transform: translateX(calc(var(--x, 0px) - 6px)) rotate(var(--giro, 0deg));
+  background: radial-gradient(circle at 34% 30%, #fff 0 28%, #e6edf4 60%, #9cb3cc);
+  box-shadow: 0 0 10px rgba(238, 243, 248, .55);
+  transition: transform .65s cubic-bezier(.5, 0, .25, 1);
+}
+.abas-bola::before {
+  content: ""; position: absolute; right: 50%; top: 50%; height: 2px; margin-top: -1px;
+  width: calc(var(--w, 40px) / 2); border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--estrela));
+}
+[role="tabpanel"][hidden] { display: none !important; }
+.aba-entrando { animation: subir .55s var(--ease-out) both; }
+@media (max-width: 780px) {
+  .abas-secoes { top: 50px; }
+  .aba { font-size: .86rem; padding: .4rem .7rem; }
+}
+@media (prefers-reduced-motion: reduce) { .abas-bola { transition: none; } .aba-entrando { animation: none; } }
+.abas-secoes { top: calc(var(--topo-altura, 52px) - 1px); }
+@media (max-width: 900px) { .cat-rail { top: calc(var(--topo-altura, 56px) - 1px); } }
+/* catálogo: no computador a busca gruda logo abaixo do topo; no celular quem gruda são os setores */
+.cat-tools { top: calc(var(--topo-altura, 60px) - 1px); }
+@media (max-width: 900px) {
+  .cat-tools { position: static; backdrop-filter: none; }
+  .cat-layout { display: block; }
+  .cat-rail { margin-bottom: 1rem; }
+}

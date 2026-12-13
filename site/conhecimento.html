@@ -15,16 +15,12 @@
   <main id="conteudo">
     <section class="page-hero">
       <div class="container">
-        <h1>Por que o Snowball não vira uma pilha caótica de prompts</h1>
-        <p class="lead">
-          Em vez de carregar 195 arquivos de uma vez (639 KB / ~160 mil tokens estimados), o Snowball divide
-          o conhecimento em 5 camadas e lê somente o que o domínio atual exige — alcançando <strong>81,41% menos contexto bruto</strong>
-          medido por <code>ferramentas/medir_contexto.py</code>.
-        </p>
+        <h1>Como a IA lê só o que precisa</h1>
+        <p class="lead">O Snowball tem 195 arquivos de conhecimento, cerca de 160 mil tokens. Se a IA lesse tudo de uma vez, ficaria lenta, cara e confusa. Por isso o conhecimento é dividido em 5 camadas, e a IA abre só a parte que o seu projeto pede agora. Na medição feita no próprio repositório, isso reduz em 81,41% o texto lido.</p>
       </div>
     </section>
 
-    <section class="section section-alt">
+    <section class="section section-alt" data-aba="As 5 camadas">
       <div class="container">
         <h2>As 5 camadas da base de conhecimento</h2>
         <div class="card-grid-3" style="margin-top:1rem;">
@@ -57,7 +53,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" data-aba="O que já está registrado">
       <div class="container">
         <div class="section-head">
           <div>

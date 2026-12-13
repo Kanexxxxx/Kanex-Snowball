@@ -18,17 +18,17 @@
       ["catalogo.html", "Catálogo completo"],
       ["skills.html", "Skills"],
       ["agentes.html", "Especialistas"],
-      ["modelos.html", "Modelos IA"],
+      ["modelos.html", "Modelos de IA"],
       ["pacotes.html", "Pacotes"],
       ["ferramentas.html", "Ferramentas externas"],
       ["conhecimento.html", "Conhecimento"],
     ],
     sobre: [
       ["sobre.html", "Quem fez e como"],
-      ["atualizacoes.html", "Status & Visão"],
+      ["atualizacoes.html", "O que mudou"],
       ["seguranca.html", "Segurança"],
       ["licencas.html", "Licenças"],
-      ["direcoes.html", "Direções Visuais"],
+      ["direcoes.html", "Direções visuais"],
     ],
   };
 
@@ -275,37 +275,81 @@
 
     const footerSlot = document.getElementById("site-footer");
     if (footerSlot) {
+      // Rodapé: o pé do morro. A bola chegou ao fim da descida; "Subir o morro" leva de volta ao topo.
       const footer = document.createElement("footer");
       footer.className = "footer";
       const wrap = document.createElement("div");
-      wrap.className = "container footer-grid";
+      wrap.className = "container rodape";
 
-      const left = document.createElement("div");
-      const strong = document.createElement("strong");
-      strong.textContent = "Kanex Snowball";
-      const sub = document.createElement("p");
-      sub.className = "muted";
-      sub.style.margin = "0.2rem 0 0";
-      sub.textContent = "Criado por um. Aprimorado por muitos. Construído para todos.";
-      left.append(strong, sub);
+      const marca = document.createElement("div");
+      marca.className = "rodape-marca";
+      const nome = document.createElement("a");
+      nome.className = "brand";
+      nome.href = "index.html";
+      const ic = document.createElement("span");
+      ic.className = "brand-crystal";
+      ic.setAttribute("aria-hidden", "true");
+      const tn = document.createElement("span");
+      tn.textContent = "Kanex Snowball";
+      nome.append(ic, tn);
+      const frase = document.createElement("p");
+      frase.textContent = "Você conta a ideia para a IA que já usa. Ela pergunta antes de construir, entrega uma versão pequena que funciona e não deixa o projeto parar no meio do caminho. De graça, aberto e para qualquer IA.";
+      marca.append(nome, frase);
 
-      const right = document.createElement("div");
-      right.className = "badge-row";
+      const colunas = document.createElement("nav");
+      colunas.className = "rodape-colunas";
+      colunas.setAttribute("aria-label", "Mapa do portal");
       [
-        ["direcoes.html", "Direções visuais"],
-        ["seguranca.html", "Segurança"],
-        ["licencas.html", "Licenças"],
-        ["https://github.com/Kanexxxxx/Kanex-Snowball", "GitHub"],
-      ].forEach(([href, label]) => {
-        const a = document.createElement("a");
-        a.href = href;
-        a.className = "btn btn-ghost btn-sm";
-        a.textContent = label;
-        if (href.startsWith("http")) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
-        right.appendChild(a);
+        ["Começar", [["instalar.html", "Instalação"], ["documentacao.html", "Documentação"], ["index.html#comecar", "Começar pelo chat"], ["comunidade.html", "Contar como foi"]]],
+        ["Biblioteca", [["catalogo.html", "Catálogo por setores"], ["skills.html", "Skills"], ["agentes.html", "Especialistas"], ["pacotes.html", "Pacotes"], ["modelos.html", "Modelos de IA"]]],
+        ["O projeto", [["sobre.html", "Quem fez e como"], ["atualizacoes.html", "O que mudou"], ["seguranca.html", "Segurança"], ["licencas.html", "Licenças e créditos"], ["https://github.com/Kanexxxxx/Kanex-Snowball", "Código no GitHub"]]],
+      ].forEach(([titulo, links]) => {
+        const col = document.createElement("div");
+        const h = document.createElement("p");
+        h.className = "rodape-titulo";
+        h.textContent = titulo;
+        const ul = document.createElement("ul");
+        links.forEach(([href, rot]) => {
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.href = href;
+          a.textContent = rot;
+          if (href.startsWith("http")) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+          if (href === page) a.setAttribute("aria-current", "page");
+          li.appendChild(a);
+          ul.appendChild(li);
+        });
+        col.append(h, ul);
+        colunas.appendChild(col);
       });
-      wrap.append(left, right);
-      footer.appendChild(wrap);
+      wrap.append(marca, colunas);
+
+      const chao = document.createElement("div");
+      chao.className = "rodape-chao";
+      chao.innerHTML = '<svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
+        '<path d="M0 34 C 260 40 520 62 820 84 S 1100 100 1200 102 V120 H0 Z" fill="#9cb3cc"/>' +
+        '<path d="M0 40 C 260 46 520 68 820 90 S 1100 106 1200 108 V120 H0 Z" fill="var(--chao-rodape)"/></svg>';
+      const bola = document.createElement("span");
+      bola.className = "rodape-bola";
+      bola.setAttribute("aria-hidden", "true");
+      const lema = document.createElement("p");
+      lema.className = "rodape-lema";
+      lema.textContent = "Criado por um. Aprimorado por muitos. Construído para todos.";
+      const subir = document.createElement("button");
+      subir.type = "button";
+      subir.className = "rodape-subir";
+      subir.textContent = "Subir o morro";
+      subir.addEventListener("click", () => {
+        const parado = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        footer.classList.add("subindo");
+        setTimeout(() => {
+          scrollTo({ top: 0, behavior: parado ? "auto" : "smooth" });
+          (document.querySelector("main h1") || document.body).focus?.({ preventScroll: true });
+        }, parado ? 0 : 650);
+        setTimeout(() => footer.classList.remove("subindo"), 2200);
+      });
+      chao.append(bola, lema, subir);
+      footer.append(wrap, chao);
       footerSlot.replaceWith(footer);
     }
 
@@ -399,6 +443,10 @@
     addEventListener("scroll", () => { if (!pedido) pedido = requestAnimationFrame(medir); }, { passive: true });
     addEventListener("resize", medir);
     medir();
+    // a altura do topo fica disponível para o que gruda logo abaixo dele (abas, setores)
+    const altura = () => document.documentElement.style.setProperty("--topo-altura", topo.offsetHeight + "px");
+    altura();
+    if ("ResizeObserver" in window) new ResizeObserver(altura).observe(topo);
   }
 
   /* Blocos que aparecem ao chegar na tela. Sem JS ou com movimento reduzido, tudo já está visível. */
@@ -422,6 +470,254 @@
       vistos.observe(el);
     });
     document.documentElement.classList.add("revela");
+  }
+
+  /* Listas longas em blocos: mostra um punhado e um "Ver mais" com o sulco da bola.
+     Funciona com qualquer .catalog-grid, inclusive quando um filtro remonta a lista. */
+  function initMaisRolar() {
+    const passo = () => (matchMedia("(max-width: 700px)").matches ? 6 : 9);
+    document.querySelectorAll(".catalog-grid").forEach((grid) => {
+      let mostrar = passo();
+      const caixa = document.createElement("div");
+      caixa.className = "mais-rolar";
+      const conta = document.createElement("p");
+      conta.className = "mais-conta";
+      const sulco = document.createElement("span");
+      sulco.className = "mais-sulco";
+      sulco.setAttribute("aria-hidden", "true");
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.className = "mais-btn";
+      caixa.append(conta, sulco, botao);
+      grid.after(caixa);
+      const itens = () => [...grid.children].filter((c) => !c.classList.contains("skeleton") && !c.classList.contains("empty-state"));
+      const aplicar = () => {
+        const todos = itens();
+        todos.forEach((c, i) => { c.hidden = i >= mostrar; });
+        const v = Math.min(mostrar, todos.length);
+        conta.textContent = `Mostrando ${v} de ${todos.length}`;
+        caixa.style.setProperty("--feito", todos.length ? (v / todos.length).toFixed(3) : "1");
+        botao.textContent = `Ver mais ${Math.min(passo(), todos.length - v)}`;
+        caixa.hidden = todos.length <= mostrar;
+      };
+      new MutationObserver(() => { mostrar = passo(); aplicar(); }).observe(grid, { childList: true });
+      botao.addEventListener("click", () => {
+        const antes = mostrar;
+        mostrar += passo();
+        aplicar();
+        const novo = itens()[antes];
+        if (novo) (novo.querySelector("a, button") || novo).focus({ preventScroll: false });
+      });
+      aplicar();
+    });
+  }
+
+  /* Céu vivo: estrelas que cintilam cada uma no seu ritmo, as estrelas de quatro pontas da
+     marca e, de vez em quando, uma estrela cadente. Pausa fora da tela e com movimento reduzido. */
+  function initCeu() {
+    const ceus = [...document.querySelectorAll(".page-hero, .anoitecer, .footer")];
+    if (!ceus.length) return;
+    const parado = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const sorte = (semente) => () => ((semente = (semente * 16807) % 2147483647) - 1) / 2147483646;
+    ceus.forEach((alvo, k) => {
+      const tela = document.createElement("canvas");
+      tela.className = "ceu";
+      tela.setAttribute("aria-hidden", "true");
+      alvo.prepend(tela);
+      const ctx = tela.getContext("2d");
+      let L = 0, A = 0, dpr = 1, estrelas = [], grandes = [], cadente = null, proxima = 0, visivel = false, quadro = 0;
+      let mx = 0, my = 0, alvoX = 0, alvoY = 0;
+      const ehRodape = alvo.classList.contains("footer");
+      function montar() {
+        const r = alvo.getBoundingClientRect();
+        dpr = Math.min(devicePixelRatio || 1, 2);
+        L = r.width; A = r.height;
+        tela.width = Math.round(L * dpr); tela.height = Math.round(A * dpr);
+        const rnd = sorte(7919 + k * 101);
+        const n = Math.round(Math.min(260, (L * A) / (ehRodape ? 5200 : 3400)));
+        estrelas = Array.from({ length: n }, () => {
+          const y = rnd() ** 1.35 * A * (ehRodape ? 1 : 0.86);
+          return {
+            x: rnd() * L, y, r: 0.35 + rnd() ** 3 * 1.25, fase: rnd() * 6.28, vel: 0.4 + rnd() * 1.6,
+            quente: rnd() < 0.22, prof: 0.2 + rnd() * 0.8,
+          };
+        });
+        const largo = L > 700;
+        grandes = !alvo.classList.contains("page-hero") ? [] : [
+          { x: L * (largo ? 0.9 : 0.86), y: A * 0.16, r: largo ? 9 : 6, fase: 0 },
+          { x: L * (largo ? 0.76 : 0.7), y: A * 0.34, r: largo ? 5.5 : 4, fase: 2.1 },
+          { x: L * 0.62, y: A * 0.09, r: 3.5, fase: 4.2 },
+        ];
+      }
+      function quatroPontas(x, y, r, brilho, giro) {
+        ctx.save();
+        ctx.translate(x, y); ctx.rotate(giro);
+        const g = ctx.createRadialGradient(0, 0, 0, 0, 0, r * 2.6);
+        g.addColorStop(0, `rgba(253,246,227,${0.32 * brilho})`); g.addColorStop(1, "rgba(253,246,227,0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r * 2.6, 0, 6.29); ctx.fill();
+        ctx.fillStyle = `rgba(253,246,227,${0.65 + 0.35 * brilho})`;
+        ctx.beginPath();
+        ctx.moveTo(0, -r); ctx.quadraticCurveTo(0, 0, r, 0); ctx.quadraticCurveTo(0, 0, 0, r);
+        ctx.quadraticCurveTo(0, 0, -r, 0); ctx.quadraticCurveTo(0, 0, 0, -r);
+        ctx.fill();
+        ctx.restore();
+      }
+      function desenhar(t) {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, L, A);
+        mx += (alvoX - mx) * 0.05; my += (alvoY - my) * 0.05;
+        estrelas.forEach((e) => {
+          const piscar = parado ? 0.8 : 0.55 + 0.45 * Math.sin(t * 0.001 * e.vel + e.fase);
+          const x = e.x + mx * e.prof * 10, y = e.y + my * e.prof * 6;
+          ctx.globalAlpha = Math.max(0.08, piscar) * (1 - (e.y / A) * 0.55);
+          ctx.fillStyle = e.quente ? "#f4dfb0" : "#eef3f8";
+          ctx.beginPath(); ctx.arc(x, y, e.r, 0, 6.29); ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+        grandes.forEach((g) => {
+          const b = parado ? 0.8 : 0.6 + 0.4 * Math.sin(t * 0.0013 + g.fase);
+          quatroPontas(g.x + mx * 14, g.y + my * 8, g.r * (0.9 + 0.12 * b), b, parado ? 0 : Math.sin(t * 0.0004 + g.fase) * 0.18);
+        });
+        if (cadente) {
+          const c = cadente, p = (t - c.t0) / c.dur;
+          if (p >= 1) { cadente = null; proxima = t + 5000 + Math.random() * 9000; }
+          else {
+            const ease = 1 - (1 - p) ** 2;
+            const x = c.x0 + c.dx * ease, y = c.y0 + c.dy * ease;
+            const cauda = 90 * Math.sin(Math.PI * p);
+            const ang = Math.atan2(c.dy, c.dx);
+            const g = ctx.createLinearGradient(x, y, x - Math.cos(ang) * cauda, y - Math.sin(ang) * cauda);
+            g.addColorStop(0, `rgba(255,255,255,${0.95 * Math.sin(Math.PI * p)})`); g.addColorStop(1, "rgba(255,255,255,0)");
+            ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.lineCap = "round";
+            ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - Math.cos(ang) * cauda, y - Math.sin(ang) * cauda); ctx.stroke();
+          }
+        } else if (!parado && t > proxima && proxima) {
+          const daDireita = Math.random() < 0.7;
+          const x0 = daDireita ? L * (0.55 + Math.random() * 0.4) : L * (0.1 + Math.random() * 0.3);
+          cadente = { t0: t, dur: 900 + Math.random() * 500, x0, y0: A * (0.05 + Math.random() * 0.25), dx: (daDireita ? -1 : 1) * L * (0.18 + Math.random() * 0.12), dy: A * (0.18 + Math.random() * 0.14) };
+        }
+      }
+      function laco(t) {
+        quadro = 0;
+        if (!visivel) return;
+        if (!proxima) proxima = t + 2500 + Math.random() * 5000;
+        desenhar(t);
+        quadro = requestAnimationFrame(laco);
+      }
+      montar();
+      desenhar(0);
+      if ("ResizeObserver" in window) new ResizeObserver(() => { montar(); desenhar(performance.now()); }).observe(alvo);
+      if (parado) return;
+      new IntersectionObserver(([e]) => {
+        visivel = e.isIntersecting && !document.hidden;
+        if (visivel && !quadro) quadro = requestAnimationFrame(laco);
+      }).observe(alvo);
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) visivel = false;
+        else if (alvo.getBoundingClientRect().bottom > 0) { visivel = true; if (!quadro) quadro = requestAnimationFrame(laco); }
+      });
+      if (matchMedia("(pointer: fine)").matches) {
+        alvo.addEventListener("pointermove", (e) => {
+          const r = alvo.getBoundingClientRect();
+          alvoX = (e.clientX - r.left) / r.width - 0.5; alvoY = (e.clientY - r.top) / r.height - 0.5;
+        });
+      }
+    });
+  }
+
+  /* Páginas com várias partes viram abas: uma parte por vez, e a bola rola até a aba escolhida.
+     O endereço guarda a aba (#nome), então dá para mandar o link direto para uma parte. */
+  function initAbasSecoes() {
+    if (document.body.classList.contains("inicio")) return;
+    const main = document.querySelector("main");
+    if (!main) return;
+    const partes = [...main.querySelectorAll(":scope > section:not(.page-hero)")].filter((sec) => sec.dataset.aba || sec.querySelector("h2"));
+    if (partes.length < 2) return;
+    const slug = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
+    const barra = document.createElement("nav");
+    barra.className = "abas-secoes";
+    barra.setAttribute("aria-label", "Partes desta página");
+    const dentro = document.createElement("div");
+    dentro.className = "container abas-dentro";
+    const lista = document.createElement("div");
+    lista.className = "abas-lista";
+    lista.setAttribute("role", "tablist");
+    const bola = document.createElement("span");
+    bola.className = "abas-bola";
+    bola.setAttribute("aria-hidden", "true");
+    const botoes = partes.map((sec, i) => {
+      const h2 = sec.querySelector("h2");
+      const rotulo = sec.dataset.aba || (h2 && (h2.dataset.aba || h2.textContent.trim())) || "Parte " + (i + 1);
+      if (!sec.id) sec.id = slug(rotulo) || "parte-" + (i + 1);
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "aba";
+      b.setAttribute("role", "tab");
+      b.id = "aba-" + sec.id;
+      b.setAttribute("aria-controls", sec.id);
+      const n = document.createElement("span");
+      n.className = "aba-n";
+      n.textContent = String(i + 1);
+      const t = document.createElement("span");
+      t.textContent = rotulo;
+      b.append(n, t);
+      sec.setAttribute("role", "tabpanel");
+      sec.setAttribute("aria-labelledby", b.id);
+      sec.tabIndex = -1;
+      lista.appendChild(b);
+      return b;
+    });
+    lista.appendChild(bola);
+    dentro.appendChild(lista);
+    barra.appendChild(dentro);
+    partes[0].before(barra);
+
+    let atual = -1;
+    function moverBola() {
+      const b = botoes[atual];
+      if (!b) return;
+      bola.style.setProperty("--x", b.offsetLeft + b.offsetWidth / 2 + "px");
+      bola.style.setProperty("--w", b.offsetWidth + "px");
+    }
+    function abrir(i, foco) {
+      if (i === atual) return;
+      const antes = atual;
+      atual = i;
+      partes.forEach((sec, k) => { sec.hidden = k !== i; });
+      botoes.forEach((b, k) => {
+        b.setAttribute("aria-selected", String(k === i));
+        b.tabIndex = k === i ? 0 : -1;
+      });
+      bola.style.setProperty("--giro", (i - Math.max(antes, 0)) * 360 + "deg");
+      moverBola();
+      partes[i].classList.remove("aba-entrando");
+      void partes[i].offsetWidth;
+      partes[i].classList.add("aba-entrando");
+      if (lista.scrollWidth > lista.clientWidth) lista.scrollTo({ left: botoes[i].offsetLeft - 24, behavior: "smooth" });
+      if (foco) botoes[i].focus();
+      if (antes >= 0) {
+        history.replaceState(null, "", "#" + partes[i].id);
+        const topo = barra.getBoundingClientRect().top;
+        if (topo < 0) barra.scrollIntoView({ block: "start", behavior: "smooth" });
+      }
+      dispatchEvent(new Event("resize"));
+    }
+    botoes.forEach((b, i) => b.addEventListener("click", () => abrir(i)));
+    lista.addEventListener("keydown", (e) => {
+      const passo = { ArrowRight: 1, ArrowLeft: -1, Home: -atual, End: botoes.length - 1 - atual }[e.key];
+      if (passo === undefined) return;
+      e.preventDefault();
+      abrir((atual + passo + botoes.length) % botoes.length, true);
+    });
+    const doEndereco = () => {
+      const alvo = decodeURIComponent(location.hash.slice(1));
+      const i = partes.findIndex((sec) => sec.id === alvo || sec.querySelector("#" + CSS.escape(alvo || "_")));
+      return i;
+    };
+    abrir(Math.max(0, doEndereco()));
+    addEventListener("hashchange", () => { const i = doEndereco(); if (i >= 0) abrir(i); });
+    if ("ResizeObserver" in window) new ResizeObserver(moverBola).observe(lista);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(moverBola);
   }
 
   function initHeroVideo() {
@@ -514,9 +810,52 @@
       forma("polygon", { points: `0,${y(0)} ${w},${y(w)} ${w},${y(w) + g1} 0,${y(0) + g0}`, fill: "#9cb3cc" });
       forma("line", { x1: 0, y1: y(0) + 1.2, x2: w, y2: y(w) + 2, stroke: "#7690ae", "stroke-width": 2.5 });
       forma("line", { x1: 0, y1: y(0) + g0 + 1, x2: w, y2: y(w) + g1 + 1, stroke: "#ffffff", "stroke-width": 2.5 });
+      forma("line", { class: "feito", x1: 0, y1: y(0) + 1.5, x2: 0, y2: y(0) + 1.5, stroke: "#f4dfb0", "stroke-width": 3, "stroke-linecap": "round" });
+      const viva = document.createElementNS(NS, "g");
+      viva.setAttribute("class", "viva");
+      viva.dataset.y0 = String(y(0));
+      viva.dataset.inc = String(inc);
+      viva.innerHTML = '<circle cx="0" cy="0" r="6" fill="url(#bola-viva)"/><circle cx="-2" cy="-2.5" r="1.6" fill="#fff"/>';
+      const defs = document.createElementNS(NS, "defs");
+      defs.innerHTML = '<radialGradient id="bola-viva" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e6edf4"/><stop offset="1" stop-color="#9cb3cc"/></radialGradient>';
+      svg.append(defs, viva);
     }
+    // A bola que desce com a leitura: o sulco vai sendo marcado, ela cresce e cada etapa
+    // que ela alcança acende. No celular a descida é vertical, pela linha à esquerda.
+    const lista = area.querySelector(".trilha");
+    const passos = [...area.querySelectorAll(".trilha li")];
+    const parado = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let pedido = 0;
+    function rolar() {
+      pedido = 0;
+      const caixa = area.getBoundingClientRect();
+      const vertical = getComputedStyle(svg).display === "none";
+      const bruto = vertical ? (innerHeight * 0.62 - caixa.top) / caixa.height : (innerHeight * 0.88 - caixa.top) / (innerHeight * 0.62);
+      const p = parado ? 1 : Math.max(0, Math.min(1, bruto));
+      area.style.setProperty("--feito", p.toFixed(4));
+      passos.forEach((li) => {
+        const b = li.querySelector(".bola").getBoundingClientRect();
+        const ponto = vertical ? (b.top + b.height / 2 - caixa.top) / caixa.height : (b.left + b.width / 2 - caixa.left) / caixa.width;
+        li.classList.toggle("alcancada", p >= ponto - 0.01);
+      });
+      const viva = svg.querySelector(".viva");
+      if (viva && !vertical) {
+        const w = caixa.width, x = Math.max(8, p * w);
+        const r = 5 + p * 13;
+        const y0 = +viva.dataset.y0, inc = +viva.dataset.inc;
+        const yy = y0 + inc * x;
+        viva.setAttribute("transform", `translate(${x.toFixed(1)} ${(yy - r + 1).toFixed(1)}) rotate(${(x * 2.2).toFixed(0)})`);
+        viva.querySelector("circle").setAttribute("r", r.toFixed(1));
+        svg.querySelector(".feito").setAttribute("x2", x.toFixed(1));
+        svg.querySelector(".feito").setAttribute("y2", (yy + 1.5).toFixed(1));
+      }
+    }
+    addEventListener("scroll", () => { if (!pedido) pedido = requestAnimationFrame(rolar); }, { passive: true });
+    lista && lista.classList.add("com-rolagem");
+
     desenhar();
-    if ("ResizeObserver" in window) new ResizeObserver(desenhar).observe(area);
+    rolar();
+    if ("ResizeObserver" in window) new ResizeObserver(() => { desenhar(); rolar(); }).observe(area);
     else window.addEventListener("resize", desenhar);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(desenhar);
   }
@@ -1303,7 +1642,10 @@
   initHeroVideo();
   initTrilha();
   initTopo();
+  initAbasSecoes();
   initRevela();
+  initMaisRolar();
+  initCeu();
   initNucleusCanvas();
   initDirectionsDemo();
   initSkillsPage();
