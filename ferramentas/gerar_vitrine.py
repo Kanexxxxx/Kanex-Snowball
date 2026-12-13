@@ -144,6 +144,9 @@ def itens_proprios(indice: list[dict]) -> list[dict]:
             "instalar": cmd, "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
             "descricao": traducoes.get(it["nome"], it.get("uso", "")), "icone": "", "origem": "kanex-snowball", "snowball": cmd, "slug": it["nome"],
         })
+        if it.get("acervo"):  # trazida de outro projeto: o link e o crédito apontam para a origem
+            saida[-1]["site"] = it.get("origem") or saida[-1]["site"]
+            saida[-1]["autor"] = it.get("autor", "")
         original = it.get("uso_en") or (it.get("uso", "") if it["nome"] in traducoes else "")
         if original and original != saida[-1]["descricao"]:
             saida[-1]["descricao_en"] = original
@@ -193,6 +196,9 @@ def main() -> int:
     por_id = {s["id"]: s for s in setores}
     externos = ler_itens(set(por_id))
     indice = json.loads(INDICE.read_text(encoding="utf-8"))
+    acervo = RAIZ / "recursos" / "acervo.json"
+    if acervo.is_file():
+        indice += json.loads(acervo.read_text(encoding="utf-8"))
     proprios = itens_proprios(indice)
     todos = externos + proprios
     copiar_icones(externos, pacote)

@@ -1,9 +1,9 @@
 {
-  "gerado_em": "2026-12-13T01:14:49.437651+00:00",
-  "revisao_git": "42cef13a7f62b52ec8742f3f1b9d5460870719dd",
+  "gerado_em": "2026-12-13T02:16:57.784641+00:00",
+  "revisao_git": "9afc312fbd7127811f9d24451fb342e6f8909ff8",
   "totais": {
-    "skills": 116,
-    "agentes": 40,
+    "skills": 838,
+    "agentes": 112,
     "modelos": 14,
     "ferramentas": 45,
     "conhecimentos": 7,

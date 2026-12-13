@@ -54,10 +54,11 @@ def _cmd_search(src: motor.Source, query: str, limite: int) -> int:
     syns = motor.expand_synonyms(base)
     rev = src.resolve_revision()
     items = json.loads(src.read_file("recursos/indice.json").decode("utf-8"))
-    try:  # catálogo de terceiros: opcional, revisões antigas não têm o arquivo
-        items += json.loads(src.read_file("recursos/catalogo-externo.json").decode("utf-8"))
-    except Exception:
-        pass
+    for extra in ("recursos/catalogo-externo.json", "recursos/acervo.json"):
+        try:  # catálogo de terceiros e acervo: opcionais, revisões antigas não têm os arquivos
+            items += json.loads(src.read_file(extra).decode("utf-8"))
+        except Exception:
+            pass
     hits = []
     for it in items:
         n_nome = motor.fold_ascii(it.get("nome", ""))

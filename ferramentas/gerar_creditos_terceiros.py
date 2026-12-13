@@ -53,9 +53,10 @@ def item_terceiro(texto: str) -> bool:
 
 def origens() -> dict[str, str]:
     mapa = {}
-    if ORIGENS.is_file():
-        for nome, url in re.findall(r"\[([^\]]+)\]\((https?://[^)]+)\)", ORIGENS.read_text(encoding="utf-8")):
-            mapa[nome.strip()] = url.strip()
+    for arquivo in (ORIGENS, SKILLS / "ORIGENS-ACERVO.md"):
+        if arquivo.is_file():
+            for nome, url in re.findall(r"\[([^\]]+)\]\((https?://[^)]+)\)", arquivo.read_text(encoding="utf-8")):
+                mapa[nome.strip()] = url.strip()
     return mapa
 
 

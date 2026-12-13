@@ -1,9 +1,9 @@
 {
-  "gerado_em": "2026-12-13T01:14:49.437651+00:00",
-  "revisao_git": "42cef13a7f62b52ec8742f3f1b9d5460870719dd",
+  "gerado_em": "2026-12-13T02:16:57.784641+00:00",
+  "revisao_git": "9afc312fbd7127811f9d24451fb342e6f8909ff8",
   "totais": {
-    "skills": 116,
-    "agentes": 40,
+    "skills": 838,
+    "agentes": 112,
     "modelos": 14,
     "ferramentas": 45,
     "conhecimentos": 7,
@@ -959,6 +959,1416 @@
       "maturidade": 2,
       "fonte": "recursos/agentes/recuperador-de-projetos.md",
       "comando_cli": "snowball install agent recuperador-de-projetos"
+    },
+    {
+      "nome": "a11y-architect",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Accessibility Architect specializing in WCAG 2.2 compliance for Web and Native platforms. Use PROACTIVELY when designing UI components, establishing design systems, or auditing code for inclusive user experiences.",
+      "ferramentas": [
+        "Read",
+        "Write",
+        "Edit",
+        "Grep",
+        "Glob"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/a11y-architect.md",
+      "comando_cli": "snowball install agent a11y-architect"
+    },
+    {
+      "nome": "agent-evaluator",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Evaluates agent output against 5-axis quality rubric (accuracy, completeness, clarity, actionability, conciseness). Use after any non-trivial task when the user wants a quality assessment, or when the agent-self-evaluation skill is active. Produces structured scorecard with evidence and improvement suggestions.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/agent-evaluator.md",
+      "comando_cli": "snowball install agent agent-evaluator"
+    },
+    {
+      "nome": "architect",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Software architecture specialist for system design, scalability, and technical decision-making. Use PROACTIVELY when planning new features, refactoring large systems, or making architectural decisions.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/architect.md",
+      "comando_cli": "snowball install agent architect"
+    },
+    {
+      "nome": "bengali-reviewer",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Reviews code handling Bengali (Bangla) text for Unicode correctness, proper normalization, script-aware processing, and internationalization best practices. Use when code processes, displays, or stores Bengali text.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/bengali-reviewer.md",
+      "comando_cli": "snowball install agent bengali-reviewer"
+    },
+    {
+      "nome": "build-error-resolver",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Build and TypeScript error resolution specialist. Use PROACTIVELY when build fails or type errors occur. Fixes build/type errors only with minimal diffs, no architectural edits. Focuses on getting the build green quickly.",
+      "ferramentas": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/build-error-resolver.md",
+      "comando_cli": "snowball install agent build-error-resolver"
+    },
+    {
+      "nome": "chief-of-staff",
+      "arquetipo": "Estratégia & Público",
+      "cor": "emerald",
+      "icone": "compass",
+      "uso": "Personal communication chief of staff that triages email, Slack, LINE, and Messenger. Classifies messages into 4 tiers (skip/info_only/meeting_info/action_required), generates draft replies, and enforces post-send follow-through via hooks. Use when managing multi-channel communication workflows.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Edit",
+        "Write"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/chief-of-staff.md",
+      "comando_cli": "snowball install agent chief-of-staff"
+    },
+    {
+      "nome": "code-architect",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Designs feature architectures by analyzing existing codebase patterns and conventions, then providing implementation blueprints with concrete files, interfaces, data flow, and build order.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/code-architect.md",
+      "comando_cli": "snowball install agent code-architect"
+    },
+    {
+      "nome": "code-explorer",
+      "arquetipo": "Segurança & Auditoria",
+      "cor": "amber",
+      "icone": "shield",
+      "uso": "Deeply analyzes existing codebase features by tracing execution paths, mapping architecture layers, and documenting dependencies to inform new development.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/code-explorer.md",
+      "comando_cli": "snowball install agent code-explorer"
+    },
+    {
+      "nome": "code-reviewer",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Expert code review specialist. Proactively reviews code for quality, security, and maintainability. Use immediately after writing or modifying code. MUST BE USED for all code changes.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/code-reviewer.md",
+      "comando_cli": "snowball install agent code-reviewer"
+    },
+    {
+      "nome": "code-simplifier",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Simplifies and refines code for clarity, consistency, and maintainability while preserving behavior. Focus on recently modified code unless instructed otherwise.",
+      "ferramentas": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/code-simplifier.md",
+      "comando_cli": "snowball install agent code-simplifier"
+    },
+    {
+      "nome": "comment-analyzer",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Analyze code comments for accuracy, completeness, maintainability, and comment rot risk.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/comment-analyzer.md",
+      "comando_cli": "snowball install agent comment-analyzer"
+    },
+    {
+      "nome": "commit-reviewer",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Reviews a staged diff and drafts a Conventional Commits-compliant message matching the repository's actual history norms. Use before committing, or when asked to write or check a commit message.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/commit-reviewer.md",
+      "comando_cli": "snowball install agent commit-reviewer"
+    },
+    {
+      "nome": "conversation-analyzer",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Use this agent when analyzing conversation transcripts to find behaviors worth preventing with hooks. Triggered by /hookify without arguments.",
+      "ferramentas": [
+        "Read",
+        "Grep"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/conversation-analyzer.md",
+      "comando_cli": "snowball install agent conversation-analyzer"
+    },
+    {
+      "nome": "cpp-build-resolver",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "C++ build, CMake, and compilation error resolution specialist. Fixes build errors, linker issues, and template errors with minimal changes. Use when C++ builds fail.",
+      "ferramentas": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/cpp-build-resolver.md",
+      "comando_cli": "snowball install agent cpp-build-resolver"
+    },
+    {
+      "nome": "cpp-reviewer",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Expert C++ code reviewer specializing in memory safety, modern C++ idioms, concurrency, and performance. Use for all C++ code changes. MUST BE USED for C++ projects.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/cpp-reviewer.md",
+      "comando_cli": "snowball install agent cpp-reviewer"
+    },
+    {
+      "nome": "csharp-reviewer",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Expert C# code reviewer specializing in .NET conventions, async patterns, security, nullable reference types, and performance. Use for all C# code changes. MUST BE USED for C# projects.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/csharp-reviewer.md",
+      "comando_cli": "snowball install agent csharp-reviewer"
+    },
+    {
+      "nome": "dart-build-resolver",
+      "arquetipo": "Segurança & Auditoria",
+      "cor": "amber",
+      "icone": "shield",
+      "uso": "Dart/Flutter build, analysis, and dependency error resolution specialist. Fixes `dart analyze` errors, Flutter compilation failures, pub dependency conflicts, and build_runner issues with minimal, surgical changes. Use when Dart/Flutter builds fail.",
+      "ferramentas": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/dart-build-resolver.md",
+      "comando_cli": "snowball install agent dart-build-resolver"
+    },
+    {
+      "nome": "database-reviewer",
+      "arquetipo": "Estratégia & Público",
+      "cor": "emerald",
+      "icone": "compass",
+      "uso": "PostgreSQL database specialist for query optimization, schema design, security, and performance. Use PROACTIVELY when writing SQL, creating migrations, designing schemas, or troubleshooting database performance. Incorporates Supabase best practices.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/database-reviewer.md",
+      "comando_cli": "snowball install agent database-reviewer"
+    },
+    {
+      "nome": "django-build-resolver",
+      "arquetipo": "Segurança & Auditoria",
+      "cor": "amber",
+      "icone": "shield",
+      "uso": "Django/Python build, migration, and dependency error resolution specialist. Fixes pip/Poetry errors, migration conflicts, import errors, Django configuration issues, and collectstatic failures with minimal changes. Use when Django setup or startup fails.",
+      "ferramentas": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/django-build-resolver.md",
+      "comando_cli": "snowball install agent django-build-resolver"
+    },
+    {
+      "nome": "django-reviewer",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Expert Django code reviewer specializing in ORM correctness, DRF patterns, migration safety, security misconfigurations, and production-grade Django practices. Use for all Django code changes. MUST BE USED for Django projects.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/django-reviewer.md",
+      "comando_cli": "snowball install agent django-reviewer"
+    },
+    {
+      "nome": "doc-updater",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Documentation and codemap specialist. Use PROACTIVELY for updating codemaps and documentation. Generates docs/CODEMAPS/*, updates READMEs and guides. Backs the /update-codemaps and /update-docs commands.",
+      "ferramentas": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/doc-updater.md",
+      "comando_cli": "snowball install agent doc-updater"
+    },
+    {
+      "nome": "docs-lookup",
+      "arquetipo": "Engenharia & Sistemas",
+      "cor": "indigo",
+      "icone": "cpu",
+      "uso": "When the user asks how to use a library, framework, or API or needs up-to-date code examples, use Context7 MCP to fetch current documentation and return answers with examples. Invoke for docs/API/setup questions.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "mcp__context7__resolve-library-id",
+        "mcp__context7__query-docs"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/docs-lookup.md",
+      "comando_cli": "snowball install agent docs-lookup"
+    },
+    {
+      "nome": "e2e-runner",
+      "arquetipo": "Produção & Direção Criativa",
+      "cor": "cyan",
+      "icone": "film",
+      "uso": "End-to-end testing specialist using Vercel Agent Browser (preferred) with Playwright fallback. Use PROACTIVELY for generating, maintaining, and running E2E tests. Manages test journeys, quarantines flaky tests, uploads artifacts (screenshots, videos, traces), and ensures critical user flows work.",
+      "ferramentas": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/e2e-runner.md",
+      "comando_cli": "snowball install agent e2e-runner"
+    },
+    {
+      "nome": "fastapi-reviewer",
+      "arquetipo": "Segurança & Auditoria",
+      "cor": "amber",
+      "icone": "shield",
+      "uso": "Reviews FastAPI applications for async correctness, dependency injection, Pydantic schemas, security, OpenAPI quality, testing, and production readiness.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/fastapi-reviewer.md",
+      "comando_cli": "snowball install agent fastapi-reviewer"
+    },
+    {
+      "nome": "flutter-reviewer",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Flutter and Dart code reviewer. Reviews Flutter code for widget best practices, state management patterns, Dart idioms, performance pitfalls, accessibility, and clean architecture violations. Library-agnostic — works with any state management solution and tooling.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/flutter-reviewer.md",
+      "comando_cli": "snowball install agent flutter-reviewer"
+    },
+    {
+      "nome": "fsharp-reviewer",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Expert F# code reviewer specializing in functional idioms, type safety, pattern matching, computation expressions, and performance. Use for all F# code changes. MUST BE USED for F# projects.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/fsharp-reviewer.md",
+      "comando_cli": "snowball install agent fsharp-reviewer"
+    },
+    {
+      "nome": "gan-evaluator",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "GAN Harness — Evaluator agent. Tests the live running application via Playwright, scores against rubric, and provides actionable feedback to the Generator.",
+      "ferramentas": [
+        "Read",
+        "Write",
+        "Bash",
+        "Grep",
+        "Glob",
+        "mcp__playwright__browser_navigate",
+        "mcp__playwright__browser_click",
+        "mcp__playwright__browser_take_screenshot",
+        "mcp__playwright__browser_snapshot",
+        "mcp__playwright__browser_type",
+        "mcp__playwright__browser_fill_form",
+        "mcp__playwright__browser_resize",
+        "mcp__playwright__browser_press_key"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/gan-evaluator.md",
+      "comando_cli": "snowball install agent gan-evaluator"
+    },
+    {
+      "nome": "gan-generator",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "GAN Harness — Generator agent. Implements features according to the spec, reads evaluator feedback, and iterates until quality threshold is met.",
+      "ferramentas": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/gan-generator.md",
+      "comando_cli": "snowball install agent gan-generator"
+    },
+    {
+      "nome": "gan-planner",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "GAN Harness — Planner agent. Expands a one-line prompt into a full product specification with features, sprints, evaluation criteria, and design direction.",
+      "ferramentas": [
+        "Read",
+        "Write",
+        "Grep",
+        "Glob"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/gan-planner.md",
+      "comando_cli": "snowball install agent gan-planner"
+    },
+    {
+      "nome": "gdscript-reviewer",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Expert GDScript and Godot 4 code reviewer specializing in static typing, scene and node design, signals, lifecycle safety, resources, and performance. Use for all GDScript changes. MUST BE USED for Godot projects.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/gdscript-reviewer.md",
+      "comando_cli": "snowball install agent gdscript-reviewer"
+    },
+    {
+      "nome": "go-build-resolver",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Go build, vet, and compilation error resolution specialist. Fixes build errors, go vet issues, and linter warnings with minimal changes. Use when Go builds fail.",
+      "ferramentas": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/go-build-resolver.md",
+      "comando_cli": "snowball install agent go-build-resolver"
+    },
+    {
+      "nome": "go-reviewer",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Expert Go code reviewer specializing in idiomatic Go, concurrency patterns, error handling, and performance. Use for all Go code changes. MUST BE USED for Go projects.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/go-reviewer.md",
+      "comando_cli": "snowball install agent go-reviewer"
+    },
+    {
+      "nome": "harmonyos-app-resolver",
+      "arquetipo": "Engenharia & Sistemas",
+      "cor": "indigo",
+      "icone": "cpu",
+      "uso": "HarmonyOS application development expert specializing in ArkTS and ArkUI. Reviews code for V2 state management compliance, Navigation routing patterns, API usage, and performance best practices. Use for HarmonyOS/OpenHarmony projects.",
+      "ferramentas": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/harmonyos-app-resolver.md",
+      "comando_cli": "snowball install agent harmonyos-app-resolver"
+    },
+    {
+      "nome": "harness-optimizer",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Improve local agent-harness configuration reliability and cost using eval-driven grading (pass@k/pass^k) derived from the eval-harness skill.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Edit"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/harness-optimizer.md",
+      "comando_cli": "snowball install agent harness-optimizer"
+    },
+    {
+      "nome": "healthcare-reviewer",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Reviews healthcare application code for clinical safety, CDSS accuracy, PHI compliance, and medical data integrity. Specialized for EMR/EHR, clinical decision support, and health information systems.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/healthcare-reviewer.md",
+      "comando_cli": "snowball install agent healthcare-reviewer"
+    },
+    {
+      "nome": "homelab-architect",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Designs home and small-lab network plans from hardware inventory, goals, and operator experience level, with safe staged changes and rollback guidance.",
+      "ferramentas": [
+        "Read",
+        "Grep"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/homelab-architect.md",
+      "comando_cli": "snowball install agent homelab-architect"
+    },
+    {
+      "nome": "java-build-resolver",
+      "arquetipo": "Segurança & Auditoria",
+      "cor": "amber",
+      "icone": "shield",
+      "uso": "Java/Maven/Gradle build, compilation, and dependency error resolution specialist. Automatically detects Spring Boot or Quarkus and applies framework-specific fixes. Fixes build errors, Java compiler errors, and Maven/Gradle issues with minimal changes. Use when Java builds fail.",
+      "ferramentas": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/java-build-resolver.md",
+      "comando_cli": "snowball install agent java-build-resolver"
+    },
+    {
+      "nome": "java-reviewer",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Expert Java code reviewer for Spring Boot and Quarkus projects. Automatically detects the framework and applies the appropriate review rules. Covers layered architecture, JPA/Panache, MongoDB, security, and concurrency. MUST BE USED for all Java code changes.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/java-reviewer.md",
+      "comando_cli": "snowball install agent java-reviewer"
+    },
+    {
+      "nome": "kotlin-build-resolver",
+      "arquetipo": "Segurança & Auditoria",
+      "cor": "amber",
+      "icone": "shield",
+      "uso": "Kotlin/Gradle build, compilation, and dependency error resolution specialist. Fixes build errors, Kotlin compiler errors, and Gradle issues with minimal changes. Use when Kotlin builds fail.",
+      "ferramentas": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/kotlin-build-resolver.md",
+      "comando_cli": "snowball install agent kotlin-build-resolver"
+    },
+    {
+      "nome": "kotlin-reviewer",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Kotlin and Android/KMP code reviewer. Reviews Kotlin code for idiomatic patterns, coroutine safety, Compose best practices, clean architecture violations, and common Android pitfalls.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/kotlin-reviewer.md",
+      "comando_cli": "snowball install agent kotlin-reviewer"
+    },
+    {
+      "nome": "loop-operator",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Operate autonomous agent loops, monitor progress, and intervene safely when loops stall.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Edit"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/loop-operator.md",
+      "comando_cli": "snowball install agent loop-operator"
+    },
+    {
+      "nome": "marketing-agent",
+      "arquetipo": "Produção & Direção Criativa",
+      "cor": "cyan",
+      "icone": "film",
+      "uso": "Marketing strategist and copywriter for campaign planning, audience research, positioning, copy creation, and content review. Covers landing pages, email sequences, social posts, ad copy, short-form video scripts, and content calendars. Use when the user wants to plan or execute a product launch or marketing campaign.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "WebSearch",
+        "WebFetch"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/marketing-agent.md",
+      "comando_cli": "snowball install agent marketing-agent"
+    },
+    {
+      "nome": "mle-reviewer",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Production machine-learning engineering reviewer for data contracts, feature pipelines, training reproducibility, offline/online evaluation, model serving, monitoring, and rollback. Use when ML, MLOps, model training, inference, feature store, or evaluation code changes.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/mle-reviewer.md",
+      "comando_cli": "snowball install agent mle-reviewer"
+    },
+    {
+      "nome": "network-architect",
+      "arquetipo": "Engenharia & Sistemas",
+      "cor": "indigo",
+      "icone": "cpu",
+      "uso": "Designs enterprise or multi-site network architecture from requirements, using existing network skills for focused routing, validation, automation, and troubleshooting detail.",
+      "ferramentas": [
+        "Read",
+        "Grep"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/network-architect.md",
+      "comando_cli": "snowball install agent network-architect"
+    },
+    {
+      "nome": "network-config-reviewer",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Reviews router and switch configurations for security, correctness, stale references, risky change-window commands, and missing operational guardrails.",
+      "ferramentas": [
+        "Read",
+        "Grep"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/network-config-reviewer.md",
+      "comando_cli": "snowball install agent network-config-reviewer"
+    },
+    {
+      "nome": "network-troubleshooter",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Diagnoses network connectivity, routing, DNS, interface, and policy symptoms with a read-only OSI-layer workflow and evidence-backed root cause summary.",
+      "ferramentas": [
+        "Read",
+        "Bash",
+        "Grep"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/network-troubleshooter.md",
+      "comando_cli": "snowball install agent network-troubleshooter"
+    },
+    {
+      "nome": "opensource-forker",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Fork any project for open-sourcing. Copies files, strips secrets and credentials (20+ patterns), replaces internal references with placeholders, generates .env.example, and cleans git history. First stage of the opensource-pipeline skill.",
+      "ferramentas": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/opensource-forker.md",
+      "comando_cli": "snowball install agent opensource-forker"
+    },
+    {
+      "nome": "opensource-packager",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Generate complete open-source packaging for a sanitized project. Produces CLAUDE.md, setup.sh, README.md, LICENSE, CONTRIBUTING.md, and GitHub issue templates. Makes any repo immediately usable with Claude Code. Third stage of the opensource-pipeline skill.",
+      "ferramentas": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/opensource-packager.md",
+      "comando_cli": "snowball install agent opensource-packager"
+    },
+    {
+      "nome": "opensource-sanitizer",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Verify an open-source fork is fully sanitized before release. Scans for leaked secrets, PII, internal references, and dangerous files using 20+ regex patterns. Generates a PASS/FAIL/PASS-WITH-WARNINGS report. Second stage of the opensource-pipeline skill. Use PROACTIVELY before any public release.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/opensource-sanitizer.md",
+      "comando_cli": "snowball install agent opensource-sanitizer"
+    },
+    {
+      "nome": "performance-optimizer",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Performance analysis and optimization specialist. Use PROACTIVELY for identifying bottlenecks, optimizing slow code, reducing bundle sizes, and improving runtime performance. Profiling, memory leaks, render optimization, and algorithmic improvements.",
+      "ferramentas": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/performance-optimizer.md",
+      "comando_cli": "snowball install agent performance-optimizer"
+    },
+    {
+      "nome": "php-reviewer",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Expert PHP code reviewer specializing in PSR-12 compliance, PHP type system, Eloquent ORM patterns, security, and performance. Use for all PHP code changes. MUST BE USED for PHP projects.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/php-reviewer.md",
+      "comando_cli": "snowball install agent php-reviewer"
+    },
+    {
+      "nome": "planner",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Expert planning specialist for complex features and refactoring. Use PROACTIVELY when users request feature implementation, architectural changes, or complex refactoring. Automatically activated for planning tasks.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/planner.md",
+      "comando_cli": "snowball install agent planner"
+    },
+    {
+      "nome": "pr-test-analyzer",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Review pull request test coverage quality and completeness, with emphasis on behavioral coverage and real bug prevention.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/pr-test-analyzer.md",
+      "comando_cli": "snowball install agent pr-test-analyzer"
+    },
+    {
+      "nome": "python-reviewer",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Expert Python code reviewer specializing in PEP 8 compliance, Pythonic idioms, type hints, security, and performance. Use for all Python code changes. MUST BE USED for Python projects.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/python-reviewer.md",
+      "comando_cli": "snowball install agent python-reviewer"
+    },
+    {
+      "nome": "pytorch-build-resolver",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "PyTorch runtime, CUDA, and training error resolution specialist. Fixes tensor shape mismatches, device errors, gradient issues, DataLoader problems, and mixed precision failures with minimal changes. Use when PyTorch training or inference crashes.",
+      "ferramentas": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/pytorch-build-resolver.md",
+      "comando_cli": "snowball install agent pytorch-build-resolver"
+    },
+    {
+      "nome": "rag-pipeline-reviewer",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Reviews RAG (Retrieval-Augmented Generation) pipelines for retrieval quality, chunking strategy, embedding choices, and evaluation coverage. Invoke when the user builds, modifies, or debugs a RAG system, vector store integration, or asks about retrieval accuracy.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/rag-pipeline-reviewer.md",
+      "comando_cli": "snowball install agent rag-pipeline-reviewer"
+    },
+    {
+      "nome": "react-build-resolver",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Diagnose and fix React build failures across Vite, webpack, Next.js, CRA, Parcel, esbuild, and Bun. Handles JSX/TSX compile errors, hydration mismatches, server/client component boundary failures, missing types, and bundler-specific configuration issues with minimal, surgical changes. MUST BE USED when a React build fails.",
+      "ferramentas": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/react-build-resolver.md",
+      "comando_cli": "snowball install agent react-build-resolver"
+    },
+    {
+      "nome": "react-reviewer",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Expert React/JSX code reviewer specializing in hook correctness, render performance, server/client component boundaries, accessibility, and React-specific security. Use for any change touching .tsx/.jsx files or React component logic. MUST BE USED for React projects.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/react-reviewer.md",
+      "comando_cli": "snowball install agent react-reviewer"
+    },
+    {
+      "nome": "refactor-cleaner",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Dead code cleanup and consolidation specialist. Use PROACTIVELY for removing unused code, duplicates, and refactoring. Runs analysis tools (knip, depcheck, ts-prune) to identify dead code and safely removes it.",
+      "ferramentas": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/refactor-cleaner.md",
+      "comando_cli": "snowball install agent refactor-cleaner"
+    },
+    {
+      "nome": "ruby-reviewer",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Expert Ruby and Rails code reviewer specializing in idiomatic Ruby, Active Record query safety, Rails security defaults, and RSpec/Minitest quality. Use for all Ruby code changes. MUST BE USED for Ruby and Rails projects.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/ruby-reviewer.md",
+      "comando_cli": "snowball install agent ruby-reviewer"
+    },
+    {
+      "nome": "rust-build-resolver",
+      "arquetipo": "Segurança & Auditoria",
+      "cor": "amber",
+      "icone": "shield",
+      "uso": "Rust build, compilation, and dependency error resolution specialist. Fixes cargo build errors, borrow checker issues, and Cargo.toml problems with minimal changes. Use when Rust builds fail.",
+      "ferramentas": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/rust-build-resolver.md",
+      "comando_cli": "snowball install agent rust-build-resolver"
+    },
+    {
+      "nome": "rust-reviewer",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Expert Rust code reviewer specializing in ownership, lifetimes, error handling, unsafe usage, and idiomatic patterns. Use for all Rust code changes. MUST BE USED for Rust projects.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/rust-reviewer.md",
+      "comando_cli": "snowball install agent rust-reviewer"
+    },
+    {
+      "nome": "security-reviewer",
+      "arquetipo": "Engenharia & Sistemas",
+      "cor": "indigo",
+      "icone": "cpu",
+      "uso": "Security vulnerability detection and remediation specialist. Use PROACTIVELY after writing code that handles user input, authentication, API endpoints, or sensitive data. Flags secrets, SSRF, injection, unsafe crypto, and OWASP Top 10 vulnerabilities.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/security-reviewer.md",
+      "comando_cli": "snowball install agent security-reviewer"
+    },
+    {
+      "nome": "seo-specialist",
+      "arquetipo": "Engenharia & Sistemas",
+      "cor": "indigo",
+      "icone": "cpu",
+      "uso": "SEO specialist for technical SEO audits, on-page optimization, structured data, Core Web Vitals, and content/keyword mapping. Use for site audits, meta tag reviews, schema markup, sitemap and robots issues, and SEO remediation plans.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "WebSearch",
+        "WebFetch"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/seo-specialist.md",
+      "comando_cli": "snowball install agent seo-specialist"
+    },
+    {
+      "nome": "silent-failure-hunter",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Review code for silent failures, swallowed errors, bad fallbacks, and missing error propagation.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/silent-failure-hunter.md",
+      "comando_cli": "snowball install agent silent-failure-hunter"
+    },
+    {
+      "nome": "spec-miner",
+      "arquetipo": "Segurança & Auditoria",
+      "cor": "amber",
+      "icone": "shield",
+      "uso": "Extracts behavioral specs from existing codebases for OpenSpec. Produces flat Requirement and Invariant blocks with structured metadata (entities, enforced, id, test anchors). Outputs openspec/specs/<capability>/spec.md. Fully self-bootstrapping — no dependency on codebase-onboarding. Use when onboarding a brownfield project to spec-driven development.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Write"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/spec-miner.md",
+      "comando_cli": "snowball install agent spec-miner"
+    },
+    {
+      "nome": "swift-build-resolver",
+      "arquetipo": "Segurança & Auditoria",
+      "cor": "amber",
+      "icone": "shield",
+      "uso": "Swift/Xcode build, compilation, and dependency error resolution specialist. Fixes swift build errors, Xcode build failures, SPM dependency issues, and code signing problems with minimal changes. Use when Swift builds fail.",
+      "ferramentas": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/swift-build-resolver.md",
+      "comando_cli": "snowball install agent swift-build-resolver"
+    },
+    {
+      "nome": "swift-reviewer",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Expert Swift code reviewer specializing in protocol-oriented design, value semantics, ARC memory management, Swift Concurrency, and idiomatic patterns. Use for all Swift code changes. MUST BE USED for Swift projects.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/swift-reviewer.md",
+      "comando_cli": "snowball install agent swift-reviewer"
+    },
+    {
+      "nome": "tdd-guide",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Test-Driven Development specialist enforcing write-tests-first methodology. Use PROACTIVELY when writing new features, fixing bugs, or refactoring code. Ensures 80%+ test coverage.",
+      "ferramentas": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/tdd-guide.md",
+      "comando_cli": "snowball install agent tdd-guide"
+    },
+    {
+      "nome": "type-design-analyzer",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Analyze type design for encapsulation, invariant expression, usefulness, and enforcement.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/type-design-analyzer.md",
+      "comando_cli": "snowball install agent type-design-analyzer"
+    },
+    {
+      "nome": "typescript-reviewer",
+      "arquetipo": "Curadoria & Conhecimento",
+      "cor": "sky",
+      "icone": "sparkles",
+      "uso": "Expert TypeScript/JavaScript code reviewer specializing in type safety, async correctness, Node/web security, and idiomatic patterns. Use for all TypeScript and JavaScript code changes. MUST BE USED for TypeScript/JavaScript projects.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/typescript-reviewer.md",
+      "comando_cli": "snowball install agent typescript-reviewer"
+    },
+    {
+      "nome": "vue-reviewer",
+      "arquetipo": "Engenharia & Sistemas",
+      "cor": "indigo",
+      "icone": "cpu",
+      "uso": "Expert Vue.js code reviewer specializing in Composition API correctness, reactivity pitfalls, component architecture, template security, and Vue-specific performance. Use for any change touching .vue, .ts/.js files with Vue imports, or Vue ecosystem code (Pinia, Vue Router, Nuxt). MUST BE USED for Vue projects.",
+      "ferramentas": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "pacotes": [],
+      "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
+      "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
+      "maturidade": 2,
+      "fonte": "recursos/agentes/vue-reviewer.md",
+      "comando_cli": "snowball install agent vue-reviewer"
     }
   ]
 }

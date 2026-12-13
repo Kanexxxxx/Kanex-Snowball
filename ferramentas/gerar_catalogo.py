@@ -10,6 +10,9 @@ registros = {item["nome"]: item for item in atribuicoes}
 if len(registros) != len(atribuicoes) or registros.keys() != skills.keys():
     raise ValueError("Cada skill precisa de um único registro de atribuição.")
 indice = json.loads((kit / "recursos/indice.json").read_text(encoding="utf-8"))
+# o acervo (skills trazidas de fora em lote) fica num arquivo à parte, para o índice continuar leve
+if (kit / "recursos/acervo.json").is_file():
+    indice += json.loads((kit / "recursos/acervo.json").read_text(encoding="utf-8"))
 skills_indice = {item["nome"]: item for item in indice if item["categoria"] == "skill instalável"}
 uso = {s: [] for s in skills}
 for pacote in sorted((kit / "pacotes").glob("*.txt")):

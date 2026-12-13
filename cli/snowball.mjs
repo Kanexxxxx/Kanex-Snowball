@@ -741,10 +741,12 @@ async function main() {
     const syns = expandSynonyms(base);
     const rev = await src.resolveRevision();
     const list = JSON.parse((await src.readFile("recursos/indice.json")).toString("utf8"));
-    try {
-      // Catálogo de ferramentas de terceiros: opcional, revisões antigas não têm o arquivo.
-      list.push(...JSON.parse((await src.readFile("recursos/catalogo-externo.json")).toString("utf8")));
-    } catch {}
+    for (const extra of ["recursos/catalogo-externo.json", "recursos/acervo.json"]) {
+      try {
+        // Catálogo de terceiros e acervo: opcionais, revisões antigas não têm os arquivos.
+        list.push(...JSON.parse((await src.readFile(extra)).toString("utf8")));
+      } catch {}
+    }
     const lim = Math.min(50, Math.max(1, Number(pf.values.limite || 10)));
     const hits = list
       .map((it) => {

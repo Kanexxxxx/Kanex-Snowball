@@ -19,20 +19,24 @@ def _git_sha() -> str:
 
 
 def _classificar_skill(nome: str, uso: str) -> str:
-    txt = f"{nome} {uso}".lower()
+    # cada termo casa só no começo de palavra ("ui" não casa em "build", "art" não casa em "start")
+    txt = f"{nome.replace('-', ' ')} {uso}".lower()
     regras = [
-        ("Animação & 3D", r"blender|animac|motion|rossark|hyperframes|3d|rig|sculpt|retopo|groom|hair|uv|shader|texture|previs|camera"),
-        ("Produção Audiovisual", r"video|audio|voz|narrac|legend|som|mixag|clipe|corte|quadrinho|faceless|thumbnail|youtube|tiktok|reels|editor|transcric"),
-        ("Design & UI/UX", r"design|ui|ux|interface|tipograf|acessibil|mobile|carrossel|art|arte|marca|referencia|visual|generico|gosto|canvas|theme|brand"),
-        ("Desenvolvimento & Web", r"site|web|vue|vite|nuxt|react|api|contrato|playwright|test|vitest|pytest|frontend|backend|plugin|mcp|code|debug|plan"),
-        ("Jogos", r"jogo|game|godot|roblox|mecanica|nivel"),
-        ("Marketing & Negócios", r"marketing|loja|crm|pagamento|checkout|sandbox|venda|nicho|metrica|coorte|comentarios|seo|custo|orcamento|negocio"),
-        ("Segurança & Licenças", r"seguranc|licenc|auditoria|privacid|fonte|verific"),
-        ("Automação & IA", r"automac|email|chatbot|modelo|gpu|nuvem|fila|contexto|prompt|ferramenta|obsidian|planilha|aprendizado|pesquisa"),
+        ("Segurança & Licenças", r"seguranc|security|secure|vulnerab|licenc|license|auditoria|audit|privacid|privacy|pentest|threat|owasp|secret|malware|exploit|forens|compliance|semgrep|codeql|fuzz"),
+        ("Jogos", r"jogo|game|godot|roblox|unity|unreal|mecanica|gameplay|sprite|level design"),
+        ("Animação & 3D", r"blender|animac|animation|motion\b|rossark|hyperframes|3d|rig\b|sculpt|retopo|groom|uv\b|shader|texture|previs|three\.?js|webgl|remotion"),
+        ("Produção Audiovisual", r"video|audio|voz|voice|speech|narrac|legend|subtitle|som\b|sound|music|musica|mixag|clipe|corte|quadrinho|faceless|thumbnail|youtube|tiktok|reels|transcri|podcast|elevenlabs"),
+        ("Marketing & Negócios", r"marketing|loja|store|shop|ecommerce|crm|pagamento|payment|checkout|stripe|venda|sales|nicho|metrica|seo\b|ads\b|campanha|campaign|custo|orcamento|negocio|business|finance|invoice|pricing|copywrit|newsletter|social media|instagram|linkedin"),
+        ("Design & UI/UX", r"design|ui\b|ux\b|interface|tipograf|typograph|fonts?\b|acessibil|accessib|a11y|carrossel|arte?\b|marca|brand|visual|gosto|taste|canvas|theme|figma|tailwind|css|colou?r|cores\b|layout|icons?\b|slide|presentation|apresenta"),
+        ("Automação & IA", r"automac|automat|workflow|email|chatbot|llm|modelo|models?\b|gpu|nuvem|cloud|aws|azure|gcp|fila|queue|contexto|context|prompt|agent|agente|rag|embedding|obsidian|planilha|spreadsheet|excel|aprendizado|pesquisa|research|scrap|crawl|n8n|zapier"),
+        ("Desenvolvimento & Web", r"site|web|vue|vite|nuxt|react|next\.?js|svelte|angular|api|rest\b|graphql|contrato|playwright|test|vitest|pytest|jest|frontend|backend|plugin|mcp|code|codigo|debug|refactor|typescript|javascript|python|golang|golang\b|rust|java|kotlin|swift|django|rails|laravel|spring|node|docker|kubernetes|database|banco|sql|mysql|sqlite|prisma|supabase|firebase|neon|postgres|mongo|redis|git|deploy|ci\b|devops|terraform|mobile|android|ios|flutter"),
     ]
-    for cat, pat in regras:
-        if re.search(pat, txt):
-            return cat
+    # o nome decide primeiro; a descrição (longa, cheia de palavras soltas) só desempata
+    nome_txt = nome.replace("-", " ").lower()
+    for alvo in (nome_txt, txt):
+        for cat, pat in regras:
+            if re.search(r"\b(?:" + pat + ")", alvo):
+                return cat
     return "Produtividade & Métodos"
 
 
@@ -74,6 +78,9 @@ def _objetivo_pacote(slug: str) -> str:
 
 def gerar() -> dict:
     indice = json.loads((KIT / "recursos/indice.json").read_text(encoding="utf-8"))
+    acervo_path = KIT / "recursos/acervo.json"
+    if acervo_path.is_file():  # skills e especialistas trazidos em lote, fora do índice para ele continuar leve
+        indice += json.loads(acervo_path.read_text(encoding="utf-8"))
     modelos_raw = json.loads((KIT / "models/catalogo.json").read_text(encoding="utf-8"))
     conhecimento = json.loads((KIT / "knowledge/indice.json").read_text(encoding="utf-8"))
     agentes_por_pacote = json.loads((KIT / "pacotes/agentes.json").read_text(encoding="utf-8"))

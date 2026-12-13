@@ -34,15 +34,19 @@ type Recurso struct {
 // loadExternalCatalog lê recursos/catalogo-externo.json (ferramentas e modelos de terceiros).
 // É opcional: revisões antigas não têm o arquivo, e a busca segue só com o índice.
 func loadExternalCatalog(src *Source) []Recurso {
-	b, err := src.ReadFile("recursos/catalogo-externo.json")
-	if err != nil {
-		return nil
+	var all []Recurso
+	// recursos/acervo.json guarda as skills trazidas em lote, fora do índice para ele continuar leve.
+	for _, rel := range []string{"recursos/catalogo-externo.json", "recursos/acervo.json"} {
+		b, err := src.ReadFile(rel)
+		if err != nil {
+			continue
+		}
+		var list []Recurso
+		if json.Unmarshal(b, &list) == nil {
+			all = append(all, list...)
+		}
 	}
-	var list []Recurso
-	if json.Unmarshal(b, &list) != nil {
-		return nil
-	}
-	return list
+	return all
 }
 
 var stopwords = map[string]bool{
