@@ -18,7 +18,7 @@ from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 from urllib.parse import quote
 
-VERSION = "2.1.1"
+VERSION = "2.2.0"
 MAX_FILE_BYTES = 2_500_000
 MAX_TREE_BYTES = 6_000_000
 CACHE_TTL_SECS = 24 * 3600

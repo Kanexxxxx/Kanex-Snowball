@@ -2,6 +2,10 @@
 
 ## Próxima versão
 
+Nada ainda.
+
+## v2.2.0 (2026-12-16)
+
 - As 44 skills próprias mais curtas ganharam um exemplo concreto e uma lista "Como conferir".
 - Os scripts de quadrinhos (`ferramentas/xinka/`) funcionam também em Linux e Mac: quando a fonte do Windows não existe, usam uma do sistema ou uma fonte livre do repositório.
 - Duas avaliações externas longas viraram mudanças: entrevista calibrada pelo custo do erro, quatro portões antes de publicar (conta, quebrar antes de mostrar, regra do setor, quem responde), versão curta do método para colar no chat e oito guias novos (riscos por tipo de negócio, preço e conta, sistema com dinheiro e dados, quando o protótipo não basta, operação com gente, só com o celular, mostrar para alguém, perguntas por tipo de projeto). Detalhes em `docs/tecnico/avaliacoes-externas.md`.

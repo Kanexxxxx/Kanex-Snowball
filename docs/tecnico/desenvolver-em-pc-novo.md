@@ -36,7 +36,7 @@ gh repo clone Kanexxxxx/Kanex-Snowball
 cd Kanex-Snowball
 ```
 
-O clone já vem na `main`, que tem todo o trabalho até a `v2.1.1`. Para a próxima tarefa, crie uma branch nova (`git switch -c nome-da-tarefa`). Para ver se há algo pendente, rode `gh pr list`.
+O clone já vem na `main`, que tem todo o trabalho até a `v2.2.0`. Para a próxima tarefa, crie uma branch nova (`git switch -c nome-da-tarefa`). Para ver se há algo pendente, rode `gh pr list`.
 
 No Codespaces, abra o repositório no GitHub, clique em **Code → Codespaces** e crie um. O terminal já vem com Git, `gh` e Python. Instale o que faltar com o comando do Ubuntu acima.
 

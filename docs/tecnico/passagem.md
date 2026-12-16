@@ -15,8 +15,8 @@
 - **Banner e animação.** Já tinham sido refeitos com a bola nova (`d4a4802`, `0790102`); a nota antiga estava
   desatualizada. Se quiser a prévia social do GitHub igual ao banner atual, envie de novo
   `assets/brand/banner-rastro.jpg` em Settings → Social preview (a API não permite).
-- **Depende do fundador:** a configuração do computador em `site/sobre.html` (quatro linhas "a preencher") e
-  publicar a release.
+- **Decisões do fundador aplicadas:** a tabela "Em que computador" saiu de `site/sobre.html` (ficou "De onde") e
+  a versão subiu para 2.2.0 nas três CLIs, com release publicada pela tag `v2.2.0`.
 
 ## 16 de dezembro de 2026: melhorias vindas de duas avaliações externas
 
