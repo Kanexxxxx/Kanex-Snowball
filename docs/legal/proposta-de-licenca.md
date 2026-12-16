@@ -1,6 +1,6 @@
 # Minuta — Licença Kanex Snowball de Uso e Compartilhamento, versão 1.0
 
-**PROPOSTA NÃO VIGENTE.** Documento para revisão do fundador e de profissional jurídico. A licença MIT em LICENSE e os avisos específicos continuam aplicáveis. Não aplicar esta minuta a código de terceiros ou a versões previamente licenciadas sob outros termos sem a autorização necessária.
+**ESTUDO PARA O FUTURO, NÃO VIGENTE.** Em 16/12/2026 o fundador adotou, para o material original do Kanex, a MIT com Commons Clause, um texto padrão que já proíbe a revenda (veja [licenças](licencas.md)). Esta minuta de licença própria, mais detalhada, só valeria depois de revisão jurídica e de nova decisão expressa do fundador.
 
 ## 1. Objetivo e alcance
 A licença proposta protege os materiais originais do ecossistema que forem explicitamente identificados, por arquivo, versão e titular, como sujeitos a esta licença (Materiais Cobertos): código, agentes, skills, prompts, workflows, documentação, catálogos e bases de conhecimento na medida em que sejam protegidos por direitos autorais ou outros direitos licenciáveis. Não abrange fatos, ideias, métodos gerais, conhecimentos independentes, direitos que a lei não permita restringir, nem componentes sujeitos a licenças próprias. Não transfere propriedade de contribuições ao fundador.

@@ -70,7 +70,7 @@ Se é a sua primeira vez, leia só o primeiro bloco. O resto você abre quando p
 | [Créditos de terceiros](legal/creditos-de-terceiros.md) | de onde veio cada material de fora |
 | [Licenciamento múltiplo](legal/licenciamento-multiplo.md) | quando partes do projeto têm licenças diferentes |
 | [Proposta de licença](legal/proposta-de-licenca.md) | rascunho em estudo, **não está em vigor** |
-| [Licença MIT](../LICENSE) | o texto oficial |
+| [Licença (MIT com Commons Clause)](../LICENSE) | o texto oficial: grátis, sem revenda |
 
 ## 6. Sobre o projeto
 

@@ -2,6 +2,7 @@
 
 ## Próxima versão
 
+- **Licença nova para o material original: MIT com Commons Clause.** Continua grátis para usar, adaptar e compartilhar, e você pode vender o que criar com o kit; o que fica proibido é vender o próprio kit, uma cópia com outro nome ou cobrar acesso a ele. Vale das próximas versões em diante (a v2.2.0 e anteriores seguem só MIT) e não muda a licença das skills e especialistas de terceiros. As 100 skills e os 40 especialistas do Kanex passam a levar o mesmo aviso.
 - Sem duplicidades: saíram uma cópia idêntica (`ecc-council`) e dois atalhos antigos da Prisma; entrou `prisma-orm-setup`. Todas as skills têm nome único, igual ao da pasta. Skills de fontes diferentes com o mesmo propósito foram agrupadas em 15 famílias (`recursos/familias.json`): a busca e o portal mostram a recomendada e guardam as outras em "Outras versões". O kit fica com 868 skills.
 - Portal com mais movimento, todo no gesto da bola de neve: a ficha vira a gaveta ao abrir, as fichas deslizam ao filtrar e caem como neve no "Ver mais", o sulco do menu desliza entre páginas, e copiar solta flocos. Nada disso roda com movimento reduzido.
 - Arquivos soltos removidos: marca antiga, banners genéricos e 3,3 MB de mídia que o portal não usava.

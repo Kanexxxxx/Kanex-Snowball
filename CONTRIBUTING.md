@@ -116,5 +116,5 @@ Antes de qualquer entrega, aplique a pergunta do projeto: **"isto está genéric
 ## 7. Licença do que você envia
 
 Ao contribuir, você confirma que o conteúdo é seu ou que tem permissão para compartilhá-lo, e aceita que ele
-seja distribuído sob a [licença do projeto](LICENSE) (MIT), salvo outra licença indicada no próprio material.
+seja distribuído sob a [licença do projeto](LICENSE) (MIT com Commons Clause), salvo outra licença indicada no próprio material.
 Veja [licenças](docs/legal/licencas.md) e [créditos de terceiros](docs/legal/creditos-de-terceiros.md).

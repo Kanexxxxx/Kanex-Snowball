@@ -1,10 +1,10 @@
 # ⚖️ Licenciamento múltiplo e respeito à autoria
 
-> A licença MIT vigente e os avisos individuais permanecem intactos. A minuta anti-revenda está em revisão.
+> Desde a versão seguinte à v2.2.0, o material original do Kanex está sob MIT com Commons Clause (sem revenda). Os avisos de terceiros permanecem intactos.
 
 ## O que já existe
 
-O manifesto registra 868 skills: 620 MIT, 229 Apache-2.0, 18 com aviso permissivo próprio e uma CC-BY-SA-4.0 (que exige crédito e a mesma licença em obras derivadas dela). São 100 skills do próprio Snowball e 768 trazidas de outros projetos, cada uma com o `LICENSE` da origem na pasta. [Atribuições por skill](../../recursos/atribuicoes-skills.json)
+O manifesto registra 868 skills: 100 do Kanex sob MIT com Commons Clause e, das trazidas de fora, 538 MIT, 229 Apache-2.0 e uma CC-BY-SA-4.0 (que exige crédito e a mesma licença em obras derivadas dela). São 100 skills do próprio Snowball e 768 trazidas de outros projetos, cada uma com o `LICENSE` da origem na pasta. [Atribuições por skill](../../recursos/atribuicoes-skills.json)
 
 Em 13 de dezembro de 2026 entraram 722 skills do acervo do fundador, copiadas da revisão fixada de cada origem ([lista com links](../../skills/ORIGENS-ACERVO.md)). As 211 encontradas sem licença aberta ou sem origem confirmada **não foram copiadas**: estão só citadas, com o lugar onde foram achadas, em [recursos/acervo-referencias.json](../../recursos/acervo-referencias.json), e o kit tem skills próprias, escritas do zero a partir apenas do propósito, que fazem o mesmo trabalho.
 

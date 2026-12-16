@@ -20,6 +20,7 @@ ORIGENS = SKILLS / "ORIGENS.md"
 SAIDA = RAIZ / "docs" / "legal" / "creditos-de-terceiros.md"
 
 NOMES_LICENCA = (
+    ("Commons Clause", "MIT + Commons Clause"),
     ("Apache License", "Apache-2.0"),
     ("MIT License", "MIT"),
     ("Permission to use, copy, modify, and distribute", "MIT-0 / permissiva"),

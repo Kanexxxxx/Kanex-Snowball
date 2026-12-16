@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <img alt="Licença MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-2b6cb0">
+  <img alt="Licença MIT com Commons Clause: grátis, sem revenda" src="https://img.shields.io/badge/licen%C3%A7a-MIT%20%2B%20Commons%20Clause-2b6cb0">
   <img alt="Windows, Linux e Android" src="https://img.shields.io/badge/roda%20em-Windows%20%C2%B7%20Linux%20%C2%B7%20Android-444">
   <img alt="Qualquer IA" src="https://img.shields.io/badge/funciona%20com-qualquer%20IA-6b46c1">
 </p>
@@ -165,7 +165,8 @@ privacidade, segurança e direitos antes de entrar.
 
 ## ⚖️ Licença e créditos
 
-Código e textos originais sob [MIT](LICENSE). Skills de terceiros mantêm a licença de seus autores, listadas em
+Código e textos originais sob [MIT com Commons Clause](LICENSE): use, adapte e venda o que você **criar** com o kit,
+mas não venda o próprio kit nem cobre acesso a ele. Versões até a v2.2.0 continuam só MIT. Skills de terceiros mantêm a licença de seus autores, listadas em
 [créditos de terceiros](docs/legal/creditos-de-terceiros.md). O catálogo externo só aponta links oficiais e não
 copia nada. Ícones de marcas: [Simple Icons](https://simpleicons.org) (CC0).
 

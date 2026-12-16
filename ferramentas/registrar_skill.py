@@ -6,7 +6,7 @@ Uso:
     python -I ferramentas/registrar_skill.py --atualizar-sha        # recalcula o SHA de todas
 
 O que faz:
-  - cria skills/<nome>/LICENSE (MIT, Kanex Snowball) se faltar;
+  - cria skills/<nome>/LICENSE (MIT + Commons Clause, igual à raiz) se faltar;
   - grava/atualiza a entrada em recursos/atribuicoes-skills.json e recursos/indice.json com o SHA-256 do SKILL.md;
   - com --atualizar-sha, recalcula também o SHA das skills de terceiros em recursos/acervo.json;
   - depois rode ferramentas/gerar_catalogo.py, gerar_vitrine.py e gerar_creditos_terceiros.py.
@@ -22,28 +22,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 ATRIB = RAIZ / "recursos" / "atribuicoes-skills.json"
 INDICE = RAIZ / "recursos" / "indice.json"
 ACERVO = RAIZ / "recursos" / "acervo.json"
-LICENCA_MIT = """MIT License
-
-Copyright (c) 2026 Kanex
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-"""
+LICENCA_MIT = (RAIZ / "LICENSE").read_text(encoding="utf-8")  # MIT + Commons Clause, a mesma da raiz
 
 
 def sha(path: Path) -> str:
@@ -64,7 +43,7 @@ def registrar(nome: str, uso: str) -> None:
         licenca.write_text(LICENCA_MIT, encoding="utf-8")
     base = {
         "nome": nome, "categoria": "skill instalável", "uso": uso, "versao": "edição no repositório",
-        "licenca": "MIT", "validacao": "Conteúdo original da biblioteca", "sha256_manifesto": sha(manifesto),
+        "licenca": "MIT + Commons Clause", "validacao": "Conteúdo original da biblioteca", "sha256_manifesto": sha(manifesto),
         "aviso": f"skills/{nome}/LICENSE", "caminho": f"skills/{nome}/SKILL.md",
         "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     }

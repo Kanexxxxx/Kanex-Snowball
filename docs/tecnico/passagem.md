@@ -1,5 +1,19 @@
 # Passagem do Kanex Snowball
 
+## 16 de dezembro de 2026: licença MIT com Commons Clause
+
+- Decisão do fundador: o material original passa a `MIT + Commons Clause` (texto padrão da Commons Clause 1.0
+  antes da MIT, em `LICENSE`). Proíbe vender o kit ou cobrar acesso a ele; vender o que se cria com ele continua livre.
+- Vale para versões publicadas depois da v2.2.0. A v2.2.0 e anteriores seguem MIT pura (não dá para retirar).
+- As 100 skills próprias têm o mesmo `LICENSE` da raiz (as 18 que tinham aviso permissivo curto também, por serem
+  do fundador). `recursos/atribuicoes-skills.json` e `recursos/indice.json` marcam `MIT + Commons Clause` nelas e
+  nos 40 especialistas próprios. Skills e especialistas de terceiros não mudaram.
+- `ferramentas/registrar_skill.py` copia o `LICENSE` da raiz para cada skill nova.
+- O projeto não se apresenta mais como "open source" (OSI). Guia em `docs/legal/licencas.md`; a minuta de
+  licença própria (`docs/legal/proposta-de-licenca.md`) virou estudo para o futuro.
+- Na próxima Release, conferir se a página do GitHub mostra a licença como "Other" (esperado: o GitHub não
+  reconhece a Commons Clause como licença padrão).
+
 ## 16 de dezembro de 2026, madrugada: duplicidades e arquivos soltos
 
 - Cópia idêntica e atalhos saíram: `ecc-council` (= `council`), `prisma-postgres` e `prisma-database-setup`

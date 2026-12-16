@@ -1346,7 +1346,7 @@
         cp.addEventListener("click", (e) => { e.stopPropagation(); copyText(sk.comando_cli); });
         const lic = document.createElement("span");
         lic.className = "ficha-lic";
-        lic.textContent = sk.licenca === "Aviso permissivo próprio" ? "Licença própria, livre" : sk.licenca;
+        lic.textContent = sk.licenca === "MIT + Commons Clause" ? "MIT + Commons Clause (grátis, sem revenda)" : sk.licenca;
         pe.append(code, cp);
 
         card.append(topo, h3, texto, lic);

@@ -1,6 +1,6 @@
 <div align="center">
 
-[🏠 Início](../../README.md) · [📜 MIT vigente](../../LICENSE) · [🧾 Atribuições](../../recursos/atribuicoes-skills.json) · [🔍 Licenciamento múltiplo](licenciamento-multiplo.md)
+[🏠 Início](../../README.md) · [📜 Licença](../../LICENSE) · [🧾 Atribuições](../../recursos/atribuicoes-skills.json) · [🔍 Licenciamento múltiplo](licenciamento-multiplo.md)
 
 </div>
 
@@ -8,34 +8,37 @@
 
 > O conhecimento que compartilhamos gratuitamente deve servir para construir oportunidades, não para transformar a generosidade coletiva em propriedade comercial de terceiros.
 
-> [!IMPORTANT]
-> A proposta anti-revenda não está em vigor. As licenças individuais e os direitos anteriores continuam válidos.
-
-O projeto oficial é disponibilizado gratuitamente por Kanex. O código, os modelos de scripts, exemplos sintéticos e instruções originais abrangidos pela licença principal permanecem sob a [MIT](../../LICENSE). Este guia explica essa licença e a coexistência de componentes de terceiros; não modifica nem restringe os direitos concedidos pelo texto da licença.
-
-## Seus direitos e responsabilidades
-
-| Situação | Condição |
-|---|---|
-| Usar, estudar, adaptar ou criar projetos pessoais e comerciais | Permitido pela MIT para materiais nela licenciados. |
-| Monetizar um canal, site, jogo ou serviço criado com o projeto | Permitido pela MIT; verifique separadamente os direitos dos insumos, serviços e resultados. |
-| Distribuir, sublicenciar ou vender cópias do material MIT | Permitido sob as condições da MIT, inclusive preservação dos avisos exigidos. |
-| Criar forks e versões modificadas | Permitido sob os termos aplicáveis; não implica vínculo oficial ou acesso administrativo. |
-| Utilizar componentes de terceiros | Observe as licenças específicas de cada componente. |
-
-A gratuidade da distribuição oficial não implica gratuidade de APIs, computação, serviços externos, modelos ou recursos de terceiros. O software MIT é fornecido sem garantias, conforme seu texto.
-
-O projeto incentiva o compartilhamento gratuito, mas isso não constitui uma proibição de comercialização do material MIT. A licença não concede autorização para se passar pelo mantenedor, sugerir endosso inexistente ou utilizar sinais distintivos além dos direitos aplicáveis. Consulte [identidade](../comunidade/identidade.md).
+O material original do Kanex Snowball (código, CLI, instruções, skills e especialistas escritos aqui, documentação
+e portal) está sob a **MIT com Commons Clause**: o texto da [MIT](../../LICENSE) com uma condição a mais, que tira
+o direito de **vender o próprio kit**. Vale a partir da primeira versão publicada depois da v2.2.0. Quem baixou a
+v2.2.0 ou anterior continua com aquela cópia sob a MIT pura; uma licença nova não volta no tempo.
 
 ## Em uma frase, para quem tem pressa
 
 | Pergunta | Resposta |
 |---|---|
-| Posso usar de graça, inclusive para ganhar dinheiro com o meu projeto? | **Sim.** |
-| Preciso dar crédito? | Se copiar ou redistribuir o material do Kanex Snowball, mantenha o aviso de licença (MIT). O que você **cria** com ele é seu. |
+| Posso usar de graça, inclusive no trabalho? | **Sim.** |
+| Posso vender o que eu **criar** com o kit (site, loja, jogo, vídeo, app)? | **Sim.** O que você cria é seu. |
+| Posso cobrar de um cliente para fazer o site dele usando o kit? | **Sim.** Você está vendendo o seu trabalho, não o kit. |
+| Posso modificar, traduzir e compartilhar o kit de graça? | **Sim**, mantendo o arquivo de licença junto. |
+| Posso vender o kit, uma cópia com outro nome ou cobrar acesso a ele? | **Não.** Isso é o que a Commons Clause proíbe. |
+| Posso montar um serviço pago (curso, assinatura, chatbot, SaaS) cujo valor está, todo ou quase todo, em entregar o kit? | **Não.** |
 | Posso dizer que o meu projeto é "o Kanex Snowball oficial"? | **Não.** O nome e a logo identificam o projeto original ([identidade](../comunidade/identidade.md)). |
+| As skills de terceiros que estão aqui seguem essa regra? | **Não.** Cada uma mantém a licença dos autores, na pasta dela ([créditos de terceiros](creditos-de-terceiros.md)). |
 | As ferramentas do catálogo são grátis? | Algumas sim, outras não. Cada item mostra custo e licença; os termos valem conforme o site oficial de cada uma. |
-| Posso copiar uma skill de terceiros daqui? | Sim, respeitando a licença que está dentro da pasta dela ([créditos de terceiros](creditos-de-terceiros.md)). |
+
+## O que diz a condição
+
+A Commons Clause 1.0 é um texto público e padrão, colado antes da MIT no arquivo [LICENSE](../../LICENSE). Ela diz
+que a licença não dá o direito de "vender o Software", e define vender como cobrar de terceiros por um produto ou
+serviço cujo valor venha, inteira ou substancialmente, do funcionamento do Software, inclusive cobrando hospedagem,
+consultoria ou suporte **do próprio kit**. Todo aviso de licença que acompanhar uma cópia precisa levar essa condição junto.
+
+Por causa dessa condição, o projeto **não se apresenta como "open source"** no sentido da Open Source Initiative:
+o código continua público, gratuito e aberto a contribuições, mas com a revenda proibida.
+
+A gratuidade do kit não torna grátis as APIs, a computação ou os serviços externos que você escolher usar. O
+material é fornecido sem garantias, como diz o texto da MIT.
 
 ## O catálogo externo não redistribui nada
 
@@ -52,8 +55,7 @@ citadas como referência, com link para a origem.
 
 | Componente | Licença ou condição a consultar |
 |---|---|
-| Código e documentação originais abrangidos pela licença principal | [MIT](../../LICENSE) |
-| Skills próprias com aviso permissivo individual | Arquivo LICENSE dentro da skill |
+| Código, instruções, skills e especialistas originais do Kanex, documentação e portal | [MIT com Commons Clause](../../LICENSE) |
 | Obsidian Skills, Superpowers, Scenario, HyperFrames e Rossark | Aviso original anexado, com as revisões de origem registradas |
 | Importações de Anthropic e antfu | Licença do pacote ou da skill e registro de procedência |
 | Modelos de IA, pesos, vozes, músicas, fontes e assets | Termos da variante, do arquivo ou do serviço; links no catálogo |
@@ -67,17 +69,18 @@ Envie somente conteúdo que tenha direito de compartilhar e licenciar. Identifiq
 
 Não publique dados pessoais, conversas privadas, credenciais ou material de clientes. Generalize o aprendizado e use exemplos sintéticos. Consulte [como contribuir](../../CONTRIBUTING.md) e [governança](../comunidade/governanca.md).
 
-## Mudanças futuras de licença
+## Como a licença mudou
 
-Qualquer proposta de alteração deve identificar titulares, componentes afetados, compatibilidade e direitos já concedidos. Uma nova licença não elimina retroativamente as permissões válidas de cópias anteriormente distribuídas sob MIT. Restrições à revenda exigem análise própria e não devem ser acrescentadas ao texto MIT como se fossem parte dele.
+Até a v2.2.0, o material original estava sob a MIT pura, que permite inclusive vender cópias. O fundador decidiu
+em 16 de dezembro de 2026 acrescentar a Commons Clause ao material **dele**, para manter o kit gratuito e impedir
+que alguém o revenda. A mudança não alcança as skills e os especialistas de terceiros, que mantêm as licenças dos
+autores, nem retira as permissões de quem já tinha uma cópia da v2.2.0 ou anterior. Contribuições novas entram sob
+a mesma licença do projeto, salvo outra licença indicada no próprio material ([como contribuir](../../CONTRIBUTING.md)).
+A [proposta de licença própria](proposta-de-licenca.md), mais detalhada, fica como estudo para o futuro.
 
 ## Referências
 
-[Licença principal](../../LICENSE) · [Procedência](../../skills/ORIGENS.md) · [Atribuições por skill](../../recursos/atribuicoes-skills.json) · [MIT (OSI)](https://opensource.org/license/mit) · [Licenciamento no GitHub](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)
-
-## Direção futura: proteção contra revenda
-
-O fundador deseja permitir projetos lucrativos independentes e restringir a comercialização do próprio ecossistema, inclusive cópias renomeadas e serviços de IA que vendam acesso à biblioteca coberta. A [minuta de licença](proposta-de-licenca.md) explica essa distinção e os passos para eventual adoção. Ela **não está em vigor** e não altera os direitos da MIT atual. Nenhuma pessoa deve interpretar a proposta como proibição retroativa. A proteção da identidade oficial é tratada separadamente em [identidade](../comunidade/identidade.md).
+[Licença principal](../../LICENSE) · [Procedência](../../skills/ORIGENS.md) · [Atribuições por skill](../../recursos/atribuicoes-skills.json) · [MIT (OSI)](https://opensource.org/license/mit) · [Commons Clause](https://commonsclause.com/) · [Licenciamento no GitHub](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)
 
 ## 🧩 Licenças por componente
 
