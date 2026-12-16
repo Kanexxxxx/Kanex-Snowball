@@ -53,6 +53,8 @@ class CreditosDeTerceirosTest(unittest.TestCase):
         ativar = (RAIZ / "ATIVAR.md").read_text(encoding="utf-8")
         agente = (RAIZ / "AGENTE.md").read_text(encoding="utf-8")
         self.assertEqual(ativar.split("\n", 1)[1], agente.split("\n", 1)[1], "ATIVAR.md e AGENTE.md devem ter o mesmo corpo")
+        curto = (RAIZ / "AGENTS-CURTO.md").read_text(encoding="utf-8").split("---\n", 1)[1].strip()
+        self.assertIn(curto, agente, "a versão de bolso repete a versão curta, sem texto próprio que divirja")
         for texto in (ativar, (RAIZ / "AGENTS.md").read_text(encoding="utf-8")):
             self.assertIn("primeira resposta é uma pergunta", texto)
             self.assertIn("Registro de ativação", texto)  # citado como proibido

@@ -221,6 +221,9 @@ def main() -> int:
         "setores": [dict(s, total=contagem[s["id"]]) for s in setores],
         "itens": sorted(todos, key=lambda i: (i["setor"], i["origem"] != "kanex-snowball", i["nome"].lower())),
     }
+    intencoes = RAIZ / "recursos" / "intencoes.json"
+    if intencoes.is_file():  # pontos de partida da busca em linguagem do dia a dia (mesmos da CLI)
+        vitrine["intencoes"] = json.loads(intencoes.read_text(encoding="utf-8"))["intencoes"]
     texto_vitrine = json.dumps(vitrine, ensure_ascii=False, indent=1) + "\n"
     texto_externo = json.dumps(catalogo_externo(externos, por_id), ensure_ascii=False, indent=0) + "\n"
     if "--checar" in args:

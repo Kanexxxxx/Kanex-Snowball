@@ -98,11 +98,16 @@ As regras que a IA segue estão em [AGENTS.md](AGENTS.md): **pergunte antes de c
 
 | | Quantidade | O que é |
 |---|---:|---|
-| 🧩 **Skills** | 110 | ensinam uma tarefa à IA: revisar animação, montar loja, conectar ao WhatsApp oficial |
-| 🧑‍💼 **Especialistas** | 41 | dão à IA um papel com critérios, como diretor de arte, revisor de direitos ou QA de jogo |
-| 📦 **Pacotes** | 44 | combinações prontas por tipo de projeto: canal, loja, jogo, IA local |
-| 🏢 **Catálogo** | 815 itens em 24 setores | ferramentas, APIs e modelos organizados como uma empresa, de "TI › Back-end" a "Jurídico e direitos" |
+| 🧩 **Skills** | 864 (100 do Kanex + 764 de terceiros com licença aberta) | ensinam uma tarefa à IA: revisar animação, montar loja, conectar ao WhatsApp oficial. Todas instaláveis com `snowball install skill`. |
+| 🧑‍💼 **Especialistas** | 112 (40 do Kanex + 72 de terceiros) | dão à IA um papel com critérios, como diretor de arte, revisor de direitos ou QA de jogo |
+| 📦 **Pacotes** | 45 | combinações prontas por tipo de projeto: canal, loja, jogo, IA local |
+| 🏢 **Catálogo do portal** | 1.641 itens em 24 setores (976 do kit + 665 ferramentas externas) | tudo acima mais ferramentas, APIs e modelos de fora, organizados como uma empresa, de "TI › Back-end" a "Jurídico e direitos". As externas são indicações com link, não vêm no kit. |
 | 🧠 **Fichas de modelos** | 14 | IA local com requisitos de placa de vídeo, memória, disco e licença |
+
+Como contar: **skills e especialistas** são pastas e arquivos dentro do kit, que a CLI instala e confere pelo SHA-256.
+O **catálogo do portal** soma isso às indicações externas. Os números são conferidos por teste
+(`tests/test_contagens_readme.py`) a cada mudança, a partir de `skills/`, `recursos/agentes/`, `pacotes/` e
+`site/data/vitrine.json`. Cada item tem um nível de maturidade de 0 a 4, com a regra em [`ferramentas/calcular_maturidade.py`](ferramentas/calcular_maturidade.py).
 
 Integrações que costumam travar iniciantes já têm guia passo a passo: WhatsApp Cloud API, Instagram e Facebook,
 AWS, Mercado Pago e Google (OAuth, Maps, Sheets). Cada guia diz o que você precisa ter antes, como CNPJ, cartão ou

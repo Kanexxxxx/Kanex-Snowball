@@ -1,5 +1,23 @@
 # Passagem do Kanex Snowball
 
+## 16 de dezembro de 2026: melhorias vindas de duas avaliações externas
+
+- **Origem:** duas IAs testaram o kit uma noite inteira com pessoas simuladas (marmita, frete, ateliê). Notas e o
+  mapa falha → mudança → como conferir estão em [avaliacoes-externas.md](avaliacoes-externas.md).
+- **Método:** `AGENTS.md` ganhou triagem com modos leve/padrão/profundo, regra de parada, exemplo em rodadas e
+  quatro portões (conta, quebrar antes de mostrar, regra do setor, quem responde). Nova `AGENTS-CURTO.md`;
+  `ATIVAR.md` e `AGENTE.md` repetem a curta (teste confere).
+- **Guias novos:** riscos por tipo de negócio, preço e conta, sistema com dinheiro e dados, quando o protótipo não
+  basta, operação com gente, só com o celular, mostrar para alguém, perguntas por tipo de projeto.
+- **Busca:** `recursos/intencoes.json` é lido pelas três CLIs e pelo portal (via `gerar_vitrine.py`). Para mudar
+  uma intenção, edite o JSON, rode `gerar_vitrine.py` e os testes de `test_metodo_e_busca_leiga.py`.
+- **CLI:** ajuda de `init` com `--ambiente` e `--pasta`; aviso quando o ambiente não foi escolhido. Rode
+  `setup/empacotar_cli_python.py` depois de mudar `snowball_cli/`.
+- **Catálogo:** pacote `produto-web-multiusuario`; exemplo testado na skill `pagamento-em-sandbox`; README com
+  contagens conferidas por `tests/test_contagens_readme.py`.
+- **Limpeza:** três capturas de tela soltas na raiz (`tr-*.png`) saíram.
+- **Falta:** repetir as avaliações com a revisão nova; testes com gente real e em aparelho físico.
+
 ## 13 de dezembro de 2026: portal novo, guias expandidos e acervo completo (juntado na `main` em 13/12, sem PR; portal publicado)
 
 - **Onde ver:** o portal no GitHub Pages, publicado pelo `pages-portal.yml` a partir da `main`.

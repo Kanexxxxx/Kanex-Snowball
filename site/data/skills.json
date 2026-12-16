@@ -1,13 +1,13 @@
 {
-  "gerado_em": "2026-12-16T12:52:40.884913+00:00",
-  "revisao_git": "e6fec14c612f848dd62acbb1afad9e026ef9ff18",
+  "gerado_em": "2026-12-16T13:36:04.566789+00:00",
+  "revisao_git": "825bba6ba3cfa2eae9fb4cb851e7a8b32071d7a2",
   "totais": {
     "skills": 864,
     "agentes": 112,
     "modelos": 14,
     "ferramentas": 45,
     "conhecimentos": 7,
-    "pacotes": 44
+    "pacotes": 45
   },
   "skills": [
     {
@@ -305,7 +305,8 @@
       "maturidade": 3,
       "profundidade_bytes": 1230,
       "pacotes": [
-        "apis"
+        "apis",
+        "produto-web-multiusuario"
       ],
       "fonte": "skills/contrato-de-api/SKILL.md",
       "comando_cli": "snowball install skill contrato-de-api"
@@ -694,6 +695,7 @@
       "pacotes": [
         "descoberta",
         "negocio-crm",
+        "produto-web-multiusuario",
         "projeto-geral",
         "sites"
       ],
@@ -912,10 +914,11 @@
       "licenca": "MIT",
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
-      "maturidade": 3,
-      "profundidade_bytes": 1465,
+      "maturidade": 4,
+      "profundidade_bytes": 6476,
       "pacotes": [
-        "apis"
+        "apis",
+        "produto-web-multiusuario"
       ],
       "fonte": "skills/pagamento-em-sandbox/SKILL.md",
       "comando_cli": "snowball install skill pagamento-em-sandbox"
@@ -1786,6 +1789,7 @@
       "profundidade_bytes": 4012,
       "pacotes": [
         "design-e-interface",
+        "produto-web-multiusuario",
         "testes-e-documentacao-web"
       ],
       "fonte": "skills/webapp-testing/SKILL.md",
@@ -2231,7 +2235,8 @@
       "maturidade": 3,
       "profundidade_bytes": 3216,
       "pacotes": [
-        "apis"
+        "apis",
+        "produto-web-multiusuario"
       ],
       "fonte": "skills/integrar-api-de-terceiros/SKILL.md",
       "comando_cli": "snowball install skill integrar-api-de-terceiros"
@@ -2261,10 +2266,11 @@
       "licenca": "MIT",
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
-      "maturidade": 3,
+      "maturidade": 4,
       "profundidade_bytes": 3731,
       "pacotes": [
         "apis",
+        "produto-web-multiusuario",
         "sites"
       ],
       "fonte": "skills/login-seguro/SKILL.md",
@@ -2329,7 +2335,8 @@
       "maturidade": 3,
       "profundidade_bytes": 3215,
       "pacotes": [
-        "apis"
+        "apis",
+        "produto-web-multiusuario"
       ],
       "fonte": "skills/postgres-sem-servidor/SKILL.md",
       "comando_cli": "snowball install skill postgres-sem-servidor"
@@ -2393,6 +2400,7 @@
       "maturidade": 3,
       "profundidade_bytes": 3294,
       "pacotes": [
+        "produto-web-multiusuario",
         "testes-e-documentacao-web"
       ],
       "fonte": "skills/revisao-defeito-primeiro/SKILL.md",

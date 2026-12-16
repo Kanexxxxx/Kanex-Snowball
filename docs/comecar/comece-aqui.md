@@ -25,8 +25,16 @@ Se você já sabe o que quer, acrescente uma terceira linha: `Minha ideia: …`.
 **O que deve acontecer:** a primeira resposta é uma pergunta sobre a sua ideia, e não uma explicação do projeto.
 Se a IA começar a descrever pastas, recursos ou "o que ela pode fazer", responda **"pergunta primeiro"**.
 
-**Se a IA disser que não consegue abrir links:** baixe o [AGENTS.md](../../AGENTS.md) (no GitHub, botão
-"Download raw file") e anexe na conversa com a mesma mensagem.
+**Se a IA disser que não consegue abrir links, ou se ela for uma versão gratuita com pouca memória:** abra a
+[versão curta](../../AGENTS-CURTO.md), copie o texto a partir da linha e cole no chat. Ela tem 13 regras e cabe
+em qualquer IA. A completa também pode ser anexada: baixe o [AGENTS.md](../../AGENTS.md) (no GitHub, botão
+"Download raw file").
+
+**Se a IA responder como se tivesse lido, mas não fizer pergunta nenhuma:** ela provavelmente não abriu o link.
+Pergunte "você conseguiu abrir o arquivo?" e, se não, use a versão curta.
+
+**Só tem celular e a ideia precisa de login, banco de dados ou pagamento?** Leia antes
+[só com o celular](../guias/so-com-celular.md): ele diz o que dá para fazer no aparelho e o que vai exigir mais.
 
 ---
 

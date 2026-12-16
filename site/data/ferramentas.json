@@ -1,13 +1,13 @@
 {
-  "gerado_em": "2026-12-16T12:52:40.884913+00:00",
-  "revisao_git": "e6fec14c612f848dd62acbb1afad9e026ef9ff18",
+  "gerado_em": "2026-12-16T13:36:04.566789+00:00",
+  "revisao_git": "825bba6ba3cfa2eae9fb4cb851e7a8b32071d7a2",
   "totais": {
     "skills": 864,
     "agentes": 112,
     "modelos": 14,
     "ferramentas": 45,
     "conhecimentos": 7,
-    "pacotes": 44
+    "pacotes": 45
   },
   "ferramentas": [
     {

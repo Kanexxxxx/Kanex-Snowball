@@ -50,10 +50,109 @@ func loadExternalCatalog(src *Source) []Recurso {
 }
 
 var stopwords = map[string]bool{
-	"de": true, "da": true, "do": true, "em": true, "no": true, "na": true,
-	"um": true, "uma": true, "com": true, "para": true, "por": true, "que": true,
-	"como": true, "quero": true, "preciso": true, "meu": true, "minha": true,
-	"o": true, "a": true, "os": true, "as": true, "e": true, "ou": true,
+	"de": true, "da": true, "do": true, "das": true, "dos": true, "em": true, "no": true, "na": true,
+	"nos": true, "nas": true, "um": true, "uma": true, "com": true, "para": true, "pra": true,
+	"por": true, "que": true, "como": true, "quero": true, "preciso": true, "meu": true,
+	"minha": true, "o": true, "a": true, "os": true, "as": true, "e": true, "ou": true, "se": true,
+	"eu": true, "ela": true, "ele": true, "sem": true, "so": true, "nao": true, "tenho": true,
+	"ter": true, "posso": true, "depois": true, "antes": true, "ja": true, "mais": true,
+	"muito": true, "isso": true, "esse": true, "essa": true, "quando": true, "onde": true,
+	"qual": true, "ao": true, "aos": true, "the": true, "and": true, "for": true, "to": true,
+	"of": true, "my": true,
+}
+
+const urlRepositorio = "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/"
+
+// Intencao vem de recursos/intencoes.json: pontos de partida para buscas em linguagem do dia a dia.
+type Intencao struct {
+	ID       string     `json:"id"`
+	Titulo   string     `json:"titulo"`
+	Quando   [][]string `json:"quando"`
+	Guia     string     `json:"guia"`
+	Buscar   []string   `json:"buscar"`
+	Rebaixar []string   `json:"rebaixar"`
+}
+
+func textoDeBusca(s string) string {
+	return " " + strings.Join(strings.FieldsFunc(foldASCII(s), func(r rune) bool {
+		return !((r >= 'a' && r <= 'z') || (r >= '0' && r <= '9'))
+	}), " ") + " "
+}
+
+// intencoesDaBusca segue snowball_cli/motor.py: cada grupo precisa de um termo no começo de uma palavra.
+func intencoesDaBusca(query string, src *Source) []Intencao {
+	b, err := src.ReadFile("recursos/intencoes.json")
+	if err != nil {
+		return nil
+	}
+	var dados struct {
+		Intencoes []Intencao `json:"intencoes"`
+	}
+	if json.Unmarshal(b, &dados) != nil {
+		return nil
+	}
+	q := textoDeBusca(query)
+	var achadas []Intencao
+	for _, it := range dados.Intencoes {
+		ok := true
+		for _, grupo := range it.Quando {
+			algum := false
+			for _, t := range grupo {
+				if strings.Contains(q, " "+foldASCII(t)) {
+					algum = true
+					break
+				}
+			}
+			if !algum {
+				ok = false
+				break
+			}
+		}
+		if ok {
+			achadas = append(achadas, it)
+		}
+	}
+	return achadas
+}
+
+func pontuar(base, extras, rebaixar []string, nome, categoria, uso string) float64 {
+	nNome, nCat, nUso := foldASCII(nome), foldASCII(categoria), foldASCII(uso)
+	tudo := nNome + " " + nCat + " " + nUso
+	sc := 0.0
+	cobertas := 0
+	for _, w := range base {
+		achou := false
+		if strings.Contains(nNome, w) {
+			sc += 5
+			achou = true
+		}
+		if strings.Contains(nCat, w) {
+			sc += 3
+			achou = true
+		}
+		if strings.Contains(nUso, w) {
+			sc += 2
+			achou = true
+		}
+		if achou {
+			cobertas++
+		}
+	}
+	for _, s := range extras {
+		if strings.Contains(tudo, s) {
+			sc += 1.2
+		}
+	}
+	if len(base) > 0 {
+		sc *= 0.5 + float64(cobertas)/float64(len(base))
+	}
+	for _, r := range rebaixar {
+		if strings.Contains(tudo, foldASCII(r)) {
+			sc *= 0.3
+			break
+		}
+	}
+	return sc
 }
 
 var sinonimos = map[string][]string{
@@ -255,37 +354,35 @@ func cmdSearch(src *Source, query string, limite int) error {
 	}
 	list = append(list, loadExternalCatalog(src)...)
 	base := tokenize(query)
-	if len(base) == 0 {
+	intencoes := intencoesDaBusca(query, src)
+	if len(base) == 0 && len(intencoes) == 0 {
 		return errors.New("informe ao menos uma palavra significativa para buscar")
 	}
 	syns := expandSynonyms(base)
+	var rebaixar []string
+	for _, it := range intencoes {
+		for _, t := range it.Buscar {
+			ft := foldASCII(t)
+			novo := true
+			for _, s := range syns {
+				if s == ft {
+					novo = false
+					break
+				}
+			}
+			if novo {
+				syns = append(syns, ft)
+			}
+		}
+		rebaixar = append(rebaixar, it.Rebaixar...)
+	}
 	type scored struct {
 		score float64
 		item  Recurso
 	}
 	var hits []scored
 	for _, it := range list {
-		nNome := foldASCII(it.Nome)
-		nCat := foldASCII(it.Categoria)
-		nUso := foldASCII(it.Uso)
-		all := nNome + " " + nCat + " " + nUso
-		sc := 0.0
-		for _, w := range base {
-			if strings.Contains(nNome, w) {
-				sc += 5
-			}
-			if strings.Contains(nCat, w) {
-				sc += 3
-			}
-			if strings.Contains(nUso, w) {
-				sc += 2
-			}
-		}
-		for _, s := range syns {
-			if strings.Contains(all, s) {
-				sc += 1.2
-			}
-		}
+		sc := pontuar(base, syns, rebaixar, it.Nome, it.Categoria, it.Uso)
 		if it.Referencia {
 			sc *= 0.6
 		}
@@ -299,6 +396,12 @@ func cmdSearch(src *Source, query string, limite int) error {
 		}
 		return hits[i].item.Nome < hits[j].item.Nome
 	})
+	for i, it := range intencoes {
+		if i == 2 {
+			break
+		}
+		fmt.Printf("Ponto de partida: %s\n  Guia: %s%s\n", it.Titulo, urlRepositorio, it.Guia)
+	}
 	fmt.Printf("Resultados (%s): %d correspondência(s)\n", revLabel, len(hits))
 	if limite > len(hits) {
 		limite = len(hits)
@@ -573,6 +676,9 @@ func cmdInit(src *Source, pf ParsedFlags) error {
 		tempParent = ""
 	}
 	fmt.Printf("Projeto Kanex Snowball pronto em: %s (%d recursos materializados | Recibo: %s)\n", abs, count, rec.ID)
+	if pf.Values["ambiente"] == "" {
+		fmt.Println("Preparado para Claude Code, o padrão. Usa Codex, Gemini CLI, Antigravity ou outra IA? Crie de novo com --ambiente codex, gemini, antigravity ou portatil.")
+	}
 	return nil
 }
 
@@ -959,7 +1065,7 @@ func cmdCache(src *Source, action string) error {
 }
 
 var subcommandHelp = map[string]string{
-	"init":       "snowball init <NomeDoProjeto> [--pack <pacote>] [--tipo <tipo>] [--pasta <dir>]\n  Cria a pasta do projeto com AGENTS.md, memória local (.agente-local/) e as skills do pacote.",
+	"init":       "snowball init <NomeDoProjeto> [--pack <pacote>] [--tipo geral|canal|jogo] [--ambiente claude|codex|gemini|antigravity|portatil] [--pasta <caminho>]\n  Cria a pasta do projeto com AGENTS.md, memória local (.agente-local/) e as skills do pacote.\n  --ambiente: onde a IA lê as skills (padrão: claude). Use portatil para qualquer outra IA.\n  --pasta: caminho completo da pasta do projeto que será criada (não a pasta-mãe).",
 	"install":    "snowball install <skill|agent> <nome> [--projeto <dir>]\n  Instala uma skill ou um agente do catálogo no projeto atual.",
 	"remove":     "snowball remove <skill|agent> <nome> [--projeto <dir>]\n  Remove algo instalado (guarda cópia para revert).",
 	"revert":     "snowball revert [--projeto <dir>]\n  Desfaz a última instalação ou remoção.",
@@ -1068,7 +1174,7 @@ func main() {
 	case "contribute":
 		fmt.Println("Contribuição voluntária (sem exigir Git): https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=conhecimento.yml")
 	default:
-		fmt.Printf("Kanex Snowball CLI nativo v%s — Comandos: init, install, remove, revert, update, verify, search, info, list, status, resume, doctor, cache, contribute, version\n", version)
+		fmt.Printf("Kanex Snowball CLI nativo v%s\nComandos principais:\n  init <Nome>               cria a pasta do projeto (--ambiente para Codex, Gemini, Antigravity ou portatil)\n  search 'o que precisa'    procura no catálogo; aceita frases do dia a dia\n  install skill <nome>      instala uma skill no projeto atual\n  resume                    mostra onde o projeto parou\n  doctor                    confere a instalação\nTodos: init, install, remove, revert, update, verify, search, info, list, status, resume, doctor, cache, contribute, version.\nAjuda de um comando: snowball <comando> --help\n", version)
 	}
 
 	if err != nil {

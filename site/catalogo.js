@@ -21,6 +21,19 @@
     return n;
   };
 
+  // Mesmas regras da CLI (snowball_cli/motor.py): palavras vazias fora, intenções em linguagem do dia a dia.
+  const PALAVRAS_VAZIAS = new Set(("de da do das dos em no na nos nas um uma com para pra por que como quero preciso " +
+    "meu minha o a os as e ou se eu ela ele sem so nao tenho ter posso depois antes ja mais muito isso esse essa " +
+    "quando onde qual ao aos the and for to of my").split(" "));
+  const URL_REPOSITORIO = "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/";
+  const textoDeBusca = (s) => " " + norm(s).split(/[^a-z0-9]+/).join(" ").trim() + " ";
+
+  function intencoesDaBusca(q) {
+    const t = textoDeBusca(q);
+    return (dados.intencoes || []).filter((it) =>
+      (it.quando || []).every((grupo) => grupo.some((termo) => t.includes(" " + norm(termo)))));
+  }
+
   const lista = $("cat-lista");
   if (!lista) return;
 
@@ -172,21 +185,51 @@
     if (estado.custo && item.custo !== estado.custo) return false;
     if (estado.tipo && item.tipo !== estado.tipo) return false;
     if (estado.proprio && item.origem !== "kanex-snowball") return false;
-    if (!palavras.length) return true;
-    const alvo = item._busca;
-    return palavras.every((p) => alvo.includes(p));
+    return casaTexto(item, palavras);
   }
 
   function combinaSemSetor(item, palavras) {
     if (estado.custo && item.custo !== estado.custo) return false;
     if (estado.tipo && item.tipo !== estado.tipo) return false;
     if (estado.proprio && item.origem !== "kanex-snowball") return false;
-    return palavras.every((p) => item._busca.includes(p));
+    return casaTexto(item, palavras);
+  }
+
+  // Modo estrito: todas as palavras. Se nada aparecer, modo parcial: itens com parte das palavras ou com os
+  // termos da intenção reconhecida, ordenados pela pontuação (como na CLI).
+  let modoParcial = false;
+  let extras = [];
+  function pontos(item, palavras) {
+    let sc = 0;
+    let cobertas = 0;
+    const nome = norm(item.nome);
+    palavras.forEach((p) => {
+      let achou = false;
+      if (nome.includes(p)) { sc += 5; achou = true; }
+      if (item._busca.includes(p)) { sc += 2; achou = true; }
+      if (achou) cobertas++;
+    });
+    extras.forEach((e) => { if (item._busca.includes(e)) sc += 1.2; });
+    return palavras.length ? sc * (0.5 + cobertas / palavras.length) : sc;
+  }
+  function casaTexto(item, palavras) {
+    if (!palavras.length) return true;
+    if (!modoParcial) return palavras.every((p) => item._busca.includes(p));
+    return item._pontos > 0;
   }
 
   function render() {
     gravarUrl();
-    const palavras = norm(estado.q).split(/\s+/).filter((w) => w.length > 1);
+    const todas = norm(estado.q).split(/[^a-z0-9]+/).filter((w) => w.length > 1);
+    const semVazias = todas.filter((w) => !PALAVRAS_VAZIAS.has(w));
+    const palavras = semVazias.length ? semVazias : todas;
+    const intencoes = estado.q.trim() ? intencoesDaBusca(estado.q) : [];
+    extras = [...new Set(intencoes.flatMap((it) => (it.buscar || []).map(norm)))];
+    modoParcial = false;
+    if (palavras.length && !dados.itens.some((it) => combinaSemSetor(it, palavras))) {
+      modoParcial = true;
+      dados.itens.forEach((it) => { it._pontos = pontos(it, palavras); });
+    }
     const porSetor = new Map();
     const contagem = new Map();
     let total = 0;
@@ -213,14 +256,51 @@
       }
     });
 
+    // No modo parcial, uma lista só, ordenada pela pontuação: separar por setor esconderia os melhores.
+    let secoes = dados.setores;
+    if (modoParcial && total) {
+      const todosItens = [...porSetor.values()].flat().sort((a, b) => b._pontos - a._pontos);
+      const corte = todosItens[0]._pontos * 0.4;
+      const melhores = todosItens.filter((it) => it._pontos >= corte).slice(0, 24);
+      porSetor.clear();
+      porSetor.set("mais-proximos", melhores);
+      total = melhores.length;
+      secoes = [{ id: "mais-proximos", nome: "Os mais próximos da sua busca", pergunta: "Itens com parte das palavras, do mais próximo para o menos próximo." }];
+    }
+
     lista.replaceChildren();
+    if (intencoes.length) {
+      const caixa = el("aside", "cat-partida");
+      caixa.setAttribute("aria-label", "Ponto de partida");
+      caixa.appendChild(el("p", "cat-partida-rotulo", "Ponto de partida para o que você descreveu"));
+      const ul = el("ul");
+      intencoes.slice(0, 2).forEach((it) => {
+        const li = el("li");
+        const a = el("a", null, it.titulo);
+        a.href = URL_REPOSITORIO + it.guia;
+        a.rel = "noopener";
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      caixa.appendChild(ul);
+      caixa.appendChild(el("p", "muted", "É um guia passo a passo, não um item do catálogo. Os itens abaixo ajudam depois."));
+      lista.appendChild(caixa);
+    }
+    if (modoParcial && total) {
+      lista.appendChild(el("p", "muted cat-aviso-parcial", "Nenhum item tem todas as palavras da busca. Mostrando os que têm parte delas, os mais próximos primeiro."));
+    }
     if (!total) {
       const vazio = el("div", "cat-empty");
       vazio.appendChild(el("p", null, "Nada encontrado com esses filtros."));
-      vazio.appendChild(el("p", "muted", "Tente descrever o problema com outras palavras, tire um filtro ou pergunte à sua IA: ela pode pesquisar e testar algo que ainda não está aqui."));
+      vazio.appendChild(el("p", "muted", intencoes.length
+        ? "Comece pelo guia acima. Se quiser ver itens, tire um filtro."
+        : "Tente descrever o problema com outras palavras, tire um filtro ou pergunte à sua IA: ela pode pesquisar e testar algo que ainda não está aqui."));
+      const geral = el("a", null, "Ver todos os guias por momento");
+      geral.href = URL_REPOSITORIO + "docs/README.md";
+      vazio.appendChild(geral);
       lista.appendChild(vazio);
     }
-    dados.setores.forEach((s) => {
+    secoes.forEach((s) => {
       const itens = porSetor.get(s.id);
       if (!itens) return;
       const sec = el("section", "cat-setor");

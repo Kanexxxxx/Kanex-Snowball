@@ -1,13 +1,13 @@
 {
-  "gerado_em": "2026-12-16T12:52:40.884913+00:00",
-  "revisao_git": "e6fec14c612f848dd62acbb1afad9e026ef9ff18",
+  "gerado_em": "2026-12-16T13:36:04.566789+00:00",
+  "revisao_git": "825bba6ba3cfa2eae9fb4cb851e7a8b32071d7a2",
   "totais": {
     "skills": 864,
     "agentes": 112,
     "modelos": 14,
     "ferramentas": 45,
     "conhecimentos": 7,
-    "pacotes": 44
+    "pacotes": 45
   },
   "agentes": [
     {
@@ -137,7 +137,8 @@
         "Write"
       ],
       "pacotes": [
-        "apis"
+        "apis",
+        "produto-web-multiusuario"
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
@@ -373,6 +374,7 @@
       ],
       "pacotes": [
         "apis",
+        "produto-web-multiusuario",
         "vendas-e-planilhas"
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
@@ -869,6 +871,7 @@
         "ia-local",
         "ia-na-nuvem",
         "modelos-e-plugins",
+        "produto-web-multiusuario",
         "sites"
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
@@ -1300,7 +1303,9 @@
         "Glob",
         "Bash"
       ],
-      "pacotes": [],
+      "pacotes": [
+        "produto-web-multiusuario"
+      ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
       "maturidade": 3,
@@ -1401,7 +1406,9 @@
         "Grep",
         "Glob"
       ],
-      "pacotes": [],
+      "pacotes": [
+        "produto-web-multiusuario"
+      ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
       "maturidade": 3,
@@ -2188,7 +2195,9 @@
         "Glob",
         "Bash"
       ],
-      "pacotes": [],
+      "pacotes": [
+        "produto-web-multiusuario"
+      ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
       "maturidade": 3,

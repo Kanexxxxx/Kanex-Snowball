@@ -36,9 +36,13 @@ ENV_TARGETS = {
 }
 
 STOPWORDS = {
-    "de", "da", "do", "em", "no", "na", "um", "uma", "com", "para", "por", "que",
-    "como", "quero", "preciso", "meu", "minha", "o", "a", "os", "as", "e", "ou",
+    "de", "da", "do", "das", "dos", "em", "no", "na", "nos", "nas", "um", "uma", "com", "para", "pra", "por", "que",
+    "como", "quero", "preciso", "meu", "minha", "o", "a", "os", "as", "e", "ou", "se", "eu", "ela", "ele",
+    "sem", "so", "nao", "tenho", "ter", "posso", "depois", "antes", "ja", "mais", "muito", "isso", "esse", "essa",
+    "quando", "onde", "qual", "ao", "aos", "the", "and", "for", "to", "of", "my",
 }
+
+URL_REPOSITORIO = "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/"
 
 SINONIMOS = {
     "voz": ["narracao", "tts", "audio", "fala", "locucao", "kokoro", "elevenlabs"],
@@ -88,6 +92,52 @@ def expand_synonyms(words: list[str]) -> list[str]:
             if w in arr and k not in base:
                 extra.add(k)
     return sorted(extra)
+
+
+def texto_de_busca(text: str) -> str:
+    """Busca normalizada com espaços nas pontas, para casar termos no começo de palavra."""
+    return " " + " ".join(re.split(r"[^a-z0-9]+", fold_ascii(text))).strip() + " "
+
+
+def intencoes_da_busca(query: str, dados: dict) -> list[dict]:
+    """Intenções de recursos/intencoes.json que valem para a busca: cada grupo precisa de um termo presente."""
+    q = texto_de_busca(query)
+    achadas = []
+    for it in dados.get("intencoes", []):
+        if all(any(" " + fold_ascii(t) in q for t in grupo) for grupo in it.get("quando", [])):
+            achadas.append(it)
+    return achadas
+
+
+def pontuar(base: list[str], extras: list[str], rebaixar: list[str], nome: str, categoria: str, uso: str) -> float:
+    """Mesma regra nas três CLIs: nome vale mais que categoria, que vale mais que descrição.
+
+    Itens que cobrem mais palavras da busca sobem; termos de 'rebaixar' derrubam o item.
+    """
+    n_nome, n_cat, n_uso = fold_ascii(nome), fold_ascii(categoria), fold_ascii(uso)
+    tudo = f"{n_nome} {n_cat} {n_uso}"
+    sc = 0.0
+    cobertas = 0
+    for w in base:
+        achou = False
+        if w in n_nome:
+            sc += 5
+            achou = True
+        if w in n_cat:
+            sc += 3
+            achou = True
+        if w in n_uso:
+            sc += 2
+            achou = True
+        cobertas += achou
+    for s in extras:
+        if s in tudo:
+            sc += 1.2
+    if base:
+        sc *= 0.5 + cobertas / len(base)
+    if any(fold_ascii(r) in tudo for r in rebaixar):
+        sc *= 0.3
+    return sc
 
 
 def validate_rel_posix(rel: str) -> None:

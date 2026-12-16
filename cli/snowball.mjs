@@ -43,9 +43,44 @@ const ENV_TARGETS = {
 };
 
 const STOPWORDS = new Set([
-  "de", "da", "do", "em", "no", "na", "um", "uma", "com", "para", "por", "que",
-  "como", "quero", "preciso", "meu", "minha", "o", "a", "os", "as", "e", "ou",
+  "de", "da", "do", "das", "dos", "em", "no", "na", "nos", "nas", "um", "uma", "com", "para", "pra", "por", "que",
+  "como", "quero", "preciso", "meu", "minha", "o", "a", "os", "as", "e", "ou", "se", "eu", "ela", "ele",
+  "sem", "so", "nao", "tenho", "ter", "posso", "depois", "antes", "ja", "mais", "muito", "isso", "esse", "essa",
+  "quando", "onde", "qual", "ao", "aos", "the", "and", "for", "to", "of", "my",
 ]);
+
+const URL_REPOSITORIO = "https://github.com/Kanexxxxx/Kanex-Snowball/blob/main/";
+
+// Mesmas regras de snowball_cli/motor.py: intenções em linguagem do dia a dia e pontuação por cobertura.
+function textoDeBusca(s) {
+  return " " + foldASCII(s).split(/[^a-z0-9]+/).join(" ").trim() + " ";
+}
+
+function intencoesDaBusca(query, dados) {
+  const q = textoDeBusca(query);
+  return (dados.intencoes || []).filter((it) =>
+    (it.quando || []).every((grupo) => grupo.some((t) => q.includes(" " + foldASCII(t)))));
+}
+
+function pontuar(base, extras, rebaixar, nome, categoria, uso) {
+  const nNome = foldASCII(nome || "");
+  const nCat = foldASCII(categoria || "");
+  const nUso = foldASCII(uso || "");
+  const tudo = `${nNome} ${nCat} ${nUso}`;
+  let sc = 0;
+  let cobertas = 0;
+  for (const w of base) {
+    let achou = false;
+    if (nNome.includes(w)) { sc += 5; achou = true; }
+    if (nCat.includes(w)) { sc += 3; achou = true; }
+    if (nUso.includes(w)) { sc += 2; achou = true; }
+    if (achou) cobertas++;
+  }
+  for (const s of extras) if (tudo.includes(s)) sc += 1.2;
+  if (base.length) sc *= 0.5 + cobertas / base.length;
+  if (rebaixar.some((r) => tudo.includes(foldASCII(r)))) sc *= 0.3;
+  return sc;
+}
 
 const SINONIMOS = {
   voz: ["narracao", "tts", "audio", "fala", "locucao", "kokoro", "elevenlabs"],
@@ -674,7 +709,7 @@ function hasCmd(cmd) {
 }
 
 const SUBCOMMAND_HELP = {
-  init: "snowball init <NomeDoProjeto> [--pack <pacote>] [--tipo <tipo>] [--pasta <dir>]\n  Cria a pasta do projeto com AGENTS.md, memória local (.agente-local/) e as skills do pacote.",
+  init: "snowball init <NomeDoProjeto> [--pack <pacote>] [--tipo geral|canal|jogo] [--ambiente claude|codex|gemini|antigravity|portatil] [--pasta <caminho>]\n  Cria a pasta do projeto com AGENTS.md, memória local (.agente-local/) e as skills do pacote.\n  --ambiente: onde a IA lê as skills (padrão: claude). Use portatil para qualquer outra IA.\n  --pasta: caminho completo da pasta do projeto que será criada (não a pasta-mãe).",
   install: "snowball install <skill|agent> <nome> [--projeto <dir>]\n  Instala uma skill ou um agente do catálogo no projeto atual.",
   remove: "snowball remove <skill|agent> <nome> [--projeto <dir>]\n  Remove algo instalado (guarda cópia para revert).",
   revert: "snowball revert [--projeto <dir>]\n  Desfaz a última instalação ou remoção.",
@@ -737,8 +772,15 @@ async function main() {
   if (cmd === "search") {
     const query = pf.positional.join(" ");
     const base = tokenize(query);
-    if (!base.length) throw new Error("Informe ao menos uma palavra significativa para buscar.");
+    let intencoes = [];
+    try {
+      // Pontos de partida em linguagem do dia a dia; revisões antigas não têm o arquivo.
+      intencoes = intencoesDaBusca(pf.positional.join(" "), JSON.parse((await src.readFile("recursos/intencoes.json")).toString("utf8")));
+    } catch {}
+    if (!base.length && !intencoes.length) throw new Error("Informe ao menos uma palavra significativa para buscar.");
     const syns = expandSynonyms(base);
+    for (const it of intencoes) for (const t of it.buscar || []) if (!syns.includes(foldASCII(t))) syns.push(foldASCII(t));
+    const rebaixar = intencoes.flatMap((it) => it.rebaixar || []);
     const rev = await src.resolveRevision();
     const list = JSON.parse((await src.readFile("recursos/indice.json")).toString("utf8"));
     for (const extra of ["recursos/catalogo-externo.json", "recursos/acervo.json"]) {
@@ -750,22 +792,13 @@ async function main() {
     const lim = Math.min(50, Math.max(1, Number(pf.values.limite || 10)));
     const hits = list
       .map((it) => {
-        const nNome = foldASCII(it.nome);
-        const nCat = foldASCII(it.categoria);
-        const nUso = foldASCII(it.uso);
-        const all = `${nNome} ${nCat} ${nUso}`;
-        let sc = 0;
-        for (const w of base) {
-          if (nNome.includes(w)) sc += 5;
-          if (nCat.includes(w)) sc += 3;
-          if (nUso.includes(w)) sc += 2;
-        }
-        for (const s of syns) if (all.includes(s)) sc += 1.2;
+        let sc = pontuar(base, syns, rebaixar, it.nome, it.categoria, it.uso);
         if (it.referencia) sc *= 0.6;
         return sc > 0 ? { sc: sc + (it.nivel_maturidade || 0) * 0.1, it } : null;
       })
       .filter(Boolean)
-      .sort((a, b) => b.sc - a.sc || a.it.nome.localeCompare(b.it.nome));
+      .sort((a, b) => b.sc - a.sc || (a.it.nome < b.it.nome ? -1 : a.it.nome > b.it.nome ? 1 : 0));
+    for (const it of intencoes.slice(0, 2)) console.log(`Ponto de partida: ${it.titulo}\n  Guia: ${URL_REPOSITORIO}${it.guia}`);
     console.log(`Resultados (${rev.slice(0, 12)}): ${hits.length} correspondência(s)`);
     for (const { it } of hits.slice(0, lim)) {
       console.log(`- ${it.nome} [${it.categoria} · N${it.nivel_maturidade || 0}]\n  ${it.uso}\n  Fonte: ${it.fonte}`);
@@ -901,6 +934,7 @@ async function main() {
         tempParent = "";
       }
       console.log(`Projeto Kanex Snowball pronto em: ${abs} (${installedCount} recursos materializados | Recibo: ${rec.id})`);
+      if (!pf.values.ambiente) console.log("Preparado para Claude Code, o padrão. Usa Codex, Gemini CLI, Antigravity ou outra IA? Crie de novo com --ambiente codex, gemini, antigravity ou portatil.");
     } catch (err) {
       if (tempParent) try { rmSync(tempParent, { recursive: true, force: true }); } catch {}
       throw err;
@@ -1143,7 +1177,7 @@ async function main() {
     return;
   }
 
-  console.log(`Kanex Snowball CLI v${VERSION} — Comandos: init, install, remove, revert, update, verify, search, info, list, status, resume, doctor, cache, contribute, version`);
+  console.log(`Kanex Snowball CLI v${VERSION}\nComandos principais:\n  init <Nome>               cria a pasta do projeto (--ambiente para Codex, Gemini, Antigravity ou portatil)\n  search 'o que precisa'    procura no catálogo; aceita frases do dia a dia\n  install skill <nome>      instala uma skill no projeto atual\n  resume                    mostra onde o projeto parou\n  doctor                    confere a instalação\nTodos: init, install, remove, revert, update, verify, search, info, list, status, resume, doctor, cache, contribute, version.\nAjuda de um comando: snowball <comando> --help`);
 }
 
 main().catch((err) => {

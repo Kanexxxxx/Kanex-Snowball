@@ -1369,3 +1369,13 @@ html[data-contraste="alto"] a { text-decoration: underline; }
 .cracha-faz::before { content: "Faz: "; color: var(--muted); font-weight: 700; }
 .cracha-onde { grid-column: 1 / -1; margin: 0; font-size: 0.8rem; color: var(--muted); }
 .cracha .ficha-pe { grid-column: 1 / -1; }
+
+/* Ponto de partida da busca em linguagem do dia a dia: um guia, separado dos itens do catálogo. */
+.cat-partida { margin: 0 0 1.25rem; padding: 1rem 1.25rem; border: 1px solid var(--border-strong); border-left: 4px solid var(--accent, currentColor); border-radius: var(--radius); background: var(--surface, transparent); }
+.cat-partida-rotulo { margin: 0 0 .4rem; font-weight: 700; }
+.cat-partida ul { margin: 0 0 .4rem; padding-left: 1.1rem; }
+.cat-partida li { margin: .2rem 0; }
+.cat-partida .muted, .cat-aviso-parcial { margin: 0; font-size: .9rem; }
+.cat-aviso-parcial { margin: 0 0 1rem; }
+.comecar-ajuda { margin: .8rem 0 0; font-size: .9rem; color: var(--muted); }
+.comecar-ajuda a { color: inherit; text-decoration: underline; }

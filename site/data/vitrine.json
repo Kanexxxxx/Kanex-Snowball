@@ -27436,5 +27436,449 @@
    "origem": "externo",
    "snowball": "snowball search \"yt-dlp\""
   }
+ ],
+ "intencoes": [
+  {
+   "id": "so-celular",
+   "titulo": "Começar só com o celular",
+   "quando": [
+    [
+     "celular",
+     "telefone",
+     "smartphone",
+     "iphone",
+     "android"
+    ],
+    [
+     "so ",
+     "sem ",
+     "apenas",
+     "nao tenho",
+     "gastar",
+     "gratis",
+     "computador",
+     "pc ",
+     "notebook",
+     "instalar"
+    ]
+   ],
+   "guia": "docs/guias/so-com-celular.md",
+   "buscar": [
+    "hospedagem",
+    "landing",
+    "whatsapp",
+    "formulario",
+    "pages"
+   ],
+   "rebaixar": []
+  },
+  {
+   "id": "sem-dinheiro",
+   "titulo": "Começar sem gastar",
+   "quando": [
+    [
+     "sem ",
+     "nao posso",
+     "zero",
+     "pouco",
+     "nenhum"
+    ],
+    [
+     "dinheiro",
+     "gastar",
+     "grana",
+     "investir",
+     "verba",
+     "orcamento",
+     "pagar"
+    ]
+   ],
+   "guia": "docs/guias/negocios-e-marketing.md",
+   "buscar": [
+    "gratis",
+    "gratuito",
+    "free",
+    "orcamento"
+   ],
+   "rebaixar": []
+  },
+  {
+   "id": "renda",
+   "titulo": "Transformar uma habilidade em renda",
+   "quando": [
+    [
+     "renda",
+     "ganhar dinheiro",
+     "fazer dinheiro",
+     "vender",
+     "negocio",
+     "empreend",
+     "trabalhar por conta",
+     "extra"
+    ]
+   ],
+   "guia": "docs/guias/negocios-e-marketing.md",
+   "buscar": [
+    "vendas",
+    "marketing",
+    "whatsapp",
+    "landing",
+    "oferta"
+   ],
+   "rebaixar": []
+  },
+  {
+   "id": "sem-ideia",
+   "titulo": "Ainda não sei o que fazer",
+   "quando": [
+    [
+     "nao sei",
+     "sem ideia",
+     "nao tenho ideia",
+     "que fazer",
+     "por onde comec",
+     "qual ideia"
+    ]
+   ],
+   "guia": "docs/comecar/primeira-conversa.md",
+   "buscar": [
+    "descoberta",
+    "ideia",
+    "brainstorm"
+   ],
+   "rebaixar": []
+  },
+  {
+   "id": "preco",
+   "titulo": "Quanto cobrar e se a conta fecha",
+   "quando": [
+    [
+     "preco",
+     "precific",
+     "quanto cobr",
+     "margem",
+     "lucro",
+     "custo",
+     "prejuizo",
+     "ponto de equilibrio",
+     "planilha de custo"
+    ]
+   ],
+   "guia": "docs/guias/preco-e-conta.md",
+   "buscar": [
+    "orcamento",
+    "financ",
+    "planilha",
+    "pricing"
+   ],
+   "rebaixar": []
+  },
+  {
+   "id": "regras",
+   "titulo": "Licença, alvará, impostos e quando chamar um profissional",
+   "quando": [
+    [
+     "licenca",
+     "alvara",
+     "vigilancia",
+     "sanitari",
+     "anvisa",
+     "legal",
+     "lei ",
+     "imposto",
+     "mei",
+     "nota fiscal",
+     "cnpj",
+     "advogad",
+     "contador",
+     "regulament",
+     "permitido",
+     "pode vender",
+     "proibido"
+    ]
+   ],
+   "guia": "docs/guias/riscos-por-tipo-de-negocio.md",
+   "buscar": [
+    "juridico",
+    "lgpd",
+    "compliance",
+    "contrato"
+   ],
+   "rebaixar": []
+  },
+  {
+   "id": "cobrar-online",
+   "titulo": "Receber pagamento com segurança",
+   "quando": [
+    [
+     "pagamento",
+     "pagar",
+     "cobrar",
+     "cobranca",
+     "pix",
+     "cartao",
+     "checkout",
+     "boleto",
+     "receber dinheiro",
+     "assinatura",
+     "mercado pago"
+    ]
+   ],
+   "guia": "docs/guias/sistema-com-dinheiro-e-dados.md",
+   "buscar": [
+    "pagamento-em-sandbox",
+    "mercado-pago",
+    "checkout",
+    "pix",
+    "stripe"
+   ],
+   "rebaixar": [
+    "cloudflare",
+    "container",
+    "isolamento de codigo",
+    "execucao de codigo",
+    "e2b",
+    "microvm"
+   ]
+  },
+  {
+   "id": "login",
+   "titulo": "Login e área do cliente",
+   "quando": [
+    [
+     "login",
+     "entrar com",
+     "senha",
+     "cadastro",
+     "area do cliente",
+     "conta de cliente",
+     "autentic",
+     "usuario"
+    ]
+   ],
+   "guia": "docs/guias/sistema-com-dinheiro-e-dados.md",
+   "buscar": [
+    "login-seguro",
+    "auth",
+    "autenticacao",
+    "sessao"
+   ],
+   "rebaixar": []
+  },
+  {
+   "id": "dados-pessoais",
+   "titulo": "Guardar dados de clientes do jeito certo",
+   "quando": [
+    [
+     "lgpd",
+     "privacidade",
+     "dados de client",
+     "dados pessoais",
+     "cpf",
+     "endereco dos client",
+     "vazamento"
+    ]
+   ],
+   "guia": "docs/guias/sistema-com-dinheiro-e-dados.md",
+   "buscar": [
+    "lgpd",
+    "privacidade",
+    "seguranca",
+    "criptografia"
+   ],
+   "rebaixar": []
+  },
+  {
+   "id": "imprevisto",
+   "titulo": "Quando algo dá errado com um pedido ou cliente",
+   "quando": [
+    [
+     "acabou",
+     "faltou",
+     "falta ",
+     "atras",
+     "cancel",
+     "reclam",
+     "devolu",
+     "troca",
+     "mudou de ideia",
+     "desistiu",
+     "nao chegou",
+     "errado",
+     "imprevisto",
+     "estorno",
+     "reembolso",
+     "proposta antiga",
+     "versao antiga",
+     "mudou o pedido",
+     "alterou o pedido",
+     "entregar uma parte",
+     "entrega parcial",
+     "parcial",
+     "o resto"
+    ]
+   ],
+   "guia": "docs/guias/operacao-com-gente.md",
+   "buscar": [
+    "atendimento",
+    "suporte",
+    "whatsapp",
+    "crm",
+    "fila"
+   ],
+   "rebaixar": []
+  },
+  {
+   "id": "atendimento",
+   "titulo": "Atendimento, suporte e plantão",
+   "quando": [
+    [
+     "atendiment",
+     "suporte",
+     "plantao",
+     "responder client",
+     "sac ",
+     "fila",
+     "turno"
+    ]
+   ],
+   "guia": "docs/guias/operacao-com-gente.md",
+   "buscar": [
+    "atendimento",
+    "suporte",
+    "crm",
+    "whatsapp"
+   ],
+   "rebaixar": []
+  },
+  {
+   "id": "primeiros-clientes",
+   "titulo": "Mostrar para as primeiras pessoas",
+   "quando": [
+    [
+     "primeiros client",
+     "primeiro client",
+     "feedback",
+     "opiniao",
+     "validar",
+     "testar a ideia",
+     "testar ideia",
+     "ninguem compra",
+     "ninguem comprou",
+     "divulgar",
+     "mostrar para"
+    ]
+   ],
+   "guia": "docs/guias/mostrar-para-alguem.md",
+   "buscar": [
+    "marketing",
+    "pesquisa",
+    "entrevista",
+    "validacao"
+   ],
+   "rebaixar": []
+  },
+  {
+   "id": "publicar",
+   "titulo": "Colocar o site no ar",
+   "quando": [
+    [
+     "publicar",
+     "colocar no ar",
+     "por no ar",
+     "hospedar",
+     "hospedagem",
+     "dominio",
+     "site no ar",
+     "link do site"
+    ]
+   ],
+   "guia": "docs/guias/so-com-celular.md",
+   "buscar": [
+    "hospedagem-de-site",
+    "pages",
+    "netlify",
+    "vercel",
+    "deploy"
+   ],
+   "rebaixar": []
+  },
+  {
+   "id": "cresceu",
+   "titulo": "Quando a planilha ou a página não aguentam mais",
+   "quando": [
+    [
+     "planilha nao",
+     "nao aguenta",
+     "muitos pedidos",
+     "banco de dados",
+     "guardar pedidos",
+     "estoque",
+     "sistema de verdade",
+     "migrar",
+     "varias pessoas"
+    ]
+   ],
+   "guia": "docs/guias/quando-o-prototipo-nao-basta.md",
+   "buscar": [
+    "postgres",
+    "sqlite",
+    "supabase",
+    "banco",
+    "api"
+   ],
+   "rebaixar": []
+  },
+  {
+   "id": "marketplace",
+   "titulo": "Plataforma que liga dois lados",
+   "quando": [
+    [
+     "marketplace",
+     "plataforma",
+     "aplicativo de",
+     "app de",
+     "dois lados",
+     "intermedi",
+     "conectar quem",
+     "ligar quem"
+    ]
+   ],
+   "guia": "docs/guias/perguntas-por-tipo-de-projeto.md",
+   "buscar": [
+    "marketplace",
+    "pagamento",
+    "api",
+    "login-seguro"
+   ],
+   "rebaixar": []
+  },
+  {
+   "id": "comida",
+   "titulo": "Vender comida feita em casa",
+   "quando": [
+    [
+     "marmita",
+     "bolo",
+     "doce",
+     "comida",
+     "salgado",
+     "lanche",
+     "refeic",
+     "confeitaria",
+     "padaria",
+     "congelad"
+    ]
+   ],
+   "guia": "docs/guias/riscos-por-tipo-de-negocio.md",
+   "buscar": [
+    "cardapio",
+    "whatsapp",
+    "delivery",
+    "landing",
+    "instagram"
+   ],
+   "rebaixar": []
+  }
  ]
 }

@@ -112,6 +112,11 @@ Sem a CLI: `python ferramentas/novo_projeto.py MeuSite --tipo geral --pacote sit
   para páginas simples e é editado pelo próprio celular.
 - Sistemas com login e banco de dados são difíceis só pelo celular. Diga isso com honestidade e proponha começar
   pela página com o botão do WhatsApp, que já resolve muita coisa.
+- Passo a passo de publicação tocando na tela, e o que fazer quando a ideia precisa de login, banco ou pagamento:
+  [só com o celular](so-com-celular.md).
+- Quando o projeto vira sistema com pagamento ou dados de clientes, siga a ordem de
+  [sistema com dinheiro e dados](sistema-com-dinheiro-e-dados.md) e confira se é hora de migrar em
+  [quando o protótipo não basta](quando-o-prototipo-nao-basta.md).
 
 ---
 

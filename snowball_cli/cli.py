@@ -49,9 +49,16 @@ def _cmd_doctor(src: motor.Source) -> int:
 
 def _cmd_search(src: motor.Source, query: str, limite: int) -> int:
     base = motor.tokenize(query)
-    if not base:
+    try:  # pontos de partida em linguagem do dia a dia; revisões antigas não têm o arquivo
+        intencoes = motor.intencoes_da_busca(query, json.loads(src.read_file("recursos/intencoes.json").decode("utf-8")))
+    except Exception:
+        intencoes = []
+    if not base and not intencoes:
         raise ValueError("Informe ao menos uma palavra significativa para buscar.")
     syns = motor.expand_synonyms(base)
+    for it in intencoes:
+        syns += [motor.fold_ascii(t) for t in it.get("buscar", []) if motor.fold_ascii(t) not in syns]
+    rebaixar = [r for it in intencoes for r in it.get("rebaixar", [])]
     rev = src.resolve_revision()
     items = json.loads(src.read_file("recursos/indice.json").decode("utf-8"))
     for extra in ("recursos/catalogo-externo.json", "recursos/acervo.json"):
@@ -61,26 +68,14 @@ def _cmd_search(src: motor.Source, query: str, limite: int) -> int:
             pass
     hits = []
     for it in items:
-        n_nome = motor.fold_ascii(it.get("nome", ""))
-        n_cat = motor.fold_ascii(it.get("categoria", ""))
-        n_uso = motor.fold_ascii(it.get("uso", ""))
-        all_txt = f"{n_nome} {n_cat} {n_uso}"
-        sc = 0.0
-        for w in base:
-            if w in n_nome:
-                sc += 5
-            if w in n_cat:
-                sc += 3
-            if w in n_uso:
-                sc += 2
-        for s in syns:
-            if s in all_txt:
-                sc += 1.2
+        sc = motor.pontuar(base, syns, rebaixar, it.get("nome", ""), it.get("categoria", ""), it.get("uso", ""))
         if it.get("referencia"):
             sc *= 0.6
         if sc > 0:
             hits.append((sc + float(it.get("nivel_maturidade", 0)) * 0.1, it["nome"], it))
     hits.sort(key=lambda r: (-r[0], r[1]))
+    for it in intencoes[:2]:
+        print(f"Ponto de partida: {it['titulo']}\n  Guia: {motor.URL_REPOSITORIO}{it['guia']}")
     print(f"Resultados ({rev[:12]}): {len(hits)} correspondência(s)")
     for _, _, it in hits[:limite]:
         print(f"- {it['nome']} [{it['categoria']} · N{it.get('nivel_maturidade', 0)}]\n  {it.get('uso', '')}\n  Fonte: {it.get('fonte', '')}")
@@ -161,10 +156,12 @@ def main(argv: list[str] | None = None) -> int:
 
     p_init = sub.add_parser("init", parents=[common], help="Cria projeto e materializa skills/especialistas")
     p_init.add_argument("pasta", nargs="?", default=None)
-    p_init.add_argument("--pasta", dest="pasta_flag", default=None)
+    p_init.add_argument("--pasta", dest="pasta_flag", default=None,
+                        help="caminho completo da pasta do projeto que será criada (não a pasta-mãe)")
     p_init.add_argument("--pack", "--pacote", dest="pack", default="descoberta")
     p_init.add_argument("--tipo", choices=["geral", "canal", "jogo"], default="geral")
-    p_init.add_argument("--ambiente", choices=list(motor.ENV_TARGETS), default="claude")
+    p_init.add_argument("--ambiente", choices=list(motor.ENV_TARGETS), default=None,
+                        help="onde a IA lê as skills (padrão: claude); use portatil para qualquer outra IA")
     p_init.add_argument("--existente", action="store_true")
     p_init.add_argument("--simular", action="store_true")
 
@@ -259,7 +256,11 @@ def main(argv: list[str] | None = None) -> int:
             raise ValueError(f"Recurso não encontrado: {a.recurso}")
         if a.cmd == "init":
             alvo = Path(a.pasta_flag or a.pasta or "MeuProjeto")
-            motor.init_project(src, alvo, pack=a.pack, tipo=a.tipo, ambiente=a.ambiente, existente=a.existente, simular=a.simular)
+            motor.init_project(src, alvo, pack=a.pack, tipo=a.tipo, ambiente=a.ambiente or "claude",
+                               existente=a.existente, simular=a.simular)
+            if not a.ambiente and not a.simular:
+                print("Preparado para Claude Code, o padrão. Usa Codex, Gemini CLI, Antigravity ou outra IA? "
+                      "Crie de novo com --ambiente codex, gemini, antigravity ou portatil.")
             return 0
         if a.cmd == "install":
             proj = Path(a.projeto).resolve()

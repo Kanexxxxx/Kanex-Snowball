@@ -22,8 +22,14 @@ Se é a sua primeira vez, leia só o primeiro bloco. O resto você abre quando p
 | Área | Guia |
 |---|---|
 | Site, loja, sistema, integração | [Sites e sistemas](guias/sites-e-sistemas.md) |
+| Só tenho celular | [Só com o celular](guias/so-com-celular.md) |
+| Sistema com pagamento, login ou dados de clientes | [Sistema com dinheiro e dados](guias/sistema-com-dinheiro-e-dados.md) · [Quando o protótipo não basta](guias/quando-o-prototipo-nao-basta.md) |
+| Atendimento, suporte, plantão | [Operação com gente](guias/operacao-com-gente.md) |
 | Jogo | [Jogos](guias/jogos.md) |
-| Vender, divulgar, abrir um negócio | [Negócios e marketing](guias/negocios-e-marketing.md) |
+| Vender, divulgar, abrir um negócio | [Negócios e marketing](guias/negocios-e-marketing.md) · [Preço e conta](guias/preco-e-conta.md) |
+| Saber se precisa de licença, alvará ou advogado | [Riscos por tipo de negócio](guias/riscos-por-tipo-de-negocio.md) |
+| Mostrar para as primeiras pessoas | [Mostrar para alguém](guias/mostrar-para-alguem.md) |
+| Não esquecer nenhuma pergunta importante | [Perguntas por tipo de projeto](guias/perguntas-por-tipo-de-projeto.md) |
 | Vídeo e canal | [Vídeo piloto](guias/video-piloto.md) · [Voz e vídeo](guias/voz-e-video.md) |
 | 3D | [Blender](guias/blender.md) |
 | Escolher uma IA | [IA local e na nuvem](guias/ia-local-e-nuvem.md) · [Modelos locais](guias/modelos-locais.md) · [Editor e dispositivo](guias/ia-editor-e-dispositivo.md) |

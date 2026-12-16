@@ -227,5 +227,13 @@
   "documentos-para-entrega": [
     "revisor-de-documentos",
     "documentador-de-processos"
+  ],
+  "produto-web-multiusuario": [
+    "arquiteto-de-api",
+    "especialista-de-checkout",
+    "database-reviewer",
+    "security-reviewer",
+    "e2e-runner",
+    "auditor-de-dependencias"
   ]
 }

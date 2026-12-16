@@ -11,7 +11,8 @@ Comece com uma pergunta do criador e uma entrega curta. Um canal faceless começ
 | Dar voz própria ao projeto e fugir de fórmulas prontas | originalidade |
 | Avaliar modelos e espaço, memória ou custo por hora | ia-local, ia-na-nuvem |
 | Editar à mão ou montar com scripts | edicao-hibrida, shorts-faceless, quadrinhos-dublados |
-| Revisar vídeo, fala, imagem e documentos | qa-completo |
+| Revisar vídeo, fala, imagem e documentos (QA de mídia) | qa-completo |
+| Sistema com login, banco de dados e pagamento, usado por várias pessoas | produto-web-multiusuario |
 | Rodar lotes e retomar com pouco contexto | lotes-e-contexto |
 | Montar um site, API ou checkout | sites, apis |
 | Validar serviço, vendas ou atendimento | negocio-crm, marketing |

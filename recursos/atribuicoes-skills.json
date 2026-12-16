@@ -696,7 +696,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "0e7127577aec8b88b996285dd2a1ecccfb19ddd455b07f8ce5428dd869f5c471",
+    "sha256_manifesto": "35f8c0ff16d91d8b1ec7ec74fe2635106170e4990db9860e07466cea747b2724",
     "aviso": "skills/pagamento-em-sandbox/LICENSE",
     "caminho": "skills/pagamento-em-sandbox/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."

@@ -1,0 +1,8 @@
+ideia-em-uma-frase
+contrato-de-api
+login-seguro
+postgres-sem-servidor
+pagamento-em-sandbox
+integrar-api-de-terceiros
+webapp-testing
+revisao-defeito-primeiro

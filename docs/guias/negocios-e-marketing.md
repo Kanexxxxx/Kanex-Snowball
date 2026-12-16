@@ -84,6 +84,9 @@ Se a última linha der um número impossível para o tempo da pessoa, o problema
 descobrir isso agora. Ganhos que não são dinheiro (portfólio, aprendizado, clientes para outro serviço) também
 contam: anote-os.
 
+Plataforma, marketplace ou assinatura têm linhas que esta tabela não mostra (custo de conseguir cada lado, suporte,
+provisão de prejuízo, imposto). Use o roteiro completo, com auditoria da conta, em [preço e conta](preco-e-conta.md).
+
 ---
 
 ## 6. Divulgação sem cara de anúncio genérico
@@ -131,6 +134,7 @@ Especialistas: `gestor-de-orcamento`, `psicologia-do-publico`, `analista-de-publ
 - **Formalização:** no Brasil, o MEI costuma ser o primeiro passo para quem fatura pouco. As regras e os limites
   mudam; a IA indica o Portal do Empreendedor oficial e não promete valores de cabeça.
 - **Alimentos, cosméticos e saúde** têm regras sanitárias próprias. Avise a pessoa e indique a fonte oficial.
+- **Tabela por tipo de negócio**, com onde conferir cada regra e quando chamar contador ou advogado: [riscos por tipo de negócio](riscos-por-tipo-de-negocio.md). Para dinheiro de terceiros (marketplace, garantia, carteira), o portão é obrigatório antes de operar.
 - **Privacidade (LGPD):** guarde só o necessário dos clientes e nunca cole dados deles no chat da IA.
 - **Plataformas:** cada uma tem regras para venda e anúncio; leia antes de impulsionar.
 - **Imagens e marcas:** use fotos próprias ou com licença e registre a origem em
