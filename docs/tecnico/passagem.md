@@ -1,8 +1,8 @@
 # Passagem do Kanex Snowball
 
-## 13 de dezembro de 2026: portal novo, guias expandidos e acervo completo (branch `claude/pensive-cannon-k1qr59`, sem PR)
+## 13 de dezembro de 2026: portal novo, guias expandidos e acervo completo (juntado na `main` em 13/12, sem PR; portal publicado)
 
-- **Onde ver:** prévia privada do portal no Claude (artefato "Kanex Snowball — prévia do portal"). O GitHub Pages só muda quando o fundador juntar na `main` e rodar `pages-portal.yml`.
+- **Onde ver:** o portal no GitHub Pages, publicado pelo `pages-portal.yml` a partir da `main`.
 - **Portal.**
   - Noite como padrão; topo com estrelas e links em que a bola rola no hover.
   - Céu vivo nas aberturas (`initCeu`), rodapé novo com o morro e "Subir o morro".
@@ -26,9 +26,9 @@
   - O repositório cresceu: `skills/` tem cerca de 55 MB de arquivos (a taste-skill entrou sem a pasta `assets/` de 38 MB). Os instaladores baixam o repositório inteiro; se ficar pesado, dá para mover o acervo para um pacote opcional.
 - **Segurança.** Links quebrados da política de segurança e do código de conduta corrigidos. O scanner (`security/scanner.py`) acusa os `LICENSE.txt` das skills de terceiros por regra, e os e-mails dos autores dentro das licenças OFL das fontes. Os dois são esperados.
 - **Testes:** 87 em Python (5 pulados) e `go test`, todos passando.
-- **Falta, por decisão do fundador:**
-  - juntar na `main` e rodar `pages-portal.yml`;
-  - nova release, se quiser.
+- **Mudança no scanner, autorizada pelo fundador:** a linha universal de instalação (w.txt/l.txt do próprio Pages) entrou em `INSTALADORES_OFICIAIS`, e a regra de `pull_request_target` só vale em `.yml`/`.yaml`. Sem isso a CI acusava a própria documentação.
+- **Depois da junção:** o teste do painel de tokens quebrava só no Windows (saída com acento em cp1252); o `--json` agora sai em ASCII. A urllib3 da skill processing-s3-uploads subiu para 2.8.0 (três falhas conhecidas na 2.7.0), com os hashes do PyPI.
+- **Falta, por decisão do fundador:** nova release, se quiser.
 - **Falta de trabalho:**
   - a maturidade aparece como N0 em todas as skills na busca da CLI, porque o índice não tem `nivel_maturidade`; decidir a regra e preencher;
   - as 44 skills próprias mais curtas ainda podem ser aprofundadas;

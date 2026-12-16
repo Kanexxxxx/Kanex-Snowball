@@ -2,6 +2,8 @@
 
 ## Próxima versão
 
+- O painel de tokens funciona no terminal do Windows (a saída em JSON não quebra mais com acentos).
+- Dependência com falha conhecida atualizada numa skill do acervo (urllib3 2.8.0).
 - Portal mais escuro e com movimento: céu com estrelas que cintilam e estrelas cadentes, topo em que a bola rola sob o link, rodapé com o morro, páginas longas divididas em abas e listas que carregam aos poucos.
 - Skills que vieram em inglês agora aparecem em português, com o original a um clique ("Ver original em inglês"). A CLI também busca e mostra em português.
 - Cards de skills com cor e sinal por área e crédito de quem publicou; especialistas em formato de crachá.
