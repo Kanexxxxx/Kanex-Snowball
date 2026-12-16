@@ -129,7 +129,8 @@ def encosta(x0: float, w: float, y_esq: float, y_dir: float, base: float, bola_t
 def svg(w: int, h: int, titulo: str, corpo: str, desc: str = "") -> str:
     import re
     d = f"<desc>{desc}</desc>" if desc else ""
-    defs = "".join(f'<path id="{k}" d="{re.sub(r"(\d)\.\d+", r"\1", v)}"/>' for k, v in sorted(GLIFOS.items()))
+    inteiro = re.compile(r"(\d)\.\d+")
+    defs = "".join('<path id="%s" d="%s"/>' % (k, inteiro.sub(r"\1", v)) for k, v in sorted(GLIFOS.items()))
     GLIFOS.clear()
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" '
             f'aria-label="{titulo}"><title>{titulo}</title>{d}<defs>{defs}</defs>{corpo}</svg>\n')
