@@ -17,10 +17,14 @@ from functools import lru_cache
 import re
 from pathlib import Path
 
-from fontTools.pens.svgPathPen import SVGPathPen
-from fontTools.pens.transformPen import TransformPen
-from fontTools.ttLib import TTFont
-from fontTools.varLib.instancer import instantiateVariableFont
+try:  # só é preciso para desenhar; a conferência dos números funciona sem
+    from fontTools.pens.svgPathPen import SVGPathPen
+    from fontTools.ttLib import TTFont
+    from fontTools.varLib.instancer import instantiateVariableFont
+    import brotli  # noqa: F401  (as fontes do site são woff2)
+    DESENHA = True
+except ImportError:
+    DESENHA = False
 
 RAIZ = Path(__file__).resolve().parent.parent
 SAIDA = RAIZ / "assets" / "brand" / "readme"
@@ -34,7 +38,7 @@ EMOJI = "'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif"
 
 
 @lru_cache(maxsize=None)
-def fonte(qual: str) -> TTFont:
+def fonte(qual: str) -> "TTFont":
     if qual == "titulo":
         f = TTFont(UNBOUNDED)
         return instantiateVariableFont(f, {"wght": 640}, inplace=False)
@@ -239,7 +243,29 @@ def gerar() -> dict[str, str]:
     return arquivos
 
 
+def conferir_numeros() -> int:
+    """Sem fontTools: confere só os números gravados em cada cartão (<desc>rótulo=número</desc>)."""
+    velhos = []
+    for k, (_, num, rot, _) in enumerate(blocos_numeros(contagens())):
+        alvo = SAIDA / f"numero-{k + 1}.svg"
+        if not alvo.is_file() or f"<desc>{rot}={num}</desc>" not in alvo.read_text(encoding="utf-8"):
+            velhos.append(alvo.name)
+    faltam = [f"{n}.svg" for n, *_ in ENTRADAS] + [f"etapa-{k + 1}.svg" for k in range(len(ETAPAS))]
+    velhos += [n for n in faltam if not (SAIDA / n).is_file()]
+    if velhos:
+        print("Cartões do README desatualizados: " + ", ".join(velhos) + ". Rode (com fonttools e brotli): "
+              "python3 ferramentas/gerar_cartoes_readme.py")
+        return 1
+    print("Números dos cartões do README em dia (sem fonttools, o desenho não foi comparado).")
+    return 0
+
+
 def main() -> int:
+    if not DESENHA:
+        if "--conferir" in sys.argv:
+            return conferir_numeros()
+        print("Precisa de fonttools e brotli: pip install fonttools brotli")
+        return 2
     arquivos = gerar()
     if "--conferir" in sys.argv:
         velhos = [n for n, s in arquivos.items() if not (SAIDA / n).is_file() or (SAIDA / n).read_text(encoding="utf-8") != s]
