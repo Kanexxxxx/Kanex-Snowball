@@ -82,6 +82,7 @@
     const row = el("div", "cmd-row");
     row.appendChild(el("span", "cmd-label", rotulo));
     const code = el("code", null, comando);
+    code.tabIndex = 0;   // linha longa rola de lado; pelo teclado também
     row.appendChild(code);
     const ehComando = /\s/.test(comando) && !/^(site oficial|abrir no navegador|leitura|via )/i.test(comando);
     if (ehComando) {
@@ -97,24 +98,28 @@
   function icone(item) {
     const tile = el("div", "cat-icon");
     tile.setAttribute("aria-hidden", "true");
-    if (item.origem === "kanex-snowball") {
-      const img = el("img");
-      img.src = "assets/rastro.svg";
-      img.alt = "";
-      img.width = 28; img.height = 28;
-      tile.appendChild(img);
-      tile.classList.add("is-own");
-    } else if (item.icone) {
+    // Cada item ganha um tom próprio do setor; itens do kit levam as iniciais em vez de
+    // repetir a logo em todas as fichas, e um floquinho no canto diz que vêm no kit.
+    tile.style.setProperty("--tom-setor", `hsl(${TOM_SETOR(item.setor)} 46% 70%)`);
+    if (item.origem === "kanex-snowball") tile.classList.add("is-own");
+    if (item.icone && item.origem !== "kanex-snowball") {
       const m = el("span", "cat-icon-mask");
       m.style.setProperty("--icon", `url("assets/icones/${item.icone}.svg")`);
       tile.appendChild(m);
     } else {
       const letras = item.nome.replace(/[^\p{L}\p{N} ]/gu, " ").trim().split(/[\s-]+/).slice(0, 2).map((w) => w[0]).join("");
       tile.appendChild(el("span", "cat-icon-mono", (letras || "?").toUpperCase()));
-      tile.classList.add(item.origem === "kanex-snowball" ? "is-own" : "is-mono");
+      if (item.origem !== "kanex-snowball") tile.classList.add("is-mono");
     }
     return tile;
   }
+
+  const TOM_SETOR = (id) => {
+    let h = 0;
+    for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) % 360;
+    return (h * 7) % 360;
+  };
+  const REQUISITO_DO_KIT = "qualquer IA que leia Markdown; CLI snowball opcional";
 
   function nomeVisivel(item) {
     if (item.origem !== "kanex-snowball" || /\s/.test(item.nome)) return item.nome;
@@ -125,6 +130,7 @@
   function card(item) {
     const art = el("article", "cat-card");
     art.dataset.setor = item.setor;
+    art.style.setProperty("--tom-card", `hsl(${TOM_SETOR(item.setor)} 55% 78%)`);
     const head = el("div", "cat-card-head");
     head.appendChild(icone(item));
     const titulo = el("div", "cat-card-title");
@@ -139,7 +145,11 @@
     const meta = el("div", "cat-meta");
     meta.appendChild(el("span", "chip", TIPOS[item.tipo] || item.tipo));
     meta.appendChild(el("span", "chip " + (CUSTO_CLASSE[item.custo] || ""), item.custo));
-    if (item.origem === "kanex-snowball") meta.appendChild(el("span", "chip c-own", "Kanex Snowball"));
+    if (item.origem === "kanex-snowball") {
+      const kit = el("span", "chip c-own", "no kit");
+      kit.title = "Vem dentro do Kanex Snowball: instala com um comando";
+      meta.appendChild(kit);
+    }
     titulo.appendChild(meta);
     head.appendChild(titulo);
     art.appendChild(head);
@@ -162,7 +172,9 @@
       art.appendChild(troca);
     }
     const dl = el("dl", "cat-facts");
-    [["Precisa de", item.requisitos], ["Licença", item.licenca]].forEach(([k, v]) => {
+    // o requisito dos itens do kit é sempre o mesmo; ele fica dito uma vez no topo do setor
+    const requisito = item.requisitos === REQUISITO_DO_KIT ? "" : item.requisitos;
+    [["Precisa de", requisito], ["Licença", item.licenca]].forEach(([k, v]) => {
       if (!v) return;
       dl.appendChild(el("dt", null, k));
       dl.appendChild(el("dd", null, v));
@@ -312,6 +324,9 @@
       head.appendChild(h2);
       head.appendChild(el("p", "cat-pergunta", s.pergunta));
       if (s.cargos && s.cargos.length) head.appendChild(el("p", "muted cat-cargos", "Faz o papel de: " + s.cargos.join(", ")));
+      if (itens.some((it) => it.requisitos === REQUISITO_DO_KIT)) {
+        head.appendChild(el("p", "muted cat-kit-nota", "Os itens marcados “no kit” funcionam com qualquer IA que leia Markdown; o comando snowball é opcional."));
+      }
       sec.appendChild(head);
       const grid = el("div", "cat-grid");
       sec.appendChild(grid);
@@ -420,7 +435,8 @@
       dados.itens.forEach((it) => {
         it._busca = norm([it.nome, it.descricao, it.descricao_en || "", it.tipo, TIPOS[it.tipo], it.requisitos, it.setor, it.id].join(" "));
       });
-      $("cat-total").textContent = `${json.totais.itens} itens · ${json.totais.setores} setores · ${json.totais.proprios} do Kanex Snowball`;
+      const mil = (n) => n.toLocaleString("pt-BR");
+      $("cat-total").textContent = `${mil(json.totais.itens)} itens · ${json.totais.setores} setores · ${mil(json.totais.proprios)} vêm no kit`;
       montarFiltros();
       render();
     })

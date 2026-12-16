@@ -2520,42 +2520,6 @@
    "descricao_en": "Ensure .NET/C# code meets best practices for the solution/project."
   },
   {
-   "id": "kanex-receipts",
-   "nome": "/receipts — personal Claude Code impact report",
-   "tipo": "skill",
-   "setor": "direcao",
-   "custo": "grátis",
-   "licenca": "Apache-2.0",
-   "site": "https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/plugins/receipts/skills/receipts",
-   "instalar": "snowball install skill receipts",
-   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "Gera um relatório pessoal de uso e impacto do Claude Code a partir das sessões salvas no computador.",
-   "icone": "",
-   "origem": "kanex-snowball",
-   "snowball": "snowball install skill receipts",
-   "slug": "receipts",
-   "autor": "anthropics",
-   "descricao_en": "Generate a personal Claude Code usage & impact report (\"receipts\") from this machine's local session transcripts — for justifying Claude Code usage/spend to a manager, self-review, or \"what have I been using this for\" check-ins. Mines ~/.claude/projects locally (no extra API calls beyond one final write-up), cross-references local git history, and writes a markdown report plus a self-contained HTML receipt to your home directory. Use when the user asks for \"receipts\", an \"impact report\", \"usage report\", wants to \"show my Claude Code activity\", \"prove the value of Claude Code\", or runs `/receipts`."
-  },
-  {
-   "id": "kanex-to-questionnaire",
-   "nome": "<Questionnaire title>",
-   "tipo": "skill",
-   "setor": "direcao",
-   "custo": "grátis",
-   "licenca": "MIT",
-   "site": "https://github.com/mattpocock/skills/tree/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/productivity/to-questionnaire",
-   "instalar": "snowball install skill to-questionnaire",
-   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "Transforma uma decisão que você não consegue responder sozinho num questionário para outra pessoa preencher.",
-   "icone": "",
-   "origem": "kanex-snowball",
-   "snowball": "snowball install skill to-questionnaire",
-   "slug": "to-questionnaire",
-   "autor": "mattpocock",
-   "descricao_en": "Turn a decision you can't fully answer into a questionnaire for someone else to fill in."
-  },
-  {
    "id": "kanex-agent-evaluator",
    "nome": "agent-evaluator",
    "tipo": "agente",
@@ -5301,7 +5265,7 @@
   },
   {
    "id": "kanex-siege",
-   "nome": "math-proof: siege",
+   "nome": "Math-proof: siege",
    "tipo": "skill",
    "setor": "direcao",
    "custo": "grátis",
@@ -5319,7 +5283,7 @@
   },
   {
    "id": "kanex-solo",
-   "nome": "math-proof: solo",
+   "nome": "Math-proof: solo",
    "tipo": "skill",
    "setor": "direcao",
    "custo": "grátis",
@@ -5673,7 +5637,7 @@
   },
   {
    "id": "kanex-orch-build-mvp",
-   "nome": "orch-build-mvp",
+   "nome": "Orch-build-mvp",
    "tipo": "skill",
    "setor": "direcao",
    "custo": "grátis",
@@ -5742,6 +5706,24 @@
    "slug": "perl-security",
    "autor": "affaan-m",
    "descricao_en": "Comprehensive Perl security covering taint mode, input validation, safe process execution, DBI parameterized queries, web security (XSS/SQLi/CSRF), and perlcritic security policies. Use when reviewing Perl input handling, process execution, DBI queries, or web-facing code."
+  },
+  {
+   "id": "kanex-receipts",
+   "nome": "Personal Claude Code impact report",
+   "tipo": "skill",
+   "setor": "direcao",
+   "custo": "grátis",
+   "licenca": "Apache-2.0",
+   "site": "https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/plugins/receipts/skills/receipts",
+   "instalar": "snowball install skill receipts",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Gera um relatório pessoal de uso e impacto do Claude Code a partir das sessões salvas no computador.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill receipts",
+   "slug": "receipts",
+   "autor": "anthropics",
+   "descricao_en": "Generate a personal Claude Code usage & impact report (\"receipts\") from this machine's local session transcripts — for justifying Claude Code usage/spend to a manager, self-review, or \"what have I been using this for\" check-ins. Mines ~/.claude/projects locally (no extra API calls beyond one final write-up), cross-references local git history, and writes a markdown report plus a self-contained HTML receipt to your home directory. Use when the user asks for \"receipts\", an \"impact report\", \"usage report\", wants to \"show my Claude Code activity\", \"prove the value of Claude Code\", or runs `/receipts`."
   },
   {
    "id": "kanex-pesquisador-de-ferramentas",
@@ -5969,7 +5951,7 @@
   },
   {
    "id": "kanex-project-artifact",
-   "nome": "project-artifact — an opinionated project status page",
+   "nome": "Project-artifact — an opinionated project status page",
    "tipo": "skill",
    "setor": "direcao",
    "custo": "grátis",
@@ -6290,7 +6272,7 @@
   },
   {
    "id": "kanex-recsys-pipeline-architect",
-   "nome": "recsys-pipeline-architect",
+   "nome": "Recsys-pipeline-architect",
    "tipo": "skill",
    "setor": "direcao",
    "custo": "grátis",
@@ -6928,7 +6910,7 @@
   },
   {
    "id": "kanex-skill-stocktake",
-   "nome": "skill-stocktake",
+   "nome": "Skill-stocktake",
    "tipo": "skill",
    "setor": "direcao",
    "custo": "grátis",
@@ -7160,7 +7142,7 @@
   },
   {
    "id": "kanex-tinystruct-patterns",
-   "nome": "tinystruct Development Patterns",
+   "nome": "Tinystruct Development Patterns",
    "tipo": "skill",
    "setor": "direcao",
    "custo": "grátis",
@@ -7175,6 +7157,24 @@
    "slug": "tinystruct-patterns",
    "autor": "affaan-m",
    "descricao_en": "Expert guidance for developing with the tinystruct Java framework. Use when working on the tinystruct codebase or any project built on tinystruct — including generating the bin/dispatcher and bin/dispatcher.cmd launcher scripts when a project lacks them, creating Application classes, @Action-mapped routes, unit tests, ActionRegistry, HTTP/CLI dual-mode handling, the built-in HTTP server, the event system, JSON with Builder/Builders, database persistence with AbstractData, POJO generation, Server-Sent Events (SSE), file uploads, and outbound HTTP networking."
+  },
+  {
+   "id": "kanex-to-questionnaire",
+   "nome": "to-questionnaire",
+   "tipo": "skill",
+   "setor": "direcao",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/mattpocock/skills/tree/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/productivity/to-questionnaire",
+   "instalar": "snowball install skill to-questionnaire",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Transforma uma decisão que você não consegue responder sozinho num questionário para outra pessoa preencher.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill to-questionnaire",
+   "slug": "to-questionnaire",
+   "autor": "mattpocock",
+   "descricao_en": "Turn a decision you can't fully answer into a questionnaire for someone else to fill in."
   },
   {
    "id": "kanex-to-spec",
@@ -8198,7 +8198,7 @@
   },
   {
    "id": "kanex-agents-optimize",
-   "nome": "optimize",
+   "nome": "Optimize",
    "tipo": "skill",
    "setor": "financeiro",
    "custo": "grátis",
@@ -9116,24 +9116,6 @@
    "descricao_en": "Idiomatic C# and .NET patterns, conventions, dependency injection, async/await, and best practices for building robust, maintainable .NET applications. Use when writing or reviewing C# / .NET code — DI, async, or general conventions."
   },
   {
-   "id": "kanex-access",
-   "nome": "/discord:access — Discord Channel Access Management",
-   "tipo": "skill",
-   "setor": "ia-ferramentas",
-   "custo": "grátis",
-   "licenca": "Apache-2.0",
-   "site": "https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/external_plugins/discord/skills/access",
-   "instalar": "snowball install skill access",
-   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "Gerencia quem pode falar com o bot num canal do Discord: aprovar pareamentos, editar listas de permissão e regras de mensagem direta e grupo.",
-   "icone": "",
-   "origem": "kanex-snowball",
-   "snowball": "snowball install skill access",
-   "slug": "access",
-   "autor": "anthropics",
-   "descricao_en": "Manage Discord channel access — approve pairings, edit allowlists, set DM/group policy. Use when the user asks to pair, approve someone, check who's allowed, or change policy for the Discord channel."
-  },
-  {
    "id": "kanex-acquire-codebase-knowledge",
    "nome": "Acquire Codebase Knowledge",
    "tipo": "skill",
@@ -9635,7 +9617,7 @@
   },
   {
    "id": "kanex-caveman",
-   "nome": "caveman",
+   "nome": "Caveman",
    "tipo": "skill",
    "setor": "ia-ferramentas",
    "custo": "grátis",
@@ -9653,7 +9635,7 @@
   },
   {
    "id": "kanex-ck",
-   "nome": "ck — Context Keeper",
+   "nome": "Ck — Context Keeper",
    "tipo": "skill",
    "setor": "ia-ferramentas",
    "custo": "grátis",
@@ -10245,7 +10227,7 @@
   },
   {
    "id": "kanex-agents-debug",
-   "nome": "debug",
+   "nome": "Debug",
    "tipo": "skill",
    "setor": "ia-ferramentas",
    "custo": "grátis",
@@ -10280,8 +10262,26 @@
    "descricao_en": "Generate a design system from an existing codebase or audit one for visual consistency: extract tokens (colors, typography, spacing, shadows) into design-tokens.json and CSS custom properties with DESIGN.md rationale and an interactive HTML preview, score the UI across 10 dimensions, and flag AI-slop patterns. Use when starting a design system, auditing visual consistency before a redesign, or reviewing a PR that touches styling."
   },
   {
+   "id": "kanex-access",
+   "nome": "Discord Channel Access Management",
+   "tipo": "skill",
+   "setor": "ia-ferramentas",
+   "custo": "grátis",
+   "licenca": "Apache-2.0",
+   "site": "https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/external_plugins/discord/skills/access",
+   "instalar": "snowball install skill access",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Gerencia quem pode falar com o bot num canal do Discord: aprovar pareamentos, editar listas de permissão e regras de mensagem direta e grupo.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill access",
+   "slug": "access",
+   "autor": "anthropics",
+   "descricao_en": "Manage Discord channel access — approve pairings, edit allowlists, set DM/group policy. Use when the user asks to pair, approve someone, check who's allowed, or change policy for the Discord channel."
+  },
+  {
    "id": "kanex-dmux-workflows",
-   "nome": "dmux Workflows",
+   "nome": "Dmux Workflows",
    "tipo": "skill",
    "setor": "ia-ferramentas",
    "custo": "grátis",
@@ -10719,7 +10719,7 @@
   },
   {
    "id": "kanex-agents-get-started",
-   "nome": "get-started",
+   "nome": "Get-started",
    "tipo": "skill",
    "setor": "ia-ferramentas",
    "custo": "grátis",
@@ -10791,7 +10791,7 @@
   },
   {
    "id": "kanex-agents-harden",
-   "nome": "harden",
+   "nome": "Harden",
    "tipo": "skill",
    "setor": "ia-ferramentas",
    "custo": "grátis",
@@ -10845,7 +10845,7 @@
   },
   {
    "id": "kanex-i18n-sync",
-   "nome": "i18n Sync",
+   "nome": "I18n Sync",
    "tipo": "skill",
    "setor": "ia-ferramentas",
    "custo": "grátis",
@@ -11355,7 +11355,7 @@
   },
   {
    "id": "kanex-agents-pay",
-   "nome": "pay",
+   "nome": "Pay",
    "tipo": "skill",
    "setor": "ia-ferramentas",
    "custo": "grátis",
@@ -15002,7 +15002,7 @@
   },
   {
    "id": "kanex-agents-build",
-   "nome": "build",
+   "nome": "Build",
    "tipo": "skill",
    "setor": "jogos-3d",
    "custo": "grátis",
@@ -17582,24 +17582,6 @@
    "snowball": "snowball search \"WebAIM Contrast Checker\""
   },
   {
-   "id": "kanex-search-first",
-   "nome": "/search-first — Research Before You Code",
-   "tipo": "skill",
-   "setor": "ti-backend",
-   "custo": "grátis",
-   "licenca": "MIT",
-   "site": "https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/search-first",
-   "instalar": "snowball install skill search-first",
-   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "Pesquisa antes de programar: procura pacotes, servidores MCP, skills e projetos prontos antes de escrever do zero.",
-   "icone": "",
-   "origem": "kanex-snowball",
-   "snowball": "snowball install skill search-first",
-   "slug": "search-first",
-   "autor": "affaan-m",
-   "descricao_en": "Research-before-coding workflow: search npm/PyPI, MCP servers, skills, and GitHub for existing tools before writing custom code, then adopt, extend, or build. Launches the researcher agent for non-trivial needs. Use when starting a feature, adding a dependency or integration, or about to write a utility that may already exist."
-  },
-  {
    "id": "kanex-amazon-aurora-mysql",
    "nome": "Amazon Aurora MySQL",
    "tipo": "skill",
@@ -17941,7 +17923,7 @@
   },
   {
    "id": "kanex-agents-connect",
-   "nome": "connect",
+   "nome": "Connect",
    "tipo": "skill",
    "setor": "ti-backend",
    "custo": "grátis",
@@ -18225,7 +18207,7 @@
   },
   {
    "id": "kanex-scientific-pkg-gget",
-   "nome": "gget",
+   "nome": "Gget",
    "tipo": "skill",
    "setor": "ti-backend",
    "custo": "grátis",
@@ -18314,7 +18296,7 @@
   },
   {
    "id": "kanex-ios-icon-gen",
-   "nome": "iOS Icon Generator",
+   "nome": "IOS Icon Generator",
    "tipo": "skill",
    "setor": "ti-backend",
    "custo": "grátis",
@@ -18740,6 +18722,24 @@
    "slug": "react19-concurrent-patterns",
    "autor": "github",
    "descricao_en": "Preserve React 18 concurrent patterns and adopt React 19 APIs (useTransition, useDeferredValue, Suspense, use(), useOptimistic, Actions) during migration."
+  },
+  {
+   "id": "kanex-search-first",
+   "nome": "Research Before You Code",
+   "tipo": "skill",
+   "setor": "ti-backend",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/search-first",
+   "instalar": "snowball install skill search-first",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Pesquisa antes de programar: procura pacotes, servidores MCP, skills e projetos prontos antes de escrever do zero.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill search-first",
+   "slug": "search-first",
+   "autor": "affaan-m",
+   "descricao_en": "Research-before-coding workflow: search npm/PyPI, MCP servers, skills, and GitHub for existing tools before writing custom code, then adopt, extend, or build. Launches the researcher agent for non-trivial needs. Use when starting a feature, adding a dependency or integration, or about to write a utility that may already exist."
   },
   {
    "id": "kanex-security-reviewer",
@@ -19842,24 +19842,6 @@
    "snowball": "snowball search \"Valkey\""
   },
   {
-   "id": "kanex-click-path-audit",
-   "nome": "/click-path-audit — Behavioural Flow Audit",
-   "tipo": "skill",
-   "setor": "ti-frontend",
-   "custo": "grátis",
-   "licenca": "MIT",
-   "site": "https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/click-path-audit",
-   "instalar": "snowball install skill click-path-audit",
-   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "Segue cada botão da interface por toda a sequência de mudança de estado para achar bugs em que funções certas se anulam.",
-   "icone": "",
-   "origem": "kanex-snowball",
-   "snowball": "snowball install skill click-path-audit",
-   "slug": "click-path-audit",
-   "autor": "affaan-m",
-   "descricao_en": "Trace every user-facing button/touchpoint through its full state change sequence to find bugs where functions individually work but cancel each other out, produce wrong final state, or leave the UI in an inconsistent state. Use when: systematic debugging found no bugs but users report broken buttons, or after any major refactor touching shared state stores."
-  },
-  {
    "id": "kanex-cloudfront",
    "nome": "Amazon CloudFront",
    "tipo": "skill",
@@ -20036,6 +20018,24 @@
    "slug": "waf",
    "autor": "aws",
    "descricao_en": "Configures AWS WAF to filter web traffic: creating web access control lists (web ACLs) on CloudFront, Application Load Balancers, API Gateway, and AppSync; AWS Managed Rules tuned in Count mode; rate-based rules for HTTP floods; IP set and geographic match rules; Bot Control (Common and Targeted); turning bot labels into a confidence signal; stripping spoofed inbound x-amzn-waf-* headers; recovering the real client IP behind a CDN; Fraud Control (account takeover and account creation fraud prevention); and logging and request sampling. Use when the user wants to protect a web application or API from common exploits, bots, credential stuffing, fake-account creation, or HTTP floods at the application layer (layer 7). Routes to the right per-task procedure in references. Do NOT use for L3/L4 DDoS protection (shieldadvanced skill), multi-account WAF rollout (firewallmanager skill), CloudFront configuration (cloudfront skill), or Route 53 health checks or records (route53 skill)."
+  },
+  {
+   "id": "kanex-click-path-audit",
+   "nome": "Behavioural Flow Audit",
+   "tipo": "skill",
+   "setor": "ti-frontend",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/click-path-audit",
+   "instalar": "snowball install skill click-path-audit",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Segue cada botão da interface por toda a sequência de mudança de estado para achar bugs em que funções certas se anulam.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill click-path-audit",
+   "slug": "click-path-audit",
+   "autor": "affaan-m",
+   "descricao_en": "Trace every user-facing button/touchpoint through its full state change sequence to find bugs where functions individually work but cancel each other out, produce wrong final state, or leave the UI in an inconsistent state. Use when: systematic debugging found no bugs but users report broken buttons, or after any major refactor touching shared state stores."
   },
   {
    "id": "kanex-briefing-de-site",
@@ -20249,7 +20249,7 @@
   },
   {
    "id": "kanex-firebase-hosting-basics",
-   "nome": "hosting-basics",
+   "nome": "Hosting-basics",
    "tipo": "skill",
    "setor": "ti-frontend",
    "custo": "grátis",
@@ -20544,7 +20544,7 @@
   },
   {
    "id": "kanex-taste-skill",
-   "nome": "tasteskill 2.5",
+   "nome": "Tasteskill 2.5",
    "tipo": "skill",
    "setor": "ti-frontend",
    "custo": "grátis",
@@ -21475,7 +21475,7 @@
   },
   {
    "id": "kanex-agents-deploy",
-   "nome": "deploy",
+   "nome": "Deploy",
    "tipo": "skill",
    "setor": "ti-infra",
    "custo": "grátis",
@@ -22606,24 +22606,6 @@
    "descricao_en": "Review the C#/.NET code for design pattern implementation and suggest improvements."
   },
   {
-   "id": "kanex-configure",
-   "nome": "/discord:configure — Discord Channel Setup",
-   "tipo": "skill",
-   "setor": "ti-testes",
-   "custo": "grátis",
-   "licenca": "Apache-2.0",
-   "site": "https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/external_plugins/discord/skills/configure",
-   "instalar": "snowball install skill configure",
-   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
-   "descricao": "Configura o canal do Discord: salva o token do bot e revisa a política de acesso.",
-   "icone": "",
-   "origem": "kanex-snowball",
-   "snowball": "snowball install skill configure",
-   "slug": "configure",
-   "autor": "anthropics",
-   "descricao_en": "Set up the Discord channel — save the bot token and review access policy. Use when the user pastes a Discord bot token, asks to configure Discord, asks \"how do I set this up\" or \"who can reach me,\" or wants to check channel status."
-  },
-  {
    "id": "kanex-agent-runtime-gateway-smoke-test",
    "nome": "Agent Runtime Gateway Smoke Test",
    "tipo": "skill",
@@ -23344,6 +23326,24 @@
    "origem": "kanex-snowball",
    "snowball": "snowball install agent diretor-de-humor",
    "slug": "diretor-de-humor"
+  },
+  {
+   "id": "kanex-configure",
+   "nome": "Discord Channel Setup",
+   "tipo": "skill",
+   "setor": "ti-testes",
+   "custo": "grátis",
+   "licenca": "Apache-2.0",
+   "site": "https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/external_plugins/discord/skills/configure",
+   "instalar": "snowball install skill configure",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Configura o canal do Discord: salva o token do bot e revisa a política de acesso.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill configure",
+   "slug": "configure",
+   "autor": "anthropics",
+   "descricao_en": "Set up the Discord channel — save the bot token and review access policy. Use when the user pastes a Discord bot token, asks to configure Discord, asks \"how do I set this up\" or \"who can reach me,\" or wants to check channel status."
   },
   {
    "id": "kanex-django-celery",
@@ -24241,7 +24241,7 @@
   },
   {
    "id": "kanex-orch-add-feature",
-   "nome": "orch-add-feature",
+   "nome": "Orch-add-feature",
    "tipo": "skill",
    "setor": "ti-testes",
    "custo": "grátis",
@@ -24259,7 +24259,7 @@
   },
   {
    "id": "kanex-orch-change-feature",
-   "nome": "orch-change-feature",
+   "nome": "Orch-change-feature",
    "tipo": "skill",
    "setor": "ti-testes",
    "custo": "grátis",
@@ -24277,7 +24277,7 @@
   },
   {
    "id": "kanex-orch-fix-defect",
-   "nome": "orch-fix-defect",
+   "nome": "Orch-fix-defect",
    "tipo": "skill",
    "setor": "ti-testes",
    "custo": "grátis",
@@ -24295,7 +24295,7 @@
   },
   {
    "id": "kanex-orch-refine-code",
-   "nome": "orch-refine-code",
+   "nome": "Orch-refine-code",
    "tipo": "skill",
    "setor": "ti-testes",
    "custo": "grátis",
@@ -24634,7 +24634,7 @@
   },
   {
    "id": "kanex-repo-scan",
-   "nome": "repo-scan",
+   "nome": "Repo-scan",
    "tipo": "skill",
    "setor": "ti-testes",
    "custo": "grátis",
@@ -24971,7 +24971,7 @@
   },
   {
    "id": "kanex-skill-comply",
-   "nome": "skill-comply: Automated Compliance Measurement",
+   "nome": "Skill-comply: Automated Compliance Measurement",
    "tipo": "skill",
    "setor": "ti-testes",
    "custo": "grátis",
@@ -26558,7 +26558,7 @@
   },
   {
    "id": "kanex-fal-ai-media",
-   "nome": "fal.ai Media Generation",
+   "nome": "Fal.ai Media Generation",
    "tipo": "skill",
    "setor": "video-motion",
    "custo": "grátis",

@@ -136,7 +136,11 @@ def itens_proprios(indice: list[dict]) -> list[dict]:
             corpo = re.sub(r"^---\n.*?\n---\n", "", fonte.read_text(encoding="utf-8"), count=1, flags=re.S)
             titulo = re.search(r"^#\s+(.+)$", corpo, flags=re.M)
             if titulo and len(titulo.group(1)) <= 70:
-                nome = titulo.group(1).strip().strip("*`")
+                candidato = titulo.group(1).strip().strip("*`")
+                # "/comando — Título" vira só "Título"; um título-modelo ("<Questionnaire title>") não serve
+                candidato = re.sub(r"^/[\w:.-]+\s+[—–-]\s+", "", candidato)
+                if not candidato.startswith(("<", "/", "[")):
+                    nome = candidato[:1].upper() + candidato[1:]
         saida.append({
             "id": f"kanex-{it['nome']}", "nome": nome, "tipo": tipo,
             "setor": setor_por_texto(it["nome"] + " " + traducoes.get(it["nome"], it.get("uso", ""))),

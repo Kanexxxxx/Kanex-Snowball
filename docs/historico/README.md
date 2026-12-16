@@ -18,3 +18,4 @@ citados (`ferramentas/fruta_*`, `midia.py`) continuam valendo só para quem usa 
 | COMPATIBILIDADE-IAS, AGENTE-v2, ATIVAR-v2 | [compatibilidade multi-IA](../tecnico/compatibilidade-multi-ia.md), [AGENTS.md](../../AGENTS.md) e [AGENTS-CURTO.md](../../AGENTS-CURTO.md) |
 | passagens-anteriores | [passagem atual](../tecnico/passagem.md) |
 | vistoria-do-acervo (primeira varredura das pastas, antes da conferência nome por nome) | [origens do acervo](../../skills/ORIGENS-ACERVO.md) e [recursos/acervo-referencias.json](../../recursos/acervo-referencias.json) |
+- [Revisão do portal, dezembro de 2026](site-revisao-dezembro-2026.md): referências, mudanças, defeitos corrigidos e medições.

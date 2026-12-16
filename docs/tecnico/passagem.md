@@ -1,5 +1,18 @@
 # Passagem do Kanex Snowball
 
+## 16 de dezembro de 2026, fim da noite: revisão do portal
+
+Feito: menu em gaveta (≤ 960 px), fichas do catálogo com tom por setor e "no kit", esqueleto de carregamento,
+toque, `site/rumo.js` (direção da troca de página), fontes locais em `site/fonts/` com as licenças OFL ao lado,
+acessibilidade (axe sem violações) e nomes limpos em `gerar_vitrine.py`. Relatório completo, com referências e
+medições: `docs/historico/site-revisao-dezembro-2026.md`.
+
+Como conferir: `python3 -m http.server 8765` dentro de `site/` e abrir no celular (ou 390 px) e no tablet (820 px);
+tocar em "Menu", arrastar a gaveta para baixo; navegar Catálogo → Instalação → Voltar no Chromium.
+
+Pendente: testar no Safari e no Firefox de verdade (não havia no ambiente); as 21 branches antigas continuam no
+GitHub para o fundador apagar.
+
 ## 16 de dezembro de 2026: licença MIT com Commons Clause
 
 - Decisão do fundador: o material original passa a `MIT + Commons Clause` (texto padrão da Commons Clause 1.0

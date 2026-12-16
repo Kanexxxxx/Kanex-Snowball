@@ -6,7 +6,12 @@
   <title>Catálogo por setores — Kanex Snowball</title>
   <meta name="description" content="Mais de 800 ferramentas, skills, agentes, APIs e modelos de IA organizados como uma empresa, com custo, licença, requisitos, comando oficial e comando Snowball.">
   <link rel="icon" href="assets/rastro.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/atkinson-hyperlegible-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="data/vitrine.json" as="fetch" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script src="rumo.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
@@ -44,7 +49,7 @@
             <select id="cat-tipo"><option value="">Qualquer tipo</option></select>
           </label>
           <label class="cat-check">
-            <input id="cat-proprio" type="checkbox"> Só do Kanex Snowball
+            <input id="cat-proprio" type="checkbox"> Só o que vem no kit
           </label>
         </form>
 
@@ -54,7 +59,7 @@
           </nav>
           <div>
             <p id="cat-status" class="muted" role="status" aria-live="polite">Carregando o catálogo…</p>
-            <div id="cat-lista"></div>
+            <div id="cat-lista"><div class="cat-grid"><div class="skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div></div>
           </div>
         </div>
       </div>

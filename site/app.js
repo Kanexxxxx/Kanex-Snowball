@@ -13,6 +13,15 @@
     ["sobre.html", "Quem fez", ["sobre.html", "atualizacoes.html", "seguranca.html", "licencas.html", "direcoes.html"]],
   ];
 
+  const NAV_DICAS = {
+    "catalogo.html": "um setor por vez, com custo e licença",
+    "skills.html": "skills, especialistas, modelos e pacotes",
+    "instalar.html": "uma linha no terminal",
+    "documentacao.html": "guias por tipo de projeto",
+    "comunidade.html": "conte como foi o seu",
+    "sobre.html": "quem fez, o que mudou, licença",
+  };
+
   const SUBNAV_GROUPS = {
     biblioteca: [
       ["catalogo.html", "Catálogo completo"],
@@ -243,10 +252,23 @@
       nav.className = "nav";
       nav.id = "main-nav";
       nav.setAttribute("aria-label", "Navegação principal");
+      // No celular e no tablet o menu vira uma gaveta que sobe de baixo, perto do polegar;
+      // cada destino ganha uma linha dizendo o que tem lá (só aparece na gaveta).
+      const titulo = document.createElement("p");
+      titulo.className = "nav-titulo";
+      titulo.setAttribute("aria-hidden", "true");
+      titulo.innerHTML = '<span class="nav-pegador"></span>Para onde?';
+      nav.appendChild(titulo);
       NAV_ITEMS.forEach(([href, label, group]) => {
         const a = document.createElement("a");
         a.href = href;
         a.textContent = label;
+        if (NAV_DICAS[href]) {
+          const dica = document.createElement("small");
+          dica.className = "nav-dica";
+          dica.textContent = NAV_DICAS[href];
+          a.appendChild(dica);
+        }
         if (group.includes(page)) a.className = "active";
         if (page === href) a.setAttribute("aria-current", "page");
         nav.appendChild(a);
@@ -266,21 +288,52 @@
       menuBtn.setAttribute("aria-expanded", "false");
       menuBtn.setAttribute("aria-controls", "main-nav");
       menuBtn.textContent = "Menu";
-      menuBtn.addEventListener("click", () => {
-        const open = nav.classList.toggle("open");
+      const veu = document.createElement("div");
+      veu.className = "nav-veu";
+      veu.setAttribute("aria-hidden", "true");
+      const abrirMenu = (open) => {
+        nav.classList.toggle("open", open);
+        veu.classList.toggle("open", open);
+        document.documentElement.classList.toggle("menu-aberto", open);
         menuBtn.setAttribute("aria-expanded", String(open));
-        if (open) nav.querySelector("a")?.focus();
-      });
-      nav.addEventListener("keydown", (event) => {
+        menuBtn.textContent = open ? "Fechar" : "Menu";
+        nav.style.removeProperty("--arrasto");
+        if (open) nav.querySelector("a")?.focus({ preventScroll: true });
+      };
+      menuBtn.addEventListener("click", () => abrirMenu(!nav.classList.contains("open")));
+      veu.addEventListener("click", () => { abrirMenu(false); menuBtn.focus(); });
+      document.addEventListener("keydown", (event) => {
         if (event.key === "Escape" && nav.classList.contains("open")) {
-          menuBtn.click();
+          abrirMenu(false);
           menuBtn.focus();
         }
       });
+      // a gaveta desce com o dedo: arrastar para baixo mais de 70 px fecha
+      let inicioY = null;
+      nav.addEventListener("pointerdown", (e) => {
+        if (!nav.classList.contains("open") || e.pointerType === "mouse") return;
+        inicioY = e.clientY;
+      });
+      nav.addEventListener("pointermove", (e) => {
+        if (inicioY === null) return;
+        const dy = Math.max(0, e.clientY - inicioY);
+        if (dy > 6) nav.style.setProperty("--arrasto", dy + "px");
+      });
+      const soltar = (e) => {
+        if (inicioY === null) return;
+        const dy = e.clientY - inicioY;
+        inicioY = null;
+        if (dy > 70) abrirMenu(false);
+        else nav.style.removeProperty("--arrasto");
+      };
+      nav.addEventListener("pointerup", soltar);
+      nav.addEventListener("pointercancel", soltar);
+      // ao passar para a tela larga com a gaveta aberta, ela fecha sozinha
+      matchMedia("(min-width: 961px)").addEventListener("change", (m) => { if (m.matches) abrirMenu(false); });
 
       actions.append(buildA11yMenu(), themeBtn, menuBtn);
       wrap.append(brand, nav, actions);
-      header.appendChild(wrap);
+      header.append(wrap, veu);
 
       const subItems = SUBNAV_GROUPS.biblioteca.some(([h]) => h === page)
         ? SUBNAV_GROUPS.biblioteca
@@ -330,7 +383,7 @@
       tn.textContent = "Kanex Snowball";
       nome.append(ic, tn);
       const frase = document.createElement("p");
-      frase.textContent = "Você conta a ideia para a IA que já usa. Ela pergunta antes de construir, entrega uma versão pequena que funciona e não deixa o projeto parar no meio do caminho. De graça, aberto e para qualquer IA.";
+      frase.textContent = "Para a ideia que você já começou e largou no meio. A IA que você já usa pergunta antes de construir e vai junto até existir um link para mandar a alguém. De graça.";
       marca.append(nome, frase);
 
       const colunas = document.createElement("nav");
@@ -371,7 +424,7 @@
       bola.setAttribute("aria-hidden", "true");
       const lema = document.createElement("p");
       lema.className = "rodape-lema";
-      lema.textContent = "Criado por um. Aprimorado por muitos. Construído para todos.";
+      lema.textContent = "Criado por Kanex. Melhorado por quem chegou até o fim e contou como foi.";
       const subir = document.createElement("button");
       subir.type = "button";
       subir.className = "rodape-subir";
@@ -491,7 +544,7 @@
      Só com mouse (no toque não há "passar por cima") e sem movimento reduzido. */
   function initBrilho() {
     if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    const SELETOR = ".ficha-skill, .cracha, .glass-card, .comecar-grade > *";
+    const SELETOR = ".ficha-skill, .cracha, .glass-card, .comecar-grade > *, .cat-card";
     let alvo = null, pedido = 0, ev = null;
     const aplicar = () => {
       pedido = 0;

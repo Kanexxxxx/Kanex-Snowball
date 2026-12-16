@@ -6,7 +6,11 @@
   <title>Pacotes por Objetivo — Kanex Snowball</title>
   <meta name="description" content="45 pacotes prontos do Kanex Snowball organizados por objetivo humano para montar a equipe certa em segundos.">
   <link rel="icon" href="assets/rastro.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/atkinson-hyperlegible-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script src="rumo.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
@@ -27,7 +31,7 @@
           <input id="packs-search" type="search" placeholder="Ex.: sites, 3d, audio, youtube, jogos, ia-local, qa, motion..." autocomplete="off">
         </div>
         <p id="packs-count" class="muted" aria-live="polite">Carregando pacotes...</p>
-        <div id="packs-grid" class="catalog-grid"></div>
+        <div id="packs-grid" class="catalog-grid"><div class="skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
       </div>
     </section>
   </main>

@@ -119,7 +119,7 @@ def gerar(proprias, terceiros) -> str:
         "|---|---|---|---|---|",
         "| Ícones de marca (Simple Icons) | `site/assets/icones/` | Simple Icons e colaboradores | CC0-1.0 | [simpleicons.org](https://simpleicons.org) |",
         "| Fonte Unbounded (títulos do portal, nome na animação e banner) | `assets/fonts/`, `site/fonts/` | The Unbounded Project Authors | OFL-1.1 | [googlefonts/unbounded](https://github.com/googlefonts/unbounded) |",
-        "| Fontes Atkinson Hyperlegible e JetBrains Mono (texto e código do portal) | carregadas do Google Fonts, sem cópia no repositório | Braille Institute; JetBrains | OFL-1.1 | [Google Fonts](https://fonts.google.com) |",
+        "| Fontes Atkinson Hyperlegible e JetBrains Mono (texto e código do portal) | recorte latino em `site/fonts/`, com a licença ao lado | Braille Institute; JetBrains | OFL-1.1 | [Fontsource](https://fontsource.org) |",
         "| Nomes e descrições de ferramentas | `catalogo/itens/` | texto próprio do Kanex Snowball | MIT | sites oficiais citados em cada item |",
         "",
         "As marcas exibidas pertencem aos seus donos. A presença de uma ferramenta no catálogo não significa parceria nem endosso.",

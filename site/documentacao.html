@@ -6,7 +6,11 @@
   <title>Documentação por Trilha — Kanex Snowball</title>
   <meta name="description" content="Trilhas de documentação do Kanex Snowball para iniciantes, criadores audiovisuais e desenvolvedores.">
   <link rel="icon" href="assets/rastro.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/atkinson-hyperlegible-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script src="rumo.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
@@ -22,6 +26,7 @@
 
     <section class="section" data-aba="Guias por momento">
       <div class="container">
+        <h2 class="sr-only">Guias por momento</h2>
         <label for="docs-search">Pesquisar nos guias</label>
         <div class="controls-bar"><input id="docs-search" type="search" placeholder="Instalação, vídeo, segurança…"></div>
         <p id="docs-count" class="muted" aria-live="polite"></p>
