@@ -1,5 +1,18 @@
 # Passagem do Kanex Snowball
 
+## 16 de dezembro de 2026, noite: conferência do acervo nome por nome
+
+- O acervo `Kanexxxxx/grok` tem 1.763 arquivos SKILL.md e 969 nomes únicos (o resto são cópias repetidas).
+  A conferência achou seis skills de licença aberta que não tinham entrado: `sound-effects`, `speech-to-text`,
+  `voice-changer`, `voice-isolator` (ElevenLabs, MIT), `json-canvas` (Obsidian, MIT) e `caveman` (Julius
+  Brussee, Apache-2.0, com `NOTICE`). Copiadas da revisão fixada; nas quatro da ElevenLabs o instalador
+  `curl | sh` virou "baixar, ler, rodar". O kit tem 870 skills.
+- Seis etapas internas de pacotes já cobertos (Azure: `deploy`, `prepare`, `scaffold`; Dreamina: três roteiros
+  criativos) entraram em `recursos/acervo-referencias.json` (217 registros).
+- `ferramentas/conferir_acervo.py <pasta>` refaz a conferência: hoje dá 969 de 969 com destino. A skill do
+  cliente é reconhecida pelo campo `pasta_no_acervo`, sem o nome do cliente no repositório.
+- Os 71 agentes de `biblioteca/agentes` do acervo estão todos em `recursos/agentes/`.
+
 ## 16 de dezembro de 2026, fim do dia: pendências fechadas
 
 - **44 skills próprias aprofundadas.** As mais curtas ganharam um exemplo concreto (cada uma com um caso

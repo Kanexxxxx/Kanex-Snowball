@@ -1,9 +1,9 @@
 {
  "gerado_por": "ferramentas/gerar_vitrine.py",
  "totais": {
-  "itens": 1641,
+  "itens": 1647,
   "externos": 665,
-  "proprios": 976,
+  "proprios": 982,
   "setores": 24
  },
  "setores": [
@@ -41,7 +41,7 @@
     "landing pages",
     "transições"
    ],
-   "total": 98
+   "total": 99
   },
   {
    "id": "ti-backend",
@@ -142,7 +142,7 @@
     "engenheiro de IA",
     "operador de agentes"
    ],
-   "total": 228
+   "total": 230
   },
   {
    "id": "ia-imagem",
@@ -176,7 +176,7 @@
     "trilha",
     "legendas"
    ],
-   "total": 35
+   "total": 37
   },
   {
    "id": "video-motion",
@@ -187,7 +187,7 @@
     "editor",
     "motion designer"
    ],
-   "total": 74
+   "total": 75
   },
   {
    "id": "audio",
@@ -8712,6 +8712,42 @@
    "descricao_en": "Convert text to speech using ElevenLabs voice AI. Use when generating audio from text, creating voiceovers, building voice apps, or synthesizing speech in 90+ languages."
   },
   {
+   "id": "kanex-voice-changer",
+   "nome": "ElevenLabs Voice Changer",
+   "tipo": "skill",
+   "setor": "ia-audio",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/elevenlabs/skills/tree/19f67eb4da5a6f66466f2f57baf01909d137241f/voice-changer",
+   "instalar": "snowball install skill voice-changer",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Trocar a voz de uma gravação por outra voz (ElevenLabs), mantendo o ritmo e a entonação da fala original.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill voice-changer",
+   "slug": "voice-changer",
+   "autor": "elevenlabs",
+   "descricao_en": "Transform the voice in an audio recording into a different target voice while preserving emotion, timing, and delivery using the ElevenLabs Voice Changer (speech-to-speech) API. Use when converting one voice to another, changing the speaker/narrator of an existing recording, dubbing a voice-over in a different voice, creating character voices from a scratch performance, anonymizing a speaker, or any \"voice conversion / voice transfer / speech-to-speech\" task. Make sure to use this skill whenever the user mentions voice changing, voice conversion, speech-to-speech, swapping a voice in audio, re-voicing a clip, or applying a different voice to an existing recording — even if they don't explicitly say \"voice changer\". Do not use this skill to create or clone a new voice from a voice sample — that is voice cloning (IVC/PVC), a separate feature; this skill only converts an existing recording into an existing voice_id."
+  },
+  {
+   "id": "kanex-voice-isolator",
+   "nome": "ElevenLabs Voice Isolator",
+   "tipo": "skill",
+   "setor": "ia-audio",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/elevenlabs/skills/tree/19f67eb4da5a6f66466f2f57baf01909d137241f/voice-isolator",
+   "instalar": "snowball install skill voice-isolator",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Separar a voz do ruído de fundo, da música e do eco numa gravação (ElevenLabs).",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill voice-isolator",
+   "slug": "voice-isolator",
+   "autor": "elevenlabs",
+   "descricao_en": "Remove background noise and isolate vocals/speech from audio using ElevenLabs Voice Isolator (audio isolation) API. Use when cleaning up noisy recordings, removing music or background ambience from dialogue, isolating speech from field recordings, preparing audio for transcription, extracting vocals, or any \"denoise / clean up / isolate voice\" task."
+  },
+  {
    "id": "kanex-som-e-mixagem",
    "nome": "Misturar narração e efeito local",
    "tipo": "skill",
@@ -9668,6 +9704,24 @@
    "slug": "brownfield-retrospective",
    "autor": "affaan-m",
    "descricao_en": "Run the ECC engineering process retroactively against an existing project slice. Audit current state, reconstruct past decisions, produce a four-axis gap register (thinking, coding practice, missing features, technology selection), then execute fixes forward through the plan-TDD-review pipeline. Use when adopting ECC mid-project, taking over an inherited codebase, or asking what was missed and what would have been built differently from day one."
+  },
+  {
+   "id": "kanex-caveman",
+   "nome": "caveman",
+   "tipo": "skill",
+   "setor": "ia-ferramentas",
+   "custo": "grátis",
+   "licenca": "Apache-2.0",
+   "site": "https://github.com/JuliusBrussee/caveman/tree/c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97/skills/caveman",
+   "instalar": "snowball install skill caveman",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Modo de resposta curtíssima: a IA responde direto, sem enfeite, mantendo todo fato técnico. Útil para gastar menos tokens.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill caveman",
+   "slug": "caveman",
+   "autor": "JuliusBrussee",
+   "descricao_en": "Terse caveman voice: answer first, fluff gone, every technical fact kept. Use for /caveman, \"caveman mode\", \"talk like caveman\", \"be brief\", \"less tokens\". Stays on until \"stop caveman\" or \"normal mode\"."
   },
   {
    "id": "kanex-ck",
@@ -10914,6 +10968,24 @@
    "slug": "iterative-retrieval",
    "autor": "affaan-m",
    "descricao_en": "Pattern for progressively refining context retrieval to solve the subagent context problem. Use when a subagent lacks the context it needs and retrieval must be refined across passes."
+  },
+  {
+   "id": "kanex-json-canvas",
+   "nome": "JSON Canvas Skill",
+   "tipo": "skill",
+   "setor": "ia-ferramentas",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/obsidianmd/obsidian-skills/tree/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian/skills/json-canvas",
+   "instalar": "snowball install skill json-canvas",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Criar e editar quadros visuais do Obsidian (.canvas): cartões, ligações e grupos para mapas mentais e fluxogramas.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill json-canvas",
+   "slug": "json-canvas",
+   "autor": "obsidianmd",
+   "descricao_en": "Create and edit JSON Canvas files (.canvas) with nodes, edges, groups, and connections. Use when working with .canvas files, creating visual canvases, mind maps, flowcharts, or when the user mentions Canvas files in Obsidian."
   },
   {
    "id": "kanex-knowledge-ops",
@@ -20123,6 +20195,24 @@
    "slug": "direcao-de-arte-para-interface"
   },
   {
+   "id": "kanex-sound-effects",
+   "nome": "ElevenLabs Sound Effects",
+   "tipo": "skill",
+   "setor": "ti-frontend",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/elevenlabs/skills/tree/19f67eb4da5a6f66466f2f57baf01909d137241f/sound-effects",
+   "instalar": "snowball install skill sound-effects",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Gerar efeitos sonoros a partir de uma descrição em texto (ElevenLabs): ambiente, impacto, sons de interface, com repetição e duração controladas.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill sound-effects",
+   "slug": "sound-effects",
+   "autor": "elevenlabs",
+   "descricao_en": "Generate sound effects from text descriptions using ElevenLabs. Use when creating sound effects, generating audio textures, producing ambient sounds, cinematic impacts, UI sounds, or any audio that isn't speech. Supports looping, duration control, and prompt influence tuning."
+  },
+  {
    "id": "kanex-frontend-a11y",
    "nome": "Frontend Accessibility Patterns",
    "tipo": "skill",
@@ -26419,6 +26509,24 @@
    "slug": "emil-design-eng",
    "autor": "emilkowalski",
    "descricao_en": "Emil Kowalski's design-engineering philosophy for UI polish, component design, animation decisions, and the invisible details that make software feel great. Use when building or reviewing a UI component's interactions and polish (press and hover states, popover origin, tooltip timing, transitions vs keyframes, clip-path techniques, drag details) and no narrower skill fits."
+  },
+  {
+   "id": "kanex-speech-to-text",
+   "nome": "ElevenLabs Speech-to-Text",
+   "tipo": "skill",
+   "setor": "video-motion",
+   "custo": "grátis",
+   "licenca": "MIT",
+   "site": "https://github.com/elevenlabs/skills/tree/19f67eb4da5a6f66466f2f57baf01909d137241f/speech-to-text",
+   "instalar": "snowball install skill speech-to-text",
+   "requisitos": "qualquer IA que leia Markdown; CLI snowball opcional",
+   "descricao": "Transcrever áudio e vídeo em texto com a ElevenLabs, com marcação de quem fala e tempo de cada palavra, também em tempo real.",
+   "icone": "",
+   "origem": "kanex-snowball",
+   "snowball": "snowball install skill speech-to-text",
+   "slug": "speech-to-text",
+   "autor": "elevenlabs",
+   "descricao_en": "Transcribe audio to text using ElevenLabs Scribe v3. Use when converting audio/video to text, generating subtitles, transcribing meetings, or processing spoken content."
   },
   {
    "id": "kanex-passagem-editor-manual",

@@ -53,7 +53,8 @@
     "onde_achamos": "skill feita para um cliente específico; não publicada para proteger dados do cliente",
     "motivo": "origem pública não confirmada: catalogada sem copiar",
     "substituta_kanex": "auditoria-de-anuncios-meta",
-    "copias": 1
+    "copias": 1,
+    "pasta_no_acervo": "skills/downloads/META"
   },
   {
     "nome": "aws-blocks",
@@ -1685,6 +1686,54 @@
     "onde_achamos": "addyosmani/agent-skills (versão não encontrada)",
     "motivo": "origem pública não confirmada: catalogada sem copiar",
     "substituta_kanex": "revisao-defeito-primeiro",
+    "copias": 1
+  },
+  {
+    "nome": "cinematic-long-take",
+    "proposito": "Roteiro de plano-sequência cinematográfico para gerar vídeo no Dreamina.",
+    "onde_achamos": "referência criativa interna de dreamina-canvas-cli (ByteDance)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "criativos-por-ia",
+    "copias": 1
+  },
+  {
+    "nome": "deploy",
+    "proposito": "Etapa de publicação do azure-app-onboard: sobe a aplicação para o Azure depois da aprovação.",
+    "onde_achamos": "https://github.com/microsoft/github-copilot-for-azure/tree/339d24bc8e4f74dcf101d7b386d57e014a919790/plugins/azure-skills/skills/azure-app-onboard/deploy",
+    "motivo": "parte interna de azure-app-onboard, que não tem licença aberta: catalogada só com link",
+    "substituta_kanex": "azure-sem-susto",
+    "copias": 1
+  },
+  {
+    "nome": "futuristic-electronics-ad-video",
+    "proposito": "Roteiro de anúncio em vídeo de eletrônicos com visual futurista, para o Dreamina.",
+    "onde_achamos": "referência criativa interna de dreamina-canvas-cli (ByteDance)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "criativos-por-ia",
+    "copias": 1
+  },
+  {
+    "nome": "prepare",
+    "proposito": "Etapa de preparo do azure-app-onboard: analisa a aplicação e escolhe os serviços do Azure.",
+    "onde_achamos": "https://github.com/microsoft/github-copilot-for-azure/tree/339d24bc8e4f74dcf101d7b386d57e014a919790/plugins/azure-skills/skills/azure-app-onboard/prepare",
+    "motivo": "parte interna de azure-app-onboard, que não tem licença aberta: catalogada só com link",
+    "substituta_kanex": "azure-sem-susto",
+    "copias": 1
+  },
+  {
+    "nome": "scaffold",
+    "proposito": "Etapa do azure-app-onboard que gera o código de infraestrutura.",
+    "onde_achamos": "https://github.com/microsoft/github-copilot-for-azure/tree/339d24bc8e4f74dcf101d7b386d57e014a919790/plugins/azure-skills/skills/azure-app-onboard/scaffold",
+    "motivo": "parte interna de azure-app-onboard, que não tem licença aberta: catalogada só com link",
+    "substituta_kanex": "azure-sem-susto",
+    "copias": 1
+  },
+  {
+    "nome": "viral-short-video-commerce",
+    "proposito": "Roteiro de vídeo curto de venda para lojas on-line, para o Dreamina.",
+    "onde_achamos": "referência criativa interna de dreamina-canvas-cli (ByteDance)",
+    "motivo": "origem pública não confirmada: catalogada sem copiar",
+    "substituta_kanex": "criativos-por-ia",
     "copias": 1
   }
 ]

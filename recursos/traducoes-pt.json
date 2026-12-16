@@ -763,5 +763,11 @@
   "writing-skills": "Usada ao criar ou editar skills e conferir se funcionam antes de publicar.",
   "x-api": "Integração com a API do X/Twitter: publicar, ler timelines, buscar, análises, OAuth e limites.",
   "xcode-project-setup": "Altera projetos do Xcode com segurança para adicionar pacotes Swift e arquivos.",
-  "xlsx": "Abre, lê, edita, corrige ou cria planilhas (.xlsx, .csv e outras) quando a planilha é a entrada ou a saída."
+  "xlsx": "Abre, lê, edita, corrige ou cria planilhas (.xlsx, .csv e outras) quando a planilha é a entrada ou a saída.",
+  "sound-effects": "Gerar efeitos sonoros a partir de uma descrição em texto (ElevenLabs): ambiente, impacto, sons de interface, com repetição e duração controladas.",
+  "speech-to-text": "Transcrever áudio e vídeo em texto com a ElevenLabs, com marcação de quem fala e tempo de cada palavra, também em tempo real.",
+  "voice-changer": "Trocar a voz de uma gravação por outra voz (ElevenLabs), mantendo o ritmo e a entonação da fala original.",
+  "voice-isolator": "Separar a voz do ruído de fundo, da música e do eco numa gravação (ElevenLabs).",
+  "json-canvas": "Criar e editar quadros visuais do Obsidian (.canvas): cartões, ligações e grupos para mapas mentais e fluxogramas.",
+  "caveman": "Modo de resposta curtíssima: a IA responde direto, sem enfeite, mantendo todo fato técnico. Útil para gastar menos tokens."
 }

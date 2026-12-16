@@ -11230,5 +11230,83 @@
     "caminho": "skills/revisao-defeito-primeiro/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "fonte": "Agente / Kanex"
+  },
+  {
+    "nome": "sound-effects",
+    "categoria": "skill instalável",
+    "uso": "Generate sound effects from text descriptions using ElevenLabs. Use when creating sound effects, generating audio textures, producing ambient sounds, cinematic impacts, UI sounds, or any audio that isn't speech. Supports looping, duration control, and prompt influence tuning.",
+    "fonte": "https://github.com/elevenlabs/skills/tree/19f67eb4da5a6f66466f2f57baf01909d137241f/sound-effects",
+    "versao": "19f67eb4da5a6f66466f2f57baf01909d137241f",
+    "licenca": "MIT",
+    "sha256_manifesto": "c26a5828ad2176d5e9cb9f8e428d45654834510b6150c78bf2b12b2909292ccd",
+    "validacao": "Procedência e licença conferidas na revisão fixada. Única alteração: o instalador que era baixado e executado direto passou a ser baixado, lido e só então executado.",
+    "aviso": "skills/sound-effects/LICENSE",
+    "caminho": "skills/sound-effects/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
+  },
+  {
+    "nome": "speech-to-text",
+    "categoria": "skill instalável",
+    "uso": "Transcribe audio to text using ElevenLabs Scribe v3. Use when converting audio/video to text, generating subtitles, transcribing meetings, or processing spoken content.",
+    "fonte": "https://github.com/elevenlabs/skills/tree/19f67eb4da5a6f66466f2f57baf01909d137241f/speech-to-text",
+    "versao": "19f67eb4da5a6f66466f2f57baf01909d137241f",
+    "licenca": "MIT",
+    "sha256_manifesto": "e35f7188c0a2ecd34327b68cff46ef6c58f45712f728ac3b3fadb93aa750e476",
+    "validacao": "Procedência e licença conferidas na revisão fixada. Única alteração: o instalador que era baixado e executado direto passou a ser baixado, lido e só então executado.",
+    "aviso": "skills/speech-to-text/LICENSE",
+    "caminho": "skills/speech-to-text/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
+  },
+  {
+    "nome": "voice-changer",
+    "categoria": "skill instalável",
+    "uso": "Transform the voice in an audio recording into a different target voice while preserving emotion, timing, and delivery using the ElevenLabs Voice Changer (speech-to-speech) API. Use when converting one voice to another, changing the speaker/narrator of an existing recording, dubbing a voice-over in a different voice, creating character voices from a scratch performance, anonymizing a speaker, or any \"voice conversion / voice transfer / speech-to-speech\" task. Make sure to use this skill whenever the user mentions voice changing, voice conversion, speech-to-speech, swapping a voice in audio, re-voicing a clip, or applying a different voice to an existing recording — even if they don't explicitly say \"voice changer\". Do not use this skill to create or clone a new voice from a voice sample — that is voice cloning (IVC/PVC), a separate feature; this skill only converts an existing recording into an existing voice_id.",
+    "fonte": "https://github.com/elevenlabs/skills/tree/19f67eb4da5a6f66466f2f57baf01909d137241f/voice-changer",
+    "versao": "19f67eb4da5a6f66466f2f57baf01909d137241f",
+    "licenca": "MIT",
+    "sha256_manifesto": "8dafae08f904cbde5cc0a7ee637245d9b9c71be4a1246b86a4fbfeb83841a8d1",
+    "validacao": "Procedência e licença conferidas na revisão fixada. Única alteração: o instalador que era baixado e executado direto passou a ser baixado, lido e só então executado.",
+    "aviso": "skills/voice-changer/LICENSE",
+    "caminho": "skills/voice-changer/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
+  },
+  {
+    "nome": "voice-isolator",
+    "categoria": "skill instalável",
+    "uso": "Remove background noise and isolate vocals/speech from audio using ElevenLabs Voice Isolator (audio isolation) API. Use when cleaning up noisy recordings, removing music or background ambience from dialogue, isolating speech from field recordings, preparing audio for transcription, extracting vocals, or any \"denoise / clean up / isolate voice\" task.",
+    "fonte": "https://github.com/elevenlabs/skills/tree/19f67eb4da5a6f66466f2f57baf01909d137241f/voice-isolator",
+    "versao": "19f67eb4da5a6f66466f2f57baf01909d137241f",
+    "licenca": "MIT",
+    "sha256_manifesto": "2f2d5a9f330e4cf6da4e1123e5076cacfc29259fe75eb891059bae67934d55e9",
+    "validacao": "Procedência e licença conferidas na revisão fixada. Única alteração: o instalador que era baixado e executado direto passou a ser baixado, lido e só então executado.",
+    "aviso": "skills/voice-isolator/LICENSE",
+    "caminho": "skills/voice-isolator/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
+  },
+  {
+    "nome": "json-canvas",
+    "categoria": "skill instalável",
+    "uso": "Create and edit JSON Canvas files (.canvas) with nodes, edges, groups, and connections. Use when working with .canvas files, creating visual canvases, mind maps, flowcharts, or when the user mentions Canvas files in Obsidian.",
+    "fonte": "https://github.com/obsidianmd/obsidian-skills/tree/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian/skills/json-canvas",
+    "versao": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
+    "licenca": "MIT",
+    "sha256_manifesto": "4db4e69eea910b598c249e41bcdda85a70856348adaf11c35371198e258d50a6",
+    "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
+    "aviso": "skills/json-canvas/LICENSE",
+    "caminho": "skills/json-canvas/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
+  },
+  {
+    "nome": "caveman",
+    "categoria": "skill instalável",
+    "uso": "Terse caveman voice: answer first, fluff gone, every technical fact kept. Use for /caveman, \"caveman mode\", \"talk like caveman\", \"be brief\", \"less tokens\". Stays on until \"stop caveman\" or \"normal mode\".",
+    "fonte": "https://github.com/JuliusBrussee/caveman/tree/c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97/skills/caveman",
+    "versao": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+    "licenca": "Apache-2.0",
+    "sha256_manifesto": "415d43518f2b1a9498c15a445d4657117b129ee5e81b19454ce348439cc6672b",
+    "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
+    "aviso": "skills/caveman/LICENSE",
+    "caminho": "skills/caveman/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   }
 ]

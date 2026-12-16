@@ -2,7 +2,7 @@
 
 ## Próxima versão
 
-Nada ainda.
+- Conferência do acervo do fundador nome por nome: seis skills de licença aberta que tinham ficado de fora entraram com crédito (efeitos sonoros, fala para texto, troca de voz e isolar voz da ElevenLabs; `json-canvas` do Obsidian; `caveman`). O kit passa a 870 skills. Seis etapas internas de pacotes já catalogados foram registradas nas referências.
 
 ## v2.2.0 (2026-12-16)
 

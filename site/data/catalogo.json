@@ -1,8 +1,8 @@
 {
-  "gerado_em": "2026-12-16T14:55:14.095263+00:00",
-  "revisao_git": "f99268a05a4459b9942b7a643f1c55694ee5fb84",
+  "gerado_em": "2026-12-16T18:51:35.888669+00:00",
+  "revisao_git": "bc3bb948130051bddb226d99d7c2e8e35753a726",
   "totais": {
-    "skills": 864,
+    "skills": 870,
     "agentes": 112,
     "modelos": 14,
     "ferramentas": 45,
@@ -9245,6 +9245,60 @@
       "fonte": "recursos/agentes/vue-reviewer.md",
       "maturidade": 3,
       "comando": "snowball install agent vue-reviewer"
+    },
+    {
+      "nome": "caveman",
+      "tipo": "skill",
+      "categoria": "Produção Audiovisual",
+      "uso": "Modo de resposta curtíssima: a IA responde direto, sem enfeite, mantendo todo fato técnico. Útil para gastar menos tokens.",
+      "fonte": "skills/caveman/SKILL.md",
+      "maturidade": 3,
+      "comando": "snowball install skill caveman"
+    },
+    {
+      "nome": "json-canvas",
+      "tipo": "skill",
+      "categoria": "Design & UI/UX",
+      "uso": "Criar e editar quadros visuais do Obsidian (.canvas): cartões, ligações e grupos para mapas mentais e fluxogramas.",
+      "fonte": "skills/json-canvas/SKILL.md",
+      "maturidade": 3,
+      "comando": "snowball install skill json-canvas"
+    },
+    {
+      "nome": "sound-effects",
+      "tipo": "skill",
+      "categoria": "Produção Audiovisual",
+      "uso": "Gerar efeitos sonoros a partir de uma descrição em texto (ElevenLabs): ambiente, impacto, sons de interface, com repetição e duração controladas.",
+      "fonte": "skills/sound-effects/SKILL.md",
+      "maturidade": 3,
+      "comando": "snowball install skill sound-effects"
+    },
+    {
+      "nome": "speech-to-text",
+      "tipo": "skill",
+      "categoria": "Produção Audiovisual",
+      "uso": "Transcrever áudio e vídeo em texto com a ElevenLabs, com marcação de quem fala e tempo de cada palavra, também em tempo real.",
+      "fonte": "skills/speech-to-text/SKILL.md",
+      "maturidade": 3,
+      "comando": "snowball install skill speech-to-text"
+    },
+    {
+      "nome": "voice-changer",
+      "tipo": "skill",
+      "categoria": "Produção Audiovisual",
+      "uso": "Trocar a voz de uma gravação por outra voz (ElevenLabs), mantendo o ritmo e a entonação da fala original.",
+      "fonte": "skills/voice-changer/SKILL.md",
+      "maturidade": 3,
+      "comando": "snowball install skill voice-changer"
+    },
+    {
+      "nome": "voice-isolator",
+      "tipo": "skill",
+      "categoria": "Produção Audiovisual",
+      "uso": "Separar a voz do ruído de fundo, da música e do eco numa gravação (ElevenLabs).",
+      "fonte": "skills/voice-isolator/SKILL.md",
+      "maturidade": 3,
+      "comando": "snowball install skill voice-isolator"
     },
     {
       "nome": "Qwen 2.5 7B Instruct (via Ollama)",

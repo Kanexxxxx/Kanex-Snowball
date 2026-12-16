@@ -15,7 +15,7 @@ Esta página diz **de onde cada coisa veio**, quem é o titular e qual licença 
 4. Marcas citadas (nomes de empresas, produtos e plataformas) pertencem aos seus donos e aparecem só para identificação.
 5. Se você é titular de algo aqui e quer correção de crédito ou remoção, abra uma issue ou siga [SECURITY.md](../../.github/SECURITY.md).
 
-## Skills de terceiros (764)
+## Skills de terceiros (770)
 
 | Skill | Titular | Licença | Origem |
 |---|---|---|---|
@@ -155,6 +155,7 @@ Esta página diz **de onde cada coisa veio**, quem é o titular e qual licença 
 | `captions-overlay` | @heygen-com | Apache-2.0 | [versão copiada](https://github.com/heygen-com/hyperframes/tree/c328763ae0f2a1eac694273d1e92cd7d3062bbe6/.claude/skills/captions-overlay) |
 | `cardputer-buddy` | @anthropics | Apache-2.0 | [versão copiada](https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/plugins/cwc-makers/skills/cardputer-buddy) |
 | `carrier-relationship-management` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/carrier-relationship-management) |
+| `caveman` | @JuliusBrussee | Apache-2.0 | [versão copiada](https://github.com/JuliusBrussee/caveman/tree/c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97/skills/caveman) |
 | `change-impact` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/change-impact) |
 | `chrome-devtools` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/chrome-devtools) |
 | `ci-cd-and-automation` | Addy Osmani | MIT | [versão copiada](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/ci-cd-and-automation) |
@@ -416,6 +417,7 @@ Esta página diz **de onde cada coisa veio**, quem é o titular e qual licença 
 | `javascript-typescript-jest` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/javascript-typescript-jest) |
 | `jira-integration` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/jira-integration) |
 | `jpa-patterns` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/jpa-patterns) |
+| `json-canvas` | Steph Ango (@kepano) | MIT | [versão copiada](https://github.com/obsidianmd/obsidian-skills/tree/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian/skills/json-canvas) |
 | `knowledge-ops` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/knowledge-ops) |
 | `kotlin-coroutines-flows` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/kotlin-coroutines-flows) |
 | `kotlin-exposed-patterns` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/kotlin-exposed-patterns) |
@@ -681,8 +683,10 @@ Esta página diz **de onde cada coisa veio**, quem é o titular e qual licença 
 | `social-graph-ranker` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/social-graph-ranker) |
 | `social-publisher` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/social-publisher) |
 | `solo` | @anthropics | Apache-2.0 | [versão copiada](https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/plugins/math-proof/skills/solo) |
+| `sound-effects` | ElevenLabs | MIT | [versão copiada](https://github.com/elevenlabs/skills/tree/19f67eb4da5a6f66466f2f57baf01909d137241f/sound-effects) |
 | `source-driven-development` | Addy Osmani | MIT | [versão copiada](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/source-driven-development) |
 | `spec-driven-development` | Addy Osmani | MIT | [versão copiada](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/spec-driven-development) |
+| `speech-to-text` | ElevenLabs | MIT | [versão copiada](https://github.com/elevenlabs/skills/tree/19f67eb4da5a6f66466f2f57baf01909d137241f/speech-to-text) |
 | `springboot-patterns` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/springboot-patterns) |
 | `springboot-security` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/springboot-security) |
 | `springboot-tdd` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/springboot-tdd) |
@@ -756,6 +760,8 @@ Esta página diz **de onde cada coisa veio**, quem é o titular e qual licença 
 | `vite-patterns` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/vite-patterns) |
 | `vitepress` | Anthony Fu <https://github.com/antfu> | MIT | [versão copiada](https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/vitepress) |
 | `vitest` | Anthony Fu <https://github.com/antfu> | MIT | [versão copiada](https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/vitest) |
+| `voice-changer` | ElevenLabs | MIT | [versão copiada](https://github.com/elevenlabs/skills/tree/19f67eb4da5a6f66466f2f57baf01909d137241f/voice-changer) |
+| `voice-isolator` | ElevenLabs | MIT | [versão copiada](https://github.com/elevenlabs/skills/tree/19f67eb4da5a6f66466f2f57baf01909d137241f/voice-isolator) |
 | `vue` | Anthony Fu <https://github.com/antfu> | MIT | [versão copiada](https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/vue) |
 | `vue-best-practices` | hyf0, SerKo <https://github.com/serkodev> | MIT | [versão copiada](https://github.com/vuejs-ai/skills/tree/198f0cd8f7f9c0a3d9b566ccc16de6677519ee78/skills/vue-best-practices) |
 | `vue-patterns` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/vue-patterns) |
