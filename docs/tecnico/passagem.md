@@ -1,5 +1,12 @@
 # Passagem do Kanex Snowball
 
+## 16 de dezembro de 2026, madrugada seguinte: README com cards
+
+Os cards do README são SVG em `assets/brand/readme/`, gerados por `ferramentas/gerar_cartoes_readme.py` (rode depois
+de `gerar_vitrine.py` sempre que a contagem de skills, especialistas, pacotes ou itens mudar; o teste
+`test_cartoes_do_readme_em_dia` falha se esquecer). O texto vira desenho com as fontes do próprio repositório; os
+emojis ficam como texto e saem na fonte de emoji do aparelho.
+
 ## 16 de dezembro de 2026, fim da noite: revisão do portal
 
 Feito: menu em gaveta (≤ 960 px), fichas do catálogo com tom por setor e "no kit", esqueleto de carregamento,

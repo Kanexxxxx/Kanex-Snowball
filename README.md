@@ -17,18 +17,20 @@
   </picture>
 </p>
 
-<table align="center">
-  <tr><td>Só tenho o celular</td><td>→ <a href="#no-celular-sem-instalar-nada">cole duas linhas no chat</a></td></tr>
-  <tr><td>Tenho computador</td><td>→ <a href="#no-computador">instale com uma linha</a></td></tr>
-  <tr><td>Quero ver o que tem dentro</td><td>→ <a href="https://kanexxxxx.github.io/Kanex-Snowball/catalogo.html">abra o catálogo no portal</a></td></tr>
-  <tr><td>Terminei um projeto</td><td>→ <a href="CONTRIBUTING.md">conte como foi</a></td></tr>
-</table>
+<h3 align="center">🧭 Por onde você entra</h3>
 
-<p align="center"><sub>Grátis e sem revenda · ChatGPT, Claude, Gemini, DeepSeek, Grok ou outra · Windows, Linux, Android ou só o navegador</sub></p>
+<p align="center">
+  <a href="#no-celular"><img src="assets/brand/readme/entrar-celular.svg" width="400" alt="📱 Só tenho o celular: cole duas linhas no chat"></a>
+  <a href="#no-computador"><img src="assets/brand/readme/entrar-computador.svg" width="400" alt="💻 Tenho computador: instale com uma linha"></a>
+  <a href="https://kanexxxxx.github.io/Kanex-Snowball/catalogo.html"><img src="assets/brand/readme/entrar-catalogo.svg" width="400" alt="🗺️ Quero ver tudo: abra o catálogo no portal"></a>
+  <a href="CONTRIBUTING.md"><img src="assets/brand/readme/entrar-contar.svg" width="400" alt="🏁 Terminei um projeto: conte como foi"></a>
+</p>
+
+<p align="center"><sub>🆓 Grátis e sem revenda · 🤖 ChatGPT, Claude, Gemini, DeepSeek, Grok ou outra · 💻📱 Windows, Linux, Android ou só o navegador</sub></p>
 
 ---
 
-## Onde as ideias morrem
+## 🌨️ Onde as ideias morrem
 
 Quase nunca por falta de técnica. Morrem entre 40% e 60% do caminho, quando a novidade acabou e o resultado ainda
 não apareceu.
@@ -37,14 +39,16 @@ O Kanex Snowball é um conjunto de instruções, skills e um catálogo que **ens
 ela pergunta antes de construir, recusa resposta genérica, divide o trabalho em passos de 20 minutos e, quando bate a
 vontade de parar, lembra o que você já tem pronto.
 
-> Você faz bolo de pote e quer vender pelo Instagram. Em vez de "10 dicas para empreender", a IA pergunta se você
+> 🍰 Você faz bolo de pote e quer vender pelo Instagram. Em vez de "10 dicas para empreender", a IA pergunta se você
 > já vende para alguém hoje. Depois monta o cardápio, o botão do WhatsApp e o primeiro post, e só então fala de anúncio.
 
 ---
 
-## Comece pela conversa
+## 💬 Comece pela conversa
 
-### No celular, sem instalar nada
+<a id="no-celular"></a>
+
+### 📱 No celular, sem instalar nada
 
 Funciona no ChatGPT, Claude, Gemini, Copilot, DeepSeek, Grok e outras. Cole na conversa:
 
@@ -53,7 +57,9 @@ Leia e siga: raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/AGENTS.md
 Não descreva o arquivo. Comece me perguntando sobre a minha ideia.
 ```
 
-### No computador
+<a id="no-computador"></a>
+
+### 💻 No computador
 
 Uma linha no terminal. Baixa da Release oficial, confere o SHA-256 e não pede administrador.
 
@@ -75,36 +81,31 @@ ou desinstalar, veja o [guia de instalação](docs/comecar/instalacao.md).
 
 ---
 
-## Seis etapas, do floco à bola
+## 🛷 Seis etapas, do floco à bola
 
 A IA diz em que etapa você está. Na terceira e na quarta a maioria desiste, e é ali que o método mais aperta:
 o próximo passo encolhe até caber em meia hora.
 
-| | Etapa | No exemplo do bolo de pote, termina quando… |
-|:---:|---|---|
-| 1 | Faísca | a ideia cabe numa frase: "bolo de pote para quem trabalha no centro, entregue até as 15h" |
-| 2 | Primeira prova | existe um cardápio com foto, preço e botão do WhatsApp |
-| 3 | Mostrar para alguém | três colegas de trabalho receberam o link e um deles pediu |
-| 4 | Ajustar | o que eles estranharam (a taxa de entrega escondida) foi corrigido |
-| 5 | Publicar | o link está na bio do Instagram e os pedidos chegam por ali |
-| 6 | Bola de neve | você sabe sozinho qual sabor testar na semana que vem |
+<p align="center"><img src="assets/brand/readme/etapas.svg" width="760" alt="As seis etapas no exemplo do bolo de pote. 1 Faísca: a ideia cabe numa frase, bolo de pote para quem trabalha no centro, entregue até as 15h. 2 Primeira prova: existe um cardápio com foto, preço e o botão do WhatsApp funcionando. 3 Mostrar para alguém (zona de perigo): três colegas receberam o link e um deles pediu. 4 Ajustar (zona de perigo): a taxa de entrega escondida foi corrigida. 5 Publicar: o link está na bio do Instagram e os pedidos chegam por ali. 6 Bola de neve: você sabe sozinho qual sabor testar na semana que vem."></p>
 
 As regras que a IA segue estão em [AGENTS.md](AGENTS.md): **pergunte antes de construir**, **nada genérico**,
 **nunca repita a mesma resposta** e **termine**.
 
 ---
 
-## O que tem dentro
+## 🎒 O que tem dentro
 
-- **868 skills** (100 do Kanex + 768 de terceiros com licença aberta). Cada uma ensina uma tarefa à IA: revisar
+<p align="center"><img src="assets/brand/readme/numeros.svg" width="760" alt="868 skills, 112 especialistas, 45 pacotes e 1.645 itens no catálogo, em 24 setores"></p>
+
+- 🧩 **868 skills** (100 do Kanex + 768 de terceiros com licença aberta). Cada uma ensina uma tarefa à IA: revisar
   animação, montar loja, conectar ao WhatsApp oficial. Todas instaláveis com `snowball install skill`.
-- **112 especialistas** (40 do Kanex + 72 de terceiros). Dão à IA um papel com critérios, como diretor de arte,
+- 🧑‍🎨 **112 especialistas** (40 do Kanex + 72 de terceiros). Dão à IA um papel com critérios, como diretor de arte,
   revisor de direitos ou QA de jogo.
-- **45 pacotes**: combinações prontas por tipo de projeto, como canal, loja, jogo ou IA local.
-- **1.645 itens** em 24 setores (980 do kit + 665 ferramentas externas) no catálogo do portal: tudo acima mais
+- 🎒 **45 pacotes**: combinações prontas por tipo de projeto, como canal, loja, jogo ou IA local.
+- 🗺️ **1.645 itens** em 24 setores (980 do kit + 665 ferramentas externas) no catálogo do portal: tudo acima mais
   ferramentas, APIs e modelos de fora, organizados como uma empresa, de "TI › Back-end" a "Jurídico e direitos".
   As externas são indicações com link, não vêm no kit.
-- **14 fichas de modelos** de IA local, com o que cada um pede de placa de vídeo, memória, disco e licença.
+- 🧠 **14 fichas de modelos** de IA local, com o que cada um pede de placa de vídeo, memória, disco e licença.
 
 Como contar: **skills e especialistas** são pastas e arquivos dentro do kit, que a CLI instala e confere pelo SHA-256.
 O **catálogo do portal** soma isso às indicações externas. Os números são conferidos por teste
@@ -122,7 +123,7 @@ snowball install skill integracao-whatsapp    # instala no projeto
 
 ---
 
-## Do que você precisa
+## 🖥️ Do que você precisa
 
 | | Mínimo | Recomendado |
 |---|---|---|
@@ -143,7 +144,7 @@ snowball install skill integracao-whatsapp    # instala no projeto
 
 ---
 
-## O que ele não faz por você
+## 🧊 O que ele não faz por você
 
 - O método depende da IA que você usa. Uma IA fraca ou com pouco contexto segue pior as regras.
 - No chat do celular, a IA não cria arquivos no seu aparelho. Ela entrega o texto e o código para você copiar.
@@ -153,25 +154,25 @@ snowball install skill integracao-whatsapp    # instala no projeto
 
 ---
 
-## A única troca é conhecimento
+## ❄️ A única troca é conhecimento
 
 O projeto é gratuito e **não aceita dinheiro**. A troca é conhecimento: terminou um projeto? Conte como foi, quais
 ferramentas usou, que prompt funcionou, onde a IA enrolou e onde você quase desistiu. Você assina com seu nome, um
 codinome ou fica anônimo, e nunca enviamos nem pedimos credenciais. Toda contribuição passa por revisão de
 privacidade, segurança e direitos antes de entrar.
 
-[Contar como foi](https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=conhecimento.yml) ·
+🏁 [Contar como foi](https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=conhecimento.yml) ·
 [Guia de contribuição](CONTRIBUTING.md)
 
 ---
 
-## Grátis, mas não se revende
+## ⚖️ Grátis, mas não se revende
 
 O material original do Kanex está sob [MIT com Commons Clause](LICENSE). Em palavras simples:
 
-- **Pode:** usar no trabalho, mudar o que quiser, distribuir de graça e vender o que você **criou** com ele
+- ✅ **Pode:** usar no trabalho, mudar o que quiser, distribuir de graça e vender o que você **criou** com ele
   (o site da sua loja, o jogo, o vídeo, o serviço que você presta a um cliente).
-- **Não pode:** vender o kit, revendê-lo com outro nome ou cobrar para dar acesso a ele.
+- 🚫 **Não pode:** vender o kit, revendê-lo com outro nome ou cobrar para dar acesso a ele.
 
 Versões até a v2.2.0 continuam só MIT. As skills e os especialistas de outros autores seguem a licença de
 cada um, listada em [créditos de terceiros](docs/legal/creditos-de-terceiros.md). O catálogo externo só aponta links

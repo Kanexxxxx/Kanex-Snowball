@@ -41,5 +41,15 @@ class ContagensReadmeTest(unittest.TestCase):
                       "ferramentas externas)", self.readme)
 
 
+    def test_cartoes_do_readme_em_dia(self) -> None:
+        # os cartões em SVG trazem os mesmos números; se a contagem mudar, o gerador precisa rodar de novo
+        import subprocess, sys
+        r = subprocess.run([sys.executable, str(RAIZ / "ferramentas" / "gerar_cartoes_readme.py"), "--conferir"],
+                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stdout)
+        for nome in ("entrar-celular", "entrar-computador", "entrar-catalogo", "entrar-contar", "etapas", "numeros"):
+            self.assertIn(f"assets/brand/readme/{nome}.svg", self.readme)
+
+
 if __name__ == "__main__":
     unittest.main()
