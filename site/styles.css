@@ -1385,3 +1385,92 @@ html[data-contraste="alto"] a { text-decoration: underline; }
 .cat-aviso-parcial { margin: 0 0 1rem; }
 .comecar-ajuda { margin: .8rem 0 0; font-size: .9rem; color: var(--muted); }
 .comecar-ajuda a { color: inherit; text-decoration: underline; }
+
+/* ======================================================================
+   Movimento, segunda camada: tudo com o gesto da bola de neve.
+   - a ficha clicada cresce até virar a gaveta e volta ao fechar;
+   - ao trocar de área, as fichas deslizam para o novo lugar;
+   - "Ver mais" faz as fichas novas caírem como neve, uma depois da outra;
+   - o sulco dourado do menu desliza de um item para o outro na troca de página;
+   - o cursor deixa um brilho de neve na ficha, que inclina de leve;
+   - copiar solta um punhado de flocos do botão.
+   Com movimento reduzido, nada disso roda.
+   ====================================================================== */
+
+/* troca dentro da mesma página: o fundo só funde, sem descer */
+@keyframes vt-sumir { to { opacity: 0; } }
+@keyframes vt-surgir { from { opacity: 0; } }
+.vt-local::view-transition-old(root) { animation: .22s var(--ease-io) both vt-sumir; }
+.vt-local::view-transition-new(root) { animation: .3s var(--ease-out) both vt-surgir; }
+::view-transition-group(ficha-aberta) { animation-duration: .48s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+::view-transition-old(ficha-aberta), ::view-transition-new(ficha-aberta) { height: 100%; object-fit: cover; object-position: top left; }
+/* a ficha some depressa e a gaveta aparece já com o texto no tamanho certo, sem esticar letras */
+::view-transition-old(ficha-aberta) { animation: .16s ease-out both vt-sumir; }
+::view-transition-new(ficha-aberta) { animation: .32s .06s var(--ease-out) both vt-surgir; }
+::view-transition-group(*) { animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+.drawer-backdrop.com-transicao .drawer { animation: none; }
+
+/* o sulco do item ativo é um elemento de verdade, para poder deslizar entre páginas */
+.sulco-ativo {
+  position: absolute; left: .72rem; right: .72rem; bottom: .12rem; height: 2px; border-radius: 2px;
+  background: var(--estrela); pointer-events: none;
+}
+.sulco-ativo::after {
+  content: ""; position: absolute; right: -3px; top: -2px; width: 6px; height: 6px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 35%, var(--estrela));
+}
+.nav a.active:has(.sulco-ativo)::after, .nav a.active:has(.sulco-ativo)::before,
+.subnav a.active:has(.sulco-ativo)::after, .subnav a.active:has(.sulco-ativo)::before { display: none; }
+::view-transition-group(nav-sulco), ::view-transition-group(subnav-sulco) { animation-duration: .55s; }
+@media (max-width: 780px) { .sulco-ativo { display: none; } }
+
+/* "Ver mais": as fichas novas caem como neve */
+@keyframes nevar {
+  from { opacity: 0; transform: translateY(-18px) rotate(-1.2deg) scale(.97); filter: blur(3px); }
+  60% { opacity: 1; filter: blur(0); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.nevando { animation: nevar .62s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 55ms); }
+
+/* brilho de neve que segue o cursor, e a ficha que inclina na direção dele */
+.ficha-skill, .cracha { transform-style: preserve-3d; }
+.ficha-skill.brilha, .cracha.brilha, .glass-card.brilha, .comecar-grade > .brilha {
+  background-image:
+    radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(238, 243, 248, .085), transparent 65%),
+    radial-gradient(120% 60% at 0% 0%, color-mix(in srgb, var(--tom, #a9c1dc) 13%, transparent), transparent 60%);
+}
+:root[data-theme="light"] .ficha-skill.brilha, :root[data-theme="light"] .cracha.brilha {
+  background-image:
+    radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .7), transparent 65%),
+    radial-gradient(120% 60% at 0% 0%, color-mix(in srgb, var(--tom, #a9c1dc) 13%, transparent), transparent 60%);
+}
+.ficha-skill:hover, .ficha-skill:focus-within, .cracha:hover {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-3px);
+}
+.ficha-familia-link { position: relative; z-index: 1; }
+
+/* flocos que saltam do botão de copiar */
+.flocos { position: fixed; z-index: 200; width: 0; height: 0; pointer-events: none; }
+.flocos i {
+  position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 40%, #cfe0ef);
+  box-shadow: 0 0 6px rgba(238, 243, 248, .8);
+  animation: floco var(--t, 600ms) cubic-bezier(.15, .7, .3, 1) forwards;
+}
+@keyframes floco {
+  from { transform: translate(0, 0) scale(var(--s, 1)); opacity: 1; }
+  70% { opacity: 1; }
+  to { transform: translate(var(--dx), calc(var(--dy) + 22px)) scale(calc(var(--s, 1) * .4)); opacity: 0; }
+}
+
+/* no celular, a cena da abertura ganha altura para a bola não virar um ponto */
+@media (max-width: 600px) {
+  .abertura-video { aspect-ratio: 4 / 3; object-position: 30% 70%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flocos { display: none; }
+  .nevando { animation: none; }
+  .ficha-skill:hover, .ficha-skill:focus-within, .cracha:hover { transform: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

@@ -3,6 +3,7 @@
 ## Próxima versão
 
 - Sem duplicidades: saíram uma cópia idêntica (`ecc-council`) e dois atalhos antigos da Prisma; entrou `prisma-orm-setup`. Todas as skills têm nome único, igual ao da pasta. Skills de fontes diferentes com o mesmo propósito foram agrupadas em 15 famílias (`recursos/familias.json`): a busca e o portal mostram a recomendada e guardam as outras em "Outras versões". O kit fica com 868 skills.
+- Portal com mais movimento, todo no gesto da bola de neve: a ficha vira a gaveta ao abrir, as fichas deslizam ao filtrar e caem como neve no "Ver mais", o sulco do menu desliza entre páginas, e copiar solta flocos. Nada disso roda com movimento reduzido.
 - Arquivos soltos removidos: marca antiga, banners genéricos e 3,3 MB de mídia que o portal não usava.
 - Conferência do acervo do fundador nome por nome: seis skills de licença aberta que tinham ficado de fora entraram com crédito (efeitos sonoros, fala para texto, troca de voz e isolar voz da ElevenLabs; `json-canvas` do Obsidian; `caveman`). O kit passa a 870 skills. Seis etapas internas de pacotes já catalogados foram registradas nas referências.
 

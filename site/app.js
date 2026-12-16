@@ -80,9 +80,46 @@
     showToast._t = setTimeout(() => el.classList.remove("show"), 2000);
   }
 
+  const MENOS_MOVIMENTO = matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* Troca de estado com transição (View Transitions). Sem suporte ou com movimento reduzido, troca direto. */
+  function transicao(trocar) {
+    if (!document.startViewTransition || MENOS_MOVIMENTO.matches || document.hidden) { trocar(); return null; }
+    // .vt-local: a página fica parada; só o que tem nome (fichas, gaveta) se move
+    document.documentElement.classList.add("vt-local");
+    const vt = document.startViewTransition(trocar);
+    vt.finished.finally(() => document.documentElement.classList.remove("vt-local"));
+    return vt;
+  }
+
+  /* Um punhado de flocos que saltam do botão: a confirmação visual de que algo foi copiado. */
+  function soltarFlocos(origem) {
+    if (MENOS_MOVIMENTO.matches || !origem || !origem.getBoundingClientRect) return;
+    const r = origem.getBoundingClientRect();
+    if (!r.width) return;
+    const caixa = document.createElement("span");
+    caixa.className = "flocos";
+    caixa.setAttribute("aria-hidden", "true");
+    caixa.style.left = r.left + r.width / 2 + "px";
+    caixa.style.top = r.top + r.height / 2 + "px";
+    for (let i = 0; i < 9; i++) {
+      const f = document.createElement("i");
+      const ang = (-150 + i * 15 + (i % 2 ? 6 : -6)) * Math.PI / 180;
+      const dist = 26 + (i * 7) % 22;
+      f.style.setProperty("--dx", (Math.cos(ang) * dist).toFixed(1) + "px");
+      f.style.setProperty("--dy", (Math.sin(ang) * dist).toFixed(1) + "px");
+      f.style.setProperty("--t", 520 + (i * 53) % 260 + "ms");
+      f.style.setProperty("--s", (0.6 + (i % 3) * 0.25).toFixed(2));
+      caixa.appendChild(f);
+    }
+    document.body.appendChild(caixa);
+    setTimeout(() => caixa.remove(), 900);
+  }
+
   function copyText(text) {
+    const origem = document.activeElement && document.activeElement.tagName === "BUTTON" ? document.activeElement : null;
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => showToast("Copiado!")).catch(() => showToast("Selecione e copie manualmente."));
+      navigator.clipboard.writeText(text).then(() => { showToast("Copiado!"); soltarFlocos(origem); }).catch(() => showToast("Selecione e copie manualmente."));
     } else {
       showToast("Selecione e copie manualmente.");
     }
@@ -450,6 +487,50 @@
   }
 
   /* Blocos que aparecem ao chegar na tela. Sem JS ou com movimento reduzido, tudo já está visível. */
+  /* Fichas e crachás: um brilho de neve segue o cursor e a ficha inclina de leve na direção dele.
+     Só com mouse (no toque não há "passar por cima") e sem movimento reduzido. */
+  function initBrilho() {
+    if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const SELETOR = ".ficha-skill, .cracha, .glass-card, .comecar-grade > *";
+    let alvo = null, pedido = 0, ev = null;
+    const aplicar = () => {
+      pedido = 0;
+      if (!alvo || !ev) return;
+      const r = alvo.getBoundingClientRect();
+      const x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+      alvo.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+      alvo.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+      if (!MENOS_MOVIMENTO.matches && alvo.matches(".ficha-skill, .cracha")) {
+        alvo.style.setProperty("--ry", ((x - 0.5) * 5).toFixed(2) + "deg");
+        alvo.style.setProperty("--rx", ((0.5 - y) * 4).toFixed(2) + "deg");
+      }
+    };
+    document.addEventListener("pointermove", (e) => {
+      const el = e.target.closest && e.target.closest(SELETOR);
+      if (el !== alvo) {
+        if (alvo) { alvo.classList.remove("brilha"); alvo.style.removeProperty("--rx"); alvo.style.removeProperty("--ry"); }
+        alvo = el;
+        if (alvo) alvo.classList.add("brilha");
+      }
+      ev = e;
+      if (alvo && !pedido) pedido = requestAnimationFrame(aplicar);
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => { if (alvo) alvo.classList.remove("brilha"); alvo = null; });
+  }
+
+  /* Na troca de página, o sulco dourado do menu desliza do item antigo para o novo. */
+  function initSulcoDoMenu() {
+    [[".nav a.active", "nav-sulco"], [".subnav a.active", "subnav-sulco"]].forEach(([sel, nome]) => {
+      const a = document.querySelector(sel);
+      if (!a || a.querySelector(".sulco-ativo")) return;
+      const s = document.createElement("span");
+      s.className = "sulco-ativo";
+      s.setAttribute("aria-hidden", "true");
+      s.style.viewTransitionName = nome;
+      a.appendChild(s);
+    });
+  }
+
   function initRevela() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
     const alvos = [...document.querySelectorAll(
@@ -505,6 +586,15 @@
         const antes = mostrar;
         mostrar += passo();
         aplicar();
+        if (!MENOS_MOVIMENTO.matches) {
+          itens().slice(antes, mostrar).forEach((c, i) => {
+            c.style.setProperty("--i", i);
+            c.classList.remove("nevando");
+            void c.offsetWidth;
+            c.classList.add("nevando");
+            c.addEventListener("animationend", () => c.classList.remove("nevando"), { once: true });
+          });
+        }
         const novo = itens()[antes];
         if (novo) (novo.querySelector("a, button") || novo).focus({ preventScroll: false });
       });
@@ -1075,9 +1165,27 @@
 
     let previousFocus;
     const outsideDrawer = [...document.querySelectorAll("body > main, body > .topbar, body > .footer, body > .skip-link")];
-    function openDetail(sk) {
-      previousFocus = document.activeElement;
+    const drawer = backdrop && backdrop.querySelector(".drawer");
+    let fichaAberta = null;
+    function openDetail(sk, ficha) {
       if (!backdrop || !drawerBody) return;
+      // a ficha clicada cresce até virar a gaveta (e volta para o lugar ao fechar)
+      fichaAberta = ficha && ficha.isConnected ? ficha : null;
+      if (fichaAberta && drawer && document.startViewTransition && !MENOS_MOVIMENTO.matches) {
+        fichaAberta.style.viewTransitionName = "ficha-aberta";
+        backdrop.classList.add("com-transicao");
+        const vt = transicao(() => {
+          fichaAberta.style.viewTransitionName = "";
+          drawer.style.viewTransitionName = "ficha-aberta";
+          preencherDetalhe(sk);
+        });
+        if (vt) vt.finished.finally(() => { drawer.style.viewTransitionName = ""; });
+        return;
+      }
+      preencherDetalhe(sk);
+    }
+    function preencherDetalhe(sk) {
+      previousFocus = previousFocus && backdrop.classList.contains("open") ? previousFocus : document.activeElement;
       drawerBody.textContent = "";
       const h2 = document.createElement("h2");
       h2.textContent = nomeHumano(sk.nome);
@@ -1137,10 +1245,22 @@
     }
 
     if (closeBtn && backdrop) {
-      function close() {
+      function fecharJa() {
         backdrop.classList.remove("open");
         outsideDrawer.forEach((element) => { element.inert = false; });
         previousFocus?.focus();
+        previousFocus = null;
+      }
+      function close() {
+        const volta = fichaAberta && fichaAberta.isConnected && !fichaAberta.hidden ? fichaAberta : null;
+        if (!volta || !drawer || !document.startViewTransition || MENOS_MOVIMENTO.matches) { fecharJa(); return; }
+        drawer.style.viewTransitionName = "ficha-aberta";
+        const vt = transicao(() => {
+          drawer.style.viewTransitionName = "";
+          volta.style.viewTransitionName = "ficha-aberta";
+          fecharJa();
+        });
+        if (vt) vt.finished.finally(() => { volta.style.viewTransitionName = ""; backdrop.classList.remove("com-transicao"); });
       }
       closeBtn.addEventListener("click", close);
       backdrop.addEventListener("click", e => { if (e.target === backdrop) close(); });
@@ -1192,6 +1312,7 @@
         const card = document.createElement("article");
         card.className = "ficha-skill";
         card.style.setProperty("--tom", area.tom);
+        if (grid.children.length < 18) card.style.viewTransitionName = "f-" + sk.nome.replace(/[^a-z0-9-]/gi, "-");
 
         const topo = document.createElement("div");
         topo.className = "ficha-topo";
@@ -1209,7 +1330,7 @@
         detail.className = "skill-detail";
         detail.textContent = nomeHumano(sk.nome);
         detail.setAttribute("aria-haspopup", "dialog");
-        detail.addEventListener("click", () => openDetail(sk));
+        detail.addEventListener("click", () => openDetail(sk, card));
         h3.appendChild(detail);
         const texto = textoBilingue(sk.uso, sk.uso_en, "ficha-texto", 170);
 
@@ -1271,7 +1392,7 @@
                 item.classList.toggle("active", item === b);
                 item.setAttribute("aria-pressed", String(item === b));
               });
-              render();
+              transicao(render);
             });
             pillsWrap.appendChild(b);
           });
@@ -1752,8 +1873,10 @@
   initTrilha();
   initTopo();
   initAbasSecoes();
+  initSulcoDoMenu();
   initRevela();
   initMaisRolar();
+  initBrilho();
   initCeu();
   initNucleusCanvas();
   initDirectionsDemo();

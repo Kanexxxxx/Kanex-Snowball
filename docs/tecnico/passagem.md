@@ -19,6 +19,14 @@
   (teste garante que não divergem), e `site/` tem cópia própria de algumas imagens da marca porque é publicado
   sozinho no Pages.
 - `ferramentas/registrar_skill.py --atualizar-sha` agora recalcula também o SHA das skills de `recursos/acervo.json`.
+- Portal, segunda camada de movimento (`site/app.js`: `transicao`, `soltarFlocos`, `initBrilho`, `initSulcoDoMenu`;
+  CSS no fim de `site/styles.css`): a ficha clicada cresce até virar a gaveta e volta ao fechar; ao trocar de área
+  as fichas deslizam; "Ver mais" faz as novas caírem como neve; o sulco do menu desliza entre páginas; o cursor
+  deixa um brilho na ficha, que inclina; copiar solta flocos do botão. Tudo desligado com movimento reduzido.
+  A cena da abertura ficou mais alta no celular.
+- As 20 branches antigas (19 já juntadas na `main` e a da proposta de licença, que já está em
+  `docs/legal/proposta-de-licenca.md`) não puderam ser apagadas daqui: o acesso desta sessão não permite apagar
+  branches. Apague em GitHub › Branches.
 
 ## 16 de dezembro de 2026, noite: conferência do acervo nome por nome
 
