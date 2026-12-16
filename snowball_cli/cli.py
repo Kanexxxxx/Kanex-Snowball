@@ -74,6 +74,11 @@ def _cmd_search(src: motor.Source, query: str, limite: int) -> int:
         if sc > 0:
             hits.append((sc + float(it.get("nivel_maturidade", 0)) * 0.1, it["nome"], it))
     hits.sort(key=lambda r: (-r[0], r[1]))
+    try:  # famílias de skills com o mesmo propósito; revisões antigas não têm o arquivo
+        familias = json.loads(src.read_file("recursos/familias.json").decode("utf-8")).get("familias", [])
+    except Exception:
+        familias = []
+    hits, outras = motor.agrupar_familias(hits, familias, {it.get("nome"): it for it in items})
     for it in intencoes[:2]:
         print(f"Ponto de partida: {it['titulo']}\n  Guia: {motor.URL_REPOSITORIO}{it['guia']}")
     print(f"Resultados ({rev[:12]}): {len(hits)} correspondência(s)")
@@ -81,6 +86,8 @@ def _cmd_search(src: motor.Source, query: str, limite: int) -> int:
         print(f"- {it['nome']} [{it['categoria']} · N{it.get('nivel_maturidade', 0)}]\n  {it.get('uso', '')}\n  Fonte: {it.get('fonte', '')}")
         if it.get("instalar"):
             print(f"  Instalar: {it['instalar']}")
+        if outras.get(it["nome"]):
+            print(f"  Outras versões: {', '.join(outras[it['nome']])}")
     return 0
 
 

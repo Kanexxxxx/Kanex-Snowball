@@ -1,5 +1,7 @@
 # Catálogo Técnico de Modelos de IA — Kanex Snowball
 
+> Não confunda com [`modelos/`](../modelos/README.md), que guarda scripts iniciais para copiar para o seu projeto. Aqui ficam os modelos de **IA**.
+
 > **Regra fundamental:** Um modelo gratuito para baixar **não** é automaticamente livre para uso comercial. Sempre diferencie **licença do código**, **licença dos pesos** e **condições de uso dos resultados**.
 
 Este catálogo ([`catalogo.json`](catalogo.json)) cobre modelos locais, serviços gratuitos limitados e APIs pagas nas principais categorias:

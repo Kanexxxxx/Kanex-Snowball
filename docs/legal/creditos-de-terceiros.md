@@ -15,7 +15,7 @@ Esta página diz **de onde cada coisa veio**, quem é o titular e qual licença 
 4. Marcas citadas (nomes de empresas, produtos e plataformas) pertencem aos seus donos e aparecem só para identificação.
 5. Se você é titular de algo aqui e quer correção de crédito ou remoção, abra uma issue ou siga [SECURITY.md](../../.github/SECURITY.md).
 
-## Skills de terceiros (770)
+## Skills de terceiros (768)
 
 | Skill | Titular | Licença | Origem |
 |---|---|---|---|
@@ -80,7 +80,6 @@ Esta página diz **de onde cada coisa veio**, quem é o titular e qual licença 
 | `ask-matt` | Matt Pocock | MIT | [versão copiada](https://github.com/mattpocock/skills/tree/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/engineering/ask-matt) |
 | `ask-sonner` | Emil Kowalski | MIT | [versão copiada](https://github.com/emilkowalski/skill/tree/8191efe18fc813cc77854c0b7dc10960d18130fa/skills/ask-sonner) |
 | `aurora-dsql` | @aws | Apache-2.0 | [versão copiada](https://github.com/aws/agent-toolkit-for-aws/tree/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/skills/specialized-skills/database-skills/aurora-dsql) |
-| `automation` | @qdrant | Apache-2.0 | [versão copiada](https://github.com/qdrant/skills/tree/256352348c5865de14a0763e3a62aeafa94565ec/skills/qdrant-cloud/automation) |
 | `automation-audit-ops` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/automation-audit-ops) |
 | `autonomous-agent-harness` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/autonomous-agent-harness) |
 | `autonomous-loops` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/autonomous-loops) |
@@ -251,7 +250,6 @@ Esta página diz **de onde cada coisa veio**, quem é o titular e qual licença 
 | `data-scraper-agent` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/data-scraper-agent) |
 | `data-throughput-accelerator` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/data-throughput-accelerator) |
 | `database-migrations` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/database-migrations) |
-| `debugging` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-monitoring/debugging) |
 | `debugging-and-error-recovery` | Addy Osmani | MIT | [versão copiada](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/debugging-and-error-recovery) |
 | `debugging-lambda-timeouts` | @aws | Apache-2.0 | [versão copiada](https://github.com/aws/agent-toolkit-for-aws/tree/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/skills/specialized-skills/serverless-skills/debugging-lambda-timeouts) |
 | `deep-research` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/deep-research) |
@@ -268,7 +266,6 @@ Esta página diz **de onde cada coisa veio**, quem é o titular e qual licença 
 | `developing-applications-on-managed-service-for-apache-flink` | @aws | Apache-2.0 | [versão copiada](https://github.com/aws/agent-toolkit-for-aws/tree/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/skills/specialized-skills/analytics-skills/developing-applications-on-managed-service-for-apache-flink) |
 | `devops-rollout-plan` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/devops-rollout-plan) |
 | `diagnosing-bugs` | Matt Pocock | MIT | [versão copiada](https://github.com/mattpocock/skills/tree/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/engineering/diagnosing-bugs) |
-| `diagnosis` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-search-quality/diagnosis) |
 | `diff-scanning-with-aws-security-agent` | @aws | Apache-2.0 | [versão copiada](https://github.com/aws/agent-toolkit-for-aws/tree/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/plugins/aws-agents-for-devsecops/skills/diff-scanning-with-aws-security-agent) |
 | `directconnect` | @aws | Apache-2.0 | [versão copiada](https://github.com/aws/agent-toolkit-for-aws/tree/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/skills/specialized-skills/networking-and-content-delivery-skills/directconnect) |
 | `discernment-nudge` | @anthropics | Apache-2.0 | [versão copiada](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/discernment-nudge) |
@@ -299,7 +296,6 @@ Esta página diz **de onde cada coisa veio**, quem é o titular e qual licença 
 | `dynamic-workflow-mode` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/dynamic-workflow-mode) |
 | `e2e-testing` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/e2e-testing) |
 | `ecc-conventions` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/.agents/skills/ecc-conventions) |
-| `ecc-council` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/pi/core/skills/ecc-council) |
 | `ecc-guide` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/ecc-guide) |
 | `ecc-recipes` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/ecc-recipes) |
 | `ecc-tools-cost-audit` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/ecc-tools-cost-audit) |
@@ -382,7 +378,6 @@ Esta página diz **de onde cada coisa veio**, quem é o titular e qual licença 
 | `homelab-wireguard-vpn` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/homelab-wireguard-vpn) |
 | `hook-development` | @anthropics | Apache-2.0 | [versão copiada](https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/plugins/plugin-dev/skills/hook-development) |
 | `hookify-rules` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/hookify-rules) |
-| `horizontal-scaling` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-data-volume/horizontal-scaling) |
 | `hyperframes-cli` | @heygen-com | Apache-2.0 | [versão copiada](https://github.com/heygen-com/hyperframes/tree/c328763ae0f2a1eac694273d1e92cd7d3062bbe6/skills/hyperframes-cli) |
 | `hyperframes-registry` | @heygen-com | Apache-2.0 | [versão copiada](https://github.com/heygen-com/hyperframes/tree/c328763ae0f2a1eac694273d1e92cd7d3062bbe6/skills/hyperframes-registry) |
 | `i18n-sync` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/i18n-sync) |
@@ -394,7 +389,6 @@ Esta página diz **de onde cada coisa veio**, quem é o titular e qual licença 
 | `improve-animations` | Emil Kowalski | MIT | [versão copiada](https://github.com/emilkowalski/skill/tree/8191efe18fc813cc77854c0b7dc10960d18130fa/skills/improve-animations) |
 | `improve-codebase-architecture` | Matt Pocock | MIT | [versão copiada](https://github.com/mattpocock/skills/tree/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/engineering/improve-codebase-architecture) |
 | `incremental-implementation` | Addy Osmani | MIT | [versão copiada](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/incremental-implementation) |
-| `indexing-performance-optimization` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-performance-optimization/indexing-performance-optimization) |
 | `ingesting-into-data-lake` | @aws | Apache-2.0 | [versão copiada](https://github.com/aws/agent-toolkit-for-aws/tree/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/skills/specialized-skills/analytics-skills/ingesting-into-data-lake) |
 | `inherit-legacy-style` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/inherit-legacy-style) |
 | `intent-driven-development` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/intent-driven-development) |
@@ -456,12 +450,10 @@ Esta página diz **de onde cada coisa veio**, quem é o titular e qual licença 
 | `mcp-integration` | @anthropics | Apache-2.0 | [versão copiada](https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/plugins/plugin-dev/skills/mcp-integration) |
 | `mcp-security-audit` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/mcp-security-audit) |
 | `mcp-server-patterns` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/mcp-server-patterns) |
-| `memory-usage-optimization` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-performance-optimization/memory-usage-optimization) |
 | `messages-ops` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/messages-ops) |
 | `migrate-to-msk` | @aws | Apache-2.0 | [versão copiada](https://github.com/aws/agent-toolkit-for-aws/tree/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/skills/specialized-skills/analytics-skills/migrate-to-msk) |
 | `migrate-to-shoehorn` | Matt Pocock | MIT | [versão copiada](https://github.com/mattpocock/skills/tree/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/misc/migrate-to-shoehorn) |
 | `migrating-to-amazon-redshift` | @aws | Apache-2.0 | [versão copiada](https://github.com/aws/agent-toolkit-for-aws/tree/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/skills/specialized-skills/analytics-skills/migrating-to-amazon-redshift) |
-| `minimize-latency` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/minimize-latency) |
 | `ml-adoption-playbook` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/ml-adoption-playbook) |
 | `mle-workflow` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/mle-workflow) |
 | `module-regression` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/module-regression) |
@@ -539,11 +531,10 @@ Esta página diz **de onde cada coisa veio**, quem é o titular e qual licença 
 | `prisma-cli` | Prisma | MIT | [versão copiada](https://github.com/prisma/skills/tree/4d24bca610f6abe794a3f973c906d1fa0526a366/prisma-cli) |
 | `prisma-client-api` | Prisma | MIT | [versão copiada](https://github.com/prisma/skills/tree/4d24bca610f6abe794a3f973c906d1fa0526a366/prisma-client-api) |
 | `prisma-compute` | Prisma | MIT | [versão copiada](https://github.com/prisma/skills/tree/4d24bca610f6abe794a3f973c906d1fa0526a366/prisma-compute) |
-| `prisma-database-setup` | Prisma | MIT | [versão copiada](https://github.com/prisma/skills/tree/4d24bca610f6abe794a3f973c906d1fa0526a366/prisma-database-setup) |
 | `prisma-driver-adapter-implementation` | Prisma | MIT | [versão copiada](https://github.com/prisma/skills/tree/4d24bca610f6abe794a3f973c906d1fa0526a366/prisma-driver-adapter-implementation) |
 | `prisma-mongodb-upgrade` | Prisma | MIT | [versão copiada](https://github.com/prisma/skills/tree/4d24bca610f6abe794a3f973c906d1fa0526a366/prisma-mongodb-upgrade) |
+| `prisma-orm-setup` | Prisma | MIT | [versão copiada](https://github.com/prisma/skills/tree/4d24bca610f6abe794a3f973c906d1fa0526a366/prisma-orm-setup) |
 | `prisma-patterns` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/prisma-patterns) |
-| `prisma-postgres` | Prisma | MIT | [versão copiada](https://github.com/prisma/skills/tree/4d24bca610f6abe794a3f973c906d1fa0526a366/prisma-postgres) |
 | `prisma-postgres-setup` | Prisma | MIT | [versão copiada](https://github.com/prisma/skills/tree/4d24bca610f6abe794a3f973c906d1fa0526a366/prisma-postgres-setup) |
 | `prisma-upgrade-v7` | Prisma | MIT | [versão copiada](https://github.com/prisma/skills/tree/4d24bca610f6abe794a3f973c906d1fa0526a366/prisma-upgrade-v7) |
 | `processing-s3-uploads-with-step-functions` | @aws | Apache-2.0 | [versão copiada](https://github.com/aws/agent-toolkit-for-aws/tree/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/skills/specialized-skills/serverless-skills/processing-s3-uploads-with-step-functions) |
@@ -563,6 +554,22 @@ Esta página diz **de onde cada coisa veio**, quem é o titular e qual licença 
 | `python-patterns` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/python-patterns) |
 | `python-testing` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/python-testing) |
 | `pytorch-patterns` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/pytorch-patterns) |
+| `qdrant-cloud-automation` | @qdrant | Apache-2.0 | [versão copiada](https://github.com/qdrant/skills/tree/256352348c5865de14a0763e3a62aeafa94565ec/skills/qdrant-cloud/automation) |
+| `qdrant-horizontal-scaling` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-data-volume/horizontal-scaling) |
+| `qdrant-indexing-performance-optimization` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-performance-optimization/indexing-performance-optimization) |
+| `qdrant-memory-usage-optimization` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-performance-optimization/memory-usage-optimization) |
+| `qdrant-minimize-latency` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/minimize-latency) |
+| `qdrant-monitoring-debugging` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-monitoring/debugging) |
+| `qdrant-monitoring-setup` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-monitoring/setup) |
+| `qdrant-scaling-data-volume` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-data-volume) |
+| `qdrant-scaling-qps` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-qps) |
+| `qdrant-scaling-query-volume` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-query-volume) |
+| `qdrant-search-quality-diagnosis` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-search-quality/diagnosis) |
+| `qdrant-search-speed-optimization` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-performance-optimization/search-speed-optimization) |
+| `qdrant-search-strategies` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-search-quality/search-strategies) |
+| `qdrant-sliding-time-window` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-data-volume/sliding-time-window) |
+| `qdrant-tenant-scaling` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-data-volume/tenant-scaling) |
+| `qdrant-vertical-scaling` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-data-volume/vertical-scaling) |
 | `quality-nonconformance` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/quality-nonconformance) |
 | `quality-playbook` | @github | Apache-2.0 | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/quality-playbook) |
 | `quarkus-patterns` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/quarkus-patterns) |
@@ -618,9 +625,6 @@ Esta página diz **de onde cada coisa veio**, quem é o titular e qual licença 
 | `sandbox-stable` | @cloudflare | Apache-2.0 | [versão copiada](https://github.com/cloudflare/skills/tree/a1a43d22585ad23bc4e51dc45dd70be030315939/skills/sandbox-stable) |
 | `santa-method` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/santa-method) |
 | `scaffold-exercises` | Matt Pocock | MIT | [versão copiada](https://github.com/mattpocock/skills/tree/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/misc/scaffold-exercises) |
-| `scaling-data-volume` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-data-volume) |
-| `scaling-qps` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-qps) |
-| `scaling-query-volume` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-query-volume) |
 | `scanning-with-aws-security-agent` | @aws | Apache-2.0 | [versão copiada](https://github.com/aws/agent-toolkit-for-aws/tree/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/plugins/aws-agents-for-devsecops/skills/scanning-with-aws-security-agent) |
 | `scenario-blender-animation` | Scenario Inc | MIT | [versão copiada](https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-animation) |
 | `scenario-blender-blockout` | Scenario Inc | MIT | [versão copiada](https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-blockout) |
@@ -644,8 +648,6 @@ Esta página diz **de onde cada coisa veio**, quem é o titular e qual licença 
 | `scientific-thinking-scholar-evaluation` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/scientific-thinking-scholar-evaluation) |
 | `seam-craft` | @heygen-com | Apache-2.0 | [versão copiada](https://github.com/heygen-com/hyperframes/tree/c328763ae0f2a1eac694273d1e92cd7d3062bbe6/.claude/skills/seam-craft) |
 | `search-first` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/search-first) |
-| `search-speed-optimization` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-performance-optimization/search-speed-optimization) |
-| `search-strategies` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-search-quality/search-strategies) |
 | `secret-scanning` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/secret-scanning) |
 | `securing-s3-buckets` | @aws | Apache-2.0 | [versão copiada](https://github.com/aws/agent-toolkit-for-aws/tree/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/skills/specialized-skills/storage-skills/securing-s3-buckets) |
 | `security-and-hardening` | Addy Osmani | MIT | [versão copiada](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/security-and-hardening) |
@@ -658,7 +660,6 @@ Esta página diz **de onde cada coisa veio**, quem é o titular e qual licença 
 | `setting-up-cloudtrail-multi-region` | @aws | Apache-2.0 | [versão copiada](https://github.com/aws/agent-toolkit-for-aws/tree/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/skills/specialized-skills/operations-skills/setting-up-cloudtrail-multi-region) |
 | `setting-up-cloudwatch-alarm-notifications` | @aws | Apache-2.0 | [versão copiada](https://github.com/aws/agent-toolkit-for-aws/tree/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/skills/specialized-skills/operations-skills/setting-up-cloudwatch-alarm-notifications) |
 | `setting-up-ec2-instance-profiles` | @aws | Apache-2.0 | [versão copiada](https://github.com/aws/agent-toolkit-for-aws/tree/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/skills/specialized-skills/ec2-skills/setting-up-ec2-instance-profiles) |
-| `setup` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-monitoring/setup) |
 | `setup-matt-pocock-skills` | Matt Pocock | MIT | [versão copiada](https://github.com/mattpocock/skills/tree/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/engineering/setup-matt-pocock-skills) |
 | `setup-pre-commit` | Matt Pocock | MIT | [versão copiada](https://github.com/mattpocock/skills/tree/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/misc/setup-pre-commit) |
 | `setup-security-agent` | @aws | Apache-2.0 | [versão copiada](https://github.com/aws/agent-toolkit-for-aws/tree/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/plugins/aws-agents-for-devsecops/skills/setup-security-agent) |
@@ -679,7 +680,6 @@ Esta página diz **de onde cada coisa veio**, quem é o titular e qual licença 
 | `skill-writer` | @getsentry | Apache-2.0 | [versão copiada](https://github.com/getsentry/skills/tree/c6bfe453920f579a497019f3b03e8adbf182c32d/skills/skill-writer) |
 | `slack-gif-creator` | @anthropics | Apache-2.0 | [versão copiada](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/slack-gif-creator) |
 | `slidev` | Anthony Fu | MIT | [versão copiada](https://github.com/slidevjs/slidev/tree/dd05e1d93e4fd1aa23ff68714f25886abac92be2/skills/slidev) |
-| `sliding-time-window` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-data-volume/sliding-time-window) |
 | `social-graph-ranker` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/social-graph-ranker) |
 | `social-publisher` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/social-publisher) |
 | `solo` | @anthropics | Apache-2.0 | [versão copiada](https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/plugins/math-proof/skills/solo) |
@@ -716,7 +716,6 @@ Esta página diz **de onde cada coisa veio**, quem é o titular e qual licença 
 | `teach` | Matt Pocock | MIT | [versão copiada](https://github.com/mattpocock/skills/tree/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/productivity/teach) |
 | `team-agent-orchestration` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/team-agent-orchestration) |
 | `team-builder` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/team-builder) |
-| `tenant-scaling` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-data-volume/tenant-scaling) |
 | `terminal-opener` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/terminal-opener) |
 | `terminal-ops` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/terminal-ops) |
 | `test-collaboration` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/test-collaboration) |
@@ -752,7 +751,6 @@ Esta página diz **de onde cada coisa veio**, quem é o titular e qual licença 
 | `using-superpowers` | Jesse Vincent | MIT | [versão copiada](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/using-superpowers) |
 | `verification-before-completion` | Jesse Vincent | MIT | [versão copiada](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion) |
 | `verification-loop` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/verification-loop) |
-| `vertical-scaling` | GitHub, Inc | MIT | [versão copiada](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-data-volume/vertical-scaling) |
 | `video-editing` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/video-editing) |
 | `videodb` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/videodb) |
 | `visa-doc-translate` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/visa-doc-translate) |
@@ -782,8 +780,8 @@ Esta página diz **de onde cada coisa veio**, quem é o titular e qual licença 
 | `writing-beats` | Matt Pocock | MIT | [versão copiada](https://github.com/mattpocock/skills/tree/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/in-progress/writing-beats) |
 | `writing-for-agents` | Matt Pocock | MIT | [versão copiada](https://github.com/mattpocock/skills/tree/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/productivity/writing-for-agents) |
 | `writing-fragments` | Matt Pocock | MIT | [versão copiada](https://github.com/mattpocock/skills/tree/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/in-progress/writing-fragments) |
+| `writing-hookify-rules` | @anthropics | Apache-2.0 | [versão copiada](https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/plugins/hookify/skills/writing-rules) |
 | `writing-plans` | Jesse Vincent | MIT | [versão copiada](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-plans) |
-| `writing-rules` | @anthropics | Apache-2.0 | [versão copiada](https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/plugins/hookify/skills/writing-rules) |
 | `writing-shape` | Matt Pocock | MIT | [versão copiada](https://github.com/mattpocock/skills/tree/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/in-progress/writing-shape) |
 | `writing-skills` | Jesse Vincent | MIT | [versão copiada](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/writing-skills) |
 | `x-api` | Affaan Mustafa | MIT | [versão copiada](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/x-api) |

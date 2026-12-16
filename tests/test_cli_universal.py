@@ -186,16 +186,8 @@ class PortalESvgTest(unittest.TestCase):
         for rel in ("assets/brand/bola-de-neve.mp4", "assets/brand/ponte.gif", "modelos/projetos/bola_de_neve.py"):
             self.assertTrue((RAIZ / rel).exists(), f"Arquivo ausente: {rel}")
 
-        # Portal deve ter vídeo real (WebM + MP4) + pôster + 3 cenas 3D e 5 itens no menu principal
+        # Portal deve ter vídeo real (WebM + MP4 + imagem de espera) da bola de neve e o banner social
         for rel in (
-            "site/media/ponte.mp4",
-            "site/media/ponte.webp",
-            "site/media/hero-snowball.mp4",
-            "site/media/hero-snowball.webm",
-            "site/media/hero-snowball-poster.png",
-            "site/media/cena-mundo-3d.png",
-            "site/media/cena-interface.png",
-            "site/media/cena-convergencia.png",
             "site/media/bola-de-neve.mp4",
             "site/media/bola-de-neve.webm",
             "site/media/bola-de-neve.webp",
@@ -203,6 +195,11 @@ class PortalESvgTest(unittest.TestCase):
         ):
             path = RAIZ / rel
             self.assertTrue(path.exists() and path.stat().st_size > 10_000, f"Midia do portal ausente: {rel}")
+
+        # Nenhuma mídia solta: todo arquivo de site/media é usado por alguma página, script ou folha de estilo.
+        paginas = "".join(p.read_text(encoding="utf-8") for p in (RAIZ / "site").glob("*.*") if p.suffix in {".html", ".js", ".css"})
+        soltas = [m.name for m in (RAIZ / "site/media").iterdir() if m.name not in paginas]
+        self.assertEqual(soltas, [], "Mídia sem uso no portal")
 
         # A abertura do portal usa a mesma animação da bola de neve que abre o README.
         portal = (RAIZ / "site/index.html").read_text(encoding="utf-8")

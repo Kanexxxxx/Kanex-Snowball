@@ -72,7 +72,6 @@ fazem o mesmo trabalho, escritas do zero.
 - [ask-matt](https://github.com/mattpocock/skills/tree/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/engineering/ask-matt) · MIT · mattpocock.
 - [ask-sonner](https://github.com/emilkowalski/skill/tree/8191efe18fc813cc77854c0b7dc10960d18130fa/skills/ask-sonner) · MIT · emilkowalski.
 - [aurora-dsql](https://github.com/aws/agent-toolkit-for-aws/tree/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/skills/specialized-skills/database-skills/aurora-dsql) · Apache-2.0 · aws.
-- [automation](https://github.com/qdrant/skills/tree/256352348c5865de14a0763e3a62aeafa94565ec/skills/qdrant-cloud/automation) · Apache-2.0 · qdrant.
 - [automation-audit-ops](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/automation-audit-ops) · MIT · affaan-m.
 - [autonomous-agent-harness](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/autonomous-agent-harness) · MIT · affaan-m.
 - [autonomous-loops](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/autonomous-loops) · MIT · affaan-m.
@@ -170,7 +169,7 @@ fazem o mesmo trabalho, escritas do zero.
 - [code-simplification](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/code-simplification) · MIT · addyosmani.
 - [code-simplifier](https://github.com/getsentry/skills/tree/c6bfe453920f579a497019f3b03e8adbf182c32d/skills/code-simplifier) · Apache-2.0 · getsentry.
 - [code-tour](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/code-tour) · MIT · affaan-m.
-- [code-tour-github](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/code-tour) · MIT · github.
+- [code-tour-github](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/code-tour) · MIT · github. Cabeçalho `name` trocado de `code-tour` para `code-tour-github`.
 - [codebase-design](https://github.com/mattpocock/skills/tree/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/engineering/codebase-design) · MIT · mattpocock.
 - [codebase-onboarding](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/codebase-onboarding) · MIT · affaan-m.
 - [codehealth-mcp](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/codehealth-mcp) · MIT · affaan-m.
@@ -241,7 +240,6 @@ fazem o mesmo trabalho, escritas do zero.
 - [data-scraper-agent](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/data-scraper-agent) · MIT · affaan-m.
 - [data-throughput-accelerator](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/data-throughput-accelerator) · MIT · affaan-m.
 - [database-migrations](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/database-migrations) · MIT · affaan-m.
-- [debugging](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-monitoring/debugging) · MIT · github.
 - [debugging-and-error-recovery](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/debugging-and-error-recovery) · MIT · addyosmani.
 - [debugging-lambda-timeouts](https://github.com/aws/agent-toolkit-for-aws/tree/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/skills/specialized-skills/serverless-skills/debugging-lambda-timeouts) · Apache-2.0 · aws.
 - [deep-research](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/deep-research) · MIT · affaan-m.
@@ -257,7 +255,6 @@ fazem o mesmo trabalho, escritas do zero.
 - [developing-applications-on-managed-service-for-apache-flink](https://github.com/aws/agent-toolkit-for-aws/tree/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/skills/specialized-skills/analytics-skills/developing-applications-on-managed-service-for-apache-flink) · Apache-2.0 · aws.
 - [devops-rollout-plan](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/devops-rollout-plan) · MIT · github.
 - [diagnosing-bugs](https://github.com/mattpocock/skills/tree/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/engineering/diagnosing-bugs) · MIT · mattpocock.
-- [diagnosis](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-search-quality/diagnosis) · MIT · github.
 - [diff-scanning-with-aws-security-agent](https://github.com/aws/agent-toolkit-for-aws/tree/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/plugins/aws-agents-for-devsecops/skills/diff-scanning-with-aws-security-agent) · Apache-2.0 · aws.
 - [directconnect](https://github.com/aws/agent-toolkit-for-aws/tree/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/skills/specialized-skills/networking-and-content-delivery-skills/directconnect) · Apache-2.0 · aws.
 - [discernment-nudge](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/discernment-nudge) · Apache-2.0 · anthropics.
@@ -288,7 +285,6 @@ fazem o mesmo trabalho, escritas do zero.
 - [dynamic-workflow-mode](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/dynamic-workflow-mode) · MIT · affaan-m.
 - [e2e-testing](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/e2e-testing) · MIT · affaan-m.
 - [ecc-conventions](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/.agents/skills/ecc-conventions) · MIT · affaan-m.
-- [ecc-council](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/pi/core/skills/ecc-council) · MIT · affaan-m.
 - [ecc-guide](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/ecc-guide) · MIT · affaan-m.
 - [ecc-recipes](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/ecc-recipes) · MIT · affaan-m.
 - [ecc-tools-cost-audit](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/ecc-tools-cost-audit) · MIT · affaan-m.
@@ -370,7 +366,6 @@ fazem o mesmo trabalho, escritas do zero.
 - [homelab-wireguard-vpn](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/homelab-wireguard-vpn) · MIT · affaan-m.
 - [hook-development](https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/plugins/plugin-dev/skills/hook-development) · Apache-2.0 · anthropics.
 - [hookify-rules](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/hookify-rules) · MIT · affaan-m.
-- [horizontal-scaling](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-data-volume/horizontal-scaling) · MIT · github.
 - [i18n-sync](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/i18n-sync) · MIT · affaan-m.
 - [idea-refine](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/idea-refine) · MIT · addyosmani.
 - [imagegen](https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.system/imagegen) · Apache-2.0 · openai.
@@ -380,7 +375,6 @@ fazem o mesmo trabalho, escritas do zero.
 - [improve-animations](https://github.com/emilkowalski/skill/tree/8191efe18fc813cc77854c0b7dc10960d18130fa/skills/improve-animations) · MIT · emilkowalski.
 - [improve-codebase-architecture](https://github.com/mattpocock/skills/tree/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/engineering/improve-codebase-architecture) · MIT · mattpocock.
 - [incremental-implementation](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/incremental-implementation) · MIT · addyosmani.
-- [indexing-performance-optimization](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-performance-optimization/indexing-performance-optimization) · MIT · github.
 - [ingesting-into-data-lake](https://github.com/aws/agent-toolkit-for-aws/tree/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/skills/specialized-skills/analytics-skills/ingesting-into-data-lake) · Apache-2.0 · aws.
 - [inherit-legacy-style](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/inherit-legacy-style) · MIT · affaan-m.
 - [intent-driven-development](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/intent-driven-development) · MIT · affaan-m.
@@ -442,12 +436,10 @@ fazem o mesmo trabalho, escritas do zero.
 - [mcp-integration](https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/plugins/plugin-dev/skills/mcp-integration) · Apache-2.0 · anthropics.
 - [mcp-security-audit](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/mcp-security-audit) · MIT · github.
 - [mcp-server-patterns](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/mcp-server-patterns) · MIT · affaan-m.
-- [memory-usage-optimization](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-performance-optimization/memory-usage-optimization) · MIT · github.
 - [messages-ops](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/messages-ops) · MIT · affaan-m.
 - [migrate-to-msk](https://github.com/aws/agent-toolkit-for-aws/tree/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/skills/specialized-skills/analytics-skills/migrate-to-msk) · Apache-2.0 · aws.
 - [migrate-to-shoehorn](https://github.com/mattpocock/skills/tree/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/misc/migrate-to-shoehorn) · MIT · mattpocock.
 - [migrating-to-amazon-redshift](https://github.com/aws/agent-toolkit-for-aws/tree/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/skills/specialized-skills/analytics-skills/migrating-to-amazon-redshift) · Apache-2.0 · aws.
-- [minimize-latency](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/minimize-latency) · MIT · github.
 - [ml-adoption-playbook](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/ml-adoption-playbook) · MIT · affaan-m.
 - [mle-workflow](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/mle-workflow) · MIT · affaan-m.
 - [module-regression](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/module-regression) · MIT · affaan-m.
@@ -519,11 +511,10 @@ fazem o mesmo trabalho, escritas do zero.
 - [prisma-cli](https://github.com/prisma/skills/tree/4d24bca610f6abe794a3f973c906d1fa0526a366/prisma-cli) · MIT · prisma.
 - [prisma-client-api](https://github.com/prisma/skills/tree/4d24bca610f6abe794a3f973c906d1fa0526a366/prisma-client-api) · MIT · prisma.
 - [prisma-compute](https://github.com/prisma/skills/tree/4d24bca610f6abe794a3f973c906d1fa0526a366/prisma-compute) · MIT · prisma.
-- [prisma-database-setup](https://github.com/prisma/skills/tree/4d24bca610f6abe794a3f973c906d1fa0526a366/prisma-database-setup) · MIT · prisma.
 - [prisma-driver-adapter-implementation](https://github.com/prisma/skills/tree/4d24bca610f6abe794a3f973c906d1fa0526a366/prisma-driver-adapter-implementation) · MIT · prisma.
 - [prisma-mongodb-upgrade](https://github.com/prisma/skills/tree/4d24bca610f6abe794a3f973c906d1fa0526a366/prisma-mongodb-upgrade) · MIT · prisma.
+- [prisma-orm-setup](https://github.com/prisma/skills/tree/4d24bca610f6abe794a3f973c906d1fa0526a366/prisma-orm-setup) · MIT · prisma.
 - [prisma-patterns](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/prisma-patterns) · MIT · affaan-m.
-- [prisma-postgres](https://github.com/prisma/skills/tree/4d24bca610f6abe794a3f973c906d1fa0526a366/prisma-postgres) · MIT · prisma.
 - [prisma-postgres-setup](https://github.com/prisma/skills/tree/4d24bca610f6abe794a3f973c906d1fa0526a366/prisma-postgres-setup) · MIT · prisma.
 - [prisma-upgrade-v7](https://github.com/prisma/skills/tree/4d24bca610f6abe794a3f973c906d1fa0526a366/prisma-upgrade-v7) · MIT · prisma.
 - [processing-s3-uploads-with-step-functions](https://github.com/aws/agent-toolkit-for-aws/tree/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/skills/specialized-skills/serverless-skills/processing-s3-uploads-with-step-functions) · Apache-2.0 · aws.
@@ -536,13 +527,29 @@ fazem o mesmo trabalho, escritas do zero.
 - [project-guidelines-example](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/docs/ja-JP/skills/project-guidelines-example) · MIT · affaan-m.
 - [prompt-caching-strategy](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/prompt-caching-strategy) · MIT · affaan-m.
 - [prompt-optimizer](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/prompt-optimizer) · MIT · affaan-m.
-- [prompt-optimizer-getsentry](https://github.com/getsentry/skills/tree/c6bfe453920f579a497019f3b03e8adbf182c32d/skills/prompt-optimizer) · Apache-2.0 · getsentry.
-- [prompt-optimizer-github](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/prompt-optimizer) · MIT · github.
+- [prompt-optimizer-getsentry](https://github.com/getsentry/skills/tree/c6bfe453920f579a497019f3b03e8adbf182c32d/skills/prompt-optimizer) · Apache-2.0 · getsentry. Cabeçalho `name` trocado de `prompt-optimizer` para `prompt-optimizer-getsentry`.
+- [prompt-optimizer-github](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/prompt-optimizer) · MIT · github. Cabeçalho `name` trocado de `prompt-optimizer` para `prompt-optimizer-github`.
 - [prototype](https://github.com/emilkowalski/skill/tree/8191efe18fc813cc77854c0b7dc10960d18130fa/skills/prototype) · MIT · emilkowalski.
 - [pytest-coverage](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/pytest-coverage) · MIT · github.
 - [python-patterns](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/python-patterns) · MIT · affaan-m.
 - [python-testing](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/python-testing) · MIT · affaan-m.
 - [pytorch-patterns](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/pytorch-patterns) · MIT · affaan-m.
+- [qdrant-cloud-automation](https://github.com/qdrant/skills/tree/256352348c5865de14a0763e3a62aeafa94565ec/skills/qdrant-cloud/automation) · Apache-2.0 · qdrant.
+- [qdrant-horizontal-scaling](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-data-volume/horizontal-scaling) · MIT · github.
+- [qdrant-indexing-performance-optimization](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-performance-optimization/indexing-performance-optimization) · MIT · github.
+- [qdrant-memory-usage-optimization](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-performance-optimization/memory-usage-optimization) · MIT · github.
+- [qdrant-minimize-latency](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/minimize-latency) · MIT · github.
+- [qdrant-monitoring-debugging](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-monitoring/debugging) · MIT · github.
+- [qdrant-monitoring-setup](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-monitoring/setup) · MIT · github.
+- [qdrant-scaling-data-volume](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-data-volume) · MIT · github.
+- [qdrant-scaling-qps](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-qps) · MIT · github.
+- [qdrant-scaling-query-volume](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-query-volume) · MIT · github.
+- [qdrant-search-quality-diagnosis](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-search-quality/diagnosis) · MIT · github.
+- [qdrant-search-speed-optimization](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-performance-optimization/search-speed-optimization) · MIT · github.
+- [qdrant-search-strategies](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-search-quality/search-strategies) · MIT · github.
+- [qdrant-sliding-time-window](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-data-volume/sliding-time-window) · MIT · github.
+- [qdrant-tenant-scaling](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-data-volume/tenant-scaling) · MIT · github.
+- [qdrant-vertical-scaling](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-data-volume/vertical-scaling) · MIT · github.
 - [quality-nonconformance](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/quality-nonconformance) · MIT · affaan-m.
 - [quality-playbook](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/quality-playbook) · Apache-2.0 · github.
 - [quarkus-patterns](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/quarkus-patterns) · MIT · affaan-m.
@@ -597,9 +604,6 @@ fazem o mesmo trabalho, escritas do zero.
 - [sandbox-stable](https://github.com/cloudflare/skills/tree/a1a43d22585ad23bc4e51dc45dd70be030315939/skills/sandbox-stable) · Apache-2.0 · cloudflare.
 - [santa-method](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/santa-method) · MIT · affaan-m.
 - [scaffold-exercises](https://github.com/mattpocock/skills/tree/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/misc/scaffold-exercises) · MIT · mattpocock.
-- [scaling-data-volume](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-data-volume) · MIT · github.
-- [scaling-qps](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-qps) · MIT · github.
-- [scaling-query-volume](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-query-volume) · MIT · github.
 - [scanning-with-aws-security-agent](https://github.com/aws/agent-toolkit-for-aws/tree/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/plugins/aws-agents-for-devsecops/skills/scanning-with-aws-security-agent) · Apache-2.0 · aws.
 - [scientific-db-pubmed-database](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/scientific-db-pubmed-database) · MIT · affaan-m.
 - [scientific-db-uspto-database](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/scientific-db-uspto-database) · MIT · affaan-m.
@@ -607,21 +611,18 @@ fazem o mesmo trabalho, escritas do zero.
 - [scientific-thinking-literature-review](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/scientific-thinking-literature-review) · MIT · affaan-m.
 - [scientific-thinking-scholar-evaluation](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/scientific-thinking-scholar-evaluation) · MIT · affaan-m.
 - [search-first](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/search-first) · MIT · affaan-m.
-- [search-speed-optimization](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-performance-optimization/search-speed-optimization) · MIT · github.
-- [search-strategies](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-search-quality/search-strategies) · MIT · github.
 - [secret-scanning](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/secret-scanning) · MIT · github.
 - [securing-s3-buckets](https://github.com/aws/agent-toolkit-for-aws/tree/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/skills/specialized-skills/storage-skills/securing-s3-buckets) · Apache-2.0 · aws.
 - [security-and-hardening](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/security-and-hardening) · MIT · addyosmani.
 - [security-bounty-hunter](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/security-bounty-hunter) · MIT · affaan-m.
 - [security-review](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/security-review) · MIT · affaan-m.
-- [security-review-github](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/security-review) · MIT · github.
+- [security-review-github](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/security-review) · MIT · github. Cabeçalho `name` trocado de `security-review` para `security-review-github`.
 - [security-scan](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/security-scan) · MIT · affaan-m.
 - [seo](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/seo) · MIT · affaan-m.
 - [session-report](https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/plugins/session-report/skills/session-report) · Apache-2.0 · anthropics.
 - [setting-up-cloudtrail-multi-region](https://github.com/aws/agent-toolkit-for-aws/tree/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/skills/specialized-skills/operations-skills/setting-up-cloudtrail-multi-region) · Apache-2.0 · aws.
 - [setting-up-cloudwatch-alarm-notifications](https://github.com/aws/agent-toolkit-for-aws/tree/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/skills/specialized-skills/operations-skills/setting-up-cloudwatch-alarm-notifications) · Apache-2.0 · aws.
 - [setting-up-ec2-instance-profiles](https://github.com/aws/agent-toolkit-for-aws/tree/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/skills/specialized-skills/ec2-skills/setting-up-ec2-instance-profiles) · Apache-2.0 · aws.
-- [setup](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-monitoring/setup) · MIT · github.
 - [setup-matt-pocock-skills](https://github.com/mattpocock/skills/tree/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/engineering/setup-matt-pocock-skills) · MIT · mattpocock.
 - [setup-pre-commit](https://github.com/mattpocock/skills/tree/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/misc/setup-pre-commit) · MIT · mattpocock.
 - [setup-security-agent](https://github.com/aws/agent-toolkit-for-aws/tree/3d2612997c6e4d2741f9d9c01f26d24590cbd8aa/plugins/aws-agents-for-devsecops/skills/setup-security-agent) · Apache-2.0 · aws.
@@ -639,7 +640,6 @@ fazem o mesmo trabalho, escritas do zero.
 - [skill-scout](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/skill-scout) · MIT · affaan-m.
 - [skill-stocktake](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/skill-stocktake) · MIT · affaan-m.
 - [skill-writer](https://github.com/getsentry/skills/tree/c6bfe453920f579a497019f3b03e8adbf182c32d/skills/skill-writer) · Apache-2.0 · getsentry.
-- [sliding-time-window](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-data-volume/sliding-time-window) · MIT · github.
 - [social-graph-ranker](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/social-graph-ranker) · MIT · affaan-m.
 - [social-publisher](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/social-publisher) · MIT · affaan-m.
 - [solo](https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/plugins/math-proof/skills/solo) · Apache-2.0 · anthropics.
@@ -669,14 +669,13 @@ fazem o mesmo trabalho, escritas do zero.
 - [taste](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/taste) · MIT · affaan-m.
 - [taste-application](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/taste-application) · MIT · affaan-m.
 - [taste-distillation](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/taste-distillation) · MIT · affaan-m.
-- [taste-skill](https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill) · MIT · Leonxlnx. A galeria de imagens de `assets/` (38 MB) ficou na origem.
+- [taste-skill](https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill) · MIT · Leonxlnx. A galeria de imagens de `assets/` (38 MB) ficou na origem. Cabeçalho `name` trocado de `design-taste-frontend` para `taste-skill`.
 - [tasteforge-video](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/tasteforge-video) · MIT · affaan-m.
 - [tdd](https://github.com/mattpocock/skills/tree/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/engineering/tdd) · MIT · mattpocock.
 - [tdd-workflow](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/tdd-workflow) · MIT · affaan-m.
 - [teach](https://github.com/mattpocock/skills/tree/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/productivity/teach) · MIT · mattpocock.
 - [team-agent-orchestration](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/team-agent-orchestration) · MIT · affaan-m.
 - [team-builder](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/team-builder) · MIT · affaan-m.
-- [tenant-scaling](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-data-volume/tenant-scaling) · MIT · github.
 - [terminal-opener](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/terminal-opener) · MIT · affaan-m.
 - [terminal-ops](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/terminal-ops) · MIT · affaan-m.
 - [test-collaboration](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/test-collaboration) · MIT · affaan-m.
@@ -709,7 +708,6 @@ fazem o mesmo trabalho, escritas do zero.
 - [using-git-worktrees](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/using-git-worktrees) · MIT · obra.
 - [using-superpowers](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/using-superpowers) · MIT · obra.
 - [verification-loop](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/verification-loop) · MIT · affaan-m.
-- [vertical-scaling](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-data-volume/vertical-scaling) · MIT · github.
 - [video-editing](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/video-editing) · MIT · affaan-m.
 - [videodb](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/videodb) · MIT · affaan-m.
 - [visa-doc-translate](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/visa-doc-translate) · MIT · affaan-m.
@@ -734,7 +732,7 @@ fazem o mesmo trabalho, escritas do zero.
 - [writing-beats](https://github.com/mattpocock/skills/tree/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/in-progress/writing-beats) · MIT · mattpocock.
 - [writing-for-agents](https://github.com/mattpocock/skills/tree/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/productivity/writing-for-agents) · MIT · mattpocock.
 - [writing-fragments](https://github.com/mattpocock/skills/tree/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/in-progress/writing-fragments) · MIT · mattpocock.
-- [writing-rules](https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/plugins/hookify/skills/writing-rules) · Apache-2.0 · anthropics.
+- [writing-hookify-rules](https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/plugins/hookify/skills/writing-rules) · Apache-2.0 · anthropics.
 - [writing-shape](https://github.com/mattpocock/skills/tree/8497ce434abe59d36dc159ef47d46b4f84912c4f/skills/in-progress/writing-shape) · MIT · mattpocock.
 - [writing-skills](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/writing-skills) · MIT · obra.
 - [x-api](https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/x-api) · MIT · affaan-m.
@@ -748,9 +746,9 @@ a origem pública confirmada. Nenhum texto delas foi copiado: para cada grupo, o
 do zero, a partir só do propósito descrito. A lista completa, com propósito e onde foram achadas, está em
 [recursos/acervo-referencias.json](../recursos/acervo-referencias.json).
 
-- **[assistente-do-dia-a-dia](assistente-do-dia-a-dia/SKILL.md)** substitui: `built-in-browser`, `chrome-browser`, `computer-use`, `google-workspace`, `import-memory`, `morning`.
+- **[assistente-do-dia-a-dia](assistente-do-dia-a-dia/SKILL.md)** substitui: `built-in-browser`, `chrome-browser`, `computer-use`, `google-workspace`, `import-memory`, `morning`, e a `automation` embutida no Google Antigravity (agendar tarefas que se repetem).
 - **[auditoria-de-anuncios-meta](auditoria-de-anuncios-meta/SKILL.md)** substitui: `auditoria-meta-ads-de-cliente`.
-- **[aws-operacao-assistida](aws-operacao-assistida/SKILL.md)** substitui: `aws-blocks`, `chatting-with-aws-devops-agent`, `coordinating-multi-space-devops-agent`, `creating-ec2-image-builder-pipeline`, `investigating-incidents-with-aws-devops-agent`, `routing-traffic-with-route53-and-cloudfront`, `setup-devops-agent`.
+- **[aws-operacao-assistida](aws-operacao-assistida/SKILL.md)** substitui: `aws-blocks`, `chatting-with-aws-devops-agent`, `coordinating-multi-space-devops-agent`, `creating-ec2-image-builder-pipeline`, `investigating-incidents-with-aws-devops-agent`, `routing-traffic-with-route53-and-cloudfront`, `setup-devops-agent`, e a `setup` do AWS DevOps Agent.
 - **[azure-sem-susto](azure-sem-susto/SKILL.md)** substitui: `airunway-aks-setup`, `azure-ai`, `azure-app-onboard`, `azure-app-onboard-prereq`, `azure-cloud-migrate`, `azure-compliance`, `azure-cost`, `azure-deploy`, `azure-diagnostics`, `azure-enterprise-infra-planner`, `azure-kubernetes`, `azure-kubernetes-app-deploy`, `azure-kubernetes-automatic-readiness`, `azure-kusto`, `azure-prepare`, `azure-quotas`, `azure-reliability`, `azure-resource-lookup`, `azure-storage`, `azure-upgrade`, `azure-validate`, `capacity`, `customize`, `deploy-model`, `finetuning`, `microsoft-foundry`, `preset`, `python-appservice-deploy`, e as etapas internas de `azure-app-onboard`: `deploy`, `prepare` e `scaffold`.
 - **[criativos-por-ia](criativos-por-ia/SKILL.md)** substitui: `dreamina-canvas-cli`, `higgsfield-brandkit`, `higgsfield-generate`, `higgsfield-marketplace-cards`, `higgsfield-product-photoshoot`, `higgsfield-soul-id`, `higgsfield-video-explainer`, `higgsfield-websites`, `higgsfield-youtube-thumbnail`, e os roteiros criativos internos de `dreamina-canvas-cli`: `cinematic-long-take`, `futuristic-electronics-ad-video` e `viral-short-video-commerce`.
 - **[dados-no-google-cloud](dados-no-google-cloud/SKILL.md)** substitui: `bigquery-ai-ml`, `bigquery-bigframes`, `bigquery-data-transfer-service`, `bigquery-graph`, `bigquery-sql`, `building-data-apps`, `data-autocleaning`, `dataform-bigquery`, `dbt-bigquery`, `discovering-gcp-data-assets`, `enforcing-resource-attribution`, `federate-lakehouse-catalog`, `gcp-composer-troubleshooting`, `gcp-data-pipelines`, `gcp-dataflow`, `gcp-managed-airflow-dag-authoring`, `gcp-managed-airflow-migrations`, `gcp-managed-airflow-recommendations`, `gcp-pipeline-orchestration`, `gcp-pipeline-resource-provisioning`, `gcp-spark`, `gcs-security-assessment`, `google-cloud-auth-verification`, `google-cloud-storage-basics`, `managing-python-dependencies`, `ml-best-practices`, `notebook-guidance`, `schema-mapping`.
@@ -851,3 +849,18 @@ Copiados de everything-claude-code para `recursos/agentes/`, cada um com uma lin
 - [type-design-analyzer](https://github.com/affaan-m/everything-claude-code/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/agents/type-design-analyzer.md) · MIT · affaan-m.
 - [typescript-reviewer](https://github.com/affaan-m/everything-claude-code/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/agents/typescript-reviewer.md) · MIT · affaan-m.
 - [vue-reviewer](https://github.com/affaan-m/everything-claude-code/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/agents/vue-reviewer.md) · MIT · affaan-m.
+
+## Cópias repetidas e atalhos retirados
+
+Na conferência de duplicidades de 16 de dezembro de 2026, três skills saíram do kit porque repetiam outra que
+continua nele. Elas seguem registradas em [recursos/acervo-referencias.json](../recursos/acervo-referencias.json),
+para quem procurar pelo nome antigo achar o destino.
+
+- `ecc-council`: o mesmo texto de **[council](council/SKILL.md)**, só com outro nome.
+- `prisma-postgres`: atalho antigo da Prisma que só mandava abrir **[prisma-postgres-setup](prisma-postgres-setup/SKILL.md)**.
+- `prisma-database-setup`: atalho antigo que só mandava abrir `prisma-orm-setup`. A skill de verdade,
+  **[prisma-orm-setup](prisma-orm-setup/SKILL.md)**, entrou no lugar, da mesma revisão da origem.
+
+Na mesma conferência, 16 skills da Qdrant e uma do Hookify passaram a usar como nome de pasta o nome que já tinham
+no cabeçalho (por exemplo, `setup` virou `qdrant-monitoring-setup`), e cinco skills que repetiam o nome do cabeçalho
+de outra ganharam um nome próprio, anotado na linha de cada uma acima.

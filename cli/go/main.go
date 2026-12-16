@@ -396,6 +396,38 @@ func cmdSearch(src *Source, query string, limite int) error {
 		}
 		return hits[i].item.Nome < hits[j].item.Nome
 	})
+	// Famílias de skills com o mesmo propósito: aparece só a recomendada, na posição do
+	// membro mais bem colocado. Revisões antigas não têm recursos/familias.json.
+	familias := carregarFamilias(src)
+	porNome := map[string]Recurso{}
+	for _, it := range list {
+		porNome[it.Nome] = it
+	}
+	familiaDe := map[string]Familia{}
+	for _, f := range familias {
+		if _, ok := porNome[f.Recomendada]; !ok {
+			continue
+		}
+		for _, m := range append([]string{f.Recomendada}, f.Alternativas...) {
+			familiaDe[m] = f
+		}
+	}
+	vistas := map[string]bool{}
+	ficam := hits[:0:0]
+	for _, h := range hits {
+		f, ok := familiaDe[h.item.Nome]
+		if !ok {
+			ficam = append(ficam, h)
+		} else if !vistas[f.Recomendada] {
+			vistas[f.Recomendada] = true
+			ficam = append(ficam, scored{score: h.score, item: porNome[f.Recomendada]})
+		}
+	}
+	hits = ficam
+	outras := map[string][]string{}
+	for _, f := range familias {
+		outras[f.Recomendada] = f.Alternativas
+	}
 	for i, it := range intencoes {
 		if i == 2 {
 			break
@@ -411,8 +443,31 @@ func cmdSearch(src *Source, query string, limite int) error {
 		if h.item.Instalar != "" {
 			fmt.Printf("  Instalar: %s\n", h.item.Instalar)
 		}
+		if alt := outras[h.item.Nome]; len(alt) > 0 {
+			fmt.Printf("  Outras versões: %s\n", strings.Join(alt, ", "))
+		}
 	}
 	return nil
+}
+
+// Familia agrupa skills de fontes diferentes que fazem o mesmo trabalho (recursos/familias.json).
+type Familia struct {
+	Recomendada  string   `json:"recomendada"`
+	Alternativas []string `json:"alternativas"`
+}
+
+func carregarFamilias(src *Source) []Familia {
+	b, err := src.ReadFile("recursos/familias.json")
+	if err != nil {
+		return nil
+	}
+	var doc struct {
+		Familias []Familia `json:"familias"`
+	}
+	if json.Unmarshal(b, &doc) != nil {
+		return nil
+	}
+	return doc.Familias
 }
 
 func cmdList(src *Source, group string) error {

@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="assets/brand/comunidade.svg" width="100%" alt="Como contribuir com o Kanex Snowball">
-
 [🏠 Início](README.md) · [🧠 Contar como foi](https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=conhecimento.yml) · [🐛 Avisar de um problema](https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=problema.yml)
 
 </div>

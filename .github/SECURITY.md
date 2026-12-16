@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="../assets/brand/seguranca.svg" width="100%" alt="🛡️ Segurança do Kanex Snowball">
-
 [🏠 Início](../README.md) · [🛡️ Avisos de segurança](https://github.com/Kanexxxxx/Kanex-Snowball/security/advisories) · [✅ Checklist](../docs/comunidade/checklist-de-seguranca.md)
 
 </div>

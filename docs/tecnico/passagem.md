@@ -1,5 +1,25 @@
 # Passagem do Kanex Snowball
 
+## 16 de dezembro de 2026, madrugada: duplicidades e arquivos soltos
+
+- Cópia idêntica e atalhos saíram: `ecc-council` (= `council`), `prisma-postgres` e `prisma-database-setup`
+  (só redirecionavam). `prisma-orm-setup`, para onde um deles apontava, entrou da mesma revisão (MIT). O kit tem
+  868 skills; as referências são 222 (inclui `automation` do Antigravity e `setup` do AWS DevOps Agent, que antes
+  só "batiam" por coincidência com pastas da Qdrant).
+- Nome da pasta = nome do cabeçalho em todas as skills: 16 da Qdrant ganharam o prefixo `qdrant-`,
+  `writing-rules` virou `writing-hookify-rules`, e cinco alternativas tiveram o `name` trocado pelo nome da pasta.
+  Teste: `tests/test_familias_e_duplicidades.py`.
+- `recursos/familias.json`: 15 famílias de skills com o mesmo propósito, cada uma com a recomendada e o porquê.
+  A busca das três CLIs e o portal mostram a família uma vez, pela recomendada, com "Outras versões".
+  Ao trazer uma skill parecida com outra que já existe, acrescente-a à família certa.
+- Saíram arquivos sem uso: a marca antiga "Dobra", banners genéricos (`guia`, `seguranca`, `licencas`,
+  `comunidade`.svg) e o gerador deles, vídeos e imagens do portal que nenhuma página abria (3,3 MB). Um teste
+  agora falha se aparecer mídia sem uso em `site/media`. `recursos/VISTORIA.md` foi para `docs/historico/`.
+- Cópias que continuam de propósito: `AGENTE.md` e `ATIVAR.md` repetem `AGENTS-CURTO.md` para links antigos
+  (teste garante que não divergem), e `site/` tem cópia própria de algumas imagens da marca porque é publicado
+  sozinho no Pages.
+- `ferramentas/registrar_skill.py --atualizar-sha` agora recalcula também o SHA das skills de `recursos/acervo.json`.
+
 ## 16 de dezembro de 2026, noite: conferência do acervo nome por nome
 
 - O acervo `Kanexxxxx/grok` tem 1.763 arquivos SKILL.md e 969 nomes únicos (o resto são cópias repetidas).

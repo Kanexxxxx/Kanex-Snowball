@@ -4,11 +4,13 @@
 
 ## O que já existe
 
-O manifesto registra 870 skills: 622 MIT, 229 Apache-2.0, 18 com aviso permissivo próprio e uma CC-BY-SA-4.0 (que exige crédito e a mesma licença em obras derivadas dela). São 100 skills do próprio Snowball e 770 trazidas de outros projetos, cada uma com o `LICENSE` da origem na pasta. [Atribuições por skill](../../recursos/atribuicoes-skills.json)
+O manifesto registra 868 skills: 620 MIT, 229 Apache-2.0, 18 com aviso permissivo próprio e uma CC-BY-SA-4.0 (que exige crédito e a mesma licença em obras derivadas dela). São 100 skills do próprio Snowball e 768 trazidas de outros projetos, cada uma com o `LICENSE` da origem na pasta. [Atribuições por skill](../../recursos/atribuicoes-skills.json)
 
 Em 13 de dezembro de 2026 entraram 722 skills do acervo do fundador, copiadas da revisão fixada de cada origem ([lista com links](../../skills/ORIGENS-ACERVO.md)). As 211 encontradas sem licença aberta ou sem origem confirmada **não foram copiadas**: estão só citadas, com o lugar onde foram achadas, em [recursos/acervo-referencias.json](../../recursos/acervo-referencias.json), e o kit tem skills próprias, escritas do zero a partir apenas do propósito, que fazem o mesmo trabalho.
 
 Em 16 de dezembro de 2026, uma conferência do acervo inteiro (969 nomes únicos em 1.763 arquivos) achou seis skills de licença aberta que tinham ficado de fora: quatro de voz da ElevenLabs (MIT), `json-canvas` do Obsidian (MIT) e `caveman`, de Julius Brussee (Apache-2.0, com o `NOTICE` da origem). Entraram do mesmo jeito, da revisão fixada. Outras seis eram etapas internas de pacotes já catalogados (Azure e Dreamina) e foram acrescentadas às referências, o que leva a lista a 217.
+
+Na mesma noite, a conferência de duplicidades tirou três skills que repetiam outra (`ecc-council`, cópia idêntica de `council`, e dois atalhos antigos da Prisma) e trouxe `prisma-orm-setup` (MIT), a skill para a qual um dos atalhos apontava. Os três nomes e duas skills de produto achadas só por coincidência de nome (`automation`, do Google Antigravity, e `setup`, do AWS DevOps Agent) foram para as referências, que passam a 222. Cinco skills tiveram o campo `name` do cabeçalho trocado pelo nome da pasta, para não colidir com outra; a alteração está anotada em [ORIGENS-ACERVO.md](../../skills/ORIGENS-ACERVO.md) e, na de licença Apache-2.0, num `ALTERACOES.md` dentro da pasta, como a licença pede.
 
 ## Conferência em 8 de dezembro de 2026
 

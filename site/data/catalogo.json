@@ -1,8 +1,8 @@
 {
-  "gerado_em": "2026-12-16T18:51:35.888669+00:00",
-  "revisao_git": "bc3bb948130051bddb226d99d7c2e8e35753a726",
+  "gerado_em": "2026-12-16T19:09:05.802847+00:00",
+  "revisao_git": "2c5d393067e9b488534fccd44434ab550e2a611d",
   "totais": {
-    "skills": 870,
+    "skills": 868,
     "agentes": 112,
     "modelos": 14,
     "ferramentas": 45,
@@ -2641,13 +2641,13 @@
       "comando": "snowball install skill aurora-dsql"
     },
     {
-      "nome": "automation",
+      "nome": "qdrant-cloud-automation",
       "tipo": "skill",
       "categoria": "Automação & IA",
       "uso": "Escolhe e configura a forma de administrar o Qdrant Cloud: console, MCP, CLI, API, Terraform ou Pulumi, com autenticação e chaves.",
-      "fonte": "skills/automation/SKILL.md",
+      "fonte": "skills/qdrant-cloud-automation/SKILL.md",
       "maturidade": 3,
-      "comando": "snowball install skill automation"
+      "comando": "snowball install skill qdrant-cloud-automation"
     },
     {
       "nome": "automation-audit-ops",
@@ -4153,13 +4153,13 @@
       "comando": "snowball install skill database-migrations"
     },
     {
-      "nome": "debugging",
+      "nome": "qdrant-monitoring-debugging",
       "tipo": "skill",
       "categoria": "Desenvolvimento & Web",
       "uso": "Diagnostica problemas do Qdrant em produção com métricas e observabilidade.",
-      "fonte": "skills/debugging/SKILL.md",
+      "fonte": "skills/qdrant-monitoring-debugging/SKILL.md",
       "maturidade": 3,
-      "comando": "snowball install skill debugging"
+      "comando": "snowball install skill qdrant-monitoring-debugging"
     },
     {
       "nome": "debugging-and-error-recovery",
@@ -4297,13 +4297,13 @@
       "comando": "snowball install skill diagnosing-bugs"
     },
     {
-      "nome": "diagnosis",
+      "nome": "qdrant-search-quality-diagnosis",
       "tipo": "skill",
       "categoria": "Automação & IA",
       "uso": "Diagnostica problemas de qualidade de busca no Qdrant: resultados ruins, irrelevantes ou faltando.",
-      "fonte": "skills/diagnosis/SKILL.md",
+      "fonte": "skills/qdrant-search-quality-diagnosis/SKILL.md",
       "maturidade": 3,
-      "comando": "snowball install skill diagnosis"
+      "comando": "snowball install skill qdrant-search-quality-diagnosis"
     },
     {
       "nome": "diff-scanning-with-aws-security-agent",
@@ -4574,15 +4574,6 @@
       "fonte": "skills/ecc-conventions/SKILL.md",
       "maturidade": 3,
       "comando": "snowball install skill ecc-conventions"
-    },
-    {
-      "nome": "ecc-council",
-      "tipo": "skill",
-      "categoria": "Produção Audiovisual",
-      "uso": "Conselho de quatro vozes do ECC para decisões ambíguas e trocas.",
-      "fonte": "skills/ecc-council/SKILL.md",
-      "maturidade": 3,
-      "comando": "snowball install skill ecc-council"
     },
     {
       "nome": "ecc-guide",
@@ -5314,13 +5305,13 @@
       "comando": "snowball install skill hookify-rules"
     },
     {
-      "nome": "horizontal-scaling",
+      "nome": "qdrant-horizontal-scaling",
       "tipo": "skill",
       "categoria": "Desenvolvimento & Web",
       "uso": "Orienta decisões de escala horizontal no Qdrant: quantos nós e como distribuir.",
-      "fonte": "skills/horizontal-scaling/SKILL.md",
+      "fonte": "skills/qdrant-horizontal-scaling/SKILL.md",
       "maturidade": 3,
-      "comando": "snowball install skill horizontal-scaling"
+      "comando": "snowball install skill qdrant-horizontal-scaling"
     },
     {
       "nome": "i18n-sync",
@@ -5404,13 +5395,13 @@
       "comando": "snowball install skill incremental-implementation"
     },
     {
-      "nome": "indexing-performance-optimization",
+      "nome": "qdrant-indexing-performance-optimization",
       "tipo": "skill",
       "categoria": "Produtividade & Métodos",
       "uso": "Diagnostica e corrige indexação e ingestão lentas no Qdrant.",
-      "fonte": "skills/indexing-performance-optimization/SKILL.md",
+      "fonte": "skills/qdrant-indexing-performance-optimization/SKILL.md",
       "maturidade": 3,
-      "comando": "snowball install skill indexing-performance-optimization"
+      "comando": "snowball install skill qdrant-indexing-performance-optimization"
     },
     {
       "nome": "ingesting-into-data-lake",
@@ -5953,13 +5944,13 @@
       "comando": "snowball install skill mcp-server-patterns"
     },
     {
-      "nome": "memory-usage-optimization",
+      "nome": "qdrant-memory-usage-optimization",
       "tipo": "skill",
       "categoria": "Desenvolvimento & Web",
       "uso": "Diagnostica e reduz o uso de memória do Qdrant.",
-      "fonte": "skills/memory-usage-optimization/SKILL.md",
+      "fonte": "skills/qdrant-memory-usage-optimization/SKILL.md",
       "maturidade": 3,
-      "comando": "snowball install skill memory-usage-optimization"
+      "comando": "snowball install skill qdrant-memory-usage-optimization"
     },
     {
       "nome": "messages-ops",
@@ -5998,13 +5989,13 @@
       "comando": "snowball install skill migrating-to-amazon-redshift"
     },
     {
-      "nome": "minimize-latency",
+      "nome": "qdrant-minimize-latency",
       "tipo": "skill",
       "categoria": "Produtividade & Métodos",
       "uso": "Orienta a reduzir a latência de consultas no Qdrant.",
-      "fonte": "skills/minimize-latency/SKILL.md",
+      "fonte": "skills/qdrant-minimize-latency/SKILL.md",
       "maturidade": 3,
-      "comando": "snowball install skill minimize-latency"
+      "comando": "snowball install skill qdrant-minimize-latency"
     },
     {
       "nome": "ml-adoption-playbook",
@@ -6646,15 +6637,6 @@
       "comando": "snowball install skill prisma-compute"
     },
     {
-      "nome": "prisma-database-setup",
-      "tipo": "skill",
-      "categoria": "Desenvolvimento & Web",
-      "uso": "Nome antigo, mantido por compatibilidade, da skill de configuração do Prisma ORM.",
-      "fonte": "skills/prisma-database-setup/SKILL.md",
-      "maturidade": 2,
-      "comando": "snowball install skill prisma-database-setup"
-    },
-    {
       "nome": "prisma-driver-adapter-implementation",
       "tipo": "skill",
       "categoria": "Desenvolvimento & Web",
@@ -6680,15 +6662,6 @@
       "fonte": "skills/prisma-patterns/SKILL.md",
       "maturidade": 3,
       "comando": "snowball install skill prisma-patterns"
-    },
-    {
-      "nome": "prisma-postgres",
-      "tipo": "skill",
-      "categoria": "Desenvolvimento & Web",
-      "uso": "Nome antigo, mantido por compatibilidade, da skill de configuração do Prisma Postgres.",
-      "fonte": "skills/prisma-postgres/SKILL.md",
-      "maturidade": 2,
-      "comando": "snowball install skill prisma-postgres"
     },
     {
       "nome": "prisma-postgres-setup",
@@ -7348,31 +7321,31 @@
       "comando": "snowball install skill scaffold-exercises"
     },
     {
-      "nome": "scaling-data-volume",
+      "nome": "qdrant-scaling-data-volume",
       "tipo": "skill",
       "categoria": "Desenvolvimento & Web",
       "uso": "Orienta como escalar o volume de dados no Qdrant quando não cabe num nó.",
-      "fonte": "skills/scaling-data-volume/SKILL.md",
+      "fonte": "skills/qdrant-scaling-data-volume/SKILL.md",
       "maturidade": 3,
-      "comando": "snowball install skill scaling-data-volume"
+      "comando": "snowball install skill qdrant-scaling-data-volume"
     },
     {
-      "nome": "scaling-qps",
+      "nome": "qdrant-scaling-qps",
       "tipo": "skill",
       "categoria": "Produtividade & Métodos",
       "uso": "Orienta como aumentar consultas por segundo no Qdrant.",
-      "fonte": "skills/scaling-qps/SKILL.md",
+      "fonte": "skills/qdrant-scaling-qps/SKILL.md",
       "maturidade": 3,
-      "comando": "snowball install skill scaling-qps"
+      "comando": "snowball install skill qdrant-scaling-qps"
     },
     {
-      "nome": "scaling-query-volume",
+      "nome": "qdrant-scaling-query-volume",
       "tipo": "skill",
       "categoria": "Produtividade & Métodos",
       "uso": "Orienta consultas que retornam muitos resultados no Qdrant: rolagem e limites grandes.",
-      "fonte": "skills/scaling-query-volume/SKILL.md",
+      "fonte": "skills/qdrant-scaling-query-volume/SKILL.md",
       "maturidade": 3,
-      "comando": "snowball install skill scaling-query-volume"
+      "comando": "snowball install skill qdrant-scaling-query-volume"
     },
     {
       "nome": "scanning-with-aws-security-agent",
@@ -7438,22 +7411,22 @@
       "comando": "snowball install skill search-first"
     },
     {
-      "nome": "search-speed-optimization",
+      "nome": "qdrant-search-speed-optimization",
       "tipo": "skill",
       "categoria": "Produtividade & Métodos",
       "uso": "Diagnostica e corrige buscas lentas no Qdrant.",
-      "fonte": "skills/search-speed-optimization/SKILL.md",
+      "fonte": "skills/qdrant-search-speed-optimization/SKILL.md",
       "maturidade": 3,
-      "comando": "snowball install skill search-speed-optimization"
+      "comando": "snowball install skill qdrant-search-speed-optimization"
     },
     {
-      "nome": "search-strategies",
+      "nome": "qdrant-search-strategies",
       "tipo": "skill",
       "categoria": "Desenvolvimento & Web",
       "uso": "Ajuda a escolher a estratégia de busca no Qdrant: híbrida, BM25 ou vetores esparsos, reordenação.",
-      "fonte": "skills/search-strategies/SKILL.md",
+      "fonte": "skills/qdrant-search-strategies/SKILL.md",
       "maturidade": 3,
-      "comando": "snowball install skill search-strategies"
+      "comando": "snowball install skill qdrant-search-strategies"
     },
     {
       "nome": "secret-scanning",
@@ -7564,13 +7537,13 @@
       "comando": "snowball install skill setting-up-ec2-instance-profiles"
     },
     {
-      "nome": "setup",
+      "nome": "qdrant-monitoring-setup",
       "tipo": "skill",
       "categoria": "Segurança & Licenças",
       "uso": "Configura o monitoramento do Qdrant: Prometheus, sondas de saúde, métricas, alertas e logs.",
-      "fonte": "skills/setup/SKILL.md",
+      "fonte": "skills/qdrant-monitoring-setup/SKILL.md",
       "maturidade": 3,
-      "comando": "snowball install skill setup"
+      "comando": "snowball install skill qdrant-monitoring-setup"
     },
     {
       "nome": "setup-matt-pocock-skills",
@@ -7726,13 +7699,13 @@
       "comando": "snowball install skill skill-writer"
     },
     {
-      "nome": "sliding-time-window",
+      "nome": "qdrant-sliding-time-window",
       "tipo": "skill",
       "categoria": "Marketing & Negócios",
       "uso": "Orienta janelas de tempo deslizantes no Qdrant quando só os dados recentes importam.",
-      "fonte": "skills/sliding-time-window/SKILL.md",
+      "fonte": "skills/qdrant-sliding-time-window/SKILL.md",
       "maturidade": 3,
-      "comando": "snowball install skill sliding-time-window"
+      "comando": "snowball install skill qdrant-sliding-time-window"
     },
     {
       "nome": "social-graph-ranker",
@@ -7945,7 +7918,7 @@
       "nome": "systematic-debugging",
       "tipo": "skill",
       "categoria": "Desenvolvimento & Web",
-      "uso": "Usada diante de qualquer bug, teste falhando ou comportamento estranho, antes de propor correção.",
+      "uso": "Depuração sistemática: achar a causa raiz de qualquer bug, teste falhando ou comportamento estranho antes de propor conserto.",
       "fonte": "skills/systematic-debugging/SKILL.md",
       "maturidade": 3,
       "comando": "snowball install skill systematic-debugging"
@@ -8010,7 +7983,7 @@
       "categoria": "Automação & IA",
       "uso": "Fluxo de TDD: teste que falha primeiro, menor mudança para passar e refatoração.",
       "fonte": "skills/tdd-workflow/SKILL.md",
-      "maturidade": 3,
+      "maturidade": 4,
       "comando": "snowball install skill tdd-workflow"
     },
     {
@@ -8041,13 +8014,13 @@
       "comando": "snowball install skill team-builder"
     },
     {
-      "nome": "tenant-scaling",
+      "nome": "qdrant-tenant-scaling",
       "tipo": "skill",
       "categoria": "Produtividade & Métodos",
       "uso": "Orienta a escala com vários clientes (multi-tenant) no Qdrant: coleção por cliente e isolamento.",
-      "fonte": "skills/tenant-scaling/SKILL.md",
+      "fonte": "skills/qdrant-tenant-scaling/SKILL.md",
       "maturidade": 3,
-      "comando": "snowball install skill tenant-scaling"
+      "comando": "snowball install skill qdrant-tenant-scaling"
     },
     {
       "nome": "terminal-opener",
@@ -8080,9 +8053,9 @@
       "nome": "test-driven-development",
       "tipo": "skill",
       "categoria": "Desenvolvimento & Web",
-      "uso": "Usada ao implementar qualquer funcionalidade ou correção, antes de escrever o código.",
+      "uso": "Desenvolvimento guiado por testes (TDD): escrever o teste que falha antes do código, em qualquer funcionalidade ou correção.",
       "fonte": "skills/test-driven-development/SKILL.md",
-      "maturidade": 3,
+      "maturidade": 4,
       "comando": "snowball install skill test-driven-development"
     },
     {
@@ -8338,13 +8311,13 @@
       "comando": "snowball install skill verification-loop"
     },
     {
-      "nome": "vertical-scaling",
+      "nome": "qdrant-vertical-scaling",
       "tipo": "skill",
       "categoria": "Desenvolvimento & Web",
       "uso": "Orienta decisões de escala vertical no Qdrant: mais memória e nós maiores.",
-      "fonte": "skills/vertical-scaling/SKILL.md",
+      "fonte": "skills/qdrant-vertical-scaling/SKILL.md",
       "maturidade": 3,
-      "comando": "snowball install skill vertical-scaling"
+      "comando": "snowball install skill qdrant-vertical-scaling"
     },
     {
       "nome": "video-editing",
@@ -8545,13 +8518,13 @@
       "comando": "snowball install skill writing-fragments"
     },
     {
-      "nome": "writing-rules",
+      "nome": "writing-hookify-rules",
       "tipo": "skill",
       "categoria": "Produtividade & Métodos",
       "uso": "Cria regras do hookify.",
-      "fonte": "skills/writing-rules/SKILL.md",
+      "fonte": "skills/writing-hookify-rules/SKILL.md",
       "maturidade": 3,
-      "comando": "snowball install skill writing-rules"
+      "comando": "snowball install skill writing-hookify-rules"
     },
     {
       "nome": "writing-shape",
@@ -9299,6 +9272,15 @@
       "fonte": "skills/voice-isolator/SKILL.md",
       "maturidade": 3,
       "comando": "snowball install skill voice-isolator"
+    },
+    {
+      "nome": "prisma-orm-setup",
+      "tipo": "skill",
+      "categoria": "Desenvolvimento & Web",
+      "uso": "Configura o Prisma ORM num app, liga o banco de dados e conserta a conexão de apps em Prisma 6, 7 ou 8, sem mudar de versão à toa.",
+      "fonte": "skills/prisma-orm-setup/SKILL.md",
+      "maturidade": 3,
+      "comando": "snowball install skill prisma-orm-setup"
     },
     {
       "nome": "Qwen 2.5 7B Instruct (via Ollama)",

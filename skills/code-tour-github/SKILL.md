@@ -1,5 +1,5 @@
 ---
-name: code-tour
+name: code-tour-github
 description: >
   Use this skill to create CodeTour .tour files — persona-targeted, step-by-step walkthroughs
   that link to real files and line numbers. Trigger for: "create a tour", "make a code tour",

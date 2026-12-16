@@ -674,3 +674,28 @@ def init_project(
         if temp_parent:
             shutil.rmtree(temp_parent, ignore_errors=True)
         raise
+
+
+
+def agrupar_familias(hits: list, familias: list, por_nome: dict) -> tuple[list, dict[str, list[str]]]:
+    """Mostra uma família de skills (mesmo propósito, fontes diferentes) uma vez só.
+
+    `hits` já vem ordenado; cada item tem o recurso (dict com "nome") na última posição.
+    A família entra na posição do membro mais bem colocado, representada pela recomendada.
+    Devolve os hits que ficam e, para cada recomendada, a lista das outras versões.
+    """
+    familia_de = {}
+    for f in familias:
+        if f.get("recomendada") in por_nome:
+            for membro in [f["recomendada"], *f.get("alternativas", [])]:
+                familia_de[membro] = f
+    vistas, ficam = set(), []
+    for h in hits:
+        f = familia_de.get(h[-1].get("nome"))
+        if f is None:
+            ficam.append(h)
+        elif f["recomendada"] not in vistas:
+            vistas.add(f["recomendada"])
+            ficam.append((*h[:-1], por_nome[f["recomendada"]]))
+    outras = {f["recomendada"]: list(f.get("alternativas", [])) for f in familias}
+    return ficam, outras

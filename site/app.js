@@ -1098,6 +1098,8 @@
         ["Compatibilidade", sk.compatibilidade],
         ["Validação", sk.validacao],
         ["Pacotes relacionados", (sk.pacotes || []).join(", ") || "Instalação avulsa"],
+        ...(sk.outras_versoes?.length ? [["Outras versões do mesmo trabalho", `${sk.outras_versoes.join(", ")}. Esta é a recomendada para ${sk.familia.toLowerCase()}.`]] : []),
+        ...(sk.versao_de ? [["Versão alternativa", `Faz o mesmo que ${sk.versao_de}, a recomendada para ${sk.familia.toLowerCase()}. Continua instalável para quem já usa este estilo.`]] : []),
       ].forEach(([k, v]) => {
         const dt = document.createElement("dt");
         dt.style.fontWeight = "700";
@@ -1161,8 +1163,10 @@
       const filtered = allSkills
         .map((sk) => {
           if (activeCat !== "Todas" && sk.categoria_dominio !== activeCat) return null;
-          if (!base.length) return { score: 1 + (sk.maturidade || 0) * 0.1, sk };
           const nNome = norm(sk.nome);
+          // versão alternativa fica atrás da recomendada, a não ser que a busca peça pelo nome dela
+          if (sk.versao_de && !(base.length && base.every((w) => nNome.includes(w)))) return null;
+          if (!base.length) return { score: 1 + (sk.maturidade || 0) * 0.1, sk };
           const nCat = norm(sk.categoria_dominio);
           const nUso = norm(sk.uso + " " + (sk.uso_en || ""));
           const all = `${nNome} ${nCat} ${nUso}`;
@@ -1178,8 +1182,9 @@
         .filter(Boolean)
         .sort((a, b) => b.score - a.score || a.sk.nome.localeCompare(b.sk.nome));
 
+      const agrupadas = allSkills.filter((s) => s.versao_de).length;
       if (countEl) countEl.textContent = filtered.length
-        ? `${filtered.length} de ${allSkills.length} skills. Selecione um nome para abrir a ficha.`
+        ? `${filtered.length} de ${allSkills.length} skills (${agrupadas} versões parecidas ficam dentro da recomendada). Selecione um nome para abrir a ficha.`
         : "Nenhuma skill encontrada. Tente outra busca ou categoria.";
       grid.textContent = "";
       filtered.forEach(({ sk }) => {
@@ -1223,7 +1228,26 @@
         lic.textContent = sk.licenca === "Aviso permissivo próprio" ? "Licença própria, livre" : sk.licenca;
         pe.append(code, cp);
 
-        card.append(topo, h3, texto, lic, pe);
+        card.append(topo, h3, texto, lic);
+        if (sk.outras_versoes?.length || sk.versao_de) {
+          const fam = document.createElement("p");
+          fam.className = "ficha-familia";
+          const nomes = sk.versao_de ? [sk.versao_de] : sk.outras_versoes;
+          fam.append(document.createTextNode(sk.versao_de ? "Versão alternativa de " : "Outras versões: "));
+          nomes.forEach((n, i) => {
+            const alvo = allSkills.find((s) => s.nome === n);
+            if (!alvo) return;
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "ficha-familia-link";
+            b.textContent = n;
+            b.addEventListener("click", (e) => { e.stopPropagation(); openDetail(alvo); });
+            if (i) fam.append(document.createTextNode(" · "));
+            fam.append(b);
+          });
+          card.append(fam);
+        }
+        card.append(pe);
         grid.appendChild(card);
       });
     }

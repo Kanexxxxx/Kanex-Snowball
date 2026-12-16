@@ -2288,7 +2288,7 @@
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   },
   {
-    "nome": "automation",
+    "nome": "qdrant-cloud-automation",
     "categoria": "skill instalável",
     "uso": "Choosing and wiring up the interface for managing Qdrant Managed Cloud: Console, the Cloud MCP, the qcloud CLI, the Cloud API, Terraform, or Pulumi, plus authentication, management keys, and CI use. Use when someone says 'which Cloud interface should I use', 'qcloud or Terraform', 'automate cluster creation', 'connect the Cloud MCP', 'run qcloud in CI', 'management key for a pipeline', 'manage Qdrant Cloud from my agent', or 'Terraform drift on a cluster'.",
     "fonte": "https://github.com/qdrant/skills/tree/256352348c5865de14a0763e3a62aeafa94565ec/skills/qdrant-cloud/automation",
@@ -2296,8 +2296,8 @@
     "licenca": "Apache-2.0",
     "sha256_manifesto": "7f88d3eed4dcc35f7d1bfd1d4bf366352b6fd6d3d4be359e532fce0d4e25f240",
     "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
-    "aviso": "skills/automation/LICENSE",
-    "caminho": "skills/automation/SKILL.md",
+    "aviso": "skills/qdrant-cloud-automation/LICENSE",
+    "caminho": "skills/qdrant-cloud-automation/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   },
   {
@@ -3555,8 +3555,8 @@
     "fonte": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/code-tour",
     "versao": "661f6a79af554bc8dde726805b757a35b3a6224a",
     "licenca": "MIT",
-    "sha256_manifesto": "365f0d06c564e6bb0f950a28f92e875780d4f0fef0ff6b86e05151a17f658f09",
-    "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
+    "sha256_manifesto": "d799379a692e314df9a6a5c71ebe311b840671c307875bb8b0cbe83a937f0190",
+    "validacao": "Procedência e licença conferidas na revisão fixada. Única alteração: o campo `name` do cabeçalho passou de `code-tour` para `code-tour-github`, para não haver duas skills com o mesmo nome no kit.",
     "aviso": "skills/code-tour-github/LICENSE",
     "caminho": "skills/code-tour-github/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -4472,7 +4472,7 @@
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   },
   {
-    "nome": "debugging",
+    "nome": "qdrant-monitoring-debugging",
     "categoria": "skill instalável",
     "uso": "Diagnoses Qdrant production issues using metrics and observability tools. Use when someone reports 'optimizer stuck', 'indexing too slow', 'memory too high', 'OOM crash', 'queries are slow', 'latency spike', or 'search was fast now it's slow'. Also use when performance degrades without obvious config changes.",
     "fonte": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-monitoring/debugging",
@@ -4480,8 +4480,8 @@
     "licenca": "MIT",
     "sha256_manifesto": "f27aa8d722235a0bb5ef56c87c0a5f00d38a5ec7fdf87603f4f28d77c6aab88a",
     "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
-    "aviso": "skills/debugging/LICENSE",
-    "caminho": "skills/debugging/SKILL.md",
+    "aviso": "skills/qdrant-monitoring-debugging/LICENSE",
+    "caminho": "skills/qdrant-monitoring-debugging/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   },
   {
@@ -4680,7 +4680,7 @@
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   },
   {
-    "nome": "diagnosis",
+    "nome": "qdrant-search-quality-diagnosis",
     "categoria": "skill instalável",
     "uso": "Diagnoses Qdrant search quality issues. Use when someone reports 'results are bad', 'wrong results', 'not relevant results', 'missing matches', 'recall is low', 'approximate search worse than exact', 'which embedding model', or 'quality dropped after quantization'. Also use when search quality degrades without obvious changes.",
     "fonte": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-search-quality/diagnosis",
@@ -4688,8 +4688,8 @@
     "licenca": "MIT",
     "sha256_manifesto": "faaed6cd9af51548bfc3a0c77d61bb4b96903cb5c0e17b2f3b722c41d1fb350c",
     "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
-    "aviso": "skills/diagnosis/LICENSE",
-    "caminho": "skills/diagnosis/SKILL.md",
+    "aviso": "skills/qdrant-search-quality-diagnosis/LICENSE",
+    "caminho": "skills/qdrant-search-quality-diagnosis/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   },
   {
@@ -5080,19 +5080,6 @@
     "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
     "aviso": "skills/ecc-conventions/LICENSE",
     "caminho": "skills/ecc-conventions/SKILL.md",
-    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
-  },
-  {
-    "nome": "ecc-council",
-    "categoria": "skill instalável",
-    "uso": "Convene a four-voice council for ambiguous decisions, tradeoffs, and go/no-go calls. Use when multiple valid paths exist and you need structured disagreement before choosing.",
-    "fonte": "https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/pi/core/skills/ecc-council",
-    "versao": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
-    "licenca": "MIT",
-    "sha256_manifesto": "a802ad58ea89171355801e9cb052e378dbd2250e115015ddb97226a6eb26afd8",
-    "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
-    "aviso": "skills/ecc-council/LICENSE",
-    "caminho": "skills/ecc-council/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   },
   {
@@ -6149,7 +6136,7 @@
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   },
   {
-    "nome": "horizontal-scaling",
+    "nome": "qdrant-horizontal-scaling",
     "categoria": "skill instalável",
     "uso": "Diagnoses and guides Qdrant horizontal scaling decisions. Use when someone asks 'vertical or horizontal?', 'how many nodes?', 'how many shards?', 'how to add nodes', 'resharding', 'data doesn't fit', or 'need more capacity'. Also use when data growth outpaces current deployment.",
     "fonte": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-data-volume/horizontal-scaling",
@@ -6157,8 +6144,8 @@
     "licenca": "MIT",
     "sha256_manifesto": "e768679bda54dd9f333a9b1861bfc239922d5c07725418b72df69dcd0fe020c4",
     "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
-    "aviso": "skills/horizontal-scaling/LICENSE",
-    "caminho": "skills/horizontal-scaling/SKILL.md",
+    "aviso": "skills/qdrant-horizontal-scaling/LICENSE",
+    "caminho": "skills/qdrant-horizontal-scaling/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   },
   {
@@ -6279,7 +6266,7 @@
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   },
   {
-    "nome": "indexing-performance-optimization",
+    "nome": "qdrant-indexing-performance-optimization",
     "categoria": "skill instalável",
     "uso": "Diagnoses and fixes slow Qdrant indexing and data ingestion. Use when someone reports 'uploads are slow', 'indexing takes forever', 'optimizer is stuck', 'HNSW build time too long', or 'data uploaded but search is bad'. Also use when optimizer status shows errors, segments won't merge, or indexing threshold questions arise.",
     "fonte": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-performance-optimization/indexing-performance-optimization",
@@ -6287,8 +6274,8 @@
     "licenca": "MIT",
     "sha256_manifesto": "344b4283daa2a2977525bccedaee4f96aed8a5bccaeb562c46816c3380c27c29",
     "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
-    "aviso": "skills/indexing-performance-optimization/LICENSE",
-    "caminho": "skills/indexing-performance-optimization/SKILL.md",
+    "aviso": "skills/qdrant-indexing-performance-optimization/LICENSE",
+    "caminho": "skills/qdrant-indexing-performance-optimization/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   },
   {
@@ -7072,7 +7059,7 @@
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   },
   {
-    "nome": "memory-usage-optimization",
+    "nome": "qdrant-memory-usage-optimization",
     "categoria": "skill instalável",
     "uso": "Diagnoses and reduces Qdrant memory usage. Use when someone reports 'memory too high', 'RAM keeps growing', 'node crashed', 'out of memory', 'memory leak', or asks 'why is memory usage so high?', 'how to reduce RAM?'. Also use when memory doesn't match calculations, quantization didn't help, or nodes crash during recovery.",
     "fonte": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-performance-optimization/memory-usage-optimization",
@@ -7080,8 +7067,8 @@
     "licenca": "MIT",
     "sha256_manifesto": "d3be8c9d207f4b625b4724048e45e438f0efeb4650e7cca1da2d40e2ba37dd9d",
     "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
-    "aviso": "skills/memory-usage-optimization/LICENSE",
-    "caminho": "skills/memory-usage-optimization/SKILL.md",
+    "aviso": "skills/qdrant-memory-usage-optimization/LICENSE",
+    "caminho": "skills/qdrant-memory-usage-optimization/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   },
   {
@@ -7137,7 +7124,7 @@
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   },
   {
-    "nome": "minimize-latency",
+    "nome": "qdrant-minimize-latency",
     "categoria": "skill instalável",
     "uso": "Guides Qdrant query latency optimization. Use when someone asks 'search is slow', 'how to reduce latency', 'p99 is too high', 'tail latency', 'single query too slow', 'how to make search faster', or 'latency spikes'.",
     "fonte": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/minimize-latency",
@@ -7145,8 +7132,8 @@
     "licenca": "MIT",
     "sha256_manifesto": "e8f0c32d41e69d807a40e68a8da36eb5789c3bf349320dccd8e758eb533f1650",
     "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
-    "aviso": "skills/minimize-latency/LICENSE",
-    "caminho": "skills/minimize-latency/SKILL.md",
+    "aviso": "skills/qdrant-minimize-latency/LICENSE",
+    "caminho": "skills/qdrant-minimize-latency/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   },
   {
@@ -8073,19 +8060,6 @@
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   },
   {
-    "nome": "prisma-database-setup",
-    "categoria": "skill instalável",
-    "uso": "Deprecated compatibility name for prisma-orm-setup. Use only when a user or existing integration explicitly invokes prisma-database-setup; otherwise select prisma-orm-setup.",
-    "fonte": "https://github.com/prisma/skills/tree/4d24bca610f6abe794a3f973c906d1fa0526a366/prisma-database-setup",
-    "versao": "4d24bca610f6abe794a3f973c906d1fa0526a366",
-    "licenca": "MIT",
-    "sha256_manifesto": "f1f95a5f596ad4260649a20e56cf77f1d24222b56ba6f7b12b24ec6e5ac39477",
-    "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
-    "aviso": "skills/prisma-database-setup/LICENSE",
-    "caminho": "skills/prisma-database-setup/SKILL.md",
-    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
-  },
-  {
     "nome": "prisma-driver-adapter-implementation",
     "categoria": "skill instalável",
     "uso": "Required reference for Prisma ORM 7 SQL driver adapter work. Use when implementing or modifying adapters, adding database drivers, or touching SqlDriverAdapter, Transaction, savepoint, result mapping, or DriverAdapterError behavior. Covers current transaction lifecycle, optional savepoint hooks, original database-error preservation, and verification.",
@@ -8122,19 +8096,6 @@
     "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
     "aviso": "skills/prisma-patterns/LICENSE",
     "caminho": "skills/prisma-patterns/SKILL.md",
-    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
-  },
-  {
-    "nome": "prisma-postgres",
-    "categoria": "skill instalável",
-    "uso": "Deprecated compatibility name for prisma-postgres-setup. Use only when a user or existing integration explicitly invokes prisma-postgres; otherwise select prisma-postgres-setup.",
-    "fonte": "https://github.com/prisma/skills/tree/4d24bca610f6abe794a3f973c906d1fa0526a366/prisma-postgres",
-    "versao": "4d24bca610f6abe794a3f973c906d1fa0526a366",
-    "licenca": "MIT",
-    "sha256_manifesto": "f8d565a1bc2f598ccfce6b0f9e9adcb3450ad65639e3e969a1e0d03e2d349c82",
-    "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
-    "aviso": "skills/prisma-postgres/LICENSE",
-    "caminho": "skills/prisma-postgres/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   },
   {
@@ -8300,8 +8261,8 @@
     "fonte": "https://github.com/getsentry/skills/tree/c6bfe453920f579a497019f3b03e8adbf182c32d/skills/prompt-optimizer",
     "versao": "c6bfe453920f579a497019f3b03e8adbf182c32d",
     "licenca": "Apache-2.0",
-    "sha256_manifesto": "b5ba1525d7964004d8664fea9d5028972cca599f346ff4662152479b94e25cb3",
-    "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
+    "sha256_manifesto": "64e39a1c67780155e475eb8f3969aa83a97b10df6d9ea91be790b209b57b9d13",
+    "validacao": "Procedência e licença conferidas na revisão fixada. Única alteração: o campo `name` do cabeçalho passou de `prompt-optimizer` para `prompt-optimizer-getsentry`, para não haver duas skills com o mesmo nome no kit.",
     "aviso": "skills/prompt-optimizer-getsentry/LICENSE",
     "caminho": "skills/prompt-optimizer-getsentry/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -8313,8 +8274,8 @@
     "fonte": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/prompt-optimizer",
     "versao": "661f6a79af554bc8dde726805b757a35b3a6224a",
     "licenca": "MIT",
-    "sha256_manifesto": "5b8269fd64a1ad95367d4f4ceb15214f390e4543211aa958a2c1af06fcfa5108",
-    "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
+    "sha256_manifesto": "3b81aacc14a728282335ead7fdd493dfec3368d75c8483284e5d2c75bd5b12a3",
+    "validacao": "Procedência e licença conferidas na revisão fixada. Única alteração: o campo `name` do cabeçalho passou de `prompt-optimizer` para `prompt-optimizer-github`, para não haver duas skills com o mesmo nome no kit.",
     "aviso": "skills/prompt-optimizer-github/LICENSE",
     "caminho": "skills/prompt-optimizer-github/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -9087,7 +9048,7 @@
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   },
   {
-    "nome": "scaling-data-volume",
+    "nome": "qdrant-scaling-data-volume",
     "categoria": "skill instalável",
     "uso": "Guides Qdrant data volume scaling decisions. Use when someone asks 'data doesn't fit on one node', 'too much data', 'need more storage', 'vertical or horizontal scaling', 'tenant scaling', 'time window rotation', or 'data growth exceeds capacity'.",
     "fonte": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-data-volume",
@@ -9095,12 +9056,12 @@
     "licenca": "MIT",
     "sha256_manifesto": "4abc9a1509251b6126ff4aa62d75cf473462576c3aa8ae1e709cd4de2504c1b0",
     "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
-    "aviso": "skills/scaling-data-volume/LICENSE",
-    "caminho": "skills/scaling-data-volume/SKILL.md",
+    "aviso": "skills/qdrant-scaling-data-volume/LICENSE",
+    "caminho": "skills/qdrant-scaling-data-volume/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   },
   {
-    "nome": "scaling-qps",
+    "nome": "qdrant-scaling-qps",
     "categoria": "skill instalável",
     "uso": "Guides Qdrant query throughput (QPS) scaling. Use when someone asks 'how to increase QPS', 'need more throughput', 'queries per second too low', 'batch search', 'read replicas', or 'how to handle more concurrent queries'.",
     "fonte": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-qps",
@@ -9108,12 +9069,12 @@
     "licenca": "MIT",
     "sha256_manifesto": "fe26245826d3e4be330bcb61bf38df5d48d0dc31cc2ffa512997903f91e91dfa",
     "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
-    "aviso": "skills/scaling-qps/LICENSE",
-    "caminho": "skills/scaling-qps/SKILL.md",
+    "aviso": "skills/qdrant-scaling-qps/LICENSE",
+    "caminho": "skills/qdrant-scaling-qps/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   },
   {
-    "nome": "scaling-query-volume",
+    "nome": "qdrant-scaling-query-volume",
     "categoria": "skill instalável",
     "uso": "Guides Qdrant query volume scaling. Use when someone asks 'query returns too many results', 'scroll performance', 'large limit values', 'paginating search results', 'fetching many vectors', or 'high cardinality results'.",
     "fonte": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-query-volume",
@@ -9121,8 +9082,8 @@
     "licenca": "MIT",
     "sha256_manifesto": "992e499c8897fca3de1f07838d7a01317d1300d22473a09d8ca5953bb169cf29",
     "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
-    "aviso": "skills/scaling-query-volume/LICENSE",
-    "caminho": "skills/scaling-query-volume/SKILL.md",
+    "aviso": "skills/qdrant-scaling-query-volume/LICENSE",
+    "caminho": "skills/qdrant-scaling-query-volume/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   },
   {
@@ -9217,7 +9178,7 @@
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   },
   {
-    "nome": "search-speed-optimization",
+    "nome": "qdrant-search-speed-optimization",
     "categoria": "skill instalável",
     "uso": "Diagnoses and fixes slow Qdrant search. Use when someone reports 'search is slow', 'high latency', 'queries take too long', 'low QPS', 'throughput too low', 'filtered search is slow', or 'search was fast but now it's slow'. Also use when search performance degrades after config changes or data growth.",
     "fonte": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-performance-optimization/search-speed-optimization",
@@ -9225,12 +9186,12 @@
     "licenca": "MIT",
     "sha256_manifesto": "ede068e053005c19718bf11853e99ab94b337db2769f74e52fe63f81fc525131",
     "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
-    "aviso": "skills/search-speed-optimization/LICENSE",
-    "caminho": "skills/search-speed-optimization/SKILL.md",
+    "aviso": "skills/qdrant-search-speed-optimization/LICENSE",
+    "caminho": "skills/qdrant-search-speed-optimization/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   },
   {
-    "nome": "search-strategies",
+    "nome": "qdrant-search-strategies",
     "categoria": "skill instalável",
     "uso": "Guides Qdrant search strategy selection. Use when someone asks 'should I use hybrid search?', 'BM25 or sparse vectors?', 'how to rerank?', 'results are not relevant', 'I don't get needed results from my dataset but they're there', 'retrieval quality is not good enough', 'results too similar', 'need diversity', 'MMR', 'relevance feedback', 'recommendation API', 'discovery API', 'ColBERT reranking', or 'missing keyword matches",
     "fonte": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-search-quality/search-strategies",
@@ -9238,8 +9199,8 @@
     "licenca": "MIT",
     "sha256_manifesto": "ed5044af012df8b84eca9e7cef6888dec798e5aa5b32144cf72646e93847d469",
     "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
-    "aviso": "skills/search-strategies/LICENSE",
-    "caminho": "skills/search-strategies/SKILL.md",
+    "aviso": "skills/qdrant-search-strategies/LICENSE",
+    "caminho": "skills/qdrant-search-strategies/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   },
   {
@@ -9314,8 +9275,8 @@
     "fonte": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/security-review",
     "versao": "661f6a79af554bc8dde726805b757a35b3a6224a",
     "licenca": "MIT",
-    "sha256_manifesto": "002392d88637b89e4cbc409a0531834970937f3b57c0b448a17e04b5ca6d356c",
-    "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
+    "sha256_manifesto": "73590ed9e9edbb248db37be95f86a9f6360e5e324db7a1ef4f423a14d8eb0be0",
+    "validacao": "Procedência e licença conferidas na revisão fixada. Única alteração: o campo `name` do cabeçalho passou de `security-review` para `security-review-github`, para não haver duas skills com o mesmo nome no kit.",
     "aviso": "skills/security-review-github/LICENSE",
     "caminho": "skills/security-review-github/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -9399,7 +9360,7 @@
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   },
   {
-    "nome": "setup",
+    "nome": "qdrant-monitoring-setup",
     "categoria": "skill instalável",
     "uso": "Guides Qdrant monitoring setup including Prometheus scraping, health probes, Hybrid Cloud metrics, alerting, and log centralization. Use when someone asks 'how to set up monitoring', 'Prometheus config', 'Grafana dashboard', 'health check endpoints', 'how to scrape Hybrid Cloud', 'what alerts to set', 'how to centralize logs', or 'audit logging'.",
     "fonte": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-monitoring/setup",
@@ -9407,8 +9368,8 @@
     "licenca": "MIT",
     "sha256_manifesto": "5659b271b878467cdf7631c918635c79c64e89ebc97733acd0296fe1d483f635",
     "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
-    "aviso": "skills/setup/LICENSE",
-    "caminho": "skills/setup/SKILL.md",
+    "aviso": "skills/qdrant-monitoring-setup/LICENSE",
+    "caminho": "skills/qdrant-monitoring-setup/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   },
   {
@@ -9633,7 +9594,7 @@
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   },
   {
-    "nome": "sliding-time-window",
+    "nome": "qdrant-sliding-time-window",
     "categoria": "skill instalável",
     "uso": "Guides sliding time window scaling in Qdrant. Use when someone asks 'only recent data matters', 'how to expire old vectors', 'time-based data rotation', 'delete old data efficiently', 'social media feed search', 'news search', 'log search with retention', or 'how to keep only last N months of data'.",
     "fonte": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-data-volume/sliding-time-window",
@@ -9641,8 +9602,8 @@
     "licenca": "MIT",
     "sha256_manifesto": "cc055f73d7c163fb7ea0e9400497ed4ed4b2d350169ca08cc34ede524f71a753",
     "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
-    "aviso": "skills/sliding-time-window/LICENSE",
-    "caminho": "skills/sliding-time-window/SKILL.md",
+    "aviso": "skills/qdrant-sliding-time-window/LICENSE",
+    "caminho": "skills/qdrant-sliding-time-window/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   },
   {
@@ -10003,8 +9964,8 @@
     "fonte": "https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill",
     "versao": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
     "licenca": "MIT",
-    "sha256_manifesto": "0c7a5852a5217be79cab422c6d58329b776f0c25bd6da8a7a01707ce75be6206",
-    "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
+    "sha256_manifesto": "dc44a6e9a093bd10d88697c81b6259abeb66ebb0af41c97f53ca171e9c798cc5",
+    "validacao": "Procedência e licença conferidas na revisão fixada. Única alteração: o campo `name` do cabeçalho passou de `design-taste-frontend` para `taste-skill`, para não haver duas skills com o mesmo nome no kit.",
     "aviso": "skills/taste-skill/LICENSE",
     "caminho": "skills/taste-skill/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -10088,7 +10049,7 @@
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   },
   {
-    "nome": "tenant-scaling",
+    "nome": "qdrant-tenant-scaling",
     "categoria": "skill instalável",
     "uso": "Guides Qdrant multi-tenant scaling. Use when someone asks 'how to scale tenants', 'one collection per tenant?', 'tenant isolation', 'dedicated shards', or reports tenant performance issues. Also use when multi-tenant workloads outgrow shared infrastructure.",
     "fonte": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-data-volume/tenant-scaling",
@@ -10096,8 +10057,8 @@
     "licenca": "MIT",
     "sha256_manifesto": "d4d730dd3f9ba60519f5519f50022a34ea1e1d56aea9fdd30d53784785ec6954",
     "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
-    "aviso": "skills/tenant-scaling/LICENSE",
-    "caminho": "skills/tenant-scaling/SKILL.md",
+    "aviso": "skills/qdrant-tenant-scaling/LICENSE",
+    "caminho": "skills/qdrant-tenant-scaling/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   },
   {
@@ -10517,7 +10478,7 @@
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   },
   {
-    "nome": "vertical-scaling",
+    "nome": "qdrant-vertical-scaling",
     "categoria": "skill instalável",
     "uso": "Guides Qdrant vertical scaling decisions. Use when someone asks 'how to scale up a node', 'need more RAM', 'upgrade node size', 'vertical scaling', 'resize cluster', 'scale up vs scale out', or when memory/CPU is insufficient on current nodes. Also use when someone wants to avoid the complexity of horizontal scaling.",
     "fonte": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-data-volume/vertical-scaling",
@@ -10525,8 +10486,8 @@
     "licenca": "MIT",
     "sha256_manifesto": "8f2cfdbcfa9987714633fe8d665c959d5875eafc63aa5ed64be044cf083e2ac6",
     "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
-    "aviso": "skills/vertical-scaling/LICENSE",
-    "caminho": "skills/vertical-scaling/SKILL.md",
+    "aviso": "skills/qdrant-vertical-scaling/LICENSE",
+    "caminho": "skills/qdrant-vertical-scaling/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   },
   {
@@ -10816,7 +10777,7 @@
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   },
   {
-    "nome": "writing-rules",
+    "nome": "writing-hookify-rules",
     "categoria": "skill instalável",
     "uso": "This skill should be used when the user asks to \"create a hookify rule\", \"write a hook rule\", \"configure hookify\", \"add a hookify rule\", or needs guidance on hookify rule syntax and patterns.",
     "fonte": "https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/plugins/hookify/skills/writing-rules",
@@ -10824,8 +10785,8 @@
     "licenca": "Apache-2.0",
     "sha256_manifesto": "2994b5d3152243b1a1cbf8358e9d7c18f290f31a23920647f31053c3efdf990d",
     "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
-    "aviso": "skills/writing-rules/LICENSE",
-    "caminho": "skills/writing-rules/SKILL.md",
+    "aviso": "skills/writing-hookify-rules/LICENSE",
+    "caminho": "skills/writing-hookify-rules/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   },
   {
@@ -11307,6 +11268,19 @@
     "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
     "aviso": "skills/caveman/LICENSE",
     "caminho": "skills/caveman/SKILL.md",
+    "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
+  },
+  {
+    "nome": "prisma-orm-setup",
+    "categoria": "skill instalável",
+    "uso": "Set up Prisma ORM in an application, connect its database, or troubleshoot the connection of an existing Prisma 6, 7, or 8 app, including a `DATABASE_URL` that is missing, a placeholder, or unreachable. Defaults new applications to Prisma ORM 8 and loads the package-owned prisma-8 skill; keeps existing Prisma 6/7 apps on their version with provider references for PostgreSQL, MySQL, SQLite, SQL Server, CockroachDB, MongoDB, and Prisma Postgres.",
+    "fonte": "https://github.com/prisma/skills/tree/4d24bca610f6abe794a3f973c906d1fa0526a366/prisma-orm-setup",
+    "versao": "4d24bca610f6abe794a3f973c906d1fa0526a366",
+    "licenca": "MIT",
+    "sha256_manifesto": "3acca3eded99f793ad72ad10e269a766b37315cbdb35e210be66a889b64bb9ec",
+    "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
+    "aviso": "skills/prisma-orm-setup/LICENSE",
+    "caminho": "skills/prisma-orm-setup/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
   }
 ]

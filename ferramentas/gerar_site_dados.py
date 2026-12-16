@@ -235,6 +235,21 @@ def gerar() -> dict:
             "comando": f"# Camada {k['camada']} · {k['id']}",
         })
 
+    # famílias: skills de fontes diferentes com o mesmo propósito; o portal mostra a recomendada
+    # e guarda as outras atrás dela ("Outras versões")
+    fam_path = KIT / "recursos/familias.json"
+    if fam_path.is_file():
+        por_nome = {s["nome"]: s for s in skills_out}
+        for f in json.loads(fam_path.read_text(encoding="utf-8")).get("familias", []):
+            if f["recomendada"] not in por_nome:
+                continue
+            por_nome[f["recomendada"]]["familia"] = f["nome"]
+            por_nome[f["recomendada"]]["outras_versoes"] = [a for a in f["alternativas"] if a in por_nome]
+            for a in f["alternativas"]:
+                if a in por_nome:
+                    por_nome[a]["familia"] = f["nome"]
+                    por_nome[a]["versao_de"] = f["recomendada"]
+
     totais = {
         "skills": len(skills_out),
         "agentes": len(agentes_out),

@@ -98,10 +98,10 @@ As regras que a IA segue estão em [AGENTS.md](AGENTS.md): **pergunte antes de c
 
 | | Quantidade | O que é |
 |---|---:|---|
-| 🧩 **Skills** | 870 (100 do Kanex + 770 de terceiros com licença aberta) | ensinam uma tarefa à IA: revisar animação, montar loja, conectar ao WhatsApp oficial. Todas instaláveis com `snowball install skill`. |
+| 🧩 **Skills** | 868 (100 do Kanex + 768 de terceiros com licença aberta) | ensinam uma tarefa à IA: revisar animação, montar loja, conectar ao WhatsApp oficial. Todas instaláveis com `snowball install skill`. |
 | 🧑‍💼 **Especialistas** | 112 (40 do Kanex + 72 de terceiros) | dão à IA um papel com critérios, como diretor de arte, revisor de direitos ou QA de jogo |
 | 📦 **Pacotes** | 45 | combinações prontas por tipo de projeto: canal, loja, jogo, IA local |
-| 🏢 **Catálogo do portal** | 1.647 itens em 24 setores (982 do kit + 665 ferramentas externas) | tudo acima mais ferramentas, APIs e modelos de fora, organizados como uma empresa, de "TI › Back-end" a "Jurídico e direitos". As externas são indicações com link, não vêm no kit. |
+| 🏢 **Catálogo do portal** | 1.645 itens em 24 setores (980 do kit + 665 ferramentas externas) | tudo acima mais ferramentas, APIs e modelos de fora, organizados como uma empresa, de "TI › Back-end" a "Jurídico e direitos". As externas são indicações com link, não vêm no kit. |
 | 🧠 **Fichas de modelos** | 14 | IA local com requisitos de placa de vídeo, memória, disco e licença |
 
 Como contar: **skills e especialistas** são pastas e arquivos dentro do kit, que a CLI instala e confere pelo SHA-256.

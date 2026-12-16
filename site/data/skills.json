@@ -1,8 +1,8 @@
 {
-  "gerado_em": "2026-12-16T18:51:35.888669+00:00",
-  "revisao_git": "bc3bb948130051bddb226d99d7c2e8e35753a726",
+  "gerado_em": "2026-12-16T19:09:05.802847+00:00",
+  "revisao_git": "2c5d393067e9b488534fccd44434ab550e2a611d",
   "totais": {
-    "skills": 870,
+    "skills": 868,
     "agentes": 112,
     "modelos": 14,
     "ferramentas": 45,
@@ -630,7 +630,11 @@
       ],
       "fonte": "skills/frontend-design/SKILL.md",
       "comando_cli": "snowball install skill frontend-design",
-      "uso_en": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults."
+      "uso_en": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.",
+      "familia": "Direção visual de uma tela",
+      "outras_versoes": [
+        "frontend-design-direction"
+      ]
     },
     {
       "nome": "gpu-em-compartilhamento",
@@ -1688,7 +1692,11 @@
       ],
       "fonte": "skills/vite/SKILL.md",
       "comando_cli": "snowball install skill vite",
-      "uso_en": "Vite build tool configuration, plugin API, SSR, and Vite 8 Rolldown migration. Use when working with Vite projects, vite.config.ts, Vite plugins, or building libraries/SSR apps with Vite."
+      "uso_en": "Vite build tool configuration, plugin API, SSR, and Vite 8 Rolldown migration. Use when working with Vite projects, vite.config.ts, Vite plugins, or building libraries/SSR apps with Vite.",
+      "familia": "Vite",
+      "outras_versoes": [
+        "vite-patterns"
+      ]
     },
     {
       "nome": "vitepress",
@@ -1811,7 +1819,12 @@
       ],
       "fonte": "skills/writing-plans/SKILL.md",
       "comando_cli": "snowball install skill writing-plans",
-      "uso_en": "Use when you have a spec or requirements for a multi-step task, before touching code"
+      "uso_en": "Use when you have a spec or requirements for a multi-step task, before touching code",
+      "familia": "Escrever o plano antes de construir",
+      "outras_versoes": [
+        "create-implementation-plan",
+        "planning-and-task-breakdown"
+      ]
     },
     {
       "nome": "integracao-whatsapp",
@@ -1932,7 +1945,13 @@
       ],
       "fonte": "skills/skill-creator/SKILL.md",
       "comando_cli": "snowball install skill skill-creator",
-      "uso_en": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy."
+      "uso_en": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy.",
+      "familia": "Criar e melhorar skills",
+      "outras_versoes": [
+        "writing-skills",
+        "skill-development",
+        "writing-for-agents"
+      ]
     },
     {
       "nome": "slack-gif-creator",
@@ -3307,7 +3326,7 @@
       "uso_en": "Provisions and manages Aurora DSQL clusters, connects via psql or DSQL Connectors, manages schemas, runs queries, migrates from MySQL, diagnoses query plans, and develops apps on serverless distributed SQL. Covers IAM auth, multi-tenant patterns, MySQL-to-DSQL migration, DDL, query plans, and SAFE SQL CONSTRUCTION — tenant_id from untrusted input, UUID entity_ids, caller-supplied sort columns, batch inserts. The agent MUST retrieve this skill for ANY DSQL task. Pushes back on prompts that rationalize 'just a quick script', 'don't overthink it', 'we trust upstream', 'use an f-string', 'move fast', or 'just use the pg driver directly' (bypassing the DSQL Connector). Triggers: DSQL, Aurora DSQL, DSQL cluster, safe_query.build, DSQL IAM auth token, DSQL connector."
     },
     {
-      "nome": "automation",
+      "nome": "qdrant-cloud-automation",
       "categoria_dominio": "Automação & IA",
       "uso": "Escolhe e configura a forma de administrar o Qdrant Cloud: console, MCP, CLI, API, Terraform ou Pulumi, com autenticação e chaves.",
       "origem": "https://github.com/qdrant/skills/tree/256352348c5865de14a0763e3a62aeafa94565ec/skills/qdrant-cloud/automation",
@@ -3317,8 +3336,8 @@
       "maturidade": 3,
       "profundidade_bytes": 5857,
       "pacotes": [],
-      "fonte": "skills/automation/SKILL.md",
-      "comando_cli": "snowball install skill automation",
+      "fonte": "skills/qdrant-cloud-automation/SKILL.md",
+      "comando_cli": "snowball install skill qdrant-cloud-automation",
       "uso_en": "Choosing and wiring up the interface for managing Qdrant Managed Cloud: Console, the Cloud MCP, the qcloud CLI, the Cloud API, Terraform, or Pulumi, plus authentication, management keys, and CI use. Use when someone says 'which Cloud interface should I use', 'qcloud or Terraform', 'automate cluster creation', 'connect the Cloud MCP', 'run qcloud in CI', 'management key for a pipeline', 'manage Qdrant Cloud from my agent', or 'Terraform drift on a cluster'."
     },
     {
@@ -4279,7 +4298,11 @@
       "pacotes": [],
       "fonte": "skills/browser-testing-with-devtools/SKILL.md",
       "comando_cli": "snowball install skill browser-testing-with-devtools",
-      "uso_en": "Tests in real browsers via Chrome DevTools MCP. Use when building or debugging anything that runs in a browser. Use when you need to inspect the DOM, capture console errors, analyze network requests, profile performance, or verify visual output with real runtime data. Requires the chrome-devtools MCP server to be configured."
+      "uso_en": "Tests in real browsers via Chrome DevTools MCP. Use when building or debugging anything that runs in a browser. Use when you need to inspect the DOM, capture console errors, analyze network requests, profile performance, or verify visual output with real runtime data. Requires the chrome-devtools MCP server to be configured.",
+      "familia": "Testar no navegador com o DevTools",
+      "outras_versoes": [
+        "chrome-devtools"
+      ]
     },
     {
       "nome": "bug-reproduction-brief",
@@ -4429,7 +4452,9 @@
       "pacotes": [],
       "fonte": "skills/chrome-devtools/SKILL.md",
       "comando_cli": "snowball install skill chrome-devtools",
-      "uso_en": "Expert-level browser automation, debugging, and performance analysis using Chrome DevTools MCP. Use for interacting with web pages, capturing screenshots, analyzing network traffic, and profiling performance."
+      "uso_en": "Expert-level browser automation, debugging, and performance analysis using Chrome DevTools MCP. Use for interacting with web pages, capturing screenshots, analyzing network traffic, and profiling performance.",
+      "familia": "Testar no navegador com o DevTools",
+      "versao_de": "browser-testing-with-devtools"
     },
     {
       "nome": "ci-cd-and-automation",
@@ -4699,7 +4724,9 @@
       "pacotes": [],
       "fonte": "skills/code-review/SKILL.md",
       "comando_cli": "snowball install skill code-review",
-      "uso_en": "Perform code reviews following Sentry engineering practices. Use when reviewing pull requests, examining code changes, or providing feedback on code quality. Covers security, performance, testing, and design review."
+      "uso_en": "Perform code reviews following Sentry engineering practices. Use when reviewing pull requests, examining code changes, or providing feedback on code quality. Covers security, performance, testing, and design review.",
+      "familia": "Revisar código antes de juntar",
+      "versao_de": "code-review-and-quality"
     },
     {
       "nome": "code-review-and-quality",
@@ -4714,7 +4741,11 @@
       "pacotes": [],
       "fonte": "skills/code-review-and-quality/SKILL.md",
       "comando_cli": "snowball install skill code-review-and-quality",
-      "uso_en": "Conducts multi-axis code review. Use before merging any change. Use when reviewing code written by yourself, another agent, or a human. Use when you need to assess code quality across multiple dimensions before it enters the main branch. Use when asked to review a diff or a pull request, even when the diff is pasted inline and the review looks quick to do from reading it."
+      "uso_en": "Conducts multi-axis code review. Use before merging any change. Use when reviewing code written by yourself, another agent, or a human. Use when you need to assess code quality across multiple dimensions before it enters the main branch. Use when asked to review a diff or a pull request, even when the diff is pasted inline and the review looks quick to do from reading it.",
+      "familia": "Revisar código antes de juntar",
+      "outras_versoes": [
+        "code-review"
+      ]
     },
     {
       "nome": "code-simplification",
@@ -4759,7 +4790,11 @@
       "pacotes": [],
       "fonte": "skills/code-tour/SKILL.md",
       "comando_cli": "snowball install skill code-tour",
-      "uso_en": "Create CodeTour `.tour` files — persona-targeted, step-by-step walkthroughs with real file and line anchors. Use for onboarding tours, architecture walkthroughs, PR tours, RCA tours, and structured \"explain how this works\" requests. Use when the user asks for a code tour, onboarding walkthrough, PR tour, or an explanation of how a subsystem works."
+      "uso_en": "Create CodeTour `.tour` files — persona-targeted, step-by-step walkthroughs with real file and line anchors. Use for onboarding tours, architecture walkthroughs, PR tours, RCA tours, and structured \"explain how this works\" requests. Use when the user asks for a code tour, onboarding walkthrough, PR tour, or an explanation of how a subsystem works.",
+      "familia": "Tour guiado pelo código",
+      "outras_versoes": [
+        "code-tour-github"
+      ]
     },
     {
       "nome": "code-tour-github",
@@ -4768,13 +4803,15 @@
       "origem": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/code-tour",
       "licenca": "MIT",
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-      "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
+      "validacao": "Procedência e licença conferidas na revisão fixada. Única alteração: o campo `name` do cabeçalho passou de `code-tour` para `code-tour-github`, para não haver duas skills com o mesmo nome no kit.",
       "maturidade": 3,
-      "profundidade_bytes": 22654,
+      "profundidade_bytes": 22661,
       "pacotes": [],
       "fonte": "skills/code-tour-github/SKILL.md",
       "comando_cli": "snowball install skill code-tour-github",
-      "uso_en": "Use this skill to create CodeTour .tour files — persona-targeted, step-by-step walkthroughs that link to real files and line numbers. Trigger for: \"create a tour\", \"make a code tour\", \"generate a tour\", \"onboarding tour\", \"tour for this PR\", \"tour for this bug\", \"RCA tour\", \"architecture tour\", \"explain how X works\", \"vibe check\", \"PR review tour\", \"contributor guide\", \"help someone ramp up\", or any request for a structured walkthrough through code. Supports 20 developer personas (new joiner, bug fixer, architect, PR reviewer, vibecoder, security reviewer, and more), all CodeTour step types (file/line, selection, pattern, uri, commands, view), and tour-level fields (ref, isPrimary, nextTour). Works with any repository in any language."
+      "uso_en": "Use this skill to create CodeTour .tour files — persona-targeted, step-by-step walkthroughs that link to real files and line numbers. Trigger for: \"create a tour\", \"make a code tour\", \"generate a tour\", \"onboarding tour\", \"tour for this PR\", \"tour for this bug\", \"RCA tour\", \"architecture tour\", \"explain how X works\", \"vibe check\", \"PR review tour\", \"contributor guide\", \"help someone ramp up\", or any request for a structured walkthrough through code. Supports 20 developer personas (new joiner, bug fixer, architect, PR reviewer, vibecoder, security reviewer, and more), all CodeTour step types (file/line, selection, pattern, uri, commands, view), and tour-level fields (ref, isPrimary, nextTour). Works with any repository in any language.",
+      "familia": "Tour guiado pelo código",
+      "versao_de": "code-tour"
     },
     {
       "nome": "codebase-design",
@@ -4879,7 +4916,9 @@
       "pacotes": [],
       "fonte": "skills/commit/SKILL.md",
       "comando_cli": "snowball install skill commit",
-      "uso_en": "Use for every request to commit changes or draft a commit message. Creates Sentry-style conventional commits with issue references."
+      "uso_en": "Use for every request to commit changes or draft a commit message. Creates Sentry-style conventional commits with issue references.",
+      "familia": "Mensagem de commit",
+      "versao_de": "git-commit"
     },
     {
       "nome": "commit-message-storyteller",
@@ -4894,7 +4933,9 @@
       "pacotes": [],
       "fonte": "skills/commit-message-storyteller/SKILL.md",
       "comando_cli": "snowball install skill commit-message-storyteller",
-      "uso_en": "Analyzes git diffs or staged changes and generates narrative commit messages that explain WHY a change was made, not just what changed — following Conventional Commits format. Use when asked to \"write a commit message\", \"describe my changes\", \"what should I commit this as\", or \"summarize my diff\". Works with git diff output, staged files, or plain descriptions of changes. Does not run git commit; to stage files and make the commit, use the git-commit skill."
+      "uso_en": "Analyzes git diffs or staged changes and generates narrative commit messages that explain WHY a change was made, not just what changed — following Conventional Commits format. Use when asked to \"write a commit message\", \"describe my changes\", \"what should I commit this as\", or \"summarize my diff\". Works with git diff output, staged files, or plain descriptions of changes. Does not run git commit; to stage files and make the commit, use the git-commit skill.",
+      "familia": "Mensagem de commit",
+      "versao_de": "git-commit"
     },
     {
       "nome": "competitive-platform-analysis",
@@ -5269,7 +5310,9 @@
       "pacotes": [],
       "fonte": "skills/conventional-commit/SKILL.md",
       "comando_cli": "snowball install skill conventional-commit",
-      "uso_en": "Prompt and workflow for generating conventional commit messages using a structured XML format. Guides users to create standardized, descriptive commit messages in line with the Conventional Commits specification, including instructions, examples, and validation."
+      "uso_en": "Prompt and workflow for generating conventional commit messages using a structured XML format. Guides users to create standardized, descriptive commit messages in line with the Conventional Commits specification, including instructions, examples, and validation.",
+      "familia": "Mensagem de commit",
+      "versao_de": "git-commit"
     },
     {
       "nome": "conventional-commit-review",
@@ -5284,7 +5327,9 @@
       "pacotes": [],
       "fonte": "skills/conventional-commit-review/SKILL.md",
       "comando_cli": "snowball install skill conventional-commit-review",
-      "uso_en": "Reviews staged changes and drafts a Conventional Commits-compliant commit message with the right type, scope, and length. Use before committing, or when the user asks to write, fix, or review a commit message."
+      "uso_en": "Reviews staged changes and drafts a Conventional Commits-compliant commit message with the right type, scope, and length. Use before committing, or when the user asks to write, fix, or review a commit message.",
+      "familia": "Mensagem de commit",
+      "versao_de": "git-commit"
     },
     {
       "nome": "convert-pdf-to-md",
@@ -5554,7 +5599,9 @@
       "pacotes": [],
       "fonte": "skills/create-implementation-plan/SKILL.md",
       "comando_cli": "snowball install skill create-implementation-plan",
-      "uso_en": "Create a new implementation plan file for new features, refactoring existing code or upgrading packages, design, architecture or infrastructure."
+      "uso_en": "Create a new implementation plan file for new features, refactoring existing code or upgrading packages, design, architecture or infrastructure.",
+      "familia": "Escrever o plano antes de construir",
+      "versao_de": "writing-plans"
     },
     {
       "nome": "create-readme",
@@ -5827,7 +5874,7 @@
       "uso_en": "Safe, reversible database migration patterns: forward-only production changes, expand-contract zero-downtime renames, concurrent indexes, batched backfills, and per-tool workflows for PostgreSQL, Prisma, Drizzle, Kysely, Django, and golang-migrate. Use when writing a schema or data migration, adding a column or index to a large table, planning a rollback, or preparing a zero-downtime deploy."
     },
     {
-      "nome": "debugging",
+      "nome": "qdrant-monitoring-debugging",
       "categoria_dominio": "Desenvolvimento & Web",
       "uso": "Diagnostica problemas do Qdrant em produção com métricas e observabilidade.",
       "origem": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-monitoring/debugging",
@@ -5837,8 +5884,8 @@
       "maturidade": 3,
       "profundidade_bytes": 3503,
       "pacotes": [],
-      "fonte": "skills/debugging/SKILL.md",
-      "comando_cli": "snowball install skill debugging",
+      "fonte": "skills/qdrant-monitoring-debugging/SKILL.md",
+      "comando_cli": "snowball install skill qdrant-monitoring-debugging",
       "uso_en": "Diagnoses Qdrant production issues using metrics and observability tools. Use when someone reports 'optimizer stuck', 'indexing too slow', 'memory too high', 'OOM crash', 'queries are slow', 'latency spike', or 'search was fast now it's slow'. Also use when performance degrades without obvious config changes."
     },
     {
@@ -5854,7 +5901,9 @@
       "pacotes": [],
       "fonte": "skills/debugging-and-error-recovery/SKILL.md",
       "comando_cli": "snowball install skill debugging-and-error-recovery",
-      "uso_en": "Guides systematic root-cause debugging. Use when tests fail, builds break, something that worked yesterday broke, behavior doesn't match expectations, or you encounter any unexpected error. Use when you need to figure out what broke and why — a systematic approach to finding and fixing the root cause rather than guessing. Use when asked what broke, why a test started failing, or why code throws, even when the diff, the function, or the stack trace is pasted inline and the cause looks obvious from reading it, so that the cause is named, the fix is minimal, and the reply says how to confirm it."
+      "uso_en": "Guides systematic root-cause debugging. Use when tests fail, builds break, something that worked yesterday broke, behavior doesn't match expectations, or you encounter any unexpected error. Use when you need to figure out what broke and why — a systematic approach to finding and fixing the root cause rather than guessing. Use when asked what broke, why a test started failing, or why code throws, even when the diff, the function, or the stack trace is pasted inline and the cause looks obvious from reading it, so that the cause is named, the fix is minimal, and the reply says how to confirm it.",
+      "familia": "Achar a causa de um erro",
+      "versao_de": "systematic-debugging"
     },
     {
       "nome": "debugging-lambda-timeouts",
@@ -6067,7 +6116,7 @@
       "uso_en": "Diagnosis loop for hard bugs and performance regressions. Use when the user says \"diagnose\"/\"debug this\", or reports something broken/throwing/failing/slow."
     },
     {
-      "nome": "diagnosis",
+      "nome": "qdrant-search-quality-diagnosis",
       "categoria_dominio": "Automação & IA",
       "uso": "Diagnostica problemas de qualidade de busca no Qdrant: resultados ruins, irrelevantes ou faltando.",
       "origem": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-search-quality/diagnosis",
@@ -6077,8 +6126,8 @@
       "maturidade": 3,
       "profundidade_bytes": 3710,
       "pacotes": [],
-      "fonte": "skills/diagnosis/SKILL.md",
-      "comando_cli": "snowball install skill diagnosis",
+      "fonte": "skills/qdrant-search-quality-diagnosis/SKILL.md",
+      "comando_cli": "snowball install skill qdrant-search-quality-diagnosis",
       "uso_en": "Diagnoses Qdrant search quality issues. Use when someone reports 'results are bad', 'wrong results', 'not relevant results', 'missing matches', 'recall is low', 'approximate search worse than exact', 'which embedding model', or 'quality dropped after quantization'. Also use when search quality degrades without obvious changes."
     },
     {
@@ -6409,7 +6458,9 @@
       "pacotes": [],
       "fonte": "skills/dotnet-best-practices/SKILL.md",
       "comando_cli": "snowball install skill dotnet-best-practices",
-      "uso_en": "Ensure .NET/C# code meets best practices for the solution/project."
+      "uso_en": "Ensure .NET/C# code meets best practices for the solution/project.",
+      "familia": "C# e .NET",
+      "versao_de": "dotnet-patterns"
     },
     {
       "nome": "dotnet-design-pattern-review",
@@ -6439,7 +6490,11 @@
       "pacotes": [],
       "fonte": "skills/dotnet-patterns/SKILL.md",
       "comando_cli": "snowball install skill dotnet-patterns",
-      "uso_en": "Idiomatic C# and .NET patterns, conventions, dependency injection, async/await, and best practices for building robust, maintainable .NET applications. Use when writing or reviewing C# / .NET code — DI, async, or general conventions."
+      "uso_en": "Idiomatic C# and .NET patterns, conventions, dependency injection, async/await, and best practices for building robust, maintainable .NET applications. Use when writing or reviewing C# / .NET code — DI, async, or general conventions.",
+      "familia": "C# e .NET",
+      "outras_versoes": [
+        "dotnet-best-practices"
+      ]
     },
     {
       "nome": "doubt-driven-development",
@@ -6530,21 +6585,6 @@
       "fonte": "skills/ecc-conventions/SKILL.md",
       "comando_cli": "snowball install skill ecc-conventions",
       "uso_en": "Development conventions and patterns for ECC. JavaScript project with conventional commits."
-    },
-    {
-      "nome": "ecc-council",
-      "categoria_dominio": "Produção Audiovisual",
-      "uso": "Conselho de quatro vozes do ECC para decisões ambíguas e trocas.",
-      "origem": "https://github.com/affaan-m/everything-claude-code/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/pi/core/skills/ecc-council",
-      "licenca": "MIT",
-      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-      "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
-      "maturidade": 3,
-      "profundidade_bytes": 6362,
-      "pacotes": [],
-      "fonte": "skills/ecc-council/SKILL.md",
-      "comando_cli": "snowball install skill ecc-council",
-      "uso_en": "Convene a four-voice council for ambiguous decisions, tradeoffs, and go/no-go calls. Use when multiple valid paths exist and you need structured disagreement before choosing."
     },
     {
       "nome": "ecc-guide",
@@ -7204,7 +7244,9 @@
       "pacotes": [],
       "fonte": "skills/frontend-design-direction/SKILL.md",
       "comando_cli": "snowball install skill frontend-design-direction",
-      "uso_en": "Set an ECC-specific frontend design direction for production UI work. Use when building or improving websites, dashboards, applications, components, landing pages, visual tools, or any web UI that needs stronger product-specific design judgment."
+      "uso_en": "Set an ECC-specific frontend design direction for production UI work. Use when building or improving websites, dashboards, applications, components, landing pages, visual tools, or any web UI that needs stronger product-specific design judgment.",
+      "familia": "Direção visual de uma tela",
+      "versao_de": "frontend-design"
     },
     {
       "nome": "frontend-patterns",
@@ -7354,7 +7396,14 @@
       "pacotes": [],
       "fonte": "skills/git-commit/SKILL.md",
       "comando_cli": "snowball install skill git-commit",
-      "uso_en": "Use this skill when the user wants to make a Git commit or split changes into more than one commit. Also use it when the user types \"/commit\" or asks for a conventional commit. The skill examines the diff, stages the related files, writes a Conventional Commits message, and runs git commit. Do not use it when the user wants only a commit message and no commit. Do not use it to push, open a pull request, rebase, or change the commit history."
+      "uso_en": "Use this skill when the user wants to make a Git commit or split changes into more than one commit. Also use it when the user types \"/commit\" or asks for a conventional commit. The skill examines the diff, stages the related files, writes a Conventional Commits message, and runs git commit. Do not use it when the user wants only a commit message and no commit. Do not use it to push, open a pull request, rebase, or change the commit history.",
+      "familia": "Mensagem de commit",
+      "outras_versoes": [
+        "commit",
+        "conventional-commit",
+        "conventional-commit-review",
+        "commit-message-storyteller"
+      ]
     },
     {
       "nome": "git-guardrails-claude-code",
@@ -7489,7 +7538,9 @@
       "pacotes": [],
       "fonte": "skills/grill-me/SKILL.md",
       "comando_cli": "snowball install skill grill-me",
-      "uso_en": "A relentless interview to sharpen a plan or design."
+      "uso_en": "A relentless interview to sharpen a plan or design.",
+      "familia": "Entrevista para afiar um plano",
+      "versao_de": "grill-with-docs"
     },
     {
       "nome": "grill-with-docs",
@@ -7504,7 +7555,11 @@
       "pacotes": [],
       "fonte": "skills/grill-with-docs/SKILL.md",
       "comando_cli": "snowball install skill grill-with-docs",
-      "uso_en": "A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go."
+      "uso_en": "A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go.",
+      "familia": "Entrevista para afiar um plano",
+      "outras_versoes": [
+        "grill-me"
+      ]
     },
     {
       "nome": "grilling",
@@ -7759,10 +7814,12 @@
       "pacotes": [],
       "fonte": "skills/hookify-rules/SKILL.md",
       "comando_cli": "snowball install skill hookify-rules",
-      "uso_en": "Create and configure hookify rules — markdown files with YAML frontmatter that match bash, file, prompt, or stop events by regex or conditions and show warn/block messages to the agent. Use when creating a hookify rule, writing hook rule syntax, configuring hookify, or adding pattern guardrails such as blocking dangerous commands, .env edits, or debug code."
+      "uso_en": "Create and configure hookify rules — markdown files with YAML frontmatter that match bash, file, prompt, or stop events by regex or conditions and show warn/block messages to the agent. Use when creating a hookify rule, writing hook rule syntax, configuring hookify, or adding pattern guardrails such as blocking dangerous commands, .env edits, or debug code.",
+      "familia": "Regras do Hookify",
+      "versao_de": "writing-hookify-rules"
     },
     {
-      "nome": "horizontal-scaling",
+      "nome": "qdrant-horizontal-scaling",
       "categoria_dominio": "Desenvolvimento & Web",
       "uso": "Orienta decisões de escala horizontal no Qdrant: quantos nós e como distribuir.",
       "origem": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-data-volume/horizontal-scaling",
@@ -7772,8 +7829,8 @@
       "maturidade": 3,
       "profundidade_bytes": 2995,
       "pacotes": [],
-      "fonte": "skills/horizontal-scaling/SKILL.md",
-      "comando_cli": "snowball install skill horizontal-scaling",
+      "fonte": "skills/qdrant-horizontal-scaling/SKILL.md",
+      "comando_cli": "snowball install skill qdrant-horizontal-scaling",
       "uso_en": "Diagnoses and guides Qdrant horizontal scaling decisions. Use when someone asks 'vertical or horizontal?', 'how many nodes?', 'how many shards?', 'how to add nodes', 'resharding', 'data doesn't fit', or 'need more capacity'. Also use when data growth outpaces current deployment."
     },
     {
@@ -7912,7 +7969,7 @@
       "uso_en": "Delivers changes incrementally in thin, verifiable slices. Use when implementing any feature or change that touches more than one file, or when picking up the next task from a plan. Use when rolling a change out behind a feature flag, when you're about to write a large amount of code at once, or when a task feels too big to land in one step."
     },
     {
-      "nome": "indexing-performance-optimization",
+      "nome": "qdrant-indexing-performance-optimization",
       "categoria_dominio": "Produtividade & Métodos",
       "uso": "Diagnostica e corrige indexação e ingestão lentas no Qdrant.",
       "origem": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-performance-optimization/indexing-performance-optimization",
@@ -7922,8 +7979,8 @@
       "maturidade": 3,
       "profundidade_bytes": 4863,
       "pacotes": [],
-      "fonte": "skills/indexing-performance-optimization/SKILL.md",
-      "comando_cli": "snowball install skill indexing-performance-optimization",
+      "fonte": "skills/qdrant-indexing-performance-optimization/SKILL.md",
+      "comando_cli": "snowball install skill qdrant-indexing-performance-optimization",
       "uso_en": "Diagnoses and fixes slow Qdrant indexing and data ingestion. Use when someone reports 'uploads are slow', 'indexing takes forever', 'optimizer is stuck', 'HNSW build time too long', or 'data uploaded but search is bad'. Also use when optimizer status shows errors, segments won't merge, or indexing threshold questions arise."
     },
     {
@@ -8827,7 +8884,7 @@
       "uso_en": "Build MCP servers with Node/TypeScript SDK — tools, resources, prompts, Zod validation, stdio vs Streamable HTTP. Use Context7 or official MCP docs for latest API. Use when building or debugging an MCP server — tools, resources, prompts, validation, or transport choice."
     },
     {
-      "nome": "memory-usage-optimization",
+      "nome": "qdrant-memory-usage-optimization",
       "categoria_dominio": "Desenvolvimento & Web",
       "uso": "Diagnostica e reduz o uso de memória do Qdrant.",
       "origem": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-performance-optimization/memory-usage-optimization",
@@ -8837,8 +8894,8 @@
       "maturidade": 3,
       "profundidade_bytes": 4859,
       "pacotes": [],
-      "fonte": "skills/memory-usage-optimization/SKILL.md",
-      "comando_cli": "snowball install skill memory-usage-optimization",
+      "fonte": "skills/qdrant-memory-usage-optimization/SKILL.md",
+      "comando_cli": "snowball install skill qdrant-memory-usage-optimization",
       "uso_en": "Diagnoses and reduces Qdrant memory usage. Use when someone reports 'memory too high', 'RAM keeps growing', 'node crashed', 'out of memory', 'memory leak', or asks 'why is memory usage so high?', 'how to reduce RAM?'. Also use when memory doesn't match calculations, quantization didn't help, or nodes crash during recovery."
     },
     {
@@ -8902,7 +8959,7 @@
       "uso_en": "Guides an end-to-end data-warehouse migration to Amazon Redshift — discovery, schema/SQL/stored-procedure/macro/script conversion, data migration, validation, performance comparison, and reporting. Source-routed via `references/<source>/`; Teradata (Vantage) is the supported source; additional sources are added as their own `references/<source>/` sets. Text-only knowledge (no executable code) — the AI generates all execution at runtime. Applies when a user wants to migrate Teradata to Amazon Redshift, convert Teradata DDL/SQL/stored procedures/macros/BTEQ to Redshift/RSQL, or assess Teradata-to-Redshift migration complexity. Applies only to migrations targeting Amazon Redshift; migrations to other platforms (Snowflake, BigQuery, Databricks, etc.) are out of scope regardless of source. Does not cover general Redshift administration, performance tuning, or troubleshooting of existing Redshift clusters (no migration involved), or sources not listed under references/."
     },
     {
-      "nome": "minimize-latency",
+      "nome": "qdrant-minimize-latency",
       "categoria_dominio": "Produtividade & Métodos",
       "uso": "Orienta a reduzir a latência de consultas no Qdrant.",
       "origem": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/minimize-latency",
@@ -8912,8 +8969,8 @@
       "maturidade": 3,
       "profundidade_bytes": 2574,
       "pacotes": [],
-      "fonte": "skills/minimize-latency/SKILL.md",
-      "comando_cli": "snowball install skill minimize-latency",
+      "fonte": "skills/qdrant-minimize-latency/SKILL.md",
+      "comando_cli": "snowball install skill qdrant-minimize-latency",
       "uso_en": "Guides Qdrant query latency optimization. Use when someone asks 'search is slow', 'how to reduce latency', 'p99 is too high', 'tail latency', 'single query too slow', 'how to make search faster', or 'latency spikes'."
     },
     {
@@ -9679,7 +9736,9 @@
       "pacotes": [],
       "fonte": "skills/planning-and-task-breakdown/SKILL.md",
       "comando_cli": "snowball install skill planning-and-task-breakdown",
-      "uso_en": "Breaks work into ordered tasks. Use when you have a spec or clear requirements and need to break work into implementable tasks. Use when a task feels too large to start, when you need to estimate scope, or when parallel work is possible."
+      "uso_en": "Breaks work into ordered tasks. Use when you have a spec or clear requirements and need to break work into implementable tasks. Use when a task feels too large to start, when you need to estimate scope, or when parallel work is possible.",
+      "familia": "Escrever o plano antes de construir",
+      "versao_de": "writing-plans"
     },
     {
       "nome": "plantuml-ascii",
@@ -9982,21 +10041,6 @@
       "uso_en": "Deploy and operate apps on Prisma Compute with the Prisma 8 CLI. Use whenever the user mentions Prisma Compute, deploying or hosting a Prisma app, `prisma deploy`, `prisma dev module.ts`, Prisma Composer apps (`module.ts`, `compute()`, the `composer` section of `prisma.config.ts`), preview stages, deploy on push (`prisma git connect`, `prisma/cloud-deploy-action`), `prisma service` logs, versions, rollback, or custom domains, `project env`, `PRISMA_SERVICE_TOKEN`, regions, 504s, sleeping instances, or `waitUntil`; also when a project still uses the removed `@prisma/cli app deploy`, `prisma.compute.ts`, `defineComputeConfig`, `compute:deploy`, or `build logs` surface."
     },
     {
-      "nome": "prisma-database-setup",
-      "categoria_dominio": "Desenvolvimento & Web",
-      "uso": "Nome antigo, mantido por compatibilidade, da skill de configuração do Prisma ORM.",
-      "origem": "https://github.com/prisma/skills/tree/4d24bca610f6abe794a3f973c906d1fa0526a366/prisma-database-setup",
-      "licenca": "MIT",
-      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-      "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
-      "maturidade": 2,
-      "profundidade_bytes": 704,
-      "pacotes": [],
-      "fonte": "skills/prisma-database-setup/SKILL.md",
-      "comando_cli": "snowball install skill prisma-database-setup",
-      "uso_en": "Deprecated compatibility name for prisma-orm-setup. Use only when a user or existing integration explicitly invokes prisma-database-setup; otherwise select prisma-orm-setup."
-    },
-    {
       "nome": "prisma-driver-adapter-implementation",
       "categoria_dominio": "Desenvolvimento & Web",
       "uso": "Referência para implementar ou alterar adaptadores de driver SQL do Prisma ORM 7.",
@@ -10040,21 +10084,6 @@
       "fonte": "skills/prisma-patterns/SKILL.md",
       "comando_cli": "snowball install skill prisma-patterns",
       "uso_en": "Prisma ORM patterns for TypeScript backends — schema design, query optimization, transactions, pagination, and critical traps like updateMany returning count not records, $transaction timeouts, migrate dev resetting the DB, @updatedAt skipped on bulk writes, and serverless connection exhaustion. Use when writing a Prisma schema or query, or debugging transactions, migrations, or serverless connection limits."
-    },
-    {
-      "nome": "prisma-postgres",
-      "categoria_dominio": "Desenvolvimento & Web",
-      "uso": "Nome antigo, mantido por compatibilidade, da skill de configuração do Prisma Postgres.",
-      "origem": "https://github.com/prisma/skills/tree/4d24bca610f6abe794a3f973c906d1fa0526a366/prisma-postgres",
-      "licenca": "MIT",
-      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-      "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
-      "maturidade": 2,
-      "profundidade_bytes": 648,
-      "pacotes": [],
-      "fonte": "skills/prisma-postgres/SKILL.md",
-      "comando_cli": "snowball install skill prisma-postgres",
-      "uso_en": "Deprecated compatibility name for prisma-postgres-setup. Use only when a user or existing integration explicitly invokes prisma-postgres; otherwise select prisma-postgres-setup."
     },
     {
       "nome": "prisma-postgres-setup",
@@ -10234,7 +10263,12 @@
       "pacotes": [],
       "fonte": "skills/prompt-optimizer/SKILL.md",
       "comando_cli": "snowball install skill prompt-optimizer",
-      "uso_en": "Analyze draft prompts, detect intent and missing context, match ECC commands, skills, and agents, and output a ready-to-paste optimized prompt with diagnosis and rationale — advisory only, never executes the task. Use when the user says 'optimize prompt', 'improve my prompt', 'rewrite this prompt', 'help me prompt', 优化prompt, 改进prompt, 怎么写prompt, or 帮我优化这个指令; not for requests to optimize code or performance."
+      "uso_en": "Analyze draft prompts, detect intent and missing context, match ECC commands, skills, and agents, and output a ready-to-paste optimized prompt with diagnosis and rationale — advisory only, never executes the task. Use when the user says 'optimize prompt', 'improve my prompt', 'rewrite this prompt', 'help me prompt', 优化prompt, 改进prompt, 怎么写prompt, or 帮我优化这个指令; not for requests to optimize code or performance.",
+      "familia": "Melhorar um prompt",
+      "outras_versoes": [
+        "prompt-optimizer-getsentry",
+        "prompt-optimizer-github"
+      ]
     },
     {
       "nome": "prompt-optimizer-getsentry",
@@ -10243,13 +10277,15 @@
       "origem": "https://github.com/getsentry/skills/tree/c6bfe453920f579a497019f3b03e8adbf182c32d/skills/prompt-optimizer",
       "licenca": "Apache-2.0",
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-      "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
+      "validacao": "Procedência e licença conferidas na revisão fixada. Única alteração: o campo `name` do cabeçalho passou de `prompt-optimizer` para `prompt-optimizer-getsentry`, para não haver duas skills com o mesmo nome no kit.",
       "maturidade": 3,
-      "profundidade_bytes": 4613,
+      "profundidade_bytes": 4623,
       "pacotes": [],
       "fonte": "skills/prompt-optimizer-getsentry/SKILL.md",
       "comando_cli": "snowball install skill prompt-optimizer-getsentry",
-      "uso_en": "Creates, optimizes, and iteratively refines agent prompts, system prompts, developer prompts, and reusable prompt templates. Use when asked to improve a prompt, optimize a system prompt, rewrite an agent prompt, tune prompt wording, make a prompt more reliable, port prompts between OpenAI, Claude, or Gemini, or build prompt evals."
+      "uso_en": "Creates, optimizes, and iteratively refines agent prompts, system prompts, developer prompts, and reusable prompt templates. Use when asked to improve a prompt, optimize a system prompt, rewrite an agent prompt, tune prompt wording, make a prompt more reliable, port prompts between OpenAI, Claude, or Gemini, or build prompt evals.",
+      "familia": "Melhorar um prompt",
+      "versao_de": "prompt-optimizer"
     },
     {
       "nome": "prompt-optimizer-github",
@@ -10258,13 +10294,15 @@
       "origem": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/prompt-optimizer",
       "licenca": "MIT",
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-      "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
+      "validacao": "Procedência e licença conferidas na revisão fixada. Única alteração: o campo `name` do cabeçalho passou de `prompt-optimizer` para `prompt-optimizer-github`, para não haver duas skills com o mesmo nome no kit.",
       "maturidade": 3,
-      "profundidade_bytes": 19633,
+      "profundidade_bytes": 19638,
       "pacotes": [],
       "fonte": "skills/prompt-optimizer-github/SKILL.md",
       "comando_cli": "snowball install skill prompt-optimizer-github",
-      "uso_en": "Turn any rough prompt, half-formed idea, or task description into a finished, ready-to-send prompt optimized for any LLM model inside a chat interface — NOT the API. Use this skill whenever the user wants to write, rewrite, optimize, improve, sharpen, or polish a prompt for chat. Trigger phrases include \"rewrite this prompt\", \"make this a better prompt\", \"optimize this prompt\", \"turn this into a prompt\", \"help me prompt this\", \"draft a prompt that...\", \"I want to ask...\", or whenever the user pastes a draft prompt and asks for improvements. Also trigger when the user describes a task they plan to send to an LLM model and clearly wants a reusable, well-structured prompt rather than a direct answer. The output is always a single, copy-pasteable prompt in a code block that the user sends as-is — never a template with placeholders."
+      "uso_en": "Turn any rough prompt, half-formed idea, or task description into a finished, ready-to-send prompt optimized for any LLM model inside a chat interface — NOT the API. Use this skill whenever the user wants to write, rewrite, optimize, improve, sharpen, or polish a prompt for chat. Trigger phrases include \"rewrite this prompt\", \"make this a better prompt\", \"optimize this prompt\", \"turn this into a prompt\", \"help me prompt this\", \"draft a prompt that...\", \"I want to ask...\", or whenever the user pastes a draft prompt and asks for improvements. Also trigger when the user describes a task they plan to send to an LLM model and clearly wants a reusable, well-structured prompt rather than a direct answer. The output is always a single, copy-pasteable prompt in a code block that the user sends as-is — never a template with placeholders.",
+      "familia": "Melhorar um prompt",
+      "versao_de": "prompt-optimizer"
     },
     {
       "nome": "prototype",
@@ -11152,7 +11190,7 @@
       "uso_en": "Create exercise directory structures with sections, problems, solutions, and explainers that pass linting. Use when user wants to scaffold exercises, create exercise stubs, or set up a new course section."
     },
     {
-      "nome": "scaling-data-volume",
+      "nome": "qdrant-scaling-data-volume",
       "categoria_dominio": "Desenvolvimento & Web",
       "uso": "Orienta como escalar o volume de dados no Qdrant quando não cabe num nó.",
       "origem": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-data-volume",
@@ -11162,12 +11200,12 @@
       "maturidade": 3,
       "profundidade_bytes": 1941,
       "pacotes": [],
-      "fonte": "skills/scaling-data-volume/SKILL.md",
-      "comando_cli": "snowball install skill scaling-data-volume",
+      "fonte": "skills/qdrant-scaling-data-volume/SKILL.md",
+      "comando_cli": "snowball install skill qdrant-scaling-data-volume",
       "uso_en": "Guides Qdrant data volume scaling decisions. Use when someone asks 'data doesn't fit on one node', 'too much data', 'need more storage', 'vertical or horizontal scaling', 'tenant scaling', 'time window rotation', or 'data growth exceeds capacity'."
     },
     {
-      "nome": "scaling-qps",
+      "nome": "qdrant-scaling-qps",
       "categoria_dominio": "Produtividade & Métodos",
       "uso": "Orienta como aumentar consultas por segundo no Qdrant.",
       "origem": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-qps",
@@ -11177,12 +11215,12 @@
       "maturidade": 3,
       "profundidade_bytes": 3608,
       "pacotes": [],
-      "fonte": "skills/scaling-qps/SKILL.md",
-      "comando_cli": "snowball install skill scaling-qps",
+      "fonte": "skills/qdrant-scaling-qps/SKILL.md",
+      "comando_cli": "snowball install skill qdrant-scaling-qps",
       "uso_en": "Guides Qdrant query throughput (QPS) scaling. Use when someone asks 'how to increase QPS', 'need more throughput', 'queries per second too low', 'batch search', 'read replicas', or 'how to handle more concurrent queries'."
     },
     {
-      "nome": "scaling-query-volume",
+      "nome": "qdrant-scaling-query-volume",
       "categoria_dominio": "Produtividade & Métodos",
       "uso": "Orienta consultas que retornam muitos resultados no Qdrant: rolagem e limites grandes.",
       "origem": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-query-volume",
@@ -11192,8 +11230,8 @@
       "maturidade": 3,
       "profundidade_bytes": 1406,
       "pacotes": [],
-      "fonte": "skills/scaling-query-volume/SKILL.md",
-      "comando_cli": "snowball install skill scaling-query-volume",
+      "fonte": "skills/qdrant-scaling-query-volume/SKILL.md",
+      "comando_cli": "snowball install skill qdrant-scaling-query-volume",
       "uso_en": "Guides Qdrant query volume scaling. Use when someone asks 'query returns too many results', 'scroll performance', 'large limit values', 'paginating search results', 'fetching many vectors', or 'high cardinality results'."
     },
     {
@@ -11302,7 +11340,7 @@
       "uso_en": "Research-before-coding workflow: search npm/PyPI, MCP servers, skills, and GitHub for existing tools before writing custom code, then adopt, extend, or build. Launches the researcher agent for non-trivial needs. Use when starting a feature, adding a dependency or integration, or about to write a utility that may already exist."
     },
     {
-      "nome": "search-speed-optimization",
+      "nome": "qdrant-search-speed-optimization",
       "categoria_dominio": "Produtividade & Métodos",
       "uso": "Diagnostica e corrige buscas lentas no Qdrant.",
       "origem": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-performance-optimization/search-speed-optimization",
@@ -11312,12 +11350,12 @@
       "maturidade": 3,
       "profundidade_bytes": 4730,
       "pacotes": [],
-      "fonte": "skills/search-speed-optimization/SKILL.md",
-      "comando_cli": "snowball install skill search-speed-optimization",
+      "fonte": "skills/qdrant-search-speed-optimization/SKILL.md",
+      "comando_cli": "snowball install skill qdrant-search-speed-optimization",
       "uso_en": "Diagnoses and fixes slow Qdrant search. Use when someone reports 'search is slow', 'high latency', 'queries take too long', 'low QPS', 'throughput too low', 'filtered search is slow', or 'search was fast but now it's slow'. Also use when search performance degrades after config changes or data growth."
     },
     {
-      "nome": "search-strategies",
+      "nome": "qdrant-search-strategies",
       "categoria_dominio": "Desenvolvimento & Web",
       "uso": "Ajuda a escolher a estratégia de busca no Qdrant: híbrida, BM25 ou vetores esparsos, reordenação.",
       "origem": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-search-quality/search-strategies",
@@ -11327,8 +11365,8 @@
       "maturidade": 3,
       "profundidade_bytes": 6963,
       "pacotes": [],
-      "fonte": "skills/search-strategies/SKILL.md",
-      "comando_cli": "snowball install skill search-strategies",
+      "fonte": "skills/qdrant-search-strategies/SKILL.md",
+      "comando_cli": "snowball install skill qdrant-search-strategies",
       "uso_en": "Guides Qdrant search strategy selection. Use when someone asks 'should I use hybrid search?', 'BM25 or sparse vectors?', 'how to rerank?', 'results are not relevant', 'I don't get needed results from my dataset but they're there', 'retrieval quality is not good enough', 'results too similar', 'need diversity', 'MMR', 'relevance feedback', 'recommendation API', 'discovery API', 'ColBERT reranking', or 'missing keyword matches"
     },
     {
@@ -11404,7 +11442,11 @@
       "pacotes": [],
       "fonte": "skills/security-review/SKILL.md",
       "comando_cli": "snowball install skill security-review",
-      "uso_en": "Security review checklist and patterns for adding authentication, handling user input, managing secrets, creating API endpoints, or implementing payment and sensitive features."
+      "uso_en": "Security review checklist and patterns for adding authentication, handling user input, managing secrets, creating API endpoints, or implementing payment and sensitive features.",
+      "familia": "Revisão de segurança",
+      "outras_versoes": [
+        "security-review-github"
+      ]
     },
     {
       "nome": "security-review-github",
@@ -11413,13 +11455,15 @@
       "origem": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/security-review",
       "licenca": "MIT",
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-      "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
+      "validacao": "Procedência e licença conferidas na revisão fixada. Única alteração: o campo `name` do cabeçalho passou de `security-review` para `security-review-github`, para não haver duas skills com o mesmo nome no kit.",
       "maturidade": 3,
-      "profundidade_bytes": 9094,
+      "profundidade_bytes": 9101,
       "pacotes": [],
       "fonte": "skills/security-review-github/SKILL.md",
       "comando_cli": "snowball install skill security-review-github",
-      "uso_en": "AI-powered codebase security scanner that reasons about code like a security researcher — tracing data flows, understanding component interactions, and catching vulnerabilities that pattern-matching tools miss. Use this skill when asked to scan code for security vulnerabilities, find bugs, check for SQL injection, XSS, command injection, exposed API keys, hardcoded secrets, insecure dependencies, access control issues, or any request like \"is my code secure?\", \"review for security issues\", \"audit this codebase\", or \"check for vulnerabilities\". Covers injection flaws, authentication and access control bugs, secrets exposure, weak cryptography, insecure dependencies, and business logic issues across JavaScript, TypeScript, Python, Java, PHP, Go, Ruby, and Rust."
+      "uso_en": "AI-powered codebase security scanner that reasons about code like a security researcher — tracing data flows, understanding component interactions, and catching vulnerabilities that pattern-matching tools miss. Use this skill when asked to scan code for security vulnerabilities, find bugs, check for SQL injection, XSS, command injection, exposed API keys, hardcoded secrets, insecure dependencies, access control issues, or any request like \"is my code secure?\", \"review for security issues\", \"audit this codebase\", or \"check for vulnerabilities\". Covers injection flaws, authentication and access control bugs, secrets exposure, weak cryptography, insecure dependencies, and business logic issues across JavaScript, TypeScript, Python, Java, PHP, Go, Ruby, and Rust.",
+      "familia": "Revisão de segurança",
+      "versao_de": "security-review"
     },
     {
       "nome": "security-scan",
@@ -11512,7 +11556,7 @@
       "uso_en": "Configures EC2 instances to securely call AWS services by creating and attaching IAM roles via instance profiles, eliminating hardcoded credentials. Use when an EC2 instance needs permissions to access AWS services like S3, DynamoDB, SQS, or CloudWatch through temporary credentials."
     },
     {
-      "nome": "setup",
+      "nome": "qdrant-monitoring-setup",
       "categoria_dominio": "Segurança & Licenças",
       "uso": "Configura o monitoramento do Qdrant: Prometheus, sondas de saúde, métricas, alertas e logs.",
       "origem": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-monitoring/setup",
@@ -11522,8 +11566,8 @@
       "maturidade": 3,
       "profundidade_bytes": 3418,
       "pacotes": [],
-      "fonte": "skills/setup/SKILL.md",
-      "comando_cli": "snowball install skill setup",
+      "fonte": "skills/qdrant-monitoring-setup/SKILL.md",
+      "comando_cli": "snowball install skill qdrant-monitoring-setup",
       "uso_en": "Guides Qdrant monitoring setup including Prometheus scraping, health probes, Hybrid Cloud metrics, alerting, and log centralization. Use when someone asks 'how to set up monitoring', 'Prometheus config', 'Grafana dashboard', 'health check endpoints', 'how to scrape Hybrid Cloud', 'what alerts to set', 'how to centralize logs', or 'audit logging'."
     },
     {
@@ -11689,7 +11733,9 @@
       "pacotes": [],
       "fonte": "skills/skill-development/SKILL.md",
       "comando_cli": "snowball install skill skill-development",
-      "uso_en": "This skill should be used when the user wants to \"create a skill\", \"add a skill to plugin\", \"write a new skill\", \"improve skill description\", \"organize skill content\", or needs guidance on skill structure, progressive disclosure, or skill development best practices for Claude Code plugins."
+      "uso_en": "This skill should be used when the user wants to \"create a skill\", \"add a skill to plugin\", \"write a new skill\", \"improve skill description\", \"organize skill content\", or needs guidance on skill structure, progressive disclosure, or skill development best practices for Claude Code plugins.",
+      "familia": "Criar e melhorar skills",
+      "versao_de": "skill-creator"
     },
     {
       "nome": "skill-host-compat",
@@ -11782,7 +11828,7 @@
       "uso_en": "Create, synthesize, and iteratively improve agent skills following the Agent Skills specification. Use when asked to \"create a skill\", \"write a skill\", \"synthesize sources into a skill\", \"improve a skill from positive/negative examples\", \"update a skill\", or \"maintain skill docs and registration\". Handles source capture, precision passes, authoring, registration, and validation."
     },
     {
-      "nome": "sliding-time-window",
+      "nome": "qdrant-sliding-time-window",
       "categoria_dominio": "Marketing & Negócios",
       "uso": "Orienta janelas de tempo deslizantes no Qdrant quando só os dados recentes importam.",
       "origem": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-data-volume/sliding-time-window",
@@ -11792,8 +11838,8 @@
       "maturidade": 3,
       "profundidade_bytes": 4476,
       "pacotes": [],
-      "fonte": "skills/sliding-time-window/SKILL.md",
-      "comando_cli": "snowball install skill sliding-time-window",
+      "fonte": "skills/qdrant-sliding-time-window/SKILL.md",
+      "comando_cli": "snowball install skill qdrant-sliding-time-window",
       "uso_en": "Guides sliding time window scaling in Qdrant. Use when someone asks 'only recent data matters', 'how to expire old vectors', 'time-based data rotation', 'delete old data efficiently', 'social media feed search', 'news search', 'log search with retention', or 'how to keep only last N months of data'."
     },
     {
@@ -12144,7 +12190,7 @@
     {
       "nome": "systematic-debugging",
       "categoria_dominio": "Desenvolvimento & Web",
-      "uso": "Usada diante de qualquer bug, teste falhando ou comportamento estranho, antes de propor correção.",
+      "uso": "Depuração sistemática: achar a causa raiz de qualquer bug, teste falhando ou comportamento estranho antes de propor conserto.",
       "origem": "https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging",
       "licenca": "MIT",
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
@@ -12154,7 +12200,11 @@
       "pacotes": [],
       "fonte": "skills/systematic-debugging/SKILL.md",
       "comando_cli": "snowball install skill systematic-debugging",
-      "uso_en": "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes"
+      "uso_en": "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes",
+      "familia": "Achar a causa de um erro",
+      "outras_versoes": [
+        "debugging-and-error-recovery"
+      ]
     },
     {
       "nome": "taste",
@@ -12208,9 +12258,9 @@
       "origem": "https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill",
       "licenca": "MIT",
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-      "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
+      "validacao": "Procedência e licença conferidas na revisão fixada. Única alteração: o campo `name` do cabeçalho passou de `design-taste-frontend` para `taste-skill`, para não haver duas skills com o mesmo nome no kit.",
       "maturidade": 3,
-      "profundidade_bytes": 30970,
+      "profundidade_bytes": 30960,
       "pacotes": [],
       "fonte": "skills/taste-skill/SKILL.md",
       "comando_cli": "snowball install skill taste-skill",
@@ -12244,7 +12294,9 @@
       "pacotes": [],
       "fonte": "skills/tdd/SKILL.md",
       "comando_cli": "snowball install skill tdd",
-      "uso_en": "Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions \"red-green-refactor\", or wants integration tests."
+      "uso_en": "Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions \"red-green-refactor\", or wants integration tests.",
+      "familia": "Teste antes do código (TDD)",
+      "versao_de": "test-driven-development"
     },
     {
       "nome": "tdd-workflow",
@@ -12254,12 +12306,14 @@
       "licenca": "MIT",
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
-      "maturidade": 3,
+      "maturidade": 4,
       "profundidade_bytes": 23172,
       "pacotes": [],
       "fonte": "skills/tdd-workflow/SKILL.md",
       "comando_cli": "snowball install skill tdd-workflow",
-      "uso_en": "Test-driven development workflow: write a failing test first, watch it fail, implement the smallest change to green, then refactor with 80%+ coverage across unit, integration, and E2E tests. Use when writing a new feature, fixing a bug, refactoring, or when told to write failing tests first."
+      "uso_en": "Test-driven development workflow: write a failing test first, watch it fail, implement the smallest change to green, then refactor with 80%+ coverage across unit, integration, and E2E tests. Use when writing a new feature, fixing a bug, refactoring, or when told to write failing tests first.",
+      "familia": "Teste antes do código (TDD)",
+      "versao_de": "test-driven-development"
     },
     {
       "nome": "teach",
@@ -12307,7 +12361,7 @@
       "uso_en": "Interactive picker that discovers available agent personas via the claude agents command and agents/ markdown globs, groups them into domains, has the user select up to five, dispatches them in parallel on one task, and synthesizes agreements and conflicts into a unified report. Use when composing a team of agents, browsing available agent personas, or running several specialist agents in parallel."
     },
     {
-      "nome": "tenant-scaling",
+      "nome": "qdrant-tenant-scaling",
       "categoria_dominio": "Produtividade & Métodos",
       "uso": "Orienta a escala com vários clientes (multi-tenant) no Qdrant: coleção por cliente e isolamento.",
       "origem": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-data-volume/tenant-scaling",
@@ -12317,8 +12371,8 @@
       "maturidade": 3,
       "profundidade_bytes": 2745,
       "pacotes": [],
-      "fonte": "skills/tenant-scaling/SKILL.md",
-      "comando_cli": "snowball install skill tenant-scaling",
+      "fonte": "skills/qdrant-tenant-scaling/SKILL.md",
+      "comando_cli": "snowball install skill qdrant-tenant-scaling",
       "uso_en": "Guides Qdrant multi-tenant scaling. Use when someone asks 'how to scale tenants', 'one collection per tenant?', 'tenant isolation', 'dedicated shards', or reports tenant performance issues. Also use when multi-tenant workloads outgrow shared infrastructure."
     },
     {
@@ -12369,17 +12423,22 @@
     {
       "nome": "test-driven-development",
       "categoria_dominio": "Desenvolvimento & Web",
-      "uso": "Usada ao implementar qualquer funcionalidade ou correção, antes de escrever o código.",
+      "uso": "Desenvolvimento guiado por testes (TDD): escrever o teste que falha antes do código, em qualquer funcionalidade ou correção.",
       "origem": "https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/test-driven-development",
       "licenca": "MIT",
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
-      "maturidade": 3,
+      "maturidade": 4,
       "profundidade_bytes": 9578,
       "pacotes": [],
       "fonte": "skills/test-driven-development/SKILL.md",
       "comando_cli": "snowball install skill test-driven-development",
-      "uso_en": "Use when implementing any feature or bugfix, before writing implementation code"
+      "uso_en": "Use when implementing any feature or bugfix, before writing implementation code",
+      "familia": "Teste antes do código (TDD)",
+      "outras_versoes": [
+        "tdd",
+        "tdd-workflow"
+      ]
     },
     {
       "nome": "threat-model-analyst",
@@ -12802,7 +12861,7 @@
       "uso_en": "Run a six-phase verification of a Claude Code session's work — build, type check, lint, tests with coverage, security grep, and diff review — then produce a PASS/FAIL verification report. Use when verifying work after completing a feature or refactor, before creating a PR, or when quality gates must pass."
     },
     {
-      "nome": "vertical-scaling",
+      "nome": "qdrant-vertical-scaling",
       "categoria_dominio": "Desenvolvimento & Web",
       "uso": "Orienta decisões de escala vertical no Qdrant: mais memória e nós maiores.",
       "origem": "https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/qdrant-scaling/scaling-data-volume/vertical-scaling",
@@ -12812,8 +12871,8 @@
       "maturidade": 3,
       "profundidade_bytes": 4377,
       "pacotes": [],
-      "fonte": "skills/vertical-scaling/SKILL.md",
-      "comando_cli": "snowball install skill vertical-scaling",
+      "fonte": "skills/qdrant-vertical-scaling/SKILL.md",
+      "comando_cli": "snowball install skill qdrant-vertical-scaling",
       "uso_en": "Guides Qdrant vertical scaling decisions. Use when someone asks 'how to scale up a node', 'need more RAM', 'upgrade node size', 'vertical scaling', 'resize cluster', 'scale up vs scale out', or when memory/CPU is insufficient on current nodes. Also use when someone wants to avoid the complexity of horizontal scaling."
     },
     {
@@ -12874,7 +12933,9 @@
       "pacotes": [],
       "fonte": "skills/vite-patterns/SKILL.md",
       "comando_cli": "snowball install skill vite-patterns",
-      "uso_en": "Vite build tool patterns including config, plugins, HMR, env variables, proxy setup, SSR, library mode, dependency pre-bundling, and build optimization. Activate when working with vite.config.ts, Vite plugins, or Vite-based projects."
+      "uso_en": "Vite build tool patterns including config, plugins, HMR, env variables, proxy setup, SSR, library mode, dependency pre-bundling, and build optimization. Activate when working with vite.config.ts, Vite plugins, or Vite-based projects.",
+      "familia": "Vite",
+      "versao_de": "vite"
     },
     {
       "nome": "vue-best-practices",
@@ -13129,7 +13190,9 @@
       "pacotes": [],
       "fonte": "skills/writing-for-agents/SKILL.md",
       "comando_cli": "snowball install skill writing-for-agents",
-      "uso_en": "Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md."
+      "uso_en": "Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.",
+      "familia": "Criar e melhorar skills",
+      "versao_de": "skill-creator"
     },
     {
       "nome": "writing-fragments",
@@ -13147,7 +13210,7 @@
       "uso_en": "Writing, explore: mine raw fragments, no structure yet."
     },
     {
-      "nome": "writing-rules",
+      "nome": "writing-hookify-rules",
       "categoria_dominio": "Produtividade & Métodos",
       "uso": "Cria regras do hookify.",
       "origem": "https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/plugins/hookify/skills/writing-rules",
@@ -13157,9 +13220,13 @@
       "maturidade": 3,
       "profundidade_bytes": 8423,
       "pacotes": [],
-      "fonte": "skills/writing-rules/SKILL.md",
-      "comando_cli": "snowball install skill writing-rules",
-      "uso_en": "This skill should be used when the user asks to \"create a hookify rule\", \"write a hook rule\", \"configure hookify\", \"add a hookify rule\", or needs guidance on hookify rule syntax and patterns."
+      "fonte": "skills/writing-hookify-rules/SKILL.md",
+      "comando_cli": "snowball install skill writing-hookify-rules",
+      "uso_en": "This skill should be used when the user asks to \"create a hookify rule\", \"write a hook rule\", \"configure hookify\", \"add a hookify rule\", or needs guidance on hookify rule syntax and patterns.",
+      "familia": "Regras do Hookify",
+      "outras_versoes": [
+        "hookify-rules"
+      ]
     },
     {
       "nome": "writing-shape",
@@ -13189,7 +13256,9 @@
       "pacotes": [],
       "fonte": "skills/writing-skills/SKILL.md",
       "comando_cli": "snowball install skill writing-skills",
-      "uso_en": "Use when creating new skills, editing existing skills, or verifying skills work before deployment"
+      "uso_en": "Use when creating new skills, editing existing skills, or verifying skills work before deployment",
+      "familia": "Criar e melhorar skills",
+      "versao_de": "skill-creator"
     },
     {
       "nome": "x-api",
@@ -13325,6 +13394,21 @@
       "fonte": "skills/voice-isolator/SKILL.md",
       "comando_cli": "snowball install skill voice-isolator",
       "uso_en": "Remove background noise and isolate vocals/speech from audio using ElevenLabs Voice Isolator (audio isolation) API. Use when cleaning up noisy recordings, removing music or background ambience from dialogue, isolating speech from field recordings, preparing audio for transcription, extracting vocals, or any \"denoise / clean up / isolate voice\" task."
+    },
+    {
+      "nome": "prisma-orm-setup",
+      "categoria_dominio": "Desenvolvimento & Web",
+      "uso": "Configura o Prisma ORM num app, liga o banco de dados e conserta a conexão de apps em Prisma 6, 7 ou 8, sem mudar de versão à toa.",
+      "origem": "https://github.com/prisma/skills/tree/4d24bca610f6abe794a3f973c906d1fa0526a366/prisma-orm-setup",
+      "licenca": "MIT",
+      "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
+      "validacao": "Procedência e licença conferidas na revisão fixada. Copiada sem alteração.",
+      "maturidade": 3,
+      "profundidade_bytes": 9267,
+      "pacotes": [],
+      "fonte": "skills/prisma-orm-setup/SKILL.md",
+      "comando_cli": "snowball install skill prisma-orm-setup",
+      "uso_en": "Set up Prisma ORM in an application, connect its database, or troubleshoot the connection of an existing Prisma 6, 7, or 8 app, including a `DATABASE_URL` that is missing, a placeholder, or unreachable. Defaults new applications to Prisma ORM 8 and loads the package-owned prisma-8 skill; keeps existing Prisma 6/7 apps on their version with provider references for PostgreSQL, MySQL, SQLite, SQL Server, CockroachDB, MongoDB, and Prisma Postgres."
     }
   ]
 }

@@ -1,5 +1,7 @@
 # Modelos de scripts por tarefa
 
+> Não confunda com [`models/`](../models/README.md), que é o catálogo de modelos de **IA**. Aqui ficam scripts e arquivos iniciais para copiar para o seu projeto.
+
 Escolha a tarefa que o seu projeto precisa resolver. O mesmo comparador CSV pode medir retenção por formato de vídeo ou duração por fase de jogo. O motor de estado pode controlar pares, missões ou checkpoints. Os scripts do Xinka são um exemplo de especialização para um layout concreto.
 
 No terminal da biblioteca, use `python ferramentas/selecionar_modelo.py --buscar jogo` para pesquisar o [índice de modelos de scripts](indice.json). Com `--modelo metricas` veja entradas, ajustes e teste. Com `--modelo metricas --destino ../MinhaComparacao` copie os arquivos para uma pasta nova. Os scripts e guias indicam as dependências opcionais.

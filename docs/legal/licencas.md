@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="../../assets/brand/licencas.svg" width="100%" alt="⚖️ Licenças e atribuições — Kanex Snowball">
-
 [🏠 Início](../../README.md) · [📜 MIT vigente](../../LICENSE) · [🧾 Atribuições](../../recursos/atribuicoes-skills.json) · [🔍 Licenciamento múltiplo](licenciamento-multiplo.md)
 
 </div>

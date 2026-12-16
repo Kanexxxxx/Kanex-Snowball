@@ -4,7 +4,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "assets/brand/ponte-fonte.jpg"
-MOVIE = ROOT / "site/media/ponte.mp4"
+MOVIE = ROOT / "assets/brand/ponte.mp4"  # passo intermediário do GIF; o portal não usa a ponte
 GIF = ROOT / "assets/brand/ponte.gif"
 
 

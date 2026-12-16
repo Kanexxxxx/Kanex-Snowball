@@ -8,6 +8,7 @@ Uso:
 O que faz:
   - cria skills/<nome>/LICENSE (MIT, Kanex Snowball) se faltar;
   - grava/atualiza a entrada em recursos/atribuicoes-skills.json e recursos/indice.json com o SHA-256 do SKILL.md;
+  - com --atualizar-sha, recalcula também o SHA das skills de terceiros em recursos/acervo.json;
   - depois rode ferramentas/gerar_catalogo.py, gerar_vitrine.py e gerar_creditos_terceiros.py.
 """
 from __future__ import annotations
@@ -20,6 +21,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[1]
 ATRIB = RAIZ / "recursos" / "atribuicoes-skills.json"
 INDICE = RAIZ / "recursos" / "indice.json"
+ACERVO = RAIZ / "recursos" / "acervo.json"
 LICENCA_MIT = """MIT License
 
 Copyright (c) 2026 Kanex
@@ -81,7 +83,9 @@ def registrar(nome: str, uso: str) -> None:
 
 
 def atualizar_sha() -> None:
-    for arquivo in (ATRIB, INDICE):
+    for arquivo in (ATRIB, INDICE, ACERVO):
+        if not arquivo.is_file():
+            continue
         dados = json.loads(arquivo.read_text(encoding="utf-8"))
         for item in dados:
             if item.get("categoria", "skill instalável") == "skill instalável" and item.get("caminho"):

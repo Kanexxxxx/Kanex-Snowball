@@ -11,6 +11,6 @@ Se estiver começando, use o [guia da primeira sessão](../docs/comecar/comece-a
 | Conhecimento revisto para reutilizar | [Índice de conhecimento](../knowledge/README.md) |
 | Termo que apareceu pela primeira vez | [Glossário](../docs/comecar/glossario.md) |
 | Uma opção ainda não presente na biblioteca | [Inventário de referência](inventario-nomes.csv) · [Como pesquisar na origem](../docs/guias/pesquisar-ferramentas.md) |
-| Saber de onde veio um item e o que foi revisado | [Vistoria](VISTORIA.md) · [Atribuições por skill](atribuicoes-skills.json) |
+| Saber de onde veio um item e o que foi revisado | [Origens do acervo](../skills/ORIGENS-ACERVO.md) · [Atribuições por skill](atribuicoes-skills.json) · [Famílias de skills parecidas](familias.json) |
 
 O inventário público reúne nomes genéricos, área, ocorrências e variantes. Entradas de referência não trazem os arquivos do computador. Para sugerir um recurso, veja o estado dele e registre licença, compatibilidade, dependências e teste.

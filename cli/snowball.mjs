@@ -114,6 +114,28 @@ function foldASCII(s) {
   return String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 }
 
+// Mostra uma família de skills (mesmo propósito, fontes diferentes) uma vez só, pela recomendada,
+// na posição do membro mais bem colocado. Devolve também as outras versões de cada recomendada.
+function agruparFamilias(hits, familias, porNome) {
+  const familiaDe = new Map();
+  for (const f of familias) {
+    if (!porNome.has(f.recomendada)) continue;
+    for (const m of [f.recomendada, ...(f.alternativas || [])]) familiaDe.set(m, f);
+  }
+  const vistas = new Set();
+  const ficam = [];
+  for (const h of hits) {
+    const f = familiaDe.get(h.it.nome);
+    if (!f) ficam.push(h);
+    else if (!vistas.has(f.recomendada)) {
+      vistas.add(f.recomendada);
+      ficam.push({ ...h, it: porNome.get(f.recomendada) });
+    }
+  }
+  const outras = new Map(familias.map((f) => [f.recomendada, [...(f.alternativas || [])]]));
+  return { ficam, outras };
+}
+
 function tokenize(s) {
   return [...new Set(foldASCII(s).split(/[^a-z0-9]+/).filter((w) => w.length >= 2 && !STOPWORDS.has(w)))];
 }
@@ -798,11 +820,19 @@ async function main() {
       })
       .filter(Boolean)
       .sort((a, b) => b.sc - a.sc || (a.it.nome < b.it.nome ? -1 : a.it.nome > b.it.nome ? 1 : 0));
+    let familias = [];
+    try {
+      // Famílias de skills com o mesmo propósito; revisões antigas não têm o arquivo.
+      familias = JSON.parse((await src.readFile("recursos/familias.json")).toString("utf8")).familias || [];
+    } catch {}
+    const { ficam, outras } = agruparFamilias(hits, familias, new Map(list.map((it) => [it.nome, it])));
+    hits.splice(0, hits.length, ...ficam);
     for (const it of intencoes.slice(0, 2)) console.log(`Ponto de partida: ${it.titulo}\n  Guia: ${URL_REPOSITORIO}${it.guia}`);
     console.log(`Resultados (${rev.slice(0, 12)}): ${hits.length} correspondência(s)`);
     for (const { it } of hits.slice(0, lim)) {
       console.log(`- ${it.nome} [${it.categoria} · N${it.nivel_maturidade || 0}]\n  ${it.uso}\n  Fonte: ${it.fonte}`);
       if (it.instalar) console.log(`  Instalar: ${it.instalar}`);
+      if (outras.get(it.nome)?.length) console.log(`  Outras versões: ${outras.get(it.nome).join(", ")}`);
     }
     return;
   }

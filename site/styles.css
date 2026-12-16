@@ -1288,6 +1288,12 @@ html[data-contraste="alto"] a { text-decoration: underline; }
 .ficha-texto { margin: 0; color: var(--muted); line-height: 1.5; }
 .ficha-lic { font-size: 0.74rem; color: var(--muted); margin-top: auto; }
 .ficha-lic::before { content: "Licença: "; opacity: 0.75; }
+.ficha-familia { font-size: 0.76rem; color: var(--muted); margin: 0.1rem 0 0; line-height: 1.5; }
+.ficha-familia-link {
+  font: inherit; color: var(--tom, var(--text)); background: none; border: 0; padding: 0.15rem 0;
+  min-height: 24px; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+.ficha-familia-link:hover, .ficha-familia-link:focus-visible { text-decoration-thickness: 2px; }
 .ficha-pe {
   display: flex; align-items: center; gap: 0.5rem;
   padding: 0.45rem 0.45rem 0.45rem 0.7rem;
