@@ -641,6 +641,7 @@ html[data-contraste="alto"] a { text-decoration: underline; }
 }
 .abertura h1 span:last-child { padding-left: .55em; }
 .abertura-frase {
+  text-wrap: balance;
   font-family: var(--font-display); font-weight: 400; font-size: clamp(1.05rem, 1.7vw, 1.4rem);
   letter-spacing: -.01em; color: var(--estrela); margin: 0 0 1rem;
 }

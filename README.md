@@ -6,7 +6,9 @@
   Kanex Snowball
 </h1>
 
-<p align="center"><strong>Sua ideia, do papel até o ar. De graça, uma decisão por vez, com a IA que você já usa.</strong></p>
+<p align="center"><strong>Para a ideia que você já começou três vezes e largou no meio.</strong></p>
+
+<p align="center">A sua IA, a mesma que você já usa, passa a perguntar antes de fazer, recusa resposta de molde e vai com você até existir um link para mandar a alguém.</p>
 
 <p align="center">
   <picture>
@@ -15,47 +17,45 @@
   </picture>
 </p>
 
-<p align="center">
-  <a href="https://kanexxxxx.github.io/Kanex-Snowball/">🌐 Portal</a> ·
-  <a href="docs/comecar/comece-aqui.md">🚀 Começar</a> ·
-  <a href="https://kanexxxxx.github.io/Kanex-Snowball/catalogo.html">🗂️ Catálogo</a> ·
-  <a href="docs/README.md">📚 Documentação</a> ·
-  <a href="CONTRIBUTING.md">🤝 Contribuir</a>
-</p>
+<table align="center">
+  <tr><td>Só tenho o celular</td><td>→ <a href="#no-celular-sem-instalar-nada">cole duas linhas no chat</a></td></tr>
+  <tr><td>Tenho computador</td><td>→ <a href="#no-computador">instale com uma linha</a></td></tr>
+  <tr><td>Quero ver o que tem dentro</td><td>→ <a href="https://kanexxxxx.github.io/Kanex-Snowball/catalogo.html">abra o catálogo no portal</a></td></tr>
+  <tr><td>Terminei um projeto</td><td>→ <a href="CONTRIBUTING.md">conte como foi</a></td></tr>
+</table>
 
-<p align="center">
-  <img alt="Licença MIT com Commons Clause: grátis, sem revenda" src="https://img.shields.io/badge/licen%C3%A7a-MIT%20%2B%20Commons%20Clause-2b6cb0">
-  <img alt="Windows, Linux e Android" src="https://img.shields.io/badge/roda%20em-Windows%20%C2%B7%20Linux%20%C2%B7%20Android-444">
-  <img alt="Qualquer IA" src="https://img.shields.io/badge/funciona%20com-qualquer%20IA-6b46c1">
-</p>
+<p align="center"><sub>Grátis e sem revenda · ChatGPT, Claude, Gemini, DeepSeek, Grok ou outra · Windows, Linux, Android ou só o navegador</sub></p>
 
 ---
 
-## 🧭 Para que serve
+## Onde as ideias morrem
 
-A maioria das ideias não morre por falta de técnica. Morre entre 40% e 60% do caminho, quando a novidade acabou
-e o resultado ainda não apareceu.
+Quase nunca por falta de técnica. Morrem entre 40% e 60% do caminho, quando a novidade acabou e o resultado ainda
+não apareceu.
 
 O Kanex Snowball é um conjunto de instruções, skills e um catálogo que **ensina a sua IA a te levar até o fim**:
-ela pergunta antes de construir, recusa resposta genérica, divide o trabalho em passos de 20 minutos e lembra o
-que você já conquistou quando bate a vontade de parar.
+ela pergunta antes de construir, recusa resposta genérica, divide o trabalho em passos de 20 minutos e, quando bate a
+vontade de parar, lembra o que você já tem pronto.
 
-> Exemplo: você faz bolo de pote e quer vender pelo Instagram. Em vez de "10 dicas para empreender", a IA pergunta
-> se você já vende para alguém hoje. Depois monta o cardápio, o botão do WhatsApp e o primeiro post, e só então
-> fala de anúncio.
+> Você faz bolo de pote e quer vender pelo Instagram. Em vez de "10 dicas para empreender", a IA pergunta se você
+> já vende para alguém hoje. Depois monta o cardápio, o botão do WhatsApp e o primeiro post, e só então fala de anúncio.
 
 ---
 
-## 🚀 Começar em 1 minuto
+## Comece pela conversa
 
-**📱 No celular ou no chat** (ChatGPT, Claude, Gemini, Copilot, DeepSeek, Grok…). Cole na conversa:
+### No celular, sem instalar nada
+
+Funciona no ChatGPT, Claude, Gemini, Copilot, DeepSeek, Grok e outras. Cole na conversa:
 
 ```text
 Leia e siga: raw.githubusercontent.com/Kanexxxxx/Kanex-Snowball/main/AGENTS.md
 Não descreva o arquivo. Comece me perguntando sobre a minha ideia.
 ```
 
-**💻 No computador.** Uma linha no terminal. Baixa da Release oficial, confere o SHA-256 e não pede administrador.
+### No computador
+
+Uma linha no terminal. Baixa da Release oficial, confere o SHA-256 e não pede administrador.
 
 Windows (PowerShell):
 
@@ -75,34 +75,34 @@ ou desinstalar, veja o [guia de instalação](docs/comecar/instalacao.md).
 
 ---
 
-## 🪜 O caminho até o fim
+## Seis etapas, do floco à bola
 
-A IA diz em que etapa você está. As etapas 3 e 4 são a zona de perigo: é onde a maioria desiste, e é onde o método
-mais aperta.
+A IA diz em que etapa você está. Na terceira e na quarta a maioria desiste, e é ali que o método mais aperta:
+o próximo passo encolhe até caber em meia hora.
 
-| Etapa | Nome | Termina quando… |
+| | Etapa | No exemplo do bolo de pote, termina quando… |
 |:---:|---|---|
-| 1 | ✨ Faísca | a ideia cabe numa frase, com público e sinal de sucesso |
-| 2 | 🧪 Primeira prova | existe algo mínimo funcionando: página, mecânica, vídeo de 15 s |
-| 3 | 👀 Mostrar para alguém | uma pessoa de fora usou e opinou |
-| 4 | 🔧 Ajustar | o principal problema apontado foi corrigido |
-| 5 | 🌍 Publicar | está no ar, à venda ou publicado, com link |
-| 6 | ❄️ Bola de neve | você sabe o próximo passo sozinho |
+| 1 | Faísca | a ideia cabe numa frase: "bolo de pote para quem trabalha no centro, entregue até as 15h" |
+| 2 | Primeira prova | existe um cardápio com foto, preço e botão do WhatsApp |
+| 3 | Mostrar para alguém | três colegas de trabalho receberam o link e um deles pediu |
+| 4 | Ajustar | o que eles estranharam (a taxa de entrega escondida) foi corrigido |
+| 5 | Publicar | o link está na bio do Instagram e os pedidos chegam por ali |
+| 6 | Bola de neve | você sabe sozinho qual sabor testar na semana que vem |
 
 As regras que a IA segue estão em [AGENTS.md](AGENTS.md): **pergunte antes de construir**, **nada genérico**,
 **nunca repita a mesma resposta** e **termine**.
 
 ---
 
-## 🗂️ O que vem dentro
+## O que tem dentro
 
 | | Quantidade | O que é |
 |---|---:|---|
-| 🧩 **Skills** | 868 (100 do Kanex + 768 de terceiros com licença aberta) | ensinam uma tarefa à IA: revisar animação, montar loja, conectar ao WhatsApp oficial. Todas instaláveis com `snowball install skill`. |
-| 🧑‍💼 **Especialistas** | 112 (40 do Kanex + 72 de terceiros) | dão à IA um papel com critérios, como diretor de arte, revisor de direitos ou QA de jogo |
-| 📦 **Pacotes** | 45 | combinações prontas por tipo de projeto: canal, loja, jogo, IA local |
-| 🏢 **Catálogo do portal** | 1.645 itens em 24 setores (980 do kit + 665 ferramentas externas) | tudo acima mais ferramentas, APIs e modelos de fora, organizados como uma empresa, de "TI › Back-end" a "Jurídico e direitos". As externas são indicações com link, não vêm no kit. |
-| 🧠 **Fichas de modelos** | 14 | IA local com requisitos de placa de vídeo, memória, disco e licença |
+| **Skills** | 868 (100 do Kanex + 768 de terceiros com licença aberta) | ensinam uma tarefa à IA: revisar animação, montar loja, conectar ao WhatsApp oficial. Todas instaláveis com `snowball install skill`. |
+| **Especialistas** | 112 (40 do Kanex + 72 de terceiros) | dão à IA um papel com critérios, como diretor de arte, revisor de direitos ou QA de jogo |
+| **Pacotes** | 45 | combinações prontas por tipo de projeto: canal, loja, jogo, IA local |
+| **Catálogo do portal** | 1.645 itens em 24 setores (980 do kit + 665 ferramentas externas) | tudo acima mais ferramentas, APIs e modelos de fora, organizados como uma empresa, de "TI › Back-end" a "Jurídico e direitos". As externas são indicações com link, não vêm no kit. |
+| **Fichas de modelos** | 14 | IA local com requisitos de placa de vídeo, memória, disco e licença |
 
 Como contar: **skills e especialistas** são pastas e arquivos dentro do kit, que a CLI instala e confere pelo SHA-256.
 O **catálogo do portal** soma isso às indicações externas. Os números são conferidos por teste
@@ -120,7 +120,7 @@ snowball install skill integracao-whatsapp    # instala no projeto
 
 ---
 
-## 🖥️ Requisitos
+## Do que você precisa
 
 | | Mínimo | Recomendado |
 |---|---|---|
@@ -141,7 +141,7 @@ snowball install skill integracao-whatsapp    # instala no projeto
 
 ---
 
-## ⚠️ Limitações, sem enfeite
+## O que ele não faz por você
 
 - O método depende da IA que você usa. Uma IA fraca ou com pouco contexto segue pior as regras.
 - No chat do celular, a IA não cria arquivos no seu aparelho. Ela entrega o texto e o código para você copiar.
@@ -151,24 +151,29 @@ snowball install skill integracao-whatsapp    # instala no projeto
 
 ---
 
-## 🤝 Contribuir
+## A única troca é conhecimento
 
 O projeto é gratuito e **não aceita dinheiro**. A troca é conhecimento: terminou um projeto? Conte como foi, quais
 ferramentas usou, que prompt funcionou, onde a IA enrolou e onde você quase desistiu. Você assina com seu nome, um
 codinome ou fica anônimo, e nunca enviamos nem pedimos credenciais. Toda contribuição passa por revisão de
 privacidade, segurança e direitos antes de entrar.
 
-👉 [Contar como foi](https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=conhecimento.yml) ·
+[Contar como foi](https://github.com/Kanexxxxx/Kanex-Snowball/issues/new?template=conhecimento.yml) ·
 [Guia de contribuição](CONTRIBUTING.md)
 
 ---
 
-## ⚖️ Licença e créditos
+## Grátis, mas não se revende
 
-Código e textos originais sob [MIT com Commons Clause](LICENSE): use, adapte e venda o que você **criar** com o kit,
-mas não venda o próprio kit nem cobre acesso a ele. Versões até a v2.2.0 continuam só MIT. Skills de terceiros mantêm a licença de seus autores, listadas em
-[créditos de terceiros](docs/legal/creditos-de-terceiros.md). O catálogo externo só aponta links oficiais e não
-copia nada. Ícones de marcas: [Simple Icons](https://simpleicons.org) (CC0).
+O material original do Kanex está sob [MIT com Commons Clause](LICENSE). Em palavras simples:
+
+- **Pode:** usar no trabalho, mudar o que quiser, distribuir de graça e vender o que você **criou** com ele
+  (o site da sua loja, o jogo, o vídeo, o serviço que você presta a um cliente).
+- **Não pode:** vender o kit, revendê-lo com outro nome ou cobrar para dar acesso a ele.
+
+Versões até a v2.2.0 continuam só MIT. As skills e os especialistas de outros autores seguem a licença de
+cada um, listada em [créditos de terceiros](docs/legal/creditos-de-terceiros.md). O catálogo externo só aponta links
+oficiais e não copia nada. Ícones de marcas: [Simple Icons](https://simpleicons.org) (CC0).
 
 [Licenças](docs/legal/licencas.md) · [Créditos](docs/comunidade/creditos.md) · [Segurança](.github/SECURITY.md) · [Mudanças](CHANGELOG.md)
 

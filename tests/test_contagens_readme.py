@@ -33,7 +33,7 @@ class ContagensReadmeTest(unittest.TestCase):
         self.assertIn(f"| {len(agentes)} ({len(agentes) - de_fora} do Kanex + {de_fora} de terceiros)", self.readme)
 
     def test_pacotes(self) -> None:
-        self.assertIn(f"| 📦 **Pacotes** | {len(list((RAIZ / 'pacotes').glob('*.txt')))} |", self.readme)
+        self.assertIn(f"| **Pacotes** | {len(list((RAIZ / 'pacotes').glob('*.txt')))} |", self.readme)
 
     def test_catalogo_do_portal(self) -> None:
         t = json.loads((RAIZ / "site" / "data" / "vitrine.json").read_text(encoding="utf-8"))["totais"]
