@@ -47,7 +47,9 @@ class ContagensReadmeTest(unittest.TestCase):
         r = subprocess.run([sys.executable, str(RAIZ / "ferramentas" / "gerar_cartoes_readme.py"), "--conferir"],
                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf-8")
         self.assertEqual(r.returncode, 0, r.stdout)
-        for nome in ("entrar-celular", "entrar-computador", "entrar-catalogo", "entrar-contar", "etapas", "numeros"):
+        nomes = ["entrar-celular", "entrar-computador", "entrar-catalogo", "entrar-contar"]
+        nomes += [f"etapa-{k}" for k in range(1, 7)] + [f"numero-{k}" for k in range(1, 5)]
+        for nome in nomes:
             self.assertIn(f"assets/brand/readme/{nome}.svg", self.readme)
 
 

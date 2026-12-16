@@ -165,32 +165,28 @@ ETAPAS = [
 ]
 
 
-def cartao_etapas() -> str:
-    W, CW, CH, G = 760, 365, 318, 30
-    H = 3 * CH + 2 * G
-    rnd = random.Random(7)
-    corpo = []
-    for k, (emoji, nome, exemplo) in enumerate(ETAPAS):
-        col, lin = k % 2, k // 2
-        x, y = col * (CW + G), lin * (CH + G)
-        perigo = k in (2, 3)
-        corpo.append(fundo(f"t{k}", x, y, CW, CH, PERIGO if perigo else "rgba(156,179,204,.28)"))
-        corpo.append(f'<clipPath id="ct{k}"><rect x="{x}" y="{y}" width="{CW}" height="{CH}" rx="22"/></clipPath><g clip-path="url(#ct{k})">')
-        corpo.append(ceu(rnd, x, y, CW, 120, 14))
-        corpo.append(encosta(x, CW, y + CH - 70 + k * 2, y + CH - 40 - k * 3, y + CH, 0.7, 8 + k * 5, f"t{k}"))
-        corpo.append("</g>")
-        corpo.append(f'<circle cx="{x + 44}" cy="{y + 46}" r="20" fill="rgba(244,223,176,.14)" stroke="{ESTRELA}" stroke-width="1.5"/>')
-        corpo.append(escrita("titulo", str(k + 1), 20, x + 44, y + 54, ESTRELA, ancora="middle"))
-        corpo.append(f'<text x="{x + CW - 26}" y="{y + 60}" text-anchor="end" font-size="34" font-family="{EMOJI}">{emoji}</text>')
-        if perigo:
-            rot = "ZONA DE PERIGO"
-            lw = largura("negrito", rot, 15, 1.2) + 22
-            corpo.append(f'<rect x="{x + 76}" y="{y + 31}" width="{lw:.1f}" height="30" rx="15" fill="rgba(240,184,104,.16)" stroke="{PERIGO}" stroke-width="1.2"/>')
-            corpo.append(escrita("negrito", rot, 15, x + 87, y + 51, PERIGO, espaco=1.2))
-        corpo.append(escrita("titulo", nome, caber("titulo", nome, 26, CW - 52, -.3), x + 26, y + 112, PERIGO if perigo else TEXTO, espaco=-.3))
-        for j, linha in enumerate(quebrar("texto", exemplo, 23, CW - 52)):
-            corpo.append(escrita("texto", linha, 23, x + 26, y + 150 + j * 31, APOIO))
-    return svg(W, H, "As seis etapas, no exemplo do bolo de pote", "".join(corpo))
+def cartao_etapa(k: int) -> str:
+    CW, CH = 370, 318
+    emoji, nome, exemplo = ETAPAS[k]
+    rnd = random.Random(7 + k)
+    perigo = k in (2, 3)
+    corpo = [fundo("t", 0, 0, CW, CH, PERIGO if perigo else "rgba(156,179,204,.28)"),
+             f'<clipPath id="c"><rect width="{CW}" height="{CH}" rx="22"/></clipPath><g clip-path="url(#c)">',
+             ceu(rnd, 0, 0, CW, 120, 14),
+             encosta(0, CW, CH - 70 + k * 2, CH - 40 - k * 3, CH, 0.7, 8 + k * 5, "t"), "</g>",
+             f'<circle cx="44" cy="46" r="20" fill="rgba(244,223,176,.14)" stroke="{ESTRELA}" stroke-width="1.5"/>',
+             escrita("titulo", str(k + 1), 20, 44, 54, ESTRELA, ancora="middle"),
+             f'<text x="{CW - 26}" y="60" text-anchor="end" font-size="34" font-family="{EMOJI}">{emoji}</text>']
+    if perigo:
+        rot = "ZONA DE PERIGO"
+        lw = largura("negrito", rot, 15, 1.2) + 22
+        corpo.append(f'<rect x="76" y="31" width="{lw:.1f}" height="30" rx="15" fill="rgba(240,184,104,.16)" stroke="{PERIGO}" stroke-width="1.2"/>')
+        corpo.append(escrita("negrito", rot, 15, 87, 51, PERIGO, espaco=1.2))
+    corpo.append(escrita("titulo", nome, caber("titulo", nome, 26, CW - 52, -.3), 26, 112, PERIGO if perigo else TEXTO, espaco=-.3))
+    for j, linha in enumerate(quebrar("texto", exemplo, 23, CW - 52)):
+        corpo.append(escrita("texto", linha, 23, 26, 150 + j * 31, APOIO))
+    titulo = f"Etapa {k + 1}, {nome}{' (zona de perigo)' if perigo else ''}: {exemplo}"
+    return svg(CW, CH, titulo, "".join(corpo))
 
 
 def contagens() -> dict[str, int]:
@@ -201,30 +197,27 @@ def contagens() -> dict[str, int]:
     return {"skills": skills, "especialistas": agentes, "pacotes": pacotes, "itens": vitrine["itens"], "setores": vitrine["setores"]}
 
 
-def cartao_numeros(c: dict[str, int]) -> str:
-    W, CW, CH, G = 760, 365, 170, 30
-    H = 2 * CH + G
+def blocos_numeros(c: dict[str, int]) -> list[tuple[str, str, str, str]]:
     mil = lambda n: f"{n:,}".replace(",", ".")
-    blocos = [
+    return [
         ("🧩", mil(c["skills"]), "skills", "tarefas que a IA aprende"),
         ("🧑‍🎨", mil(c["especialistas"]), "especialistas", "papéis com critério próprio"),
         ("🎒", mil(c["pacotes"]), "pacotes", "prontos por tipo de projeto"),
         ("🗺️", mil(c["itens"]), "itens no catálogo", f"em {c['setores']} setores de uma empresa"),
     ]
-    rnd = random.Random(3)
-    corpo = []
-    for k, (emoji, num, rot, apoio) in enumerate(blocos):
-        x, y = (k % 2) * (CW + G), (k // 2) * (CH + G)
-        corpo.append(fundo(f"n{k}", x, y, CW, CH))
-        corpo.append(f'<clipPath id="cn{k}"><rect x="{x}" y="{y}" width="{CW}" height="{CH}" rx="22"/></clipPath><g clip-path="url(#cn{k})">')
-        corpo.append(ceu(rnd, x, y, CW, CH, 10))
-        corpo.append("</g>")
-        corpo.append(escrita("titulo", num, 52, x + 26, y + 82, TEXTO, espaco=-1))
-        corpo.append(f'<text x="{x + CW - 26}" y="{y + 62}" text-anchor="end" font-size="36" font-family="{EMOJI}">{emoji}</text>')
-        corpo.append(escrita("negrito", rot, 23, x + 28, y + 118, ESTRELA))
-        corpo.append(escrita("texto", apoio, 20, x + 28, y + 147, APOIO))
-    desc = " ".join(f"{k}={v}" for k, v in c.items())
-    return svg(W, H, "O que tem dentro do Kanex Snowball", "".join(corpo), desc)
+
+
+def cartao_numero(k: int, c: dict[str, int]) -> str:
+    CW, CH = 370, 170
+    emoji, num, rot, apoio = blocos_numeros(c)[k]
+    rnd = random.Random(3 + k)
+    corpo = [fundo("n", 0, 0, CW, CH), f'<clipPath id="c"><rect width="{CW}" height="{CH}" rx="22"/></clipPath><g clip-path="url(#c)">',
+             ceu(rnd, 0, 0, CW, CH, 10), "</g>",
+             escrita("titulo", num, 52, 26, 82, TEXTO, espaco=-1),
+             f'<text x="{CW - 26}" y="62" text-anchor="end" font-size="36" font-family="{EMOJI}">{emoji}</text>',
+             escrita("negrito", rot, 23, 28, 118, ESTRELA),
+             escrita("texto", apoio, 20, 28, 147, APOIO)]
+    return svg(CW, CH, f"{num} {rot}, {apoio}", "".join(corpo), f"{rot}={num}")
 
 
 ENTRADAS = [
@@ -237,8 +230,11 @@ ENTRADAS = [
 
 def gerar() -> dict[str, str]:
     arquivos = {f"{nome}.svg": cartao_entrada(i, e, t, ch) for i, (nome, e, t, ch) in enumerate(ENTRADAS)}
-    arquivos["etapas.svg"] = cartao_etapas()
-    arquivos["numeros.svg"] = cartao_numeros(contagens())
+    for k in range(len(ETAPAS)):
+        arquivos[f"etapa-{k + 1}.svg"] = cartao_etapa(k)
+    c = contagens()
+    for k in range(4):
+        arquivos[f"numero-{k + 1}.svg"] = cartao_numero(k, c)
     return arquivos
 
 

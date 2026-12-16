@@ -86,7 +86,14 @@ ou desinstalar, veja o [guia de instalação](docs/comecar/instalacao.md).
 A IA diz em que etapa você está. Na terceira e na quarta a maioria desiste, e é ali que o método mais aperta:
 o próximo passo encolhe até caber em meia hora.
 
-<p align="center"><img src="assets/brand/readme/etapas.svg" width="760" alt="As seis etapas no exemplo do bolo de pote. 1 Faísca: a ideia cabe numa frase, bolo de pote para quem trabalha no centro, entregue até as 15h. 2 Primeira prova: existe um cardápio com foto, preço e o botão do WhatsApp funcionando. 3 Mostrar para alguém (zona de perigo): três colegas receberam o link e um deles pediu. 4 Ajustar (zona de perigo): a taxa de entrega escondida foi corrigida. 5 Publicar: o link está na bio do Instagram e os pedidos chegam por ali. 6 Bola de neve: você sabe sozinho qual sabor testar na semana que vem."></p>
+<p align="center">
+  <img src="assets/brand/readme/etapa-1.svg" width="370" alt="1. ✨ Faísca: A ideia cabe numa frase: bolo de pote para quem trabalha no centro, entregue até as 15h.">
+  <img src="assets/brand/readme/etapa-2.svg" width="370" alt="2. 🧪 Primeira prova: Existe um cardápio com foto, preço e o botão do WhatsApp funcionando.">
+  <img src="assets/brand/readme/etapa-3.svg" width="370" alt="3. 👀 Mostrar para alguém (zona de perigo): Três colegas de trabalho receberam o link e um deles pediu.">
+  <img src="assets/brand/readme/etapa-4.svg" width="370" alt="4. 🔧 Ajustar (zona de perigo): O que eles estranharam, a taxa de entrega escondida, foi corrigido.">
+  <img src="assets/brand/readme/etapa-5.svg" width="370" alt="5. 🌍 Publicar: O link está na bio do Instagram e os pedidos chegam por ali.">
+  <img src="assets/brand/readme/etapa-6.svg" width="370" alt="6. ❄️ Bola de neve: Você sabe sozinho qual sabor testar na semana que vem.">
+</p>
 
 As regras que a IA segue estão em [AGENTS.md](AGENTS.md): **pergunte antes de construir**, **nada genérico**,
 **nunca repita a mesma resposta** e **termine**.
@@ -95,7 +102,12 @@ As regras que a IA segue estão em [AGENTS.md](AGENTS.md): **pergunte antes de c
 
 ## 🎒 O que tem dentro
 
-<p align="center"><img src="assets/brand/readme/numeros.svg" width="760" alt="868 skills, 112 especialistas, 45 pacotes e 1.645 itens no catálogo, em 24 setores"></p>
+<p align="center">
+  <img src="assets/brand/readme/numero-1.svg" width="370" alt="🧩 868 skills, tarefas que a IA aprende">
+  <img src="assets/brand/readme/numero-2.svg" width="370" alt="🧑‍🎨 112 especialistas, papéis com critério próprio">
+  <img src="assets/brand/readme/numero-3.svg" width="370" alt="🎒 45 pacotes, prontos por tipo de projeto">
+  <img src="assets/brand/readme/numero-4.svg" width="370" alt="🗺️ 1.645 itens no catálogo, em 24 setores de uma empresa">
+</p>
 
 - 🧩 **868 skills** (100 do Kanex + 768 de terceiros com licença aberta). Cada uma ensina uma tarefa à IA: revisar
   animação, montar loja, conectar ao WhatsApp oficial. Todas instaláveis com `snowball install skill`.
@@ -107,10 +119,7 @@ As regras que a IA segue estão em [AGENTS.md](AGENTS.md): **pergunte antes de c
   As externas são indicações com link, não vêm no kit.
 - 🧠 **14 fichas de modelos** de IA local, com o que cada um pede de placa de vídeo, memória, disco e licença.
 
-Como contar: **skills e especialistas** são pastas e arquivos dentro do kit, que a CLI instala e confere pelo SHA-256.
-O **catálogo do portal** soma isso às indicações externas. Os números são conferidos por teste
-(`tests/test_contagens_readme.py`) a cada mudança, a partir de `skills/`, `recursos/agentes/`, `pacotes/` e
-`site/data/vitrine.json`. Cada item tem um nível de maturidade de 0 a 4, com a regra em [`ferramentas/calcular_maturidade.py`](ferramentas/calcular_maturidade.py).
+Os números saem do próprio repositório e um teste (`tests/test_contagens_readme.py`) confere a cada mudança; cada item tem um nível de maturidade de 0 a 4 ([regra](ferramentas/calcular_maturidade.py)).
 
 Integrações que costumam travar iniciantes já têm guia passo a passo: WhatsApp Cloud API, Instagram e Facebook,
 AWS, Mercado Pago e Google (OAuth, Maps, Sheets). Cada guia diz o que você precisa ter antes, como CNPJ, cartão ou
