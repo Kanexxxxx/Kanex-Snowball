@@ -1,4 +1,4 @@
-"""Os números da tabela "O que vem dentro" do README batem com o que existe no repositório."""
+"""Os números da lista "O que tem dentro" do README batem com o que existe no repositório."""
 from __future__ import annotations
 
 import json
@@ -24,20 +24,20 @@ class ContagensReadmeTest(unittest.TestCase):
         total = len(list((RAIZ / "skills").glob("*/SKILL.md")))
         proprias, terceiros, _ = creditos.coletar()
         self.assertEqual(len(proprias) + len(terceiros), total)
-        self.assertIn(f"| {total} ({len(proprias)} do Kanex + {len(terceiros)} de terceiros", self.readme)
+        self.assertIn(f"**{total} skills** ({len(proprias)} do Kanex + {len(terceiros)} de terceiros", self.readme)
 
     def test_especialistas(self) -> None:
         agentes = [p for p in (RAIZ / "recursos" / "agentes").glob("*.md") if p.stem.upper() != "README"]
         acervo = json.loads((RAIZ / "recursos" / "acervo.json").read_text(encoding="utf-8"))
         de_fora = sum(1 for i in acervo if i.get("categoria") == "agente por pacote")
-        self.assertIn(f"| {len(agentes)} ({len(agentes) - de_fora} do Kanex + {de_fora} de terceiros)", self.readme)
+        self.assertIn(f"**{len(agentes)} especialistas** ({len(agentes) - de_fora} do Kanex + {de_fora} de terceiros)", self.readme)
 
     def test_pacotes(self) -> None:
-        self.assertIn(f"| **Pacotes** | {len(list((RAIZ / 'pacotes').glob('*.txt')))} |", self.readme)
+        self.assertIn(f"**{len(list((RAIZ / 'pacotes').glob('*.txt')))} pacotes**", self.readme)
 
     def test_catalogo_do_portal(self) -> None:
         t = json.loads((RAIZ / "site" / "data" / "vitrine.json").read_text(encoding="utf-8"))["totais"]
-        self.assertIn(f"| {milhar(t['itens'])} itens em {t['setores']} setores ({t['proprios']} do kit + {t['externos']} "
+        self.assertIn(f"**{milhar(t['itens'])} itens** em {t['setores']} setores ({t['proprios']} do kit + {t['externos']} "
                       "ferramentas externas)", self.readme)
 
 

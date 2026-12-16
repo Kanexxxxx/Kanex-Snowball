@@ -96,13 +96,15 @@ As regras que a IA segue estão em [AGENTS.md](AGENTS.md): **pergunte antes de c
 
 ## O que tem dentro
 
-| | Quantidade | O que é |
-|---|---:|---|
-| **Skills** | 868 (100 do Kanex + 768 de terceiros com licença aberta) | ensinam uma tarefa à IA: revisar animação, montar loja, conectar ao WhatsApp oficial. Todas instaláveis com `snowball install skill`. |
-| **Especialistas** | 112 (40 do Kanex + 72 de terceiros) | dão à IA um papel com critérios, como diretor de arte, revisor de direitos ou QA de jogo |
-| **Pacotes** | 45 | combinações prontas por tipo de projeto: canal, loja, jogo, IA local |
-| **Catálogo do portal** | 1.645 itens em 24 setores (980 do kit + 665 ferramentas externas) | tudo acima mais ferramentas, APIs e modelos de fora, organizados como uma empresa, de "TI › Back-end" a "Jurídico e direitos". As externas são indicações com link, não vêm no kit. |
-| **Fichas de modelos** | 14 | IA local com requisitos de placa de vídeo, memória, disco e licença |
+- **868 skills** (100 do Kanex + 768 de terceiros com licença aberta). Cada uma ensina uma tarefa à IA: revisar
+  animação, montar loja, conectar ao WhatsApp oficial. Todas instaláveis com `snowball install skill`.
+- **112 especialistas** (40 do Kanex + 72 de terceiros). Dão à IA um papel com critérios, como diretor de arte,
+  revisor de direitos ou QA de jogo.
+- **45 pacotes**: combinações prontas por tipo de projeto, como canal, loja, jogo ou IA local.
+- **1.645 itens** em 24 setores (980 do kit + 665 ferramentas externas) no catálogo do portal: tudo acima mais
+  ferramentas, APIs e modelos de fora, organizados como uma empresa, de "TI › Back-end" a "Jurídico e direitos".
+  As externas são indicações com link, não vêm no kit.
+- **14 fichas de modelos** de IA local, com o que cada um pede de placa de vídeo, memória, disco e licença.
 
 Como contar: **skills e especialistas** são pastas e arquivos dentro do kit, que a CLI instala e confere pelo SHA-256.
 O **catálogo do portal** soma isso às indicações externas. Os números são conferidos por teste
