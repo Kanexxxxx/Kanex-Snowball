@@ -3,6 +3,9 @@ Uso: empilhar_paginas.py <pasta_video> pag1 pag2 ...   (caminhos das páginas)""
 import sys, json, subprocess, tempfile
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
+import sys as _sys; from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parent))
+from _fontes import fonte_ttf  # carrega a fonte com alternativa fora do Windows
 P = Path(sys.argv[1]); (P / 'material').mkdir(parents=True, exist_ok=True)
 L = 2000; pags = []
 for f in sys.argv[2:]:
@@ -15,7 +18,7 @@ H = sum(p.height for p in pags); tir = Image.new('RGB', (L, H), 'white'); y = 0;
 for p in pags: tir.paste(p, (0, y)); caixas.append([0, y, L, y + p.height]); y += p.height
 tir.save(P / 'material' / 'tirinha.png')
 (P / 'paginas.json').write_text(json.dumps(caixas), encoding='utf-8')
-F = ImageFont.truetype('C:/Windows/Fonts/arialbd.ttf', 34)
+F = fonte_ttf('C:/Windows/Fonts/arialbd.ttf', 34)
 for k, (x0, y0, x1, y1) in enumerate(caixas):
     g = tir.crop((x0, y0, x1, y1)).copy(); d = ImageDraw.Draw(g)
     for x in range(0, L, 100):

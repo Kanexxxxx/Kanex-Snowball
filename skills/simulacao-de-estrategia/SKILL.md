@@ -32,6 +32,29 @@ treino e teste**, sem mexer em dinheiro de verdade.
 
 Tabela reproduzível com resultados dentro e fora da amostra, hipóteses e vieses.
 
+## Exemplo
+
+Brechó on-line quer testar uma regra: "baixar 20% o preço de peça parada há 30 dias".
+
+- **Dados:** vendas de 2024 (para montar a regra) e de 2025 (para testar), exportadas da plataforma.
+- **Custos incluídos:** taxa da plataforma de 12%, frete subsidiado de R$ 8, embalagem de R$ 2.
+
+| Cenário | Margem 2024 (treino) | Margem 2025 (teste) |
+|---|---|---|
+| não baixar preço (referência) | R$ 4.180 | R$ 3.920 |
+| baixar 20% aos 30 dias | R$ 4.610 | R$ 3.870 |
+| baixar 10% aos 45 dias | R$ 4.390 | R$ 4.050 |
+
+A regra de 20% ganhou no treino e perdeu no teste: estava ajustada a 2024. A de 10% aos 45 dias ganhou nos dois,
+por pouco. Viés registrado: 2025 teve três meses com a loja parada por mudança de casa.
+
+## Como conferir
+
+- [ ] Os dados de teste não foram olhados ao montar a regra.
+- [ ] A referência simples aparece na mesma tabela.
+- [ ] Todo custo conhecido entrou na conta.
+- [ ] Os vieses dos dados estão escritos junto do resultado.
+
 ## Não faça
 
 - executar ordens reais;

@@ -5,6 +5,9 @@ import json, math, re, subprocess, sys, wave, shutil, unicodedata, difflib
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
+import sys as _sys; from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parent))
+from _fontes import fonte_ttf  # carrega a fonte com alternativa fora do Windows
 
 R = Path(sys.argv[1]).resolve(); TOMADA = R / 'audio' / sys.argv[2]; ETAPA = sys.argv[3] if len(sys.argv) > 3 else 'tudo'
 ROT = json.loads((R / 'roteiro.json').read_text(encoding='utf-8'))
@@ -160,7 +163,7 @@ def escala():
     return CARD_W / larg
 S = escala()
 F_PX = ROT.get('fonte_px', 30)
-FONTE = ImageFont.truetype(ROT.get('fonte_arquivo', r'C:\Windows\Fonts\Inkfree.ttf'), round(F_PX * 1.18 * S))
+FONTE = fonte_ttf(ROT.get('fonte_arquivo', r'C:\Windows\Fonts\Inkfree.ttf'), round(F_PX * 1.18 * S))
 TRACO = max(1, round(FONTE.size * .055))
 
 _FONTES = {}
@@ -169,7 +172,7 @@ def fonte_que_cabe(f, bx):
     if f['n'] in _FONTES: return _FONTES[f['n']]
     tam = FONTE.size
     while tam > 20:
-        fo = ImageFont.truetype(ROT.get('fonte_arquivo', r'C:\Windows\Fonts\Inkfree.ttf'), tam); tr = 0 if ROT.get('fonte_arquivo') else max(1, round(tam * .055))
+        fo = fonte_ttf(ROT.get('fonte_arquivo', r'C:\Windows\Fonts\Inkfree.ttf'), tam); tr = 0 if ROT.get('fonte_arquivo') else max(1, round(tam * .055))
         if len(bx) == 1:                                    # todas as linhas numa caixa
             b = bx[0]; ok = (max(fo.getlength(l) + 2 * tr for l in f['linhas']) <= (b[2] - b[0]) * .96
                             and tam * 1.08 * len(f['linhas']) <= (b[3] - b[1]) * 1.12)
@@ -230,10 +233,10 @@ def com_sombra(card, s=1.0, alfa=1.0):
     return reg
 
 def creditos(reg):
-    d = ImageDraw.Draw(reg); fo = ImageFont.truetype(r'C:\Windows\Fonts\segoeuib.ttf', 46)
+    d = ImageDraw.Draw(reg); fo = fonte_ttf(r'C:\Windows\Fonts\segoeuib.ttf', 46)
     for i, t in enumerate(ROT['creditos_tela']):
         f = fo
-        while d.textlength(t, font=f) > W - 140: f = ImageFont.truetype(r'C:\Windows\Fonts\segoeuib.ttf', f.size - 2)
+        while d.textlength(t, font=f) > W - 140: f = fonte_ttf(r'C:\Windows\Fonts\segoeuib.ttf', f.size - 2)
         d.text(((W - d.textlength(t, font=f)) / 2, CENTRO_Y + CARD_HMAX // 2 + 60 + i * 62), t, font=f, fill=(255, 255, 255, 240), stroke_width=4, stroke_fill=(0, 0, 0, 210))
     return reg
 

@@ -32,6 +32,26 @@ ajusta isso e corta efeitos que só fazem barulho.
 
 Os tempos ajustados, a lista de efeitos mantidos e a escuta no celular, salvos no arquivo da etapa.
 
+## Exemplo
+
+Animação curta de uma laranja que rola da mesa e quica no chão três vezes.
+
+| Evento | Quadro do contato | Som antes | Som depois |
+|---|---|---|---|
+| 1º quique | 48 | 52 (atrasado, 4 quadros) | 47 |
+| 2º quique | 71 | 71 | 71 |
+| 3º quique | 86 | sem som | 85, volume menor |
+
+O "whoosh" que tocava a cada giro da câmera saiu: a câmera não é personagem. Ouvido no alto-falante do celular,
+o 1º quique ficou abafado pela música, e a música desceu 4 dB naquele trecho.
+
+## Como conferir
+
+- [ ] Todo som de contato começa no quadro do contato ou um quadro antes, nunca depois.
+- [ ] Cada efeito que ficou tem um evento visível na tela.
+- [ ] A escuta foi feita em alto-falante de celular, não só em fone.
+- [ ] Os efeitos têm origem e licença registradas.
+
 ## Não faça
 
 - efeito sem licença;

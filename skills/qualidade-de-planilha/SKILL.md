@@ -33,6 +33,30 @@ casos conhecidos**.
 
 Lista de problemas, os três casos testados e a próxima ação, salvos no arquivo da etapa.
 
+## Exemplo
+
+Planilha de preço de uma marcenaria pequena: madeira, ferragem, horas e margem, dando o preço da peça.
+
+| Caso conhecido | Esperado | Calculado | Problema |
+|---|---|---|---|
+| prateleira de 80 cm, 3 h | R$ 312 | R$ 312 | — |
+| mesa de 1,20 m, 9 h | R$ 1.104 | R$ 864 | a soma de horas parava na linha 40; as horas da mesa estavam na 41 |
+| peça sem ferragem (célula vazia) | R$ 270 | #VALOR! | a fórmula multiplicava a célula vazia por texto |
+
+Outros achados:
+
+- o preço do MDF estava digitado (R$ 189) em vez de puxar da aba de insumos, que já dizia R$ 214;
+- a coluna de horas misturava "3h" (texto) com 3 (número).
+
+Correções feitas numa cópia com dados inventados e mostradas à pessoa antes de mexer na original.
+
+## Como conferir
+
+- [ ] Três casos de resultado conhecido batem até o centavo.
+- [ ] Célula vazia, zero e um valor enorme não geram erro nem resultado absurdo.
+- [ ] Nenhum resultado usado para decidir é número digitado no lugar de fórmula.
+- [ ] Os intervalos pegam uma linha nova acrescentada no fim.
+
 ## Não faça
 
 - testar na planilha original;

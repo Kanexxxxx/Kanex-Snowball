@@ -29,6 +29,9 @@ from pathlib import Path
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
+import sys as _sys; from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parent))
+from _fontes import fonte_ttf  # carrega a fonte com alternativa fora do Windows
 
 R = Path(sys.argv[1]).resolve()
 TOMADA = R / 'audio' / sys.argv[2]
@@ -611,7 +614,7 @@ def quebra_e_fonte(f, caixa, s, chave):
     minimo = 22 if tam > 22 else max(10, tam)
     fonte_path = str(Path(__file__).parent / f['fonte']) if f.get('fonte') else FONTE_ARQ
     while True:
-        fo = ImageFont.truetype(fonte_path, tam)
+        fo = fonte_ttf(fonte_path, tam)
         tr = max(1, round(tam * TXT_MULT))
         linhas = []
         cur = ''

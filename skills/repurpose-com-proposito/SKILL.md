@@ -35,6 +35,27 @@ Pegar um vídeo longo ou um texto e cortar em pedaços para todas as redes costu
 
 Uma variante por rede com legenda, crédito e objetivo.
 
+## Exemplo
+
+Peça original: vídeo de 12 minutos sobre organizar a geladeira de uma família de cinco pessoas.
+
+| Rede | Ideia única | Ação | Abertura |
+|---|---|---|---|
+| Reels | "a gaveta da validade" (o que vence primeiro fica na frente) | salvar | a gaveta abrindo, sem fala, com legenda grande |
+| Carrossel | a planta da geladeira por prateleira | compartilhar | "Sua geladeira tem endereço?" |
+| YouTube Shorts | o erro de guardar leite na porta | comentar | "Leite na porta estraga antes. Explico." |
+| Status do WhatsApp | antes e depois | perguntar | a foto do antes |
+
+Cada variante tem área útil conferida: no Reels, a legenda saiu da faixa de baixo, onde fica o nome do perfil.
+Uma música não estava liberada para uso comercial no Reels e foi trocada pela biblioteca da própria rede.
+
+## Como conferir
+
+- [ ] Cada variante tem uma ideia só e uma ação.
+- [ ] As aberturas são diferentes por rede.
+- [ ] O texto não cai em área coberta pelos botões da plataforma.
+- [ ] As músicas estão liberadas em cada rede, e os créditos estão listados.
+
 ## Não faça
 
 - o mesmo texto em todas as redes;

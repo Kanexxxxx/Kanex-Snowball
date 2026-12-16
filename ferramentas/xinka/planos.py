@@ -9,6 +9,9 @@ from pathlib import Path
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+import sys as _sys; from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parent))
+from _fontes import fonte_ttf  # carrega a fonte com alternativa fora do Windows
 
 F = Path(__file__).resolve().parent
 CARD_W, CARD_H = 2010, 2350
@@ -194,7 +197,7 @@ class Producao:
         self.y += h + 8
 
     def _linhas(self, texto, tam, larg, fixa=None):
-        fo = ImageFont.truetype(str(F / self.fonte), round(tam))
+        fo = fonte_ttf(str(F / self.fonte), round(tam))
         p = texto.upper().split()
         L = lambda i, j: fo.getlength(' '.join(p[i:j]))
         if fixa:
@@ -264,7 +267,7 @@ class Producao:
         x, y = canto de cima à esquerda, em pixels da tirinha original."""
         P = self.pl[plano]
         s, z = P['s'], 4
-        fo = ImageFont.truetype(str(F / self.fonte), round(self.letra * letra / s * z))
+        fo = fonte_ttf(str(F / self.fonte), round(self.letra * letra / s * z))
         X0, Y0 = x + P['dx'] - P['x'], y + P['dy'] - P['y']
         w, (_, t, _, b) = fo.getlength(texto), fo.getbbox('H')
         mx, my, e = 40 / s, 30 / s, max(1, round(self.traco * 1.2 / s * z))

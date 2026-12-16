@@ -33,6 +33,26 @@ Ela não substitui ouvir.
 
 Legenda revisada, lista de palavras duvidosas e a versão do áudio usada. Salve o caminho na passagem do episódio.
 
+## Exemplo
+
+Narração de 3 minutos sobre a história de uma feira de bairro em Curitiba.
+
+| Roteiro | Transcrição | O que fazer |
+|---|---|---|
+| "a feira do Largo da Ordem" | "a feira do largo da orde" | ouvir: a pronúncia saiu certa; só a transcrição errou |
+| "desde mil novecentos e setenta e três" | "desde 1983" | ouvir: a voz falou "oitenta"; regravar a frase |
+| "pinhão cozido" | "pinhão cozido" | ok |
+
+Duas palavras duvidosas e uma regravação. O modelo usado foi a variante pequena, porque o computador tem 8 GB
+de RAM; isso está anotado com a data e o nome do arquivo de áudio (`narracao-v3.wav`).
+
+## Como conferir
+
+- [ ] Cada diferença entre roteiro e transcrição foi resolvida ouvindo o áudio.
+- [ ] O áudio não saiu do computador.
+- [ ] A versão do áudio e o modelo usado estão anotados.
+- [ ] A legenda final foi revisada por uma pessoa.
+
 ## Não faça
 
 - enviar áudio para serviço externo sem autorização;

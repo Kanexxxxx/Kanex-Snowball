@@ -6,6 +6,9 @@ import json, math, re, subprocess, sys, wave, shutil
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
+import sys as _sys; from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parent))
+from _fontes import fonte_ttf  # carrega a fonte com alternativa fora do Windows
 
 R = Path(sys.argv[1]).resolve()
 TOMADA = R / 'audio' / sys.argv[2]
@@ -107,9 +110,9 @@ CW, BORDA = 1920, 20
 MEME = Image.open(R / ROT['meme']['arquivo']).convert('RGB')
 MW, MH = MEME.size
 IW = CW - 2 * BORDA; IH = round(MH * IW / MW); ESC = IW / MW
-F_FALA = ImageFont.truetype(r'C:\Windows\Fonts\comicbd.ttf', 84)
-F_PENS = ImageFont.truetype(r'C:\Windows\Fonts\comicz.ttf', 84)   # Comic Sans negrito itálico para pensamentos
-F_CRED = ImageFont.truetype(r'C:\Windows\Fonts\segoeuib.ttf', 46)
+F_FALA = fonte_ttf(r'C:\Windows\Fonts\comicbd.ttf', 84)
+F_PENS = fonte_ttf(r'C:\Windows\Fonts\comicz.ttf', 84)   # Comic Sans negrito itálico para pensamentos
+F_CRED = fonte_ttf(r'C:\Windows\Fonts\segoeuib.ttf', 46)
 LH = 102; PAD_X, PAD_Y = 62, 42
 
 def fonte(tipo): return F_PENS if tipo == 'pensamento' else F_FALA
@@ -156,7 +159,7 @@ def creditos():
     c = Image.new('RGBA', (RW, 2 * 62 + 10), (0, 0, 0, 0)); d = ImageDraw.Draw(c)
     for i, t in enumerate(ROT['creditos_tela']):
         fo = F_CRED
-        while d.textlength(t, font=fo) > RW - 140: fo = ImageFont.truetype(r'C:\Windows\Fonts\segoeuib.ttf', fo.size - 2)
+        while d.textlength(t, font=fo) > RW - 140: fo = fonte_ttf(r'C:\Windows\Fonts\segoeuib.ttf', fo.size - 2)
         w = d.textlength(t, font=fo)
         d.text(((RW - w) / 2, i * 62), t, font=fo, fill=(255, 255, 255, 240), stroke_width=4, stroke_fill=(0, 0, 0, 210))
     return c

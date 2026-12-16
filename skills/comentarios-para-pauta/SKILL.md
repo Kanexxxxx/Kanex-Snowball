@@ -34,6 +34,28 @@ sem se deixar levar por um comentário isolado.
 
 Lista de temas com contagens e o roteiro de um teste para a pauta escolhida.
 
+## Exemplo
+
+Canal de jardinagem em apartamento, 312 comentários dos últimos 90 dias, todos exportados pelo dono.
+
+| Intenção | Autores diferentes | Exemplo (anonimizado) |
+|---|---|---|
+| pergunta: planta para janela sem sol | 41 | "e pra quem a janela dá pra parede?" |
+| pedido: vídeo sobre pragas | 18 | "faz um sobre cochonilha" |
+| crítica: vídeos longos | 6 | "chega no ponto mais rápido" |
+| elogio | 120 | — |
+| piada | 22 | — |
+
+A pauta escolhida é "5 plantas que aguentam janela sem sol direto, testadas por 60 dias". O pedido sobre pragas
+fica como a pauta seguinte. A crítica de duração entra como observação, porque são só 6 autores.
+
+## Como conferir
+
+- [ ] Está escrito como a amostra foi selecionada e de que período.
+- [ ] A contagem é por autor, não por comentário.
+- [ ] Nenhum nome, foto ou @ aparece na entrega.
+- [ ] A pauta tem um teste definido: o que medir e em quantos dias.
+
 ## Não faça
 
 - pauta a partir de um comentário só;

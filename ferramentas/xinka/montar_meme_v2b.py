@@ -29,6 +29,9 @@ from pathlib import Path
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
+import sys as _sys; from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parent))
+from _fontes import fonte_ttf  # carrega a fonte com alternativa fora do Windows
 
 R = Path(sys.argv[1]).resolve()
 TOMADA = R / 'audio' / sys.argv[2]
@@ -652,7 +655,7 @@ def quebra_e_fonte(f, caixa, s, chave):
 
     best = None
     while tam >= minimo:
-        fo = ImageFont.truetype(fonte_path, tam)
+        fo = fonte_ttf(fonte_path, tam)
         tr = max(1, round(tam * TXT_MULT))
         linhas, line_h, max_w, tot_h = _medir_layout(pal, fo, tr, larg)
         if max_w <= larg * 0.92 and tot_h <= alt * 0.90:
@@ -660,7 +663,7 @@ def quebra_e_fonte(f, caixa, s, chave):
             break
         tam -= 2
     if best is None:
-        fo = ImageFont.truetype(fonte_path, minimo)
+        fo = fonte_ttf(fonte_path, minimo)
         tr = max(1, round(minimo * TXT_MULT))
         linhas, line_h, max_w, tot_h = _medir_layout(pal, fo, tr, larg)
         overflow = (max_w > larg * 0.98) or (tot_h > alt * 0.98)
@@ -822,7 +825,7 @@ def card_img(pid, visiveis):
         ap = pw.get('apos_fala')
         if ap and not (ap in termin or ja > ap):
             continue
-        fo = ImageFont.truetype(str(Path(__file__).parent / pw.get('fonte', 'fontes/Bangers-Regular.ttf')), max(10, round(pw['tam'] * s)))
+        fo = fonte_ttf(str(Path(__file__).parent / pw.get('fonte', 'fontes/Bangers-Regular.ttf')), max(10, round(pw['tam'] * s)))
         pad = round(pw['tam'] * s * 0.6)
         cam = Image.new('RGBA', (int(fo.getlength(pw['texto']) + 40), int(pw['tam'] * s * 1.5) + 2 * pad), (0, 0, 0, 0))
         ImageDraw.Draw(cam).text((20, 4 + pad), pw['texto'], font=fo, fill=pw.get('cor', 'black'),

@@ -32,6 +32,42 @@ ao rodar de novo, **ela pule o que já deu certo e não estrague o que foi aprov
 
 O mesmo lote rodado duas vezes sem substituir arquivos aprovados, com o log de falhas.
 
+## Exemplo mínimo (Python, sem dependências)
+
+```python
+import json, pathlib, shutil
+
+FINAL = pathlib.Path("saida"); TEMP = pathlib.Path("saida.tmp"); LOG = pathlib.Path("fila.jsonl")
+FINAL.mkdir(exist_ok=True); TEMP.mkdir(exist_ok=True)
+
+def ja_aprovado(item_id):
+    return (FINAL / f"{item_id}.png").exists()
+
+def processar(itens, gerar, validar):
+    for item in itens:                       # cada item tem um "id" estável, ex.: "cena-07"
+        if ja_aprovado(item["id"]):
+            continue
+        tmp = TEMP / f"{item['id']}.png"
+        try:
+            gerar(item, tmp)
+            ok, motivo = validar(tmp)
+        except Exception as e:
+            ok, motivo = False, repr(e)
+        if ok:
+            shutil.move(tmp, FINAL / tmp.name)   # só promove o que passou
+        with LOG.open("a", encoding="utf-8") as f:
+            f.write(json.dumps({"id": item["id"], "ok": ok, "motivo": motivo}) + "\n")
+```
+
+Interromper no item 23 de 50 e rodar de novo pula os 22 já em `saida/` e recomeça no 23.
+
+## Como conferir
+
+- [ ] Interrompa no meio, rode de novo e confira que a data dos arquivos aprovados não mudou.
+- [ ] O log tem uma linha por tentativa, com o motivo da falha.
+- [ ] Reordenar a lista de entrada não muda qual arquivo é de qual item.
+- [ ] Nada é gravado direto na pasta final.
+
 ## Não faça
 
 - sobrescrever a pasta final direto;

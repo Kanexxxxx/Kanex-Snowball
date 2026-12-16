@@ -33,6 +33,28 @@ volta de um contraste: o começo estabelece algo que o fim muda.
 
 Storyboard em três poses com o contraste legível.
 
+## Exemplo
+
+Vídeo de 40 segundos para uma loja de plantas de bairro.
+
+- **Contraste:** apartamento sem vida → canto com plantas que a pessoa cuida sem medo.
+- **Pose 1:** janela com cortina fechada, vaso vazio, luz fria.
+- **Pose 2 (virada):** a mão da vendedora enfia o dedo na terra e diz "seca até aqui? rega".
+- **Pose 3:** a mesma janela, cortina aberta, três vasos, luz quente.
+
+| Elemento | O que ajuda a entender | Fica? |
+|---|---|---|
+| zoom rápido na loja | nada | sai |
+| som de água na terra | a rega é simples | fica |
+| trilha animada do começo ao fim | nada; cobre a fala da vendedora | troca por silêncio na pose 2 |
+
+## Como conferir
+
+- [ ] O primeiro e o último quadro, lado a lado, mostram a mudança sem nenhuma legenda.
+- [ ] Cada efeito tem uma linha dizendo o que ele explica.
+- [ ] Nenhum plano repete informação de outro.
+- [ ] A fala principal se ouve inteira, sem música por cima.
+
 ## Não faça
 
 - transição chamativa sem motivo;

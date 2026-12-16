@@ -1,5 +1,23 @@
 # Passagem do Kanex Snowball
 
+## 16 de dezembro de 2026, fim do dia: pendências fechadas
+
+- **44 skills próprias aprofundadas.** As mais curtas ganharam um exemplo concreto (cada uma com um caso
+  diferente: oficina de moto, brechó, lavanderia, escola de natação…) e uma lista "Como conferir" com critérios
+  verificáveis. `contrato-de-api`, `teste-de-mecanica`, `registro-de-aprendizado` e `briefing-de-site` também
+  ganharam "Se… então" e "Não faça". SHAs recalculados com `registrar_skill.py --atualizar-sha`.
+- **Xinka.** Os montadores abriam fontes direto de `C:\Windows\Fonts` e quebravam fora do Windows. Agora
+  passam por `ferramentas/xinka/_fontes.py` (mesmo arquivo nas pastas do sistema, depois fonte livre do repositório,
+  com aviso). No Windows nada muda. Teste: `tests/test_xinka_fontes.py`. `compor_paineis.py` continua servindo à
+  skill `curadoria-de-quadrinhos`.
+- **Histórico.** `docs/historico/README.md` diz que a pasta é arquivo e aponta a versão atual de cada texto antigo.
+  Os outros arquivos com poucas linhas são modelos para preencher (`templates/`), curtos de propósito.
+- **Banner e animação.** Já tinham sido refeitos com a bola nova (`d4a4802`, `0790102`); a nota antiga estava
+  desatualizada. Se quiser a prévia social do GitHub igual ao banner atual, envie de novo
+  `assets/brand/banner-rastro.jpg` em Settings → Social preview (a API não permite).
+- **Depende do fundador:** a configuração do computador em `site/sobre.html` (quatro linhas "a preencher") e
+  publicar a release.
+
 ## 16 de dezembro de 2026: melhorias vindas de duas avaliações externas
 
 - **Origem:** duas IAs testaram o kit uma noite inteira com pessoas simuladas (marmita, frete, ateliê). Notas e o

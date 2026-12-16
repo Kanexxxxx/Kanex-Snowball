@@ -34,6 +34,26 @@ uma coisa por vez.
 
 Antes e depois, a mudança feita e quem leu, salvos no arquivo da etapa.
 
+## Exemplo
+
+Cardápio on-line de um restaurante de comida mineira, visto a 390 px.
+
+| Antes | Problema | Mudança (uma por vez) | Quem leu |
+|---|---|---|---|
+| nome do prato em 14 px, preço em 22 px negrito | o olho vai ao preço antes do prato | o nome passa a 18 px semibold e o preço a 16 px | vizinha de 67 anos: leu "Tutu com torresmo" de primeira |
+| descrição em cinza claro (#999) no branco | contraste 2,8:1 | cinza #555 (7,5:1) | a mesma pessoa, ao sol na varanda |
+| título "Cardápio" quebrando "Cardá-pio" | hifenização automática | `hyphens: none` no título | — |
+
+A fonte do título tinha "ç" e "ã" desenhados de outro estilo. Foi trocada por uma família com acentos completos e
+licença OFL, registrada nos créditos.
+
+## Como conferir
+
+- [ ] O teste foi feito na largura do celular, num aparelho real.
+- [ ] O contraste do corpo do texto é de 4,5:1 ou mais.
+- [ ] Cada mudança foi testada sozinha, com alguém lendo uma frase inteira.
+- [ ] A fonte cobre ç, ã, õ, é, ê e tem licença anotada.
+
 ## Não faça
 
 - escolher fonte só pela moda;

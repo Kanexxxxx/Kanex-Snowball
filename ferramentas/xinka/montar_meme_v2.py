@@ -9,6 +9,9 @@ import json, math, re, subprocess, sys, wave, shutil, unicodedata, difflib
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
+import sys as _sys; from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parent))
+from _fontes import fonte_ttf  # carrega a fonte com alternativa fora do Windows
 
 R = Path(sys.argv[1]).resolve(); TOMADA = R / 'audio' / sys.argv[2]; ETAPA = sys.argv[3] if len(sys.argv) > 3 else 'tudo'
 ROT = json.loads((R / 'roteiro.json').read_text(encoding='utf-8'))
@@ -430,7 +433,7 @@ def quebra_e_fonte(f, caixa, s, chave):
     tam = round(ROT.get('fonte_px', 24) * s * f.get('escala_fonte', 1.0))
     minimo = 20 if tam > 18 else max(6, tam)          # texto pequeno (placa de celular no TikTok): ao menos uma tentativa
     while True:
-        fo = ImageFont.truetype(FONTE_ARQ, tam); tr = max(1, round(tam * TXT_MULT))
+        fo = fonte_ttf(FONTE_ARQ, tam); tr = max(1, round(tam * TXT_MULT))
         linhas = []; cur = ''
         for p in pal:
             t = (cur + ' ' + p).strip()
@@ -474,7 +477,7 @@ def card_img(pid, visiveis):
         if pw['painel'] != pid: continue
         ap = pw.get('apos_fala')
         if ap and not (ap in termin or ja > ap): continue
-        fo = ImageFont.truetype(str(Path(__file__).parent / pw.get('fonte', 'fontes/Bangers-Regular.ttf')), max(10, round(pw['tam'] * s)))
+        fo = fonte_ttf(str(Path(__file__).parent / pw.get('fonte', 'fontes/Bangers-Regular.ttf')), max(10, round(pw['tam'] * s)))
         pad = round(pw['tam'] * s * .6)   # 25/11: folga igual em cima e embaixo; o acento (Á, É, Ú) saía cortado no topo. A posição do texto não muda
         cam = Image.new('RGBA', (int(fo.getlength(pw['texto']) + 40), int(pw['tam'] * s * 1.5) + 2 * pad), (0, 0, 0, 0))
         ImageDraw.Draw(cam).text((20, 4 + pad), pw['texto'], font=fo, fill=pw.get('cor', 'black'), stroke_width=max(1, round(pw['tam'] * s * .06)), stroke_fill=pw.get('contorno', 'white'))

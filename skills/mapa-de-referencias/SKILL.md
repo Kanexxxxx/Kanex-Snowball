@@ -32,6 +32,28 @@ comentar) e o leva para outro assunto, com a voz da própria pessoa.
 
 Tabela de evidência (momento, reação, causa, mecanismo) e duas adaptações.
 
+## Exemplo
+
+Pessoa admira um canal de restauração de móveis e quer fazer vídeos sobre conserto de eletrônicos antigos.
+
+| Momento | Reação | O que provoca | Mecanismo |
+|---|---|---|---|
+| 0:03, cadeira podre ao lado da cadeira pronta | curiosidade | o antes e depois no mesmo quadro | mostra o destino antes do caminho |
+| 4:20, lixa revelando a cor original da madeira | alívio | o som e a cor mudando juntos | revelação lenta de algo escondido |
+| 9:00, "errei aqui, olha" | vontade de comentar | erro admitido em câmera | vulnerabilidade técnica |
+
+- **Adaptação 1:** rádio de 1970 mudo ao lado do mesmo rádio tocando, nos 3 primeiros segundos.
+- **Adaptação 2:** a limpeza do mostrador amarelado revelando o número das estações, com o chiado sumindo aos poucos.
+
+Nenhuma das duas usa a trilha, a vinheta ou o tipo de enquadramento do canal de referência.
+
+## Como conferir
+
+- [ ] Cada mecanismo tem um momento com segundo marcado como evidência.
+- [ ] As adaptações trocam assunto, cenário e promessa.
+- [ ] Uma pessoa que conhece a referência não reconheceu a cópia ao ver a adaptação.
+- [ ] A origem da inspiração está registrada.
+
 ## Não faça
 
 - copiar bordão, vinheta ou visual;

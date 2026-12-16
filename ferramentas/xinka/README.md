@@ -2,7 +2,7 @@
 
 Trabalhe em uma **cópia do episódio**, com imagens e vozes próprias, em uma pasta privativa de cada render. Os scripts históricos atualizam arquivos intermediários e alguns substituem a saída de mesmo nome. O caminho simples para o primeiro projeto é `ferramentas/midia.py`.
 
-Para a bancada, crie um ambiente virtual e instale Pillow, numpy e opencv-python nele. FFmpeg e ffprobe ficam no PATH. Alguns renderizadores históricos usam fontes do Windows, e os de alta resolução exigem espaço livre para quadros de trabalho.
+Para a bancada, crie um ambiente virtual e instale Pillow, numpy e opencv-python nele. FFmpeg e ffprobe ficam no PATH. Os renderizadores históricos pedem fontes do Windows; fora dele, `_fontes.py` procura o mesmo arquivo nas pastas de fontes do sistema e, se não achar, usa uma fonte livre do próprio repositório (avisando no terminal). Os de alta resolução exigem espaço livre para quadros de trabalho.
 
 | Etapa | Arquivos e uso |
 |---|---|

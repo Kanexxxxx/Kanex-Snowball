@@ -33,6 +33,28 @@ testa esse caminho em modo de teste, sem cobrar ninguém.
 
 Registro do teste, os problemas por ordem de impacto e a próxima ação, salvos no arquivo da etapa.
 
+## Exemplo
+
+Loja de brinquedos de madeira, teste com uma tia de duas crianças e o pedido "um presente até R$ 80 para uma
+criança de 5 anos".
+
+| Passo | O que aconteceu | Impacto |
+|---|---|---|
+| busca "brinquedo 5 anos" | zero resultados: as peças estavam por material, não por idade | alto |
+| filtro de preço | achou 4 peças até R$ 80 | — |
+| página do quebra-cabeça | não dizia o prazo de produção (feito sob encomenda) | alto |
+| checkout em sandbox | o frete apareceu só no último passo: R$ 32 | médio |
+| botão "pagar" apertado duas vezes | uma cobrança só no sandbox | — |
+
+A primeira correção foi acrescentar idade como etiqueta e na busca. No reteste, a mesma pessoa achou em 50 s.
+
+## Como conferir
+
+- [ ] O teste usou um pedido realista dado a alguém de fora.
+- [ ] O checkout foi feito só em sandbox.
+- [ ] O pagamento recusado e o clique duplo foram testados.
+- [ ] Depois de cada correção, o mesmo pedido foi testado de novo.
+
 ## Não faça
 
 - testar com pagamento real;

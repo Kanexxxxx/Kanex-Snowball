@@ -4,6 +4,9 @@ import sys, json
 from pathlib import Path
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
+import sys as _sys; from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parent))
+from _fontes import fonte_ttf  # carrega a fonte com alternativa fora do Windows
 P = Path(sys.argv[1]); modo = sys.argv[2] if len(sys.argv) > 2 else 'branca'
 im = Image.open(P / 'material/tirinha.png').convert('RGB'); a = np.asarray(im); H, W = a.shape[:2]
 lum = a.astype(int).min(axis=2) if modo == 'branca' else a.astype(int).max(axis=2)
@@ -51,7 +54,7 @@ for qi, (x0, y0, x1, y1) in enumerate(quadros):
         c0, c1 = colz.min(), colz.max() + 1
         baloes.append(dict(q=qi, area=[int(x0 + 6 + bx + c0), int(y0 + 6 + by + r0), int(x0 + 6 + bx + c1), int(y0 + 6 + by + r1)]))
 (P / 'deteccao.json').write_text(json.dumps({'quadros': quadros, 'baloes': baloes}, indent=1), encoding='utf-8')
-d = ImageDraw.Draw(im); F = ImageFont.truetype('C:/Windows/Fonts/arialbd.ttf', 46)
+d = ImageDraw.Draw(im); F = fonte_ttf('C:/Windows/Fonts/arialbd.ttf', 46)
 for i, q in enumerate(quadros):
     d.rectangle(q, outline=(0, 160, 255), width=6); d.text((q[0] + 10, q[1] + 8), f'Q{i}', font=F, fill=(0, 120, 255), stroke_width=4, stroke_fill='white')
 for i, b in enumerate(baloes):

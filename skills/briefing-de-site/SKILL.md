@@ -20,3 +20,38 @@ description: Planejar e validar sites, landing pages, lojas ou SaaS com foco em 
 
 ## Critério de conclusão
 - Testar a tarefa principal completa em desktop e mobile + pelo menos 2 casos de erro deliberados (campo inválido e falha de API/rede).
+
+## Exemplo de briefing preenchido
+
+Site de uma escola de natação infantil em Goiânia.
+
+| Item | Resposta |
+|---|---|
+| Tarefa principal | o responsável marca uma aula experimental e recebe a confirmação no WhatsApp |
+| Para quem | mãe ou pai de criança de 3 a 10 anos, morando a até 5 km |
+| Sinal de sucesso | 10 aulas experimentais marcadas pelo site no primeiro mês |
+| Etapas separadas | página pública → formulário de agendamento → lista no painel da recepção |
+| Fora desta versão | pagamento on-line, área do aluno, app |
+| Erros a testar | telefone sem DDD, horário que lotou entre abrir e enviar, internet caindo no envio |
+
+## Se… então
+
+| Se… | Então |
+|---|---|
+| a tarefa principal não cabe numa frase | o site ainda é dois projetos; escolha um |
+| há login ou pagamento | veja `login-seguro` e `pagamento-em-sandbox` antes da primeira linha |
+| a pessoa só tem o celular | veja `docs/guias/so-com-celular.md` e prefira página estática |
+| há foto de criança | só com autorização escrita dos responsáveis |
+
+## Como conferir
+
+- [ ] Alguém de fora fez a tarefa principal no celular e no computador.
+- [ ] Os dois erros deliberados mostram uma mensagem que a pessoa entende.
+- [ ] Nenhuma chave aparece no código da página (veja o código-fonte no navegador).
+- [ ] A navegação funciona só pelo teclado, e o foco é visível.
+
+## Não faça
+
+- começar pelo painel administrativo;
+- prometer funcionalidades que estão "fora desta versão";
+- publicar sem o teste com alguém de fora.

@@ -33,6 +33,29 @@ recorte pequeno do nível antes de enchê-lo de objetos.
 
 O recorte jogável, o teste com jogador novo e a próxima ação, salvos no arquivo da etapa.
 
+## Exemplo
+
+Jogo de plataforma sobre um gato entregador num telhado de cidade.
+
+- **O que o jogador precisa ler:** telha firme, telha solta (cai), varal (dá para pendurar), antena (perigo) e a
+  janela de entrega.
+- **Recorte:** três telhados, sem decoração, com luz de fim de tarde.
+
+| Teste com jogador novo | O que aconteceu | Ajuste |
+|---|---|---|
+| 1 | pulou na telha solta achando que era firme | telha solta mais escura e com uma rachadura visível |
+| 2 | não viu que o varal era agarrável | varal com roupas balançando, para chamar o olho |
+| 3 | achou a janela sem ajuda em 40 s | nenhum |
+
+Só depois disso entraram as caixas d'água, as plantas e os pombos, longe do caminho principal.
+
+## Como conferir
+
+- [ ] Um jogador que nunca viu o jogo terminou o recorte sem setas nem dicas.
+- [ ] O perigo e o chão se distinguem até em captura de tela preto e branco.
+- [ ] A decoração não cobre nenhum caminho nem perigo.
+- [ ] Cada asset de terceiros tem a licença anotada.
+
 ## Não faça
 
 - copiar mapa ou visual de jogo existente;

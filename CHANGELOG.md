@@ -2,6 +2,8 @@
 
 ## Próxima versão
 
+- As 44 skills próprias mais curtas ganharam um exemplo concreto e uma lista "Como conferir".
+- Os scripts de quadrinhos (`ferramentas/xinka/`) funcionam também em Linux e Mac: quando a fonte do Windows não existe, usam uma do sistema ou uma fonte livre do repositório.
 - Duas avaliações externas longas viraram mudanças: entrevista calibrada pelo custo do erro, quatro portões antes de publicar (conta, quebrar antes de mostrar, regra do setor, quem responde), versão curta do método para colar no chat e oito guias novos (riscos por tipo de negócio, preço e conta, sistema com dinheiro e dados, quando o protótipo não basta, operação com gente, só com o celular, mostrar para alguém, perguntas por tipo de projeto). Detalhes em `docs/tecnico/avaliacoes-externas.md`.
 - Busca em linguagem do dia a dia no portal e nas três CLIs: frases como "só tenho celular e não posso gastar" mostram um guia como ponto de partida e os itens mais próximos, em vez de zero resultados.
 - Pacote novo `produto-web-multiusuario`; a skill `pagamento-em-sandbox` ganhou exemplo que roda e é testado.

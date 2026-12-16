@@ -33,6 +33,35 @@ começar** e registra cada tentativa, para não ter surpresa.
 
 Estimativa, consumo observado e saldo declarado pela pessoa. Salve o caminho na passagem do episódio.
 
+## Exemplo
+
+Episódio 3 de uma série de animação com 8 cenas. O teto declarado pela pessoa é de 400 créditos.
+
+| Conta | Valor |
+|---|---|
+| 8 cenas × 25 créditos por clipe | 200 |
+| reserva para refazer (50%) | 100 |
+| estimativa | 300, abaixo do teto |
+
+Consumo observado:
+
+| Cena | Tentativas | Reprovadas (causa) | Créditos |
+|---|---|---|---|
+| 1 | 1 | — | 25 |
+| 2 | 4 | 3 (a personagem trocou de roupa) | 100 |
+| 3–5 | 3 | — | 75 |
+| 6 | 3 | 2 (mão com seis dedos) | 75 |
+
+Depois da cena 2, o prompt ganhou a descrição fixa da roupa e a troca parou. Na cena 6, com 275 de 400 gastos e
+duas cenas faltando, a pessoa foi avisada e decidiu seguir.
+
+## Como conferir
+
+- [ ] O teto foi escrito antes da primeira geração.
+- [ ] As tentativas reprovadas estão no registro, com a causa.
+- [ ] O resumo bate com o saldo que a própria plataforma mostra.
+- [ ] Nenhuma geração passou do teto sem decisão da pessoa.
+
 ## Não faça
 
 - passar do teto sem autorização;

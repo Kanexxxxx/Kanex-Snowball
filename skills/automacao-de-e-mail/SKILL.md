@@ -23,7 +23,7 @@ localmente** antes de qualquer envio real.
 | Duplicação | o mesmo gatilho duas vezes envia um e-mail só |
 | Saída | link ou instrução para parar de receber |
 
-Depois, simule com endereços fictícios (ex.: `cliente1@exemplo.test`) e grave em arquivo o que **seria** enviado.
+Depois, simule com endereços fictícios (ex.: `cliente1@example.com`) e grave em arquivo o que **seria** enviado.
 
 ## Se… então
 
@@ -37,6 +37,42 @@ Depois, simule com endereços fictícios (ex.: `cliente1@exemplo.test`) e grave 
 ## Entrega
 
 Amostra dos rascunhos e o log da simulação, sem dados reais. O envio real precisa de autorização separada.
+
+## Exemplo de simulação (Python, só biblioteca padrão)
+
+```python
+import json, pathlib
+
+ENVIADOS = pathlib.Path("simulacao-envios.jsonl")
+ja_enviados = set()
+
+def ao_confirmar_pedido(pedido):
+    chave = f"confirmacao:{pedido['numero']}"        # mesmo gatilho, mesma chave
+    if chave in ja_enviados:
+        return "duplicado, ignorado"
+    ja_enviados.add(chave)
+    email = {
+        "para": pedido["email"],
+        "assunto": f"Pedido {pedido['numero']} confirmado",
+        "texto": f"Oi, {pedido['primeiro_nome']}! Seu pedido sai amanhã. "
+                 "Para parar de receber avisos, responda SAIR.",
+    }
+    with ENVIADOS.open("a", encoding="utf-8") as f:   # grava o que SERIA enviado
+        f.write(json.dumps(email, ensure_ascii=False) + "\n")
+    return "simulado"
+
+p = {"numero": 1042, "email": "cliente1@example.com", "primeiro_nome": "Ana"}
+print(ao_confirmar_pedido(p), ao_confirmar_pedido(p))   # simulado duplicado, ignorado
+```
+
+Numa aplicação real, a chave fica no banco, não na memória, para valer também depois de reiniciar.
+
+## Como conferir
+
+- [ ] Disparar o mesmo gatilho duas vezes gera um e-mail só no log.
+- [ ] Todos os endereços usam `example.com`, domínio reservado para exemplos.
+- [ ] O texto só usa os dados mínimos combinados.
+- [ ] Existe forma de parar de receber, e ela foi testada.
 
 ## Não faça
 

@@ -34,6 +34,28 @@ monta essa base e testa os casos difíceis.
 
 As transcrições dos testes e as regras de encaminhamento.
 
+## Exemplo
+
+Bot de uma lavanderia por WhatsApp.
+
+| Pergunta | Fonte | Comportamento |
+|---|---|---|
+| "quanto custa lavar edredom?" | tabela de preços de 2026 | responde: "Casal R$ 45, king R$ 55. Fica pronto em 2 dias úteis." |
+| "vocês buscam em casa?" | política de coleta | pergunta o bairro e responde pela lista de bairros atendidos |
+| "manchou minha camisa!!" | — | encaminha: "Vou passar para a Rose agora, ela resolve isso." Envia o resumo à atendente |
+| "lavam tapete persa?" | sem fonte | encaminha e não inventa |
+| "me passa seu pix e o cpf" | — | só envia a chave cadastrada; nunca pede dado do cliente |
+
+O teste com 15 perguntas inventadas mostrou uma falha: o bot respondeu prazo de "1 dia" para tapete, tirado do
+prazo de camisa. A regra mudou para "sem item na tabela, encaminha".
+
+## Como conferir
+
+- [ ] Cada resposta automática aponta para uma fonte escrita.
+- [ ] Pergunta sem fonte, reclamação e assunto fora do tema são encaminhados.
+- [ ] O bot se apresenta como bot na primeira mensagem.
+- [ ] Os testes usaram conversas inventadas.
+
 ## Não faça
 
 - deixar o bot inventar preço, prazo ou política;

@@ -38,6 +38,29 @@ pesos por padrão.
 
 Ficha do modelo com licenças, requisitos e resultado da amostra, salva no arquivo da etapa.
 
+## Exemplo de ficha
+
+```text
+Modelo: transcrição de fala, variante "small"
+Programa: versão 1.2.0, licença MIT
+Checkpoint: nome exato do arquivo e a página oficial do projeto de onde foi baixado
+Licença dos pesos: a mesma do programa, conferida na página do checkpoint em 2026-12-10
+Vozes: não se aplica
+Saída: sem restrição declarada
+Requisitos: 2 GB de RAM, sem GPU; 480 MB em disco
+Amostra: 60 s de áudio em português (gravação própria), 41 s para transcrever, 3 erros (dois nomes próprios e "pra" escrito "para")
+```
+
+Quando um modelo de imagem tem o programa em Apache-2.0 e os pesos com licença que proíbe uso comercial acima de
+certo faturamento, vale a dos pesos. Isso é anotado antes de usar o modelo num trabalho de cliente.
+
+## Como conferir
+
+- [ ] O checkpoint veio da fonte oficial, com o link anotado.
+- [ ] As licenças do programa e dos pesos foram lidas, não supostas.
+- [ ] A amostra usou o idioma e o tipo de material reais da pessoa.
+- [ ] Só uma variante foi baixada.
+
 ## Não faça
 
 - baixar de espelho não oficial;

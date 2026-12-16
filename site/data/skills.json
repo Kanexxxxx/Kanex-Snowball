@@ -1,6 +1,6 @@
 {
-  "gerado_em": "2026-12-16T13:36:04.566789+00:00",
-  "revisao_git": "825bba6ba3cfa2eae9fb4cb851e7a8b32071d7a2",
+  "gerado_em": "2026-12-16T14:35:27.559427+00:00",
+  "revisao_git": "b300da5e301ce198b060a6c073e0023aedd7ec78",
   "totais": {
     "skills": 864,
     "agentes": 112,
@@ -89,7 +89,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1496,
+      "profundidade_bytes": 2841,
       "pacotes": [
         "automacoes"
       ],
@@ -105,7 +105,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1536,
+      "profundidade_bytes": 2565,
       "pacotes": [
         "3d-blender",
         "infantil-gratis"
@@ -138,7 +138,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 4,
-      "profundidade_bytes": 1482,
+      "profundidade_bytes": 3025,
       "pacotes": [
         "sites"
       ],
@@ -204,7 +204,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1377,
+      "profundidade_bytes": 2396,
       "pacotes": [
         "social-carrossel"
       ],
@@ -220,7 +220,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1451,
+      "profundidade_bytes": 2529,
       "pacotes": [
         "automacoes"
       ],
@@ -254,7 +254,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1293,
+      "profundidade_bytes": 2221,
       "pacotes": [
         "pesquisa-editorial",
         "youtube"
@@ -271,7 +271,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1338,
+      "profundidade_bytes": 2333,
       "pacotes": [
         "lotes-e-contexto"
       ],
@@ -287,7 +287,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1456,
+      "profundidade_bytes": 2495,
       "pacotes": [
         "video-ia-gerado"
       ],
@@ -303,7 +303,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1230,
+      "profundidade_bytes": 2931,
       "pacotes": [
         "apis",
         "produto-web-multiusuario"
@@ -320,7 +320,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1307,
+      "profundidade_bytes": 2309,
       "pacotes": [
         "pos-producao"
       ],
@@ -336,7 +336,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1498,
+      "profundidade_bytes": 2593,
       "pacotes": [
         "sites"
       ],
@@ -352,7 +352,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1353,
+      "profundidade_bytes": 2387,
       "pacotes": [
         "design-e-interface",
         "direcao-criativa"
@@ -385,7 +385,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1315,
+      "profundidade_bytes": 2246,
       "pacotes": [
         "quadrinhos-dublados"
       ],
@@ -401,7 +401,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1416,
+      "profundidade_bytes": 2352,
       "pacotes": [
         "audio",
         "video-ia-gerado"
@@ -452,7 +452,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1222,
+      "profundidade_bytes": 2147,
       "pacotes": [
         "canal-dark",
         "originalidade"
@@ -469,7 +469,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1384,
+      "profundidade_bytes": 2387,
       "pacotes": [
         "design-e-interface"
       ],
@@ -522,7 +522,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1355,
+      "profundidade_bytes": 2326,
       "pacotes": [
         "vendas-e-planilhas"
       ],
@@ -538,7 +538,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1190,
+      "profundidade_bytes": 2119,
       "pacotes": [
         "pesquisa-infantil"
       ],
@@ -572,7 +572,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1358,
+      "profundidade_bytes": 2370,
       "pacotes": [
         "modelos-e-plugins"
       ],
@@ -588,7 +588,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1375,
+      "profundidade_bytes": 2329,
       "pacotes": [
         "pesquisa-metricas",
         "shorts-faceless"
@@ -605,7 +605,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 4,
-      "profundidade_bytes": 1276,
+      "profundidade_bytes": 2596,
       "pacotes": [
         "automacoes",
         "lotes-e-contexto"
@@ -641,7 +641,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1171,
+      "profundidade_bytes": 2075,
       "pacotes": [
         "ia-local"
       ],
@@ -747,7 +747,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1208,
+      "profundidade_bytes": 2214,
       "pacotes": [
         "modelos-e-plugins"
       ],
@@ -763,7 +763,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1322,
+      "profundidade_bytes": 2495,
       "pacotes": [
         "canal-dark",
         "pesquisa-editorial"
@@ -780,7 +780,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1469,
+      "profundidade_bytes": 2488,
       "pacotes": [
         "marketing",
         "negocio-crm",
@@ -798,7 +798,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1311,
+      "profundidade_bytes": 2354,
       "pacotes": [
         "dados-simulacao",
         "pesquisa-metricas"
@@ -815,7 +815,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1262,
+      "profundidade_bytes": 2257,
       "pacotes": [
         "design-jogavel"
       ],
@@ -831,7 +831,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1363,
+      "profundidade_bytes": 2277,
       "pacotes": [
         "ia-na-nuvem"
       ],
@@ -932,7 +932,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1103,
+      "profundidade_bytes": 2161,
       "pacotes": [
         "edicao-hibrida"
       ],
@@ -1004,7 +1004,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1267,
+      "profundidade_bytes": 2308,
       "pacotes": [
         "design-jogavel",
         "jogos-producao"
@@ -1038,7 +1038,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1378,
+      "profundidade_bytes": 2495,
       "pacotes": [
         "video-ia-gerado"
       ],
@@ -1128,7 +1128,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1300,
+      "profundidade_bytes": 2359,
       "pacotes": [
         "documentos-para-entrega",
         "vendas-e-planilhas"
@@ -1145,7 +1145,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1405,
+      "profundidade_bytes": 3134,
       "pacotes": [
         "curadoria-comunitaria",
         "descoberta",
@@ -1166,7 +1166,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1493,
+      "profundidade_bytes": 2567,
       "pacotes": [
         "marketing",
         "social-carrossel",
@@ -1204,7 +1204,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1121,
+      "profundidade_bytes": 1909,
       "pacotes": [
         "pos-producao"
       ],
@@ -1237,7 +1237,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1152,
+      "profundidade_bytes": 2163,
       "pacotes": [
         "canal-dark",
         "originalidade"
@@ -1254,7 +1254,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1238,
+      "profundidade_bytes": 2295,
       "pacotes": [
         "essencial",
         "shorts-faceless"
@@ -1546,7 +1546,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1252,
+      "profundidade_bytes": 2229,
       "pacotes": [
         "dados-simulacao"
       ],
@@ -1581,7 +1581,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1382,
+      "profundidade_bytes": 3049,
       "pacotes": [
         "jogos-producao"
       ],
@@ -1597,7 +1597,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1084,
+      "profundidade_bytes": 2065,
       "pacotes": [
         "tiktok-reels",
         "youtube"
@@ -1614,7 +1614,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1224,
+      "profundidade_bytes": 2159,
       "pacotes": [
         "quadrinhos-dublados"
       ],
@@ -1630,7 +1630,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1129,
+      "profundidade_bytes": 2168,
       "pacotes": [
         "pesquisa-metricas"
       ],
@@ -1646,7 +1646,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1370,
+      "profundidade_bytes": 2249,
       "pacotes": [
         "audio"
       ],
@@ -1733,7 +1733,7 @@
       "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
       "validacao": "Conteúdo original da biblioteca",
       "maturidade": 3,
-      "profundidade_bytes": 1314,
+      "profundidade_bytes": 2237,
       "pacotes": [
         "direcao-criativa"
       ],

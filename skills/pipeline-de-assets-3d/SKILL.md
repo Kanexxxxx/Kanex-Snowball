@@ -36,6 +36,26 @@ Exporte um objeto de teste e confira no motor: importação, colisão, luz e mem
 
 Um objeto original que entra no motor sem ajuste manual, com as regras registradas.
 
+## Exemplo
+
+Blender para Godot 4, num jogo de fazenda.
+
+1. Objeto de prova: `prop_cerca_01`, uma cerca de 2 m de largura por 1 m de altura.
+2. No Blender, a escala da cena fica em metros, o pivô no centro da base e as transformações aplicadas
+   (Ctrl+A, "All Transforms").
+3. Exportação em glTF binário (`.glb`), com +Y para cima e "Apply Modifiers" ligado.
+4. No Godot, a cerca entrou deitada. A causa era a rotação não aplicada no Blender: corrigida na origem, nunca no
+   motor.
+5. A colisão foi gerada pelo sufixo `-col` no nome da malha simples, e o personagem para na cerca.
+6. Memória: 1.240 triângulos e uma textura de 1024 px, dentro do orçamento de 2 mil triângulos por objeto pequeno.
+
+## Como conferir
+
+- [ ] O objeto de prova entra no motor com escala, rotação e colisão certas, sem nenhum ajuste manual.
+- [ ] As regras estão escritas num arquivo que acompanha o projeto.
+- [ ] Os nomes seguem o padrão e não têm espaços nem acentos.
+- [ ] Cada textura ou modelo de terceiros tem a licença registrada.
+
 ## Não faça
 
 - exportar 50 modelos antes de testar um;

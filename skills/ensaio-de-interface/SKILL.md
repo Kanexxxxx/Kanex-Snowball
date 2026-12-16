@@ -33,6 +33,30 @@ conduz esse teste curto.
 
 Registro do teste (cenário, cliques, hesitação, resultado), a mudança feita e o reteste, salvos no arquivo da etapa.
 
+## Exemplo
+
+Site de um pet shop com banho e tosa. Cenário: "Seu cachorro precisa de banho na sexta à tarde. Marque."
+
+| Momento | Observado |
+|---|---|
+| primeiro clique | "Serviços", em vez de "Agendar" |
+| hesitação | 25 s na tabela de preços: não sabia o porte do cachorro ("médio é até quantos quilos?") |
+| resultado | marcou, mas para a sexta da semana seguinte, porque o calendário abria no mês |
+| pergunta final | "esperava ver logo os horários livres" |
+
+Mudança: um botão "Marcar banho" no topo, que abre direto nos horários livres desta semana. O porte passou a
+ser mostrado com o peso ("médio: 10 a 25 kg").
+
+No reteste com outra pessoa, ela marcou em 40 s. Pelo teclado, o foco sumia no calendário; isso foi corrigido
+e testado de novo.
+
+## Como conferir
+
+- [ ] O cenário foi dado sem dizer onde clicar.
+- [ ] Ninguém ajudou durante o teste.
+- [ ] O reteste usou o mesmo cenário depois da mudança.
+- [ ] A tarefa foi feita também por teclado e numa tela de 390 px.
+
 ## Não faça
 
 - explicar o site antes do teste;

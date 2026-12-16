@@ -35,6 +35,29 @@ isso: uma versão feia e rápida para decidir o enquadramento.
 
 Os três quadros e a lista de ajustes de câmera ou pose. Salve o caminho na passagem do episódio.
 
+## Exemplo
+
+Cena: uma bola de futebol cai de uma prateleira, quica na mesa e para nos pés de uma criança.
+
+1. Bola, prateleira, mesa e criança como formas cinza simples (esfera, cubos, cápsula).
+2. Câmera a 1,20 m de altura, lente de 35 mm, e uma luz de área.
+3. Três poses renderizadas a 25% (480 × 270): a queda, o quique na mesa e a bola parada nos pés.
+
+| Pose | Problema a 390 px | Ajuste |
+|---|---|---|
+| queda | a bola se confunde com a prateleira escura | câmera 20° mais baixa, contra a parede clara |
+| quique | a bola atravessa 2 cm da mesa no quadro 34 | colisão ajustada e chave corrigida |
+| pés | a criança fora do quadro | lente de 28 mm |
+
+Cada render de previs levou 8 s. Só depois da aprovação entraram os materiais e as 256 amostras.
+
+## Como conferir
+
+- [ ] As três poses foram vistas no tamanho do celular.
+- [ ] Nenhum objeto flutua nem atravessa outro.
+- [ ] Os renders de teste estão em resolução e amostras baixas.
+- [ ] Modelos de terceiros, se houver, têm licença registrada.
+
 ## Não faça
 
 - texturizar antes de aprovar o movimento;

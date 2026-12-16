@@ -32,6 +32,27 @@ palavras e testa se a pessoa se reconhece no texto.
 
 Lista de palavras usadas e evitadas, as duas amostras e a escolha da pessoa, salvas no arquivo da etapa.
 
+## Exemplo
+
+Doceria de uma confeiteira em Belém. Coleta: 40 mensagens dela e 25 avaliações de clientes, com consentimento.
+
+| Usa | Evita |
+|---|---|
+| "docinho de festa", "caprichado", "encomenda", "cupuaçu da feira" | "gourmet", "experiência", "artesanal premium" |
+| clientes: "derrete", "não é enjoativo", "chegou certinho" | — |
+
+- **Amostra A:** "Brigadeiro de cupuaçu da feira do Ver-o-Peso. Não é enjoativo, e chega certinho na festa."
+- **Amostra B:** "Uma experiência gourmet artesanal com sabores da Amazônia."
+
+Ela escolheu a A e disse que a B "parece loja de shopping". As duas listas foram para `.agente-local/perfil.md`.
+
+## Como conferir
+
+- [ ] As palavras vieram de frases reais, não de suposição.
+- [ ] A pessoa escolheu entre duas amostras sem saber qual era "a certa".
+- [ ] Nomes de clientes não aparecem em lugar nenhum.
+- [ ] Os contraexemplos estão guardados junto dos exemplos.
+
 ## Não faça
 
 - inventar bordão;

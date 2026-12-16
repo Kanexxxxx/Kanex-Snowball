@@ -34,6 +34,29 @@ troca o enfeite por conteúdo real e testa se **a tarefa principal ficou mais f�
 
 Antes e depois, com a tarefa principal feita por alguém.
 
+## Exemplo
+
+Página inicial de um eletricista autônomo.
+
+| Antes | Por que é genérico | Depois |
+|---|---|---|
+| "Soluções elétricas inovadoras para o seu lar" | serviria para qualquer empresa | "Chuveiro desarmando? Atendo Vila Mariana e Saúde no mesmo dia." |
+| três cards com ícone de raio, casa e ferramenta | modelo pronto | foto de um quadro de disjuntores que ele refez, com "antes" e "depois" |
+| gradiente roxo no topo | não tem relação com o ofício | fundo claro, com o número do WhatsApp em destaque |
+
+Comparação com três sites de eletricistas da mesma cidade: dois escondiam o telefone no rodapé. A tarefa
+dominante ("chamar agora") foi para o topo.
+
+Teste: uma pessoa teve de chamar o eletricista para um chuveiro queimado. Antes levou 35 s procurando o contato;
+depois, 6 s.
+
+## Como conferir
+
+- [ ] Nenhuma frase da página serviria, sem mudar, para outro negócio.
+- [ ] A tarefa principal foi feita por alguém, com tempo medido antes e depois.
+- [ ] O foco do teclado é visível em todos os botões.
+- [ ] A página funciona a 390 px, sem rolagem lateral.
+
 ## Não faça
 
 - "melhorar" adicionando mais enfeite;

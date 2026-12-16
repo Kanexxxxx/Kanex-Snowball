@@ -59,7 +59,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "d50df592fe5f2215c978c86d90211f168a7083d194efb6e02bb92c5ab09bd547",
+    "sha256_manifesto": "d8c68bb24f91c76bcf22e6aacf72df3ce28250f332b8a752d601639435d5033f",
     "aviso": "skills/automacao-de-e-mail/LICENSE",
     "caminho": "skills/automacao-de-e-mail/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -72,7 +72,7 @@
     "versao": "edição no repositório",
     "licenca": "Aviso permissivo próprio",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "26565f0bb29ab9bdb37f3e5accf9369b473dc4a21e2778c1512d9921e44f81e9",
+    "sha256_manifesto": "4794204767bf23e72f97c2ff99c333b499937088f49c471c524270304f8d64b7",
     "aviso": "skills/blender-previs-local/LICENSE",
     "caminho": "skills/blender-previs-local/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -98,7 +98,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "11e585804527aa5cd55478a89b02fc8bdd866d55573767dfb8a43df580064407",
+    "sha256_manifesto": "35d42715124501d327c28f4b1ea65252da8bebd2e20f21614cbffeb2dfc4ef03",
     "aviso": "skills/briefing-de-site/LICENSE",
     "caminho": "skills/briefing-de-site/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -150,7 +150,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "64dec084f6a00a921910cde4648df2bac55fdb7051bb9b979417bba44dcc35bb",
+    "sha256_manifesto": "91e550345fe07d1e79cc625fa9981f881445ae7e2916499b7f81c483d26bed98",
     "aviso": "skills/carrossel-visual/LICENSE",
     "caminho": "skills/carrossel-visual/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -163,7 +163,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "5bfca861b09d1631ff1bf7003fc035895fabb209e0c25badcab4315106d22aaf",
+    "sha256_manifesto": "facd6bad8a8105e73a0aded823f2f41ca71a5fa4563ccb9feab043892983e53f",
     "aviso": "skills/chatbot-de-atendimento/LICENSE",
     "caminho": "skills/chatbot-de-atendimento/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -189,7 +189,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "43169c2cf64e4524f522dde6f4c25cb2d181fa8e6182e7c24eac547cbf95cc2a",
+    "sha256_manifesto": "051f0b2f4a57134e588c0e259ac2989b37090738273a189db3bcc63fd7004324",
     "aviso": "skills/comentarios-para-pauta/LICENSE",
     "caminho": "skills/comentarios-para-pauta/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -202,7 +202,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "177db00089d825f1b26eebed945c568e1fb47e30de78a41014f09bc2ca4005cb",
+    "sha256_manifesto": "b419117993ca96dfc47e04693faf7aa03d7c150c113d26ce17f8b52f2440ce7e",
     "aviso": "skills/contexto-por-entrega/LICENSE",
     "caminho": "skills/contexto-por-entrega/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -215,7 +215,7 @@
     "versao": "edição no repositório",
     "licenca": "Aviso permissivo próprio",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "cfd9b93d799db9ab92523b36ea2f1a87366dc2585c19075e176a4920c9308ddb",
+    "sha256_manifesto": "fe29dc1a2defcf194e7d2d4b7d3154fcb84b08cc548d006367542a5f3c059b5c",
     "aviso": "skills/continuidade-de-elenco/LICENSE",
     "caminho": "skills/continuidade-de-elenco/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -228,7 +228,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "dee7632067991af3614c431e79b3582bbcd233a85dd892d2746fb0f71de1f3e5",
+    "sha256_manifesto": "e29fffe09aa2eeb5573cea9c174606c5b5246b240f8af8969384a40580dad0ce",
     "aviso": "skills/contrato-de-api/LICENSE",
     "caminho": "skills/contrato-de-api/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -241,7 +241,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "93c7bd60607aa48dd1145a8477d6dfa72ed14e92dc07b700a40ff8ef20c13ec0",
+    "sha256_manifesto": "2db2e31beb9f26059895ca3013cbcc82abd852c1260cfbaef2d2c3df44d0ec3b",
     "aviso": "skills/cortes-sem-mudar-promessa/LICENSE",
     "caminho": "skills/cortes-sem-mudar-promessa/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -254,7 +254,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "be873635fdb09ff725d310315e2de652ad930bd4bb0a38681126caf133427f71",
+    "sha256_manifesto": "4041f866a73c120123c960b86889aebe8b73d7b02db083f59228b3d97939afbf",
     "aviso": "skills/critica-de-interface/LICENSE",
     "caminho": "skills/critica-de-interface/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -267,7 +267,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "547f5455e25287e109b353c47d6bc9b71f4cdac4e5791a1ea90f3c5c5d3bdbfe",
+    "sha256_manifesto": "2067350c1c4e5dad1985c01b8a753d62c085d5a6393fc9c288ea4ab1819ab773",
     "aviso": "skills/critica-de-tipografia/LICENSE",
     "caminho": "skills/critica-de-tipografia/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -293,7 +293,7 @@
     "versao": "edição no repositório",
     "licenca": "Aviso permissivo próprio",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "81738e67fc5356dcd54d6404e31106a19a8afe0a35fab30dd86b508ba7601989",
+    "sha256_manifesto": "4814eec6a251a9ca5c898c9111f9d3fa17b54ba0a0821d34b8e98e9401c23242",
     "aviso": "skills/curadoria-de-quadrinhos/LICENSE",
     "caminho": "skills/curadoria-de-quadrinhos/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -306,7 +306,7 @@
     "versao": "edição no repositório",
     "licenca": "Aviso permissivo próprio",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "cd6244e8599e124d1f815d9bf350ca2c66606441b4348c8deb6848e195d56055",
+    "sha256_manifesto": "29c50a717e54301fc8ba6a22386bacab7b51f0aead5d8828953bfd262b8b811e",
     "aviso": "skills/custo-por-episodio/LICENSE",
     "caminho": "skills/custo-por-episodio/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -345,7 +345,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "ca39af9eb1aecccb6cff36f28e0fee5dfa43db5ece0164dfc0fe969aea2c0a52",
+    "sha256_manifesto": "806e37396c8f979733d0aee2e819ef9bb80c3dd84e255f9050c3ec807f94058f",
     "aviso": "skills/direcao-com-consequencia/LICENSE",
     "caminho": "skills/direcao-com-consequencia/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -358,7 +358,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "c3c826840551864ed1f302bf08877e2463a803562ccd67b75c1058f634871ca4",
+    "sha256_manifesto": "5f9ee9ebc9c351e7ef8929c97cbbd2cc9d396862ec933f10793707bcec2e3685",
     "aviso": "skills/ensaio-de-interface/LICENSE",
     "caminho": "skills/ensaio-de-interface/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -397,7 +397,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "62a6214a9ec6cdd03fb02065c8e4538029767de500ae8097e9c1fc5f4686e43e",
+    "sha256_manifesto": "bf14d6c7a491195120ce5a18102746d65b5a583e02dfdf66f37ac8393c652201",
     "aviso": "skills/experimento-de-loja/LICENSE",
     "caminho": "skills/experimento-de-loja/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -410,7 +410,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "8aa8ebbfd536272cb657c4eb1f823b0c5f6e5b4fb7fec92575e77d3bb1d95f97",
+    "sha256_manifesto": "b9c72048c517e1164302470b5eccfc7ad7fd2a978183176d827e7faf797bb3b0",
     "aviso": "skills/ficha-de-bichos/LICENSE",
     "caminho": "skills/ficha-de-bichos/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -436,7 +436,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "0f7361017ad954c0fe10d360ecb4f5d68ed78ed4ff846096f4ec95e6a9ed9695",
+    "sha256_manifesto": "0a05023cb7f59d67443ed9a847169081eb07fffaaf094a233302a691d4745562",
     "aviso": "skills/ficha-de-modelo-e-peso/LICENSE",
     "caminho": "skills/ficha-de-modelo-e-peso/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -449,7 +449,7 @@
     "versao": "edição no repositório",
     "licenca": "Aviso permissivo próprio",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "497185eecb40ac81dc28a81689bc60e9b5b320516bc163e770a625ab799b4497",
+    "sha256_manifesto": "0895ebb03883d370bdfbb21e0687b92546739086898c7d2200e96233f2eaf761",
     "aviso": "skills/ficha-de-referencia/LICENSE",
     "caminho": "skills/ficha-de-referencia/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -462,7 +462,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "a555c02610114bc85417e5bf55ec6329c67ccf7c0dc848ab916af4b64059acbc",
+    "sha256_manifesto": "1e71a5fe3384cc39c919cea9b726879d80e3791fce4209093017b59c9e702209",
     "aviso": "skills/fila-com-retomada/LICENSE",
     "caminho": "skills/fila-com-retomada/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -488,7 +488,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "b179374d84ef97235d88df5e329235bdcc022ce19c2442e63239ea8c2eebef9a",
+    "sha256_manifesto": "de44ee625d12fccc5b8768f8ce24de4d1f8aa70b3036a2a3d7a1f46b1bbc0772",
     "aviso": "skills/gpu-em-compartilhamento/LICENSE",
     "caminho": "skills/gpu-em-compartilhamento/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -566,7 +566,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "cfc6588999495464033570ddcb47483c70cea82180b574ef111d5f116358c17e",
+    "sha256_manifesto": "6d6f79f3e048ff2f13b80fbd813b20cf81eb352d83444dfd54b5e5db18790d55",
     "aviso": "skills/mapa-de-plugin/LICENSE",
     "caminho": "skills/mapa-de-plugin/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -579,7 +579,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "acafc6f1dff150666d9a52fb227b1ec0ff642d134b2959d2f540337f61bf7a3e",
+    "sha256_manifesto": "9bf6a57fec6e3b57a8ac8f3d1c1713ac95b8c5e46136e9b17cf6ed2d9af022bf",
     "aviso": "skills/mapa-de-referencias/LICENSE",
     "caminho": "skills/mapa-de-referencias/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -592,7 +592,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "b55a7154cd337b50598d58753b4426fe077d3839c6c71360cffc5ee8979120cb",
+    "sha256_manifesto": "3e24c1f8045cd4e1535248178755a0c7453870ebdc6b38715d22ec65ca425b4f",
     "aviso": "skills/marketing-de-experimento/LICENSE",
     "caminho": "skills/marketing-de-experimento/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -605,7 +605,7 @@
     "versao": "edição no repositório",
     "licenca": "Aviso permissivo próprio",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "6b167ced4d466032e82884215814c51bebae86a46d629b99e874eb100e26aadc",
+    "sha256_manifesto": "5f619de5eec84ff0d8767bc40e28c845b5fd2291357b8ff4dca7add37b2e12ac",
     "aviso": "skills/metricas-por-coorte/LICENSE",
     "caminho": "skills/metricas-por-coorte/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -618,7 +618,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "30f093468e9245f662d1ff1bfc26a34173a57689e25de5cbe68e24b841471a6d",
+    "sha256_manifesto": "f136606b3926e9c024490075d34fcbf15c0498af4db1cd0ef1503f78bd336016",
     "aviso": "skills/nivel-com-identidade/LICENSE",
     "caminho": "skills/nivel-com-identidade/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -631,7 +631,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "8a1a973d9582bf5668d85d490bbc1b442ece556ed3465020e87b2a29f0914e8c",
+    "sha256_manifesto": "7c2c0893f440e6d462a5d134e5c64f4fbf0535addfc5cb39d988adadf2051577",
     "aviso": "skills/nuvem-com-teto/LICENSE",
     "caminho": "skills/nuvem-com-teto/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -709,7 +709,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "577defcea57fc61530b6b87aee71ffa79a45c617dabe96a748baaa4019a4dced",
+    "sha256_manifesto": "8b39b9a07e804bfbc9589810a7ba199d174d94084b8becd8d3c83bc085f65013",
     "aviso": "skills/passagem-editor-manual/LICENSE",
     "caminho": "skills/passagem-editor-manual/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -761,7 +761,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "30e46e759d5b6b2fd018d2bf4d9abb2c74e4a91d71878e76291d537a3921ace2",
+    "sha256_manifesto": "a4a47abbd40f257f68bd1cacc5d4cdab256aa2e37d694689a1d5cda7f82c36a3",
     "aviso": "skills/pipeline-de-assets-3d/LICENSE",
     "caminho": "skills/pipeline-de-assets-3d/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -787,7 +787,7 @@
     "versao": "edição no repositório",
     "licenca": "Aviso permissivo próprio",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "a93df8a93f604f501cde8a812761c7ee8e57af1b305b4e7439426e364e41952c",
+    "sha256_manifesto": "124752b2dbb73dadb37a110b83242d6f5b491f9443efbe68813257e8246d9e49",
     "aviso": "skills/prompt-de-clipe/LICENSE",
     "caminho": "skills/prompt-de-clipe/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -852,7 +852,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "0f6c42a8a150b19ad02fe5950d8c7f8d67896972fd293774bec9f3d6348e7ad1",
+    "sha256_manifesto": "89b9f38f1286370cf9b1f599bd14030e4a785064fa1eb8e8fc181ec7be52c8a3",
     "aviso": "skills/qualidade-de-planilha/LICENSE",
     "caminho": "skills/qualidade-de-planilha/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -865,7 +865,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "f80ba259b641bb8a4d833d2ce3112b747d6e32df2caeb0158380eb2d14d91721",
+    "sha256_manifesto": "63854ada0d5835bfc64b20c7a4511702aedf5feab9c7ecb7d36e8542cf6a097c",
     "aviso": "skills/registro-de-aprendizado/LICENSE",
     "caminho": "skills/registro-de-aprendizado/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -878,7 +878,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "ed5e20d1d62ac7c3fae202af86bcf5b56a50c06643753eb5c00ca3b38324af12",
+    "sha256_manifesto": "5baf77dcb73f56548bf9602ab927c71b6230c608064112edf1de8ba167c8cd2a",
     "aviso": "skills/repurpose-com-proposito/LICENSE",
     "caminho": "skills/repurpose-com-proposito/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -904,7 +904,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "922f7f52158260a9c79f73d4098923150ceb67286fd6629af7a09a0d4644d6c1",
+    "sha256_manifesto": "86782733c4409f7f9edef10332d911a041d4220b7ce47954589651eaeec1dec7",
     "aviso": "skills/ritmo-com-impacto/LICENSE",
     "caminho": "skills/ritmo-com-impacto/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -930,7 +930,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "6fd1f304b8624287fcb7166c3e1334c43d46ba8927e51a3af91d5ae03a4a0fa0",
+    "sha256_manifesto": "db13d7a243d00433fff0e27c0a96d8dce40e99d747226acbd7eaf117b3977623",
     "aviso": "skills/roteiro-com-voz-humana/LICENSE",
     "caminho": "skills/roteiro-com-voz-humana/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -943,7 +943,7 @@
     "versao": "edição no repositório",
     "licenca": "Aviso permissivo próprio",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "746a6219593ff0f7c5d664068dba94ac148ddc6d12c29dace36c5beb423648ea",
+    "sha256_manifesto": "5818c58fcf9eb447eb114c9f22cd453ba3b8e40e434e1078dda26171dfd9e7f3",
     "aviso": "skills/roteiro-por-cena/LICENSE",
     "caminho": "skills/roteiro-por-cena/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -1164,7 +1164,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "a652a4f5e1652aea9ea7200901a1803a1dfa99a000ebb6559971950fd9f77c02",
+    "sha256_manifesto": "7dff9d760b166487b18a5944c9a4d64c7fcb89e2c89414af6d4c8c95d1b36058",
     "aviso": "skills/simulacao-de-estrategia/LICENSE",
     "caminho": "skills/simulacao-de-estrategia/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -1190,7 +1190,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "6d27380c4ee55d39e5d53b1c387e704b090bb850a1c55be680719262a4af7146",
+    "sha256_manifesto": "245e7db916dddf370a856f162dddbc3578cada2d1f49491f4a6894beb58ad1d1",
     "aviso": "skills/teste-de-mecanica/LICENSE",
     "caminho": "skills/teste-de-mecanica/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -1203,7 +1203,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "4a937f4540cabfb8081d0a11488024bf1a43e869bc65e73d051a3d3548da6b23",
+    "sha256_manifesto": "87921d37a02446524a94db5dcd7218c656409e2747bfd2eddc44b483d87403bd",
     "aviso": "skills/thumbnail-e-primeiro-quadro/LICENSE",
     "caminho": "skills/thumbnail-e-primeiro-quadro/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -1216,7 +1216,7 @@
     "versao": "edição no repositório",
     "licenca": "Aviso permissivo próprio",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "d55042e664858e521f9b372bf65439e8c84067b3111dcd03f484c3784448e679",
+    "sha256_manifesto": "6f8490c76e141dd83c361a01cb11f07a4b324a04c60a3e02d2c4b44183c5e2d7",
     "aviso": "skills/timing-de-humor/LICENSE",
     "caminho": "skills/timing-de-humor/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -1229,7 +1229,7 @@
     "versao": "edição no repositório",
     "licenca": "Aviso permissivo próprio",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "e3bf11aedad9513f18e5ce986c6655849896236c135c9cf8cafccdd1c4562e67",
+    "sha256_manifesto": "46f0f53bc3373c915977d0775f5c395006a8274dbd28825fcaa7e02aa3c2b313",
     "aviso": "skills/titulos-e-creditos/LICENSE",
     "caminho": "skills/titulos-e-creditos/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -1242,7 +1242,7 @@
     "versao": "edição no repositório",
     "licenca": "Aviso permissivo próprio",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "14789463f997199741d95a7788dc4d924a9c3a8deee1c0803745b33928389a5a",
+    "sha256_manifesto": "b5dcf058113ac68b93688b2435eeba7a24a6d3570df0e6af1afd616dce6318e3",
     "aviso": "skills/transcricao-local/LICENSE",
     "caminho": "skills/transcricao-local/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."
@@ -1307,7 +1307,7 @@
     "versao": "edição no repositório",
     "licenca": "MIT",
     "validacao": "Conteúdo original da biblioteca",
-    "sha256_manifesto": "dc7589c57f239a0989a465ded3280a53850d836d5ce25a7521937759bf160eb7",
+    "sha256_manifesto": "23bb219058fef93241ff2786cd87390c3ad3b98a1895977dba2e830123e2eb2e",
     "aviso": "skills/vocabulario-da-marca/LICENSE",
     "caminho": "skills/vocabulario-da-marca/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto."

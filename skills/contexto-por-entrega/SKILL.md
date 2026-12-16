@@ -32,6 +32,28 @@ transforma tarefas repetitivas em scripts, medindo se a qualidade se manteve.
 
 Registro por piloto: arquivos lidos, scripts usados, tempo e resultado.
 
+## Exemplo
+
+Série de 12 páginas de produto para uma loja de cerâmica.
+
+| Piloto | O que a IA lia | Tempo | Retrabalho |
+|---|---|---|---|
+| página 1 (antes) | conversa inteira, catálogo de 40 peças, todas as fotos | 38 min | 2 rodadas: errou o preço de uma caneca |
+| página 2 (depois) | `PASSAGEM.md` (objetivo, decisões), a linha da peça no catálogo, a lista de fotos | 14 min | nenhuma |
+
+O que virou script: conferir que as fotos têm até 300 KB e que o preço da página bate com a planilha. A IA lê
+só a saída ("12 de 12 ok").
+
+O critério de qualidade ("o texto cita a argila e o forno usados") continua na `PASSAGEM.md` e foi conferido
+nas duas.
+
+## Como conferir
+
+- [ ] Os dois pilotos são da mesma tarefa, para comparar de forma justa.
+- [ ] O critério de qualidade está escrito e foi aplicado nos dois.
+- [ ] Os números de tempo ou tokens vêm de medição; o que é estimativa está marcado assim.
+- [ ] Nenhum histórico da pessoa foi apagado; foi só resumido.
+
 ## Não faça
 
 - cortar o critério de qualidade;

@@ -38,6 +38,29 @@ e prazo** e lista o que precisa ser apagado no fim para parar de cobrar.
 
 Estimativa, teto, prazo e a lista do que continua cobrando. Registre em `.agente-local/custos.md`.
 
+## Exemplo
+
+Render de uma animação de 2 minutos que levaria 30 horas no notebook da pessoa.
+
+| Custo | Conta | Valor |
+|---|---|---|
+| máquina com GPU | US$ 0,60/h × 6 h, com 50% de margem (9 h) | US$ 5,40 |
+| disco | 50 GB × 2 dias | US$ 0,30 |
+| saída de dados | 8 GB de quadros baixados | US$ 0,70 |
+| **teto** | | **US$ 8,00 e 2 dias** |
+
+O teste com uma cena de 5 segundos levou 14 minutos, e o total estimado ficou em 5,6 h, dentro da margem.
+
+No fim, a lista do que continua cobrando: o disco extra (apagado), um snapshot automático criado pelo serviço
+(apagado) e o IP fixo reservado (liberado). A fatura do dia seguinte mostrou US$ 6,10.
+
+## Como conferir
+
+- [ ] O teto e o prazo foram escritos e aprovados antes de ligar a máquina.
+- [ ] O teste usou arquivo sem dados privados.
+- [ ] No painel do serviço, nada fica ativo depois do fim.
+- [ ] O gasto real está em `.agente-local/custos.md`.
+
 ## Não faça
 
 - deixar máquina ligada "para usar depois";

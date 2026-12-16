@@ -31,6 +31,24 @@ miniatura** e confere em que segundo a promessa se cumpre.
 
 Duas opções de capa e o segundo em que a promessa é comprovada.
 
+## Exemplo
+
+Canal de conserto de bicicleta, vídeo "Corrente que pula marcha: o ajuste de 2 minutos".
+
+- **Capa A:** a mão girando o parafuso de regulagem em close, com a palavra "2 MIN".
+- **Capa B:** a corrente saltando entre duas engrenagens, borrada de movimento, sem texto.
+- No celular, a 160 px de largura, a capa A ainda se lê; na B a corrente vira uma mancha. Fica a A.
+- O vídeo só mostra o parafuso aos 1:40. Para cumprir a promessa cedo, os primeiros 4 segundos passam a mostrar
+  o antes e depois da troca de marcha, e a explicação vem depois.
+- "Nunca mais vai pular" foi descartado: é exagero, porque cabo gasto volta a dar problema.
+
+## Como conferir
+
+- [ ] As duas capas foram vistas a 160 px de largura, numa tela de celular de verdade.
+- [ ] Há uma anotação no formato "promessa comprovada aos 0:04", com o tempo real.
+- [ ] Nenhuma palavra da capa promete o que o vídeo não mostra.
+- [ ] Toda imagem de terceiros na capa tem a licença registrada.
+
 ## Não faça
 
 - capa enganosa;

@@ -31,6 +31,26 @@ escolhe **um perfil de uso** que não trava a máquina.
 
 Medição comparável por perfil, com a taxa de falha.
 
+## Exemplo
+
+Notebook com placa de 6 GB, gerando imagens com um modelo local enquanto a pessoa estuda no mesmo computador.
+
+| Perfil | Lote | Resolução | VRAM | Tempo/imagem | Falhas em 20 | Dá para usar o PC? |
+|---|---|---|---|---|---|---|
+| compartilhado | 1 | 512 px | 4,1 GB (68%) | 14 s | 0 | sim, navegador e PDF sem travar |
+| dedicado | 2 | 768 px | 5,6 GB (93%) | 19 s | 3 (falta de memória) | não |
+| dedicado | 1 | 768 px | 4,9 GB (82%) | 11 s | 0 | só à noite |
+
+A decisão foi usar o perfil compartilhado de dia e o terceiro à noite. O lote 2 foi descartado: passa de 90%
+e falha.
+
+## Como conferir
+
+- [ ] A mesma tarefa e o mesmo número de itens foram medidos em cada perfil.
+- [ ] Ficou anotado o pico de VRAM, não só a média.
+- [ ] Nenhum processo seguiu rodando depois do teste (no gerenciador de tarefas ou com `nvidia-smi`).
+- [ ] A pessoa sabe qual perfil usar e quando.
+
 ## Não faça
 
 - rodar no máximo sem avisar;

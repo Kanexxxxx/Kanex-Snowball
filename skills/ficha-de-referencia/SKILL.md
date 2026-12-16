@@ -34,6 +34,31 @@ com evidência por segundo e duas ideias para testar.
 
 Ficha datada com evidência por segundo e duas hipóteses testáveis. Salve o caminho na passagem do episódio.
 
+## Exemplo
+
+Referência: vídeo de 4 minutos de outra pessoa montando uma horta vertical com garrafas PET, assistido em
+15/12/2026.
+
+| Tempo | O que acontece |
+|---|---|
+| 0:00 | a parede já pronta, cheia de alface (a recompensa aparece primeiro) |
+| 0:02 | primeiro corte: garrafa sendo cortada |
+| 0:00–0:40 | um corte a cada 2 a 3 s, fala curta |
+| 1:10 | primeira explicação longa (20 s, sem corte) |
+| 3:30 | a colheita: a promessa se cumpre de novo |
+
+O canal da pessoa é sobre temperos em vaso.
+
+- **Experimento 1:** abrir com o vaso de manjericão pronto, antes de qualquer fala.
+- **Experimento 2:** trocar a explicação longa por três cortes com legenda na tela.
+
+## Como conferir
+
+- [ ] A ficha tem título, fonte e data da referência.
+- [ ] Cada observação tem um segundo marcado.
+- [ ] Os experimentos são para o canal da pessoa, não uma cópia da referência.
+- [ ] Nenhum trecho da referência vai para o material publicado.
+
 ## Não faça
 
 - copiar roteiro ou visual;

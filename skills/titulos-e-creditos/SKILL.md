@@ -31,6 +31,26 @@ opções para quem cria revisar e copiar.
 
 Texto da publicação pronto para copiar depois da revisão. Salve o caminho na passagem do episódio.
 
+## Exemplo
+
+Vídeo de 8 minutos ensinando a fazer pão de fermentação natural numa cozinha pequena.
+
+| Título | Promessa | Cumpre? |
+|---|---|---|
+| Fermento natural em 5 dias, numa cozinha de 4 m² | método + limitação real | sim, mostra os 5 dias |
+| O pão que meu avô fazia, sem batedeira | memória + simplicidade | parcial: o avô só aparece numa foto |
+| Pão perfeito na primeira tentativa | resultado garantido | não: a primeira fornada deu errado no vídeo |
+
+Fica o primeiro. A descrição traz: "Trilha: 'Manhã de feira', de autor X, licença CC BY 4.0, link; cortada para
+40 s. Foto do avô: acervo da família, com autorização". São três hashtags: #pão, #fermentacaonatural, #cozinhapequena.
+
+## Como conferir
+
+- [ ] Cada título foi comparado com o que o vídeo final mostra, minuto a minuto.
+- [ ] O título escolhido aparece inteiro na tela do celular, sem reticências.
+- [ ] Cada item de terceiros tem autor, link, licença e o que foi modificado.
+- [ ] A pessoa leu e aprovou o texto antes de publicar.
+
 ## Não faça
 
 - título enganoso;
