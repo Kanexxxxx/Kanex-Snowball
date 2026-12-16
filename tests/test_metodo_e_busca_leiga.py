@@ -31,7 +31,7 @@ BUSCAS_LEIGAS = {
 
 
 def buscar(q: str) -> str:
-    r = subprocess.run([sys.executable, "-I", str(RAIZ / "snowball_cli" / "cli.py"), "search", q, "--fonte-local", str(RAIZ),
+    r = subprocess.run([sys.executable, "-I", "-X", "utf8", str(RAIZ / "snowball_cli" / "cli.py"), "search", q, "--fonte-local", str(RAIZ),
                         "--offline", "--limite", "5"], cwd=RAIZ, capture_output=True, text=True, encoding="utf-8")
     if r.returncode != 0:
         raise AssertionError(r.stderr)
