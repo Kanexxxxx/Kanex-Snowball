@@ -38,7 +38,7 @@ class PainelTokensTest(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_soma_deduplica_e_estima_custo(self) -> None:
-        r = subprocess.run([sys.executable, "-I", str(PAINEL), "--pasta", str(self.pasta), "--json"], capture_output=True, text=True, check=True)
+        r = subprocess.run([sys.executable, "-I", str(PAINEL), "--pasta", str(self.pasta), "--json"], capture_output=True, text=True, encoding="utf-8", check=True)
         d = json.loads(r.stdout)
         t = d["totais"]
         self.assertEqual(t["respostas"], 1, "a mesma mensagem em duas linhas conta uma vez")

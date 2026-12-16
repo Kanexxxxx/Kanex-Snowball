@@ -249,7 +249,8 @@ def main(argv: list[str] | None = None) -> int:
     dados = agregar(regs, pedidos, carregar_precos(a.precos), a.dias)
 
     if a.json:
-        json.dump(dados, sys.stdout, ensure_ascii=False, indent=2, default=str)
+        # ASCII puro: o terminal do Windows nem sempre usa UTF-8
+        json.dump(dados, sys.stdout, ensure_ascii=True, indent=2, default=str)
         print()
         return 0
     a.saida.parent.mkdir(parents=True, exist_ok=True)
