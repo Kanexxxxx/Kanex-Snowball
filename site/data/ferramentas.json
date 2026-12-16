@@ -1,6 +1,6 @@
 {
-  "gerado_em": "2026-12-13T04:00:40.485524+00:00",
-  "revisao_git": "15d1467e1a92187a4cb678c9da3229046b11f132",
+  "gerado_em": "2026-12-16T12:52:40.884913+00:00",
+  "revisao_git": "e6fec14c612f848dd62acbb1afad9e026ef9ff18",
   "totais": {
     "skills": 864,
     "agentes": 112,
@@ -394,7 +394,7 @@
       "uso": "Meça uso reportado pelas ferramentas que você utiliza. Compare com dados do provedor.",
       "fonte": "docs/guias/contexto-e-rotina.md",
       "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
-      "maturidade": 1,
+      "maturidade": 3,
       "comando_cli": "snowball search \"TokenTab\""
     },
     {
@@ -403,7 +403,7 @@
       "uso": "Gera WAV com ambiente Kokoro ONNX já disponível e arquivos de modelo e voz fornecidos pela pessoa.",
       "fonte": "ferramentas/voz_kokoro.py",
       "validacao": "Executado em CPU no Windows com uma frase sintética.",
-      "maturidade": 1,
+      "maturidade": 3,
       "comando_cli": "snowball search \"Voz Kokoro no Snowball\""
     },
     {
@@ -412,7 +412,7 @@
       "uso": "Transcreve um WAV para SRT com filtro Whisper do FFmpeg e peso local. Depois compare falas esperadas e revisão humana.",
       "fonte": "ferramentas/transcricao_local.py",
       "validacao": "Executado em CPU no Windows. O QA detectou diferença entre a fala esperada e a transcrição.",
-      "maturidade": 1,
+      "maturidade": 3,
       "comando_cli": "snowball search \"Transcrição FFmpeg Whisper no Snowball\""
     }
   ]

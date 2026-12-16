@@ -4,301 +4,344 @@
     "categoria": "modelo voz local",
     "uso": "Narração leve. A rota Kokoro ONNX gerou WAV PT-BR de 3,477 s em CPU no Windows com a voz pf_dora. Ouça o próprio texto antes de escolher.",
     "fonte": "https://huggingface.co/hexgrad/Kokoro-82M",
-    "validacao": "Prova local de geração. Naturalidade e demais vozes sem revisão registrada."
+    "validacao": "Prova local de geração. Naturalidade e demais vozes sem revisão registrada.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "Qwen3-TTS",
     "categoria": "modelo voz local",
     "uso": "Compare idiomas disponíveis, variante e capacidade da GPU antes de instalar.",
     "fonte": "https://github.com/QwenLM/Qwen3-TTS",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "Chatterbox",
     "categoria": "modelo voz local",
     "uso": "Narração e clonagem autorizada. Confira checkpoints, língua e consentimento.",
     "fonte": "https://github.com/resemble-ai/chatterbox",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "Whisper",
     "categoria": "modelo transcrição local",
     "uso": "Transcreva trechos e compare legenda com a fala aprovada. Escolha tamanho conforme RAM e GPU.",
     "fonte": "https://github.com/openai/whisper",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "whisper.cpp",
     "categoria": "programa transcrição local",
     "uso": "Transcrição local com pesos compatíveis. Na prova via FFmpeg Whisper e ggml-small, a frase PT-BR produziu SRT e trocou uma palavra por outra.",
     "fonte": "https://github.com/ggml-org/whisper.cpp",
-    "validacao": "Prova local via filtro Whisper do FFmpeg. O binário avulso não foi exercitado."
+    "validacao": "Prova local via filtro Whisper do FFmpeg. O binário avulso não foi exercitado.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "Ollama",
     "categoria": "programa texto local",
     "uso": "Execute modelos de texto etiquetados. Compare licença, tamanho e saída do modelo específico.",
     "fonte": "https://ollama.com/library",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "ComfyUI",
     "categoria": "programa imagem vídeo local",
     "uso": "Pipeline visual por nós. Revise licença de cada checkpoint e código dos nós adicionais.",
     "fonte": "https://github.com/Comfy-Org/ComfyUI",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "WanGP",
     "categoria": "programa vídeo GPU",
     "uso": "Gerenciador de modelos de vídeo. Compare VRAM, espaço e termos de Wan ou LTX conforme a variante.",
     "fonte": "https://github.com/deepbeepmeep/WanGP",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "Wan 2.1",
     "categoria": "modelo vídeo local",
     "uso": "Geração de vídeo por variante. Comece com um teste curto e inspecione licença dos pesos.",
     "fonte": "https://github.com/Wan-Video/Wan2.1",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "LTX-Video",
     "categoria": "modelo vídeo local",
     "uso": "Geração de clipes por variante. Compare resolução, movimento e licença antes de produção.",
     "fonte": "https://github.com/Lightricks/LTX-Video",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "ACE-Step",
     "categoria": "modelo música local",
     "uso": "Música a partir de instruções. Confirme variante, licença e uso dos resultados na rede.",
     "fonte": "https://github.com/ACE-Music/ACE-Step",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "Demucs",
     "categoria": "modelo áudio local",
     "uso": "Separação de fontes. Trabalhe com áudio autorizado e compare ruído residual.",
     "fonte": "https://github.com/facebookresearch/demucs",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "Rhubarb Lip Sync",
     "categoria": "programa animação local",
     "uso": "Gere marcas de boca para animação 2D. Compare consonantes e pausas no trecho de teste.",
     "fonte": "https://github.com/DanielSWolf/rhubarb-lip-sync",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "ElevenLabs",
     "categoria": "serviço voz transcrição áudio",
     "uso": "API opcional. Confirme créditos, consentimento e direitos comerciais do plano.",
     "fonte": "https://elevenlabs.io/pricing",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "Midjourney",
     "categoria": "serviço imagem",
     "uso": "Direção visual e quadros de referência. Confira termos, privacidade e uso da saída.",
     "fonte": "https://docs.midjourney.com/",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "GitHub Codespaces",
     "categoria": "ambiente remoto",
     "uso": "Terminal para protótipos e scripts leves. Verifique limites e elegibilidade antes de criar ambiente.",
     "fonte": "https://docs.github.com/en/codespaces",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "RunPod",
     "categoria": "ambiente remoto GPU",
     "uso": "VM com GPU. Estime computação, armazenamento e cópia de resultados separadamente.",
     "fonte": "https://docs.runpod.io/",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "Blender",
     "categoria": "programa 3D local",
     "uso": "Modele, anime e renderize. Meça custo por quadro primeiro.",
     "fonte": "https://www.blender.org/",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "Audacity",
     "categoria": "programa edição áudio",
     "uso": "Grave narração e inspecione ruído, pausas e volume.",
     "fonte": "https://www.audacityteam.org/",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "FFmpeg",
     "categoria": "programa edição vídeo",
     "uso": "Renderize, transcodifique e faça QA local sem enviar o arquivo.",
     "fonte": "https://ffmpeg.org/",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "OBS Studio",
     "categoria": "programa captura",
     "uso": "Grave demonstração e gameplay com resolução compatível com a máquina.",
     "fonte": "https://obsproject.com/",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "CapCut",
     "categoria": "programa edição manual",
     "uso": "Monte pela lista de cortes. Valide disponibilidade dos recursos no aparelho e no plano.",
     "fonte": "https://www.capcut.com/",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "Premiere",
     "categoria": "programa edição manual",
     "uso": "Importe áudio, mídia e SRT. Confirme licença e recursos no plano.",
     "fonte": "https://www.adobe.com/products/premiere.html",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "DaVinci Resolve",
     "categoria": "programa edição manual",
     "uso": "Monte e confira exportação, áudio e cor. Compare recursos da versão escolhida.",
     "fonte": "https://www.blackmagicdesign.com/products/davinciresolve",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "Krita",
     "categoria": "programa imagem",
     "uso": "Faça storyboard, ilustração e retoque de material próprio.",
     "fonte": "https://krita.org/",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "HyperFrames",
     "categoria": "programa motion",
     "uso": "Renderize composições em HTML. Revise as dependências e os serviços opcionais.",
     "fonte": "https://github.com/heygen-com/hyperframes",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "Obsidian",
     "categoria": "programa documentação",
     "uso": "Busque notas sem abrir o projeto inteiro. Sua CLI é opcional.",
     "fonte": "https://obsidian.md/help/cli",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "Drive API",
     "categoria": "conector arquivos",
     "uso": "Leia a pasta de insumos autorizada. Use somente o escopo necessário.",
     "fonte": "https://developers.google.com/workspace/drive/api/guides/about-sdk",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "Blender MCP",
     "categoria": "conector 3D",
     "uso": "Explore operação de cenas pelo agente. Teste numa cena nova e confira a porta, os efeitos e a licença.",
     "fonte": "https://github.com/ahujasid/blender-mcp",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "Roblox Studio",
     "categoria": "programa jogos",
     "uso": "Teste a mecânica em lugar privado com scripts próprios e modelo de objetivo.",
     "fonte": "https://create.roblox.com/docs/studio",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "Godot",
     "categoria": "programa jogos",
     "uso": "Prototipe objetivos, sinais e rotas num projeto local.",
     "fonte": "https://godotengine.org/",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "Stripe",
     "categoria": "serviço gateway pagamento",
     "uso": "Implemente e teste eventos de pagamento sem transação real.",
     "fonte": "https://docs.stripe.com/webhooks",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "Mercado Pago",
     "categoria": "serviço gateway pagamento",
     "uso": "Compare Checkout Pro e integração própria. Use credenciais de teste isoladas.",
     "fonte": "https://www.mercadopago.com.br/developers/pt",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "OpenAPI",
     "categoria": "especificação API",
     "uso": "Documente recursos, entradas, respostas e erros por operação.",
     "fonte": "https://spec.openapis.org/oas/latest.html",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "n8n",
     "categoria": "programa automação",
     "uso": "Simule lotes e roteamento de tarefas com dados fictícios. Verifique licença e termos de hospedagem.",
     "fonte": "https://docs.n8n.io/",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "Google AI Studio",
     "categoria": "serviço IA multimodal",
     "uso": "Compare modalidades suportadas no endpoint e no plano. Use amostras autorizadas.",
     "fonte": "https://aistudio.google.com/docs",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "OpenAI Platform",
     "categoria": "serviço IA multimodal",
     "uso": "Compare API de texto, voz, transcrição e imagem conforme o caso e o orçamento.",
     "fonte": "https://platform.openai.com/docs/",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "Claude Code",
     "categoria": "agente terminal",
     "uso": "Carregue skills e agentes isolados por projeto. Confira assinatura ou API e permissões.",
     "fonte": "https://code.claude.com/docs/en/quickstart",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "Codex",
     "categoria": "agente terminal",
     "uso": "Use instruções AGENTS.md e consulte skills por tarefa. Confira ferramentas e escopo do projeto.",
     "fonte": "https://developers.openai.com/codex",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "Playwright",
     "categoria": "programa revisão web",
     "uso": "Teste tarefas reais num site seu com dados fictícios e tela estreita.",
     "fonte": "https://playwright.dev/",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "GitHub Actions",
     "categoria": "serviço validação",
     "uso": "Rode verificações reproduzíveis no projeto. Confira consumo, permissões e arquivos do fluxo.",
     "fonte": "https://docs.github.com/en/actions",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "Defuddle",
     "categoria": "programa pesquisa",
     "uso": "Extraia texto de página autorizada para analisar trechos com menos contexto.",
     "fonte": "https://github.com/obsidianmd/defuddle",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 1
   },
   {
     "nome": "TokenTab",
     "categoria": "referência medição",
     "uso": "Meça uso reportado pelas ferramentas que você utiliza. Compare com dados do provedor.",
     "fonte": "docs/guias/contexto-e-rotina.md",
-    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem."
+    "validacao": "Referência de ferramenta. Consulte termos e requisitos na origem.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "acao-com-reacao",
@@ -312,7 +355,8 @@
     "aviso": "skills/acao-com-reacao/LICENSE",
     "caminho": "skills/acao-com-reacao/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "algorithmic-art",
@@ -327,7 +371,8 @@
     "caminho": "skills/algorithmic-art/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/algorithmic-art",
-    "uso_en": "Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather than copying existing artists' work to avoid copyright violations."
+    "uso_en": "Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather than copying existing artists' work to avoid copyright violations.",
+    "nivel_maturidade": 4
   },
   {
     "nome": "animacao-infantil",
@@ -341,7 +386,8 @@
     "aviso": "skills/animacao-infantil/LICENSE",
     "caminho": "skills/animacao-infantil/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "auditoria-de-fontes",
@@ -355,7 +401,8 @@
     "aviso": "skills/auditoria-de-fontes/LICENSE",
     "caminho": "skills/auditoria-de-fontes/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "automacao-de-e-mail",
@@ -369,7 +416,8 @@
     "aviso": "skills/automacao-de-e-mail/LICENSE",
     "caminho": "skills/automacao-de-e-mail/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "blender-previs-local",
@@ -383,7 +431,8 @@
     "aviso": "skills/blender-previs-local/LICENSE",
     "caminho": "skills/blender-previs-local/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "briefing-de-projeto",
@@ -397,7 +446,8 @@
     "aviso": "skills/briefing-de-projeto/LICENSE",
     "caminho": "skills/briefing-de-projeto/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "briefing-de-site",
@@ -411,7 +461,8 @@
     "aviso": "skills/briefing-de-site/LICENSE",
     "caminho": "skills/briefing-de-site/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 4
   },
   {
     "nome": "briefing-do-canal",
@@ -425,7 +476,8 @@
     "aviso": "skills/briefing-do-canal/LICENSE",
     "caminho": "skills/briefing-do-canal/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "briefing-para-arte-original",
@@ -439,7 +491,8 @@
     "aviso": "skills/briefing-para-arte-original/LICENSE",
     "caminho": "skills/briefing-para-arte-original/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "captions-overlay",
@@ -454,7 +507,8 @@
     "caminho": "skills/captions-overlay/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/heygen-com/hyperframes/tree/c328763ae0f2a1eac694273d1e92cd7d3062bbe6/.claude/skills/captions-overlay",
-    "uso_en": "Overlay doctrine for captions in HyperFrames videos — the caption MODEL (drop / rail / embed) and the rule that captions are an OVERLAY composited on top of the film, never a reserved bottom band you shift content up to avoid. Load when adding captions/subtitles to a talking-head or launch video, when deciding whether a phrase should be dropped, ride the verbatim rail, or be promoted to a scarce embedded climax, when laying out a composition that will carry captions (do NOT reserve a keep-out band), or when centering a composition on the true frame center under captions. Applies ON TOP of the `/hyperframes` skill's references/captions.md."
+    "uso_en": "Overlay doctrine for captions in HyperFrames videos — the caption MODEL (drop / rail / embed) and the rule that captions are an OVERLAY composited on top of the film, never a reserved bottom band you shift content up to avoid. Load when adding captions/subtitles to a talking-head or launch video, when deciding whether a phrase should be dropped, ride the verbatim rail, or be promoted to a scarce embedded climax, when laying out a composition that will carry captions (do NOT reserve a keep-out band), or when centering a composition on the true frame center under captions. Applies ON TOP of the `/hyperframes` skill's references/captions.md.",
+    "nivel_maturidade": 4
   },
   {
     "nome": "carrossel-visual",
@@ -468,7 +522,8 @@
     "aviso": "skills/carrossel-visual/LICENSE",
     "caminho": "skills/carrossel-visual/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "chatbot-de-atendimento",
@@ -482,7 +537,8 @@
     "aviso": "skills/chatbot-de-atendimento/LICENSE",
     "caminho": "skills/chatbot-de-atendimento/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "checagem-editorial-multiplataforma",
@@ -496,7 +552,8 @@
     "aviso": "skills/checagem-editorial-multiplataforma/LICENSE",
     "caminho": "skills/checagem-editorial-multiplataforma/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "comentarios-para-pauta",
@@ -510,7 +567,8 @@
     "aviso": "skills/comentarios-para-pauta/LICENSE",
     "caminho": "skills/comentarios-para-pauta/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "contexto-por-entrega",
@@ -524,7 +582,8 @@
     "aviso": "skills/contexto-por-entrega/LICENSE",
     "caminho": "skills/contexto-por-entrega/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "continuidade-de-elenco",
@@ -538,7 +597,8 @@
     "aviso": "skills/continuidade-de-elenco/LICENSE",
     "caminho": "skills/continuidade-de-elenco/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "contrato-de-api",
@@ -552,7 +612,8 @@
     "aviso": "skills/contrato-de-api/LICENSE",
     "caminho": "skills/contrato-de-api/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "cortes-sem-mudar-promessa",
@@ -566,7 +627,8 @@
     "aviso": "skills/cortes-sem-mudar-promessa/LICENSE",
     "caminho": "skills/cortes-sem-mudar-promessa/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "critica-de-interface",
@@ -580,7 +642,8 @@
     "aviso": "skills/critica-de-interface/LICENSE",
     "caminho": "skills/critica-de-interface/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "critica-de-tipografia",
@@ -594,7 +657,8 @@
     "aviso": "skills/critica-de-tipografia/LICENSE",
     "caminho": "skills/critica-de-tipografia/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "crm-com-casos-reais",
@@ -608,7 +672,8 @@
     "aviso": "skills/crm-com-casos-reais/LICENSE",
     "caminho": "skills/crm-com-casos-reais/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "curadoria-de-quadrinhos",
@@ -622,7 +687,8 @@
     "aviso": "skills/curadoria-de-quadrinhos/LICENSE",
     "caminho": "skills/curadoria-de-quadrinhos/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "custo-por-episodio",
@@ -636,7 +702,8 @@
     "aviso": "skills/custo-por-episodio/LICENSE",
     "caminho": "skills/custo-por-episodio/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "defuddle",
@@ -651,7 +718,8 @@
     "caminho": "skills/defuddle/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/obsidianmd/obsidian-skills/tree/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian/skills/defuddle",
-    "uso_en": "Extract clean Markdown from HTML pages with Defuddle CLI."
+    "uso_en": "Extract clean Markdown from HTML pages with Defuddle CLI.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "diagnostico-de-generico",
@@ -665,7 +733,8 @@
     "aviso": "skills/diagnostico-de-generico/LICENSE",
     "caminho": "skills/diagnostico-de-generico/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "direcao-com-consequencia",
@@ -679,7 +748,8 @@
     "aviso": "skills/direcao-com-consequencia/LICENSE",
     "caminho": "skills/direcao-com-consequencia/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "ensaio-de-interface",
@@ -693,7 +763,8 @@
     "aviso": "skills/ensaio-de-interface/LICENSE",
     "caminho": "skills/ensaio-de-interface/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "ensaio-modelo-local",
@@ -707,7 +778,8 @@
     "aviso": "skills/ensaio-modelo-local/LICENSE",
     "caminho": "skills/ensaio-modelo-local/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "entrevista-de-gosto",
@@ -721,7 +793,8 @@
     "aviso": "skills/entrevista-de-gosto/LICENSE",
     "caminho": "skills/entrevista-de-gosto/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "experimento-de-loja",
@@ -735,7 +808,8 @@
     "aviso": "skills/experimento-de-loja/LICENSE",
     "caminho": "skills/experimento-de-loja/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "ficha-de-bichos",
@@ -749,7 +823,8 @@
     "aviso": "skills/ficha-de-bichos/LICENSE",
     "caminho": "skills/ficha-de-bichos/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "ficha-de-documentacao",
@@ -763,7 +838,8 @@
     "aviso": "skills/ficha-de-documentacao/LICENSE",
     "caminho": "skills/ficha-de-documentacao/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "ficha-de-modelo-e-peso",
@@ -777,7 +853,8 @@
     "aviso": "skills/ficha-de-modelo-e-peso/LICENSE",
     "caminho": "skills/ficha-de-modelo-e-peso/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "ficha-de-referencia",
@@ -791,7 +868,8 @@
     "aviso": "skills/ficha-de-referencia/LICENSE",
     "caminho": "skills/ficha-de-referencia/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "fila-com-retomada",
@@ -805,7 +883,8 @@
     "aviso": "skills/fila-com-retomada/LICENSE",
     "caminho": "skills/fila-com-retomada/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 4
   },
   {
     "nome": "frontend-design",
@@ -820,7 +899,8 @@
     "caminho": "skills/frontend-design/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design",
-    "uso_en": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults."
+    "uso_en": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "gpu-em-compartilhamento",
@@ -834,7 +914,8 @@
     "aviso": "skills/gpu-em-compartilhamento/LICENSE",
     "caminho": "skills/gpu-em-compartilhamento/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "hyperframes-cli",
@@ -849,7 +930,8 @@
     "caminho": "skills/hyperframes-cli/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/heygen-com/hyperframes/tree/c328763ae0f2a1eac694273d1e92cd7d3062bbe6/skills/hyperframes-cli",
-    "uso_en": "HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project history; read JSON and recover from failures."
+    "uso_en": "HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project history; read JSON and recover from failures.",
+    "nivel_maturidade": 4
   },
   {
     "nome": "hyperframes-registry",
@@ -864,7 +946,8 @@
     "caminho": "skills/hyperframes-registry/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/heygen-com/hyperframes/tree/c328763ae0f2a1eac694273d1e92cd7d3062bbe6/skills/hyperframes-registry",
-    "uso_en": "About 450 ready-made HyperFrames blocks and components installed as editable source - transitions, overlays, titles, kinetic type, captions, charts, map overlays, 3D, camera moves. Use it before hand-building any named visual (CRT scanlines, glitch, film grain, a chart); also for hyperframes add and catalog."
+    "uso_en": "About 450 ready-made HyperFrames blocks and components installed as editable source - transitions, overlays, titles, kinetic type, captions, charts, map overlays, 3D, camera moves. Use it before hand-building any named visual (CRT scanlines, glitch, film grain, a chart); also for hyperframes add and catalog.",
+    "nivel_maturidade": 4
   },
   {
     "nome": "ideia-em-uma-frase",
@@ -878,7 +961,8 @@
     "aviso": "skills/ideia-em-uma-frase/LICENSE",
     "caminho": "skills/ideia-em-uma-frase/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 4
   },
   {
     "nome": "ideia-faceless",
@@ -892,7 +976,8 @@
     "aviso": "skills/ideia-faceless/LICENSE",
     "caminho": "skills/ideia-faceless/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "licenca-por-insumo",
@@ -906,7 +991,8 @@
     "aviso": "skills/licenca-por-insumo/LICENSE",
     "caminho": "skills/licenca-por-insumo/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "mapa-de-plugin",
@@ -920,7 +1006,8 @@
     "aviso": "skills/mapa-de-plugin/LICENSE",
     "caminho": "skills/mapa-de-plugin/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "mapa-de-referencias",
@@ -934,7 +1021,8 @@
     "aviso": "skills/mapa-de-referencias/LICENSE",
     "caminho": "skills/mapa-de-referencias/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "marketing-de-experimento",
@@ -948,7 +1036,8 @@
     "aviso": "skills/marketing-de-experimento/LICENSE",
     "caminho": "skills/marketing-de-experimento/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "metricas-por-coorte",
@@ -962,7 +1051,8 @@
     "aviso": "skills/metricas-por-coorte/LICENSE",
     "caminho": "skills/metricas-por-coorte/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "nivel-com-identidade",
@@ -976,7 +1066,8 @@
     "aviso": "skills/nivel-com-identidade/LICENSE",
     "caminho": "skills/nivel-com-identidade/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "nuvem-com-teto",
@@ -990,7 +1081,8 @@
     "aviso": "skills/nuvem-com-teto/LICENSE",
     "caminho": "skills/nuvem-com-teto/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "nuxt",
@@ -1005,7 +1097,8 @@
     "caminho": "skills/nuxt/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/nuxt",
-    "uso_en": "Nuxt full-stack Vue framework with SSR, auto-imports, and file-based routing. Use when working with Nuxt apps, server routes, useFetch, middleware, or hybrid rendering."
+    "uso_en": "Nuxt full-stack Vue framework with SSR, auto-imports, and file-based routing. Use when working with Nuxt apps, server routes, useFetch, middleware, or hybrid rendering.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "obsidian-bases",
@@ -1020,7 +1113,8 @@
     "caminho": "skills/obsidian-bases/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/obsidianmd/obsidian-skills/tree/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian/skills/obsidian-bases",
-    "uso_en": "Create and edit Obsidian Bases (.base files) with views, filters, formulas, and summaries. Use when working with .base files, creating database-like views of notes, or when the user mentions Bases, table views, card views, kanban boards, filters, or formulas in Obsidian."
+    "uso_en": "Create and edit Obsidian Bases (.base files) with views, filters, formulas, and summaries. Use when working with .base files, creating database-like views of notes, or when the user mentions Bases, table views, card views, kanban boards, filters, or formulas in Obsidian.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "obsidian-cli",
@@ -1035,7 +1129,8 @@
     "caminho": "skills/obsidian-cli/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/obsidianmd/obsidian-skills/tree/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian/skills/obsidian-cli",
-    "uso_en": "Interact with Obsidian vaults using the Obsidian CLI to read, create, search, and manage notes, tasks, properties, and more. Also supports plugin and theme development with commands to reload plugins, run JavaScript, capture errors, take screenshots, and inspect the DOM. Use when the user asks to interact with their Obsidian vault, manage notes, search vault content, perform vault operations from the command line, or develop and debug Obsidian plugins and themes."
+    "uso_en": "Interact with Obsidian vaults using the Obsidian CLI to read, create, search, and manage notes, tasks, properties, and more. Also supports plugin and theme development with commands to reload plugins, run JavaScript, capture errors, take screenshots, and inspect the DOM. Use when the user asks to interact with their Obsidian vault, manage notes, search vault content, perform vault operations from the command line, or develop and debug Obsidian plugins and themes.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "obsidian-markdown",
@@ -1050,7 +1145,8 @@
     "caminho": "skills/obsidian-markdown/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/obsidianmd/obsidian-skills/tree/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian/skills/obsidian-markdown",
-    "uso_en": "Create and edit Obsidian Flavored Markdown with wikilinks, embeds, callouts, properties, and other Obsidian-specific syntax. Use when working with .md files in Obsidian, or when the user mentions wikilinks, callouts, frontmatter, tags, embeds, or Obsidian notes."
+    "uso_en": "Create and edit Obsidian Flavored Markdown with wikilinks, embeds, callouts, properties, and other Obsidian-specific syntax. Use when working with .md files in Obsidian, or when the user mentions wikilinks, callouts, frontmatter, tags, embeds, or Obsidian notes.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "pagamento-em-sandbox",
@@ -1064,7 +1160,8 @@
     "aviso": "skills/pagamento-em-sandbox/LICENSE",
     "caminho": "skills/pagamento-em-sandbox/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "passagem-editor-manual",
@@ -1078,7 +1175,8 @@
     "aviso": "skills/passagem-editor-manual/LICENSE",
     "caminho": "skills/passagem-editor-manual/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "pesquisa-de-ferramenta",
@@ -1092,7 +1190,8 @@
     "aviso": "skills/pesquisa-de-ferramenta/LICENSE",
     "caminho": "skills/pesquisa-de-ferramenta/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "pesquisa-de-nicho-economica",
@@ -1106,7 +1205,8 @@
     "aviso": "skills/pesquisa-de-nicho-economica/LICENSE",
     "caminho": "skills/pesquisa-de-nicho-economica/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "pinia",
@@ -1121,7 +1221,8 @@
     "caminho": "skills/pinia/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/pinia",
-    "uso_en": "Pinia official Vue state management library, type-safe and extensible. Use when defining stores, working with state/getters/actions, or implementing store patterns in Vue apps."
+    "uso_en": "Pinia official Vue state management library, type-safe and extensible. Use when defining stores, working with state/getters/actions, or implementing store patterns in Vue apps.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "pipeline-de-assets-3d",
@@ -1135,7 +1236,8 @@
     "aviso": "skills/pipeline-de-assets-3d/LICENSE",
     "caminho": "skills/pipeline-de-assets-3d/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "pnpm",
@@ -1150,7 +1252,8 @@
     "caminho": "skills/pnpm/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/pnpm",
-    "uso_en": "Node.js package manager with strict dependency resolution. Use when running pnpm specific commands, configuring workspaces via pnpm-workspace.yaml, or managing dependencies with catalogs, patches, overrides, config dependencies, or the global virtual store."
+    "uso_en": "Node.js package manager with strict dependency resolution. Use when running pnpm specific commands, configuring workspaces via pnpm-workspace.yaml, or managing dependencies with catalogs, patches, overrides, config dependencies, or the global virtual store.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "prompt-de-clipe",
@@ -1164,7 +1267,8 @@
     "aviso": "skills/prompt-de-clipe/LICENSE",
     "caminho": "skills/prompt-de-clipe/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "prototipo-de-jogo",
@@ -1178,7 +1282,8 @@
     "aviso": "skills/prototipo-de-jogo/LICENSE",
     "caminho": "skills/prototipo-de-jogo/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "qa-cena-e-continuidade",
@@ -1192,7 +1297,8 @@
     "aviso": "skills/qa-cena-e-continuidade/LICENSE",
     "caminho": "skills/qa-cena-e-continuidade/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "qa-documento-e-idioma",
@@ -1206,7 +1312,8 @@
     "aviso": "skills/qa-documento-e-idioma/LICENSE",
     "caminho": "skills/qa-documento-e-idioma/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "qa-narracao-sync",
@@ -1220,7 +1327,8 @@
     "aviso": "skills/qa-narracao-sync/LICENSE",
     "caminho": "skills/qa-narracao-sync/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 4
   },
   {
     "nome": "qualidade-de-planilha",
@@ -1234,7 +1342,8 @@
     "aviso": "skills/qualidade-de-planilha/LICENSE",
     "caminho": "skills/qualidade-de-planilha/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "registro-de-aprendizado",
@@ -1248,7 +1357,8 @@
     "aviso": "skills/registro-de-aprendizado/LICENSE",
     "caminho": "skills/registro-de-aprendizado/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "repurpose-com-proposito",
@@ -1262,7 +1372,8 @@
     "aviso": "skills/repurpose-com-proposito/LICENSE",
     "caminho": "skills/repurpose-com-proposito/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "revisao-mobile",
@@ -1276,7 +1387,8 @@
     "aviso": "skills/revisao-mobile/LICENSE",
     "caminho": "skills/revisao-mobile/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "ritmo-com-impacto",
@@ -1290,7 +1402,8 @@
     "aviso": "skills/ritmo-com-impacto/LICENSE",
     "caminho": "skills/ritmo-com-impacto/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "rossark-motion-skill",
@@ -1305,7 +1418,8 @@
     "caminho": "skills/rossark-motion-skill/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "Acervo redistribuível Rossark",
-    "uso_en": "Bring anything drawn to life with calm, believable motion. It covers characters and creatures (gliding pupils, blinks, breathing, head tilts), full-body acting (landing, waving, leaning, levitating, kicking a ball), plants, fabric, fire, smoke, water, weather, lights, machines, vehicles, icons, logos, charts and whole scenes. Use it whenever someone asks to animate an illustration, an icon, a mascot or a scene, to make something \"feel alive\", to add idle motion, to turn a static drawing into a living one, or to recreate the motion of a reference video. Comes with a small motion engine and templates for React Native (react-native-svg + Reanimated) and SwiftUI (TimelineView + Canvas), tools that measure a reference video frame by frame, and offline rendering to video, in a phone frame too. The method also works on the web."
+    "uso_en": "Bring anything drawn to life with calm, believable motion. It covers characters and creatures (gliding pupils, blinks, breathing, head tilts), full-body acting (landing, waving, leaning, levitating, kicking a ball), plants, fabric, fire, smoke, water, weather, lights, machines, vehicles, icons, logos, charts and whole scenes. Use it whenever someone asks to animate an illustration, an icon, a mascot or a scene, to make something \"feel alive\", to add idle motion, to turn a static drawing into a living one, or to recreate the motion of a reference video. Comes with a small motion engine and templates for React Native (react-native-svg + Reanimated) and SwiftUI (TimelineView + Canvas), tools that measure a reference video frame by frame, and offline rendering to video, in a phone frame too. The method also works on the web.",
+    "nivel_maturidade": 4
   },
   {
     "nome": "roteiro-com-voz-humana",
@@ -1319,7 +1433,8 @@
     "aviso": "skills/roteiro-com-voz-humana/LICENSE",
     "caminho": "skills/roteiro-com-voz-humana/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "roteiro-por-cena",
@@ -1333,7 +1448,8 @@
     "aviso": "skills/roteiro-por-cena/LICENSE",
     "caminho": "skills/roteiro-por-cena/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "scenario-blender-animation",
@@ -1348,7 +1464,8 @@
     "caminho": "skills/scenario-blender-animation/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-animation",
-    "uso_en": "\"Use when animating characters or objects in Blender through Python, a bouncing ball, walk or run cycle, jump, acting shot, lip sync, eye darts or facial animation, blocking in stepped keys, splining, polish, timing and spacing, arcs, overlap, squash and stretch, graph editor handles, slotted actions or NLA layers, staging a playblast, or when animation looks floaty, stiff, slides, pops, chatters, the subject is too small in frame, or a knee pops and needs an expert review.\""
+    "uso_en": "\"Use when animating characters or objects in Blender through Python, a bouncing ball, walk or run cycle, jump, acting shot, lip sync, eye darts or facial animation, blocking in stepped keys, splining, polish, timing and spacing, arcs, overlap, squash and stretch, graph editor handles, slotted actions or NLA layers, staging a playblast, or when animation looks floaty, stiff, slides, pops, chatters, the subject is too small in frame, or a knee pops and needs an expert review.\"",
+    "nivel_maturidade": 3
   },
   {
     "nome": "scenario-blender-blockout",
@@ -1363,7 +1480,8 @@
     "caminho": "skills/scenario-blender-blockout/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-blockout",
-    "uso_en": "\"Use when a text brief or a reference image must become a Blender blockout whose playblast guides a render-to-real video pass (a video model that takes a reference clip, such as Seedance, or the Render Video lane of the Scenario Blender Plugin): graybox or previs built for a video model, color-coded proxies at metric scale from rough to detailed, density levels from a simple shot to an expert scene with crowds, traffic and many cuts, character stand-ins chosen per video model (colored capsules, capsules with signature features, rigged gray mannequins), a camera locked to the timeline, rail or tracking camera rigs, lens per shot, framing and occlusion checks, a playblast, a hand-off sheet for the video prompt. Also when a render-to-real pass renders the proxies as boxes, reads one figure as two people, gives runners a stiff, lockstep or sliding gait, swaps a car's front and rear, drifts at the end, or the guide camera pops on a cut.\""
+    "uso_en": "\"Use when a text brief or a reference image must become a Blender blockout whose playblast guides a render-to-real video pass (a video model that takes a reference clip, such as Seedance, or the Render Video lane of the Scenario Blender Plugin): graybox or previs built for a video model, color-coded proxies at metric scale from rough to detailed, density levels from a simple shot to an expert scene with crowds, traffic and many cuts, character stand-ins chosen per video model (colored capsules, capsules with signature features, rigged gray mannequins), a camera locked to the timeline, rail or tracking camera rigs, lens per shot, framing and occlusion checks, a playblast, a hand-off sheet for the video prompt. Also when a render-to-real pass renders the proxies as boxes, reads one figure as two people, gives runners a stiff, lockstep or sliding gait, swaps a car's front and rear, drifts at the end, or the guide camera pops on a cut.\"",
+    "nivel_maturidade": 3
   },
   {
     "nome": "scenario-blender-expert",
@@ -1378,7 +1496,8 @@
     "caminho": "skills/scenario-blender-expert/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-expert",
-    "uso_en": "\"Use when doing any 3D work in Blender through Python or an MCP bridge, headless or in a live session: modeling, sculpting a character or head, retopology, UV unwrapping, baking, texturing, rigging, animating, previs, geometry nodes, lighting and rendering, grease pencil, or finishing an AI-generated mesh into a production asset. Also before exporting or handing off an asset, to check it is ready for a game engine, a render or a 3D print (floating parts, z-fighting, inside-out normals, unapplied scale, missing UVs). Also when a bpy script fails on Blender 5.x API changes, a brush or sculpt operator fails or crashes headless, or a result has to be judged like a professional 3D artist would.\""
+    "uso_en": "\"Use when doing any 3D work in Blender through Python or an MCP bridge, headless or in a live session: modeling, sculpting a character or head, retopology, UV unwrapping, baking, texturing, rigging, animating, previs, geometry nodes, lighting and rendering, grease pencil, or finishing an AI-generated mesh into a production asset. Also before exporting or handing off an asset, to check it is ready for a game engine, a render or a 3D print (floating parts, z-fighting, inside-out normals, unapplied scale, missing UVs). Also when a bpy script fails on Blender 5.x API changes, a brush or sculpt operator fails or crashes headless, or a result has to be judged like a professional 3D artist would.\"",
+    "nivel_maturidade": 3
   },
   {
     "nome": "scenario-blender-export",
@@ -1393,7 +1512,8 @@
     "caminho": "skills/scenario-blender-export/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-export",
-    "uso_en": "\"Use when exporting a model, character or animation from Blender to a game engine, the web or a 3D printer: FBX, glTF/GLB, USD/USDZ or STL for Unity, Unreal Engine, Godot, Roblox, three.js or Apple AR Quick Look. Also when an export arrives at the wrong scale (100x, 0.01), rotated 90 degrees, facing backwards, with extra leaf bones, without its animation, blend shapes or textures; when an FBX loses its metallic or roughness map; when a generated model needs its real size and its pivot on the floor; when making LODs or collision meshes (UCX_, -colonly) for an engine; when converting a folder of models in batch; or when checking an exported file by re-importing it.\""
+    "uso_en": "\"Use when exporting a model, character or animation from Blender to a game engine, the web or a 3D printer: FBX, glTF/GLB, USD/USDZ or STL for Unity, Unreal Engine, Godot, Roblox, three.js or Apple AR Quick Look. Also when an export arrives at the wrong scale (100x, 0.01), rotated 90 degrees, facing backwards, with extra leaf bones, without its animation, blend shapes or textures; when an FBX loses its metallic or roughness map; when a generated model needs its real size and its pivot on the floor; when making LODs or collision meshes (UCX_, -colonly) for an engine; when converting a folder of models in batch; or when checking an exported file by re-importing it.\"",
+    "nivel_maturidade": 3
   },
   {
     "nome": "scenario-blender-geometry-nodes",
@@ -1408,7 +1528,8 @@
     "caminho": "skills/scenario-blender-geometry-nodes/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-geometry-nodes",
-    "uso_en": "\"Use when building or debugging Geometry Nodes, headless or live: procedural modeling, scattering objects on a surface, arrays along a curve, repeat or for-each loops, simulation zones, 5.2 physics (cloth, colliders, forces, effectors), closures, bundles, matrices, node-group assets with gizmos. Also when a GN script links nothing, shows red links, ignores modifier inputs, loses instances in a bounding box, or a simulation resets or jumps.\""
+    "uso_en": "\"Use when building or debugging Geometry Nodes, headless or live: procedural modeling, scattering objects on a surface, arrays along a curve, repeat or for-each loops, simulation zones, 5.2 physics (cloth, colliders, forces, effectors), closures, bundles, matrices, node-group assets with gizmos. Also when a GN script links nothing, shows red links, ignores modifier inputs, loses instances in a bounding box, or a simulation resets or jumps.\"",
+    "nivel_maturidade": 3
   },
   {
     "nome": "scenario-blender-grease-pencil",
@@ -1423,7 +1544,8 @@
     "caminho": "skills/scenario-blender-grease-pencil/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-grease-pencil",
-    "uso_en": "\"Use when drawing or animating with Grease Pencil in Blender 5.x from Python: 2D or 2.5D illustration, frame-by-frame animation, a cutout or part-based 2D character, strokes with pressure, filled shapes with holes, in-betweens and interpolation, onion skin, Line Art outlines, strokes on 3D meshes, NPR or hybrid motion graphics. Also when GP code fails (GPENCIL, frame.strokes, grease_pencil_modifiers), fills do not show, colors render dark, or draw brushes will not run from a script.\""
+    "uso_en": "\"Use when drawing or animating with Grease Pencil in Blender 5.x from Python: 2D or 2.5D illustration, frame-by-frame animation, a cutout or part-based 2D character, strokes with pressure, filled shapes with holes, in-betweens and interpolation, onion skin, Line Art outlines, strokes on 3D meshes, NPR or hybrid motion graphics. Also when GP code fails (GPENCIL, frame.strokes, grease_pencil_modifiers), fills do not show, colors render dark, or draw brushes will not run from a script.\"",
+    "nivel_maturidade": 3
   },
   {
     "nome": "scenario-blender-hair",
@@ -1438,7 +1560,8 @@
     "caminho": "skills/scenario-blender-hair/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-hair",
-    "uso_en": "\"Use when grooming hair or fur in Blender with hair curves, such as a character hairstyle, animal fur, procedural fur in geometry nodes, or hair cards and mesh hair for games. Also covers the Essentials hair node assets (Interpolate, Clump, Curl, Frizz, Noise, Trim), density masks, bald spots, parting lines, strand shading in Cycles or EEVEE, and slow grooms. Use it too when a hair script misbehaves headless, for example stale modifier inputs or curve sculpt brushes that do nothing.\""
+    "uso_en": "\"Use when grooming hair or fur in Blender with hair curves, such as a character hairstyle, animal fur, procedural fur in geometry nodes, or hair cards and mesh hair for games. Also covers the Essentials hair node assets (Interpolate, Clump, Curl, Frizz, Noise, Trim), density masks, bald spots, parting lines, strand shading in Cycles or EEVEE, and slow grooms. Use it too when a hair script misbehaves headless, for example stale modifier inputs or curve sculpt brushes that do nothing.\"",
+    "nivel_maturidade": 3
   },
   {
     "nome": "scenario-blender-hard-surface",
@@ -1453,7 +1576,8 @@
     "caminho": "skills/scenario-blender-hard-surface/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-hard-surface",
-    "uso_en": "\"Use when modeling hard-surface objects in Blender (sci-fi panels, props, weapons, vehicles, robots, machined or product parts) with booleans and cutters, bevel modifiers, weighted normals, or subdivision with support loops or creases. Also when shading is broken (smears on flat faces, stretching near a cut, pinching), a bevel shrinks or vanishes after a boolean, a boolean empties the mesh or leaves holes, choosing n-gons vs quads, or making a game-ready mid-poly.\""
+    "uso_en": "\"Use when modeling hard-surface objects in Blender (sci-fi panels, props, weapons, vehicles, robots, machined or product parts) with booleans and cutters, bevel modifiers, weighted normals, or subdivision with support loops or creases. Also when shading is broken (smears on flat faces, stretching near a cut, pinching), a bevel shrinks or vanishes after a boolean, a boolean empties the mesh or leaves holes, choosing n-gons vs quads, or making a game-ready mid-poly.\"",
+    "nivel_maturidade": 3
   },
   {
     "nome": "scenario-blender-lighting-rendering",
@@ -1468,7 +1592,8 @@
     "caminho": "skills/scenario-blender-lighting-rendering/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-lighting-rendering",
-    "uso_en": "\"Use when lighting, rendering or compositing in Blender: light a character, product or hero shot, interior at dusk or night, three-point or motivated lighting, sun and sky, HDRI, EEVEE vs Cycles settings, light leaks or noise, flat or muddy renders, subject not standing out, AgX/ACES color management, render passes, EXR, light groups, bloom and vignette in the 5.x compositor, rule of thirds and value checks, toon/NPR looks, or judging a render like a lighter.\""
+    "uso_en": "\"Use when lighting, rendering or compositing in Blender: light a character, product or hero shot, interior at dusk or night, three-point or motivated lighting, sun and sky, HDRI, EEVEE vs Cycles settings, light leaks or noise, flat or muddy renders, subject not standing out, AgX/ACES color management, render passes, EXR, light groups, bloom and vignette in the 5.x compositor, rule of thirds and value checks, toon/NPR looks, or judging a render like a lighter.\"",
+    "nivel_maturidade": 3
   },
   {
     "nome": "scenario-blender-previs-storyboard",
@@ -1483,7 +1608,8 @@
     "caminho": "skills/scenario-blender-previs-storyboard/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-previs-storyboard",
-    "uso_en": "\"Use when turning a script or story into previs, layout, storyboards or an animatic in Blender: beats to shot list, camera and lens per shot, staging, camera height, 180-degree rule, screen direction, shot sizes, when to cut, camera moves, timing stills in the Video Sequencer, markers bound to cameras, Story Tools, Grease Pencil or 2D/3D hybrid boards. Also when an animatic shows the wrong frame, blocking keys are not stepped, Rigify operators are missing, or viewport render fails headless.\""
+    "uso_en": "\"Use when turning a script or story into previs, layout, storyboards or an animatic in Blender: beats to shot list, camera and lens per shot, staging, camera height, 180-degree rule, screen direction, shot sizes, when to cut, camera moves, timing stills in the Video Sequencer, markers bound to cameras, Story Tools, Grease Pencil or 2D/3D hybrid boards. Also when an animatic shows the wrong frame, blocking keys are not stepped, Rigify operators are missing, or viewport render fails headless.\"",
+    "nivel_maturidade": 3
   },
   {
     "nome": "scenario-blender-retopology",
@@ -1498,7 +1624,8 @@
     "caminho": "skills/scenario-blender-retopology/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-retopology",
-    "uso_en": "\"Use when turning a dense sculpt, scan or AI-generated mesh into clean topology in Blender, for animation, subdivision or a game low poly with a triangle budget. Also when choosing between QuadriFlow or voxel remesh and manual retopo, placing loops around eyes, mouth and joints, deciding pole placement, setting up a Shrinkwrap cage, fixing volume loss after subdivision, preparing a low poly for baking, or auditing topology for spirals, 6-poles and triangles. Keywords: retopo, retopology, quad remesh, clean up an AI mesh, edge flow, low poly, bake prep.\""
+    "uso_en": "\"Use when turning a dense sculpt, scan or AI-generated mesh into clean topology in Blender, for animation, subdivision or a game low poly with a triangle budget. Also when choosing between QuadriFlow or voxel remesh and manual retopo, placing loops around eyes, mouth and joints, deciding pole placement, setting up a Shrinkwrap cage, fixing volume loss after subdivision, preparing a low poly for baking, or auditing topology for spirals, 6-poles and triangles. Keywords: retopo, retopology, quad remesh, clean up an AI mesh, edge flow, low poly, bake prep.\"",
+    "nivel_maturidade": 3
   },
   {
     "nome": "scenario-blender-rigging",
@@ -1513,7 +1640,8 @@
     "caminho": "skills/scenario-blender-rigging/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-rigging",
-    "uso_en": "'Use when rigging a character, creature or prop in Blender through Python: \"rig this character\", Rigify metarig fitting or generation errors, automatic weights or \"Bone Heat Weighting failed\", weight painting fixes, clothes that do not follow, IK/FK switch, foot roll, twist bones, drivers and custom properties, corrective shape keys, a stylized face rig, ARKit 52 blend shapes or viseme shape keys for face capture, lip sync or a game engine, a mechanical or hard-surface rig, or testing how a rig deforms.'"
+    "uso_en": "'Use when rigging a character, creature or prop in Blender through Python: \"rig this character\", Rigify metarig fitting or generation errors, automatic weights or \"Bone Heat Weighting failed\", weight painting fixes, clothes that do not follow, IK/FK switch, foot roll, twist bones, drivers and custom properties, corrective shape keys, a stylized face rig, ARKit 52 blend shapes or viseme shape keys for face capture, lip sync or a game engine, a mechanical or hard-surface rig, or testing how a rig deforms.'",
+    "nivel_maturidade": 3
   },
   {
     "nome": "scenario-blender-sculpting",
@@ -1528,7 +1656,8 @@
     "caminho": "skills/scenario-blender-sculpting/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-sculpting",
-    "uso_en": "\"Use when sculpting in Blender through Python: sculpt a head, face or bust, a stylized or cartoon character, a creature or a realistic portrait; block out from primitives; cut planes, a jaw or gonial angle, cheekbones; fix a jaw or face that looks like a ball or balloon; stylized hair clumps; eyelids; an expression or smirk; plan remesh or multires resolution; reproduce Clay Strips, Crease, Draw Sharp, Scrape, Grab or mask moves without a tablet; final clay renders; or when a sculpt operator crashes headless.\""
+    "uso_en": "\"Use when sculpting in Blender through Python: sculpt a head, face or bust, a stylized or cartoon character, a creature or a realistic portrait; block out from primitives; cut planes, a jaw or gonial angle, cheekbones; fix a jaw or face that looks like a ball or balloon; stylized hair clumps; eyelids; an expression or smirk; plan remesh or multires resolution; reproduce Clay Strips, Crease, Draw Sharp, Scrape, Grab or mask moves without a tablet; final clay renders; or when a sculpt operator crashes headless.\"",
+    "nivel_maturidade": 3
   },
   {
     "nome": "scenario-blender-texturing-shading",
@@ -1543,7 +1672,8 @@
     "caminho": "skills/scenario-blender-texturing-shading/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-texturing-shading",
-    "uso_en": "\"Use when texturing, shading or look-developing in Blender: building a PBR material from a texture set, displacement, procedural materials, edge wear, dirt, grime, color variation, decals, box or triplanar mapping on meshes without UVs, stylized character skin (subsurface, pores), eyes and cornea, hand-painted stylized textures, texture painting or painting masks headless. Also when a material looks plastic, CG, waxy or blown out, color spaces are wrong, or EEVEE and Cycles disagree.\""
+    "uso_en": "\"Use when texturing, shading or look-developing in Blender: building a PBR material from a texture set, displacement, procedural materials, edge wear, dirt, grime, color variation, decals, box or triplanar mapping on meshes without UVs, stylized character skin (subsurface, pores), eyes and cornea, hand-painted stylized textures, texture painting or painting masks headless. Also when a material looks plastic, CG, waxy or blown out, color spaces are wrong, or EEVEE and Cycles disagree.\"",
+    "nivel_maturidade": 3
   },
   {
     "nome": "scenario-blender-uv-baking",
@@ -1558,7 +1688,8 @@
     "caminho": "skills/scenario-blender-uv-baking/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-uv-baking",
-    "uso_en": "\"Use when UV unwrapping, placing seams, straightening or packing UVs, setting texel density, laying out UDIMs or mirrored UVs, or baking normal, AO, curvature, ID or displacement maps from a sculpt or high poly onto a low poly or retopo in Blender, including Multires bakes. Also when a bake has black or inverted patches, flat areas, cracks, seams, wavy lines or AO ghosts, bpy.ops.object.bake returns CANCELED, or uv.unwrap silently fails.\""
+    "uso_en": "\"Use when UV unwrapping, placing seams, straightening or packing UVs, setting texel density, laying out UDIMs or mirrored UVs, or baking normal, AO, curvature, ID or displacement maps from a sculpt or high poly onto a low poly or retopo in Blender, including Multires bakes. Also when a bake has black or inverted patches, flat areas, cracks, seams, wavy lines or AO ghosts, bpy.ops.object.bake returns CANCELED, or uv.unwrap silently fails.\"",
+    "nivel_maturidade": 3
   },
   {
     "nome": "seam-craft",
@@ -1573,7 +1704,8 @@
     "caminho": "skills/seam-craft/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/heygen-com/hyperframes/tree/c328763ae0f2a1eac694273d1e92cd7d3062bbe6/.claude/skills/seam-craft",
-    "uso_en": "Render-correctness doctrine for scene-to-scene seams in HyperFrames launch videos — the prerequisites that make transitions composite correctly on the master timeline. Load when assembling the master timeline / index.html, when a white flash appears at a cut or crossfade seam (especially on dark films), when reasoning about why a transition opacity dip shows through, or when verifying the render-side mechanics of how overlapping scene wrappers blend. Covers the opaque stage-ground (#root background) white-flash guard and how the injector overlaps wrappers, holds final frames, ping-pongs tracks, and stamps lint-clean template code onto the master timeline. Does NOT contain the per-transition catalog — see the transition registry for individual transition entries."
+    "uso_en": "Render-correctness doctrine for scene-to-scene seams in HyperFrames launch videos — the prerequisites that make transitions composite correctly on the master timeline. Load when assembling the master timeline / index.html, when a white flash appears at a cut or crossfade seam (especially on dark films), when reasoning about why a transition opacity dip shows through, or when verifying the render-side mechanics of how overlapping scene wrappers blend. Covers the opaque stage-ground (#root background) white-flash guard and how the injector overlaps wrappers, holds final frames, ping-pongs tracks, and stamps lint-clean template code onto the master timeline. Does NOT contain the per-transition catalog — see the transition registry for individual transition entries.",
+    "nivel_maturidade": 4
   },
   {
     "nome": "simulacao-de-estrategia",
@@ -1587,7 +1719,8 @@
     "aviso": "skills/simulacao-de-estrategia/LICENSE",
     "caminho": "skills/simulacao-de-estrategia/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "som-e-mixagem",
@@ -1601,7 +1734,8 @@
     "aviso": "skills/som-e-mixagem/LICENSE",
     "caminho": "skills/som-e-mixagem/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "teste-de-mecanica",
@@ -1615,7 +1749,8 @@
     "aviso": "skills/teste-de-mecanica/LICENSE",
     "caminho": "skills/teste-de-mecanica/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "thumbnail-e-primeiro-quadro",
@@ -1629,7 +1764,8 @@
     "aviso": "skills/thumbnail-e-primeiro-quadro/LICENSE",
     "caminho": "skills/thumbnail-e-primeiro-quadro/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "timing-de-humor",
@@ -1643,7 +1779,8 @@
     "aviso": "skills/timing-de-humor/LICENSE",
     "caminho": "skills/timing-de-humor/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "titulos-e-creditos",
@@ -1657,7 +1794,8 @@
     "aviso": "skills/titulos-e-creditos/LICENSE",
     "caminho": "skills/titulos-e-creditos/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "transcricao-local",
@@ -1671,7 +1809,8 @@
     "aviso": "skills/transcricao-local/LICENSE",
     "caminho": "skills/transcricao-local/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "verification-before-completion",
@@ -1686,7 +1825,8 @@
     "caminho": "skills/verification-before-completion/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion",
-    "uso_en": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always"
+    "uso_en": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always",
+    "nivel_maturidade": 3
   },
   {
     "nome": "vite",
@@ -1701,7 +1841,8 @@
     "caminho": "skills/vite/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/vite",
-    "uso_en": "Vite build tool configuration, plugin API, SSR, and Vite 8 Rolldown migration. Use when working with Vite projects, vite.config.ts, Vite plugins, or building libraries/SSR apps with Vite."
+    "uso_en": "Vite build tool configuration, plugin API, SSR, and Vite 8 Rolldown migration. Use when working with Vite projects, vite.config.ts, Vite plugins, or building libraries/SSR apps with Vite.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "vitepress",
@@ -1716,7 +1857,8 @@
     "caminho": "skills/vitepress/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/vitepress",
-    "uso_en": "VitePress static site generator powered by Vite and Vue. Use when building documentation sites, configuring themes, or writing Markdown with Vue components."
+    "uso_en": "VitePress static site generator powered by Vite and Vue. Use when building documentation sites, configuring themes, or writing Markdown with Vue components.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "vitest",
@@ -1731,7 +1873,8 @@
     "caminho": "skills/vitest/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/vitest",
-    "uso_en": "Vitest fast unit testing framework powered by Vite with Jest-compatible API. Use when writing tests, mocking, configuring coverage, or working with test filtering and fixtures."
+    "uso_en": "Vitest fast unit testing framework powered by Vite with Jest-compatible API. Use when writing tests, mocking, configuring coverage, or working with test filtering and fixtures.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "vocabulario-da-marca",
@@ -1745,7 +1888,8 @@
     "aviso": "skills/vocabulario-da-marca/LICENSE",
     "caminho": "skills/vocabulario-da-marca/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "voz-do-criador",
@@ -1759,7 +1903,8 @@
     "aviso": "skills/voz-do-criador/LICENSE",
     "caminho": "skills/voz-do-criador/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "vue",
@@ -1774,7 +1919,8 @@
     "caminho": "skills/vue/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/antfu/skills/tree/891e3274dce6202665d6ad8bf5c5e629c102f31f/skills/vue",
-    "uso_en": "Vue 3 Composition API, script setup macros, reactivity system, and built-in components. Use when writing Vue SFCs, defineProps/defineEmits/defineModel, watchers, or using Transition/Teleport/Suspense/KeepAlive."
+    "uso_en": "Vue 3 Composition API, script setup macros, reactivity system, and built-in components. Use when writing Vue SFCs, defineProps/defineEmits/defineModel, watchers, or using Transition/Teleport/Suspense/KeepAlive.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "webapp-testing",
@@ -1789,7 +1935,8 @@
     "caminho": "skills/webapp-testing/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing",
-    "uso_en": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs."
+    "uso_en": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "writing-plans",
@@ -1804,7 +1951,8 @@
     "caminho": "skills/writing-plans/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-plans",
-    "uso_en": "Use when you have a spec or requirements for a multi-step task, before touching code"
+    "uso_en": "Use when you have a spec or requirements for a multi-step task, before touching code",
+    "nivel_maturidade": 3
   },
   {
     "nome": "analista-de-canal",
@@ -1812,7 +1960,8 @@
     "uso": "Decompor a referência por tempo e evidência.",
     "fonte": "recursos/agentes/analista-de-canal.md",
     "licenca": "MIT",
-    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "analista-de-comentarios",
@@ -1820,7 +1969,8 @@
     "uso": "Extrair pedidos e críticas de comentários.",
     "fonte": "recursos/agentes/analista-de-comentarios.md",
     "licenca": "MIT",
-    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "analista-de-metricas",
@@ -1828,7 +1978,8 @@
     "uso": "Comparar exportações do Studio.",
     "fonte": "recursos/agentes/analista-de-metricas.md",
     "licenca": "MIT",
-    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "analista-de-plataformas",
@@ -1836,7 +1987,8 @@
     "uso": "Verificar origem, contexto e risco de publicação.",
     "fonte": "recursos/agentes/analista-de-plataformas.md",
     "licenca": "MIT",
-    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "analista-de-publico",
@@ -1844,7 +1996,8 @@
     "uso": "Encontrar uma brecha de conteúdo com pesquisa pequena.",
     "fonte": "recursos/agentes/analista-de-publico.md",
     "licenca": "MIT",
-    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "arquiteto-de-api",
@@ -1852,7 +2005,8 @@
     "uso": "Especificar API com exemplos e estados de erro.",
     "fonte": "recursos/agentes/arquiteto-de-api.md",
     "licenca": "MIT",
-    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "arquiteto-de-site",
@@ -1860,7 +2014,8 @@
     "uso": "Definir a tarefa principal de um site.",
     "fonte": "recursos/agentes/arquiteto-de-site.md",
     "licenca": "MIT",
-    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes.",
+    "nivel_maturidade": 4
   },
   {
     "nome": "curador-de-modelos",
@@ -1868,7 +2023,8 @@
     "uso": "Testar um modelo de IA antes de baixar vários.",
     "fonte": "recursos/agentes/curador-de-modelos.md",
     "licenca": "MIT",
-    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "curador-visual",
@@ -1876,7 +2032,8 @@
     "uso": "Escolher imagens legíveis com origem rastreável.",
     "fonte": "recursos/agentes/curador-visual.md",
     "licenca": "MIT",
-    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "designer-de-automacao",
@@ -1884,7 +2041,8 @@
     "uso": "Montar bot com base e encaminhamento humano.",
     "fonte": "recursos/agentes/designer-de-automacao.md",
     "licenca": "MIT",
-    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "designer-de-jogos",
@@ -1892,7 +2050,8 @@
     "uso": "Avaliar uma mecânica com partida curta.",
     "fonte": "recursos/agentes/designer-de-jogos.md",
     "licenca": "MIT",
-    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "diretor-de-humor",
@@ -1900,7 +2059,8 @@
     "uso": "Revisar a piada conforme o perfil do canal.",
     "fonte": "recursos/agentes/diretor-de-humor.md",
     "licenca": "MIT",
-    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "documentador-de-processos",
@@ -1908,7 +2068,8 @@
     "uso": "Transformar correção em regra reutilizável.",
     "fonte": "recursos/agentes/documentador-de-processos.md",
     "licenca": "MIT",
-    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "editor-de-originalidade",
@@ -1916,7 +2077,8 @@
     "uso": "Substituir enfeites por escolhas de direção.",
     "fonte": "recursos/agentes/editor-de-originalidade.md",
     "licenca": "MIT",
-    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "entrevistador-de-gosto",
@@ -1924,7 +2086,8 @@
     "uso": "Descobrir preferências por exemplos e feedback.",
     "fonte": "recursos/agentes/entrevistador-de-gosto.md",
     "licenca": "MIT",
-    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "especialista-de-checkout",
@@ -1932,7 +2095,8 @@
     "uso": "Desenhar checkout com conciliação e idempotência.",
     "fonte": "recursos/agentes/especialista-de-checkout.md",
     "licenca": "MIT",
-    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "especialista-de-posts",
@@ -1940,7 +2104,8 @@
     "uso": "Adaptar uma peça para posts e vídeos curtos.",
     "fonte": "recursos/agentes/especialista-de-posts.md",
     "licenca": "MIT",
-    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "especialista-em-edicao",
@@ -1948,7 +2113,8 @@
     "uso": "Entregar materiais para edição manual.",
     "fonte": "recursos/agentes/especialista-em-edicao.md",
     "licenca": "MIT",
-    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes.",
+    "nivel_maturidade": 4
   },
   {
     "nome": "estrategista-de-marketing",
@@ -1956,7 +2122,8 @@
     "uso": "Testar mensagem e oferta com orçamento explícito.",
     "fonte": "recursos/agentes/estrategista-de-marketing.md",
     "licenca": "MIT",
-    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "estrategista-faceless",
@@ -1964,7 +2131,8 @@
     "uso": "Escolher um formato sem mostrar o rosto.",
     "fonte": "recursos/agentes/estrategista-faceless.md",
     "licenca": "MIT",
-    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "orientador-de-ideias",
@@ -1972,7 +2140,8 @@
     "uso": "Transformar uma ideia vaga em um primeiro teste.",
     "fonte": "recursos/agentes/orientador-de-ideias.md",
     "licenca": "MIT",
-    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "otimizador-de-contexto",
@@ -1980,7 +2149,8 @@
     "uso": "Reduzir contexto mantendo critérios de qualidade.",
     "fonte": "recursos/agentes/otimizador-de-contexto.md",
     "licenca": "MIT",
-    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "pesquisador-de-ferramentas",
@@ -1988,7 +2158,8 @@
     "uso": "Avaliar ferramentas para uma etapa específica.",
     "fonte": "recursos/agentes/pesquisador-de-ferramentas.md",
     "licenca": "MIT",
-    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "pesquisador-de-nicho",
@@ -1996,7 +2167,8 @@
     "uso": "Pesquisar audiência, referências e direitos.",
     "fonte": "recursos/agentes/pesquisador-de-nicho.md",
     "licenca": "MIT",
-    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "planejador-de-recursos",
@@ -2004,7 +2176,8 @@
     "uso": "Planejar execução local sem bloquear o computador.",
     "fonte": "recursos/agentes/planejador-de-recursos.md",
     "licenca": "MIT",
-    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "produtor",
@@ -2012,7 +2185,8 @@
     "uso": "Montar o piloto aprovado e gerar prévia.",
     "fonte": "recursos/agentes/produtor.md",
     "licenca": "MIT",
-    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "revisor-de-continuidade",
@@ -2020,7 +2194,8 @@
     "uso": "Inspecionar identidade, composição e continuidade.",
     "fonte": "recursos/agentes/revisor-de-continuidade.md",
     "licenca": "MIT",
-    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "revisor-de-documentos",
@@ -2028,7 +2203,8 @@
     "uso": "Revisar documento, alinhamento e linguística.",
     "fonte": "recursos/agentes/revisor-de-documentos.md",
     "licenca": "MIT",
-    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "revisor-de-linguagem",
@@ -2036,7 +2212,8 @@
     "uso": "Revisar falas para o dialeto e público.",
     "fonte": "recursos/agentes/revisor-de-linguagem.md",
     "licenca": "MIT",
-    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "revisor-de-sincronia",
@@ -2044,7 +2221,8 @@
     "uso": "Conferir frase, legenda e durações de narração.",
     "fonte": "recursos/agentes/revisor-de-sincronia.md",
     "licenca": "MIT",
-    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "revisor-de-video",
@@ -2052,7 +2230,8 @@
     "uso": "Executar QA independente do master.",
     "fonte": "recursos/agentes/revisor-de-video.md",
     "licenca": "MIT",
-    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "roteirista",
@@ -2060,7 +2239,8 @@
     "uso": "Escrever falas e ações por cena.",
     "fonte": "recursos/agentes/roteirista.md",
     "licenca": "MIT",
-    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "seo-titulos",
@@ -2068,7 +2248,8 @@
     "uso": "Preparar título, descrição, créditos e hashtags.",
     "fonte": "recursos/agentes/seo-titulos.md",
     "licenca": "MIT",
-    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes."
+    "compatibilidade": "Claude Code. Instruções em texto disponíveis para outros assistentes.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "Voz Kokoro no Snowball",
@@ -2076,7 +2257,8 @@
     "uso": "Gera WAV com ambiente Kokoro ONNX já disponível e arquivos de modelo e voz fornecidos pela pessoa.",
     "fonte": "ferramentas/voz_kokoro.py",
     "licenca": "MIT para o script. Confira modelo e voz separadamente.",
-    "validacao": "Executado em CPU no Windows com uma frase sintética."
+    "validacao": "Executado em CPU no Windows com uma frase sintética.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "Transcrição FFmpeg Whisper no Snowball",
@@ -2084,7 +2266,8 @@
     "uso": "Transcreve um WAV para SRT com filtro Whisper do FFmpeg e peso local. Depois compare falas esperadas e revisão humana.",
     "fonte": "ferramentas/transcricao_local.py",
     "licenca": "MIT para o script. Confira FFmpeg e pesos separadamente.",
-    "validacao": "Executado em CPU no Windows. O QA detectou diferença entre a fala esperada e a transcrição."
+    "validacao": "Executado em CPU no Windows. O QA detectou diferença entre a fala esperada e a transcrição.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "avaliador-de-contribuicoes",
@@ -2092,7 +2275,8 @@
     "uso": "Verificar escopo, consentimento e evidência de uma contribuição comunitária.",
     "fonte": "recursos/agentes/avaliador-de-contribuicoes.md",
     "licenca": "MIT",
-    "compatibilidade": "Arquivos adaptáveis por ambiente. Revisão manual também disponível."
+    "compatibilidade": "Arquivos adaptáveis por ambiente. Revisão manual também disponível.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "auditor-de-seguranca-comunitaria",
@@ -2100,7 +2284,8 @@
     "uso": "Inspecionar propostas em quarentena para detectar exposição de dados, problemas de direitos e execução imprevista.",
     "fonte": "recursos/agentes/auditor-de-seguranca-comunitaria.md",
     "licenca": "MIT",
-    "compatibilidade": "Arquivos adaptáveis por ambiente. Revisão manual também disponível."
+    "compatibilidade": "Arquivos adaptáveis por ambiente. Revisão manual também disponível.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "curador-de-conhecimento-coletivo",
@@ -2108,7 +2293,8 @@
     "uso": "Consolidar um aprendizado reproduzível e encaminhar os pareceres ao fundador.",
     "fonte": "recursos/agentes/curador-de-conhecimento-coletivo.md",
     "licenca": "MIT",
-    "compatibilidade": "Arquivos adaptáveis por ambiente. Revisão manual também disponível."
+    "compatibilidade": "Arquivos adaptáveis por ambiente. Revisão manual também disponível.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "auditor-de-dependencias",
@@ -2116,7 +2302,7 @@
     "uso": "Inspecionar procedência, licença, manutenção, segurança e custo de ferramentas, pacotes, plugins e modelos externos antes de recomendar instalação.",
     "fonte": "recursos/agentes/auditor-de-dependencias.md",
     "validacao": "Especialista distribuído na biblioteca oficial.",
-    "nivel_maturidade": 2
+    "nivel_maturidade": 3
   },
   {
     "nome": "gestor-de-orcamento",
@@ -2124,7 +2310,7 @@
     "uso": "Estimar custos iniciais e recorrentes, proteger teto financeiro e propor alternativas acessíveis ou gratuitas com transparência de limitações.",
     "fonte": "recursos/agentes/gestor-de-orcamento.md",
     "validacao": "Especialista distribuído na biblioteca oficial.",
-    "nivel_maturidade": 2
+    "nivel_maturidade": 3
   },
   {
     "nome": "psicologia-do-publico",
@@ -2132,7 +2318,7 @@
     "uso": "Analisar motivações, percepção, clareza de comunicação e expectativas do público de forma ética e fundamentada, sem manipulação nem diagnósticos clínicos.",
     "fonte": "recursos/agentes/psicologia-do-publico.md",
     "validacao": "Especialista distribuído na biblioteca oficial.",
-    "nivel_maturidade": 2
+    "nivel_maturidade": 3
   },
   {
     "nome": "recuperador-de-projetos",
@@ -2140,7 +2326,7 @@
     "uso": "Diagnosticar projetos interrompidos, falhas de execução ou perda de contexto e montar um plano seguro de retomada sem reiniciar do zero.",
     "fonte": "recursos/agentes/recuperador-de-projetos.md",
     "validacao": "Especialista distribuído na biblioteca oficial.",
-    "nivel_maturidade": 2
+    "nivel_maturidade": 3
   },
   {
     "nome": "integracao-whatsapp",
@@ -2154,7 +2340,8 @@
     "caminho": "skills/integracao-whatsapp/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "fonte": "skills/integracao-whatsapp/SKILL.md",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "integracao-meta",
@@ -2168,7 +2355,8 @@
     "caminho": "skills/integracao-meta/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "fonte": "skills/integracao-meta/SKILL.md",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "integracao-aws",
@@ -2182,7 +2370,8 @@
     "caminho": "skills/integracao-aws/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "fonte": "skills/integracao-aws/SKILL.md",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 4
   },
   {
     "nome": "integracao-mercado-pago",
@@ -2196,7 +2385,8 @@
     "caminho": "skills/integracao-mercado-pago/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "fonte": "skills/integracao-mercado-pago/SKILL.md",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "integracao-google",
@@ -2210,7 +2400,8 @@
     "caminho": "skills/integracao-google/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "fonte": "skills/integracao-google/SKILL.md",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "canvas-design",
@@ -2225,7 +2416,8 @@
     "caminho": "skills/canvas-design/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design",
-    "uso_en": "Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create original visual designs, never copying existing artists' work to avoid copyright violations."
+    "uso_en": "Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create original visual designs, never copying existing artists' work to avoid copyright violations.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "theme-factory",
@@ -2240,7 +2432,8 @@
     "caminho": "skills/theme-factory/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/theme-factory",
-    "uso_en": "Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly."
+    "uso_en": "Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "skill-creator",
@@ -2255,7 +2448,8 @@
     "caminho": "skills/skill-creator/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator",
-    "uso_en": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy."
+    "uso_en": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "slack-gif-creator",
@@ -2270,7 +2464,8 @@
     "caminho": "skills/slack-gif-creator/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/slack-gif-creator",
-    "uso_en": "Knowledge and utilities for creating animated GIFs optimized for Slack. Provides constraints, validation tools, and animation concepts. Use when users request animated GIFs for Slack like \"make me a GIF of X doing Y for Slack."
+    "uso_en": "Knowledge and utilities for creating animated GIFs optimized for Slack. Provides constraints, validation tools, and animation concepts. Use when users request animated GIFs for Slack like \"make me a GIF of X doing Y for Slack.",
+    "nivel_maturidade": 4
   },
   {
     "nome": "slidev",
@@ -2285,7 +2480,8 @@
     "caminho": "skills/slidev/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/slidevjs/slidev/tree/dd05e1d93e4fd1aa23ff68714f25886abac92be2/skills/slidev",
-    "uso_en": "Create and present web-based slidedecks for developers using Slidev with Markdown, Vue components, code highlighting, animations, and interactive features. Use when building technical presentations, conference talks, code walkthroughs, teaching materials, or developer decks."
+    "uso_en": "Create and present web-based slidedecks for developers using Slidev with Markdown, Vue components, code highlighting, animations, and interactive features. Use when building technical presentations, conference talks, code walkthroughs, teaching materials, or developer decks.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "text-to-speech",
@@ -2300,7 +2496,8 @@
     "caminho": "skills/text-to-speech/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "origem": "https://github.com/elevenlabs/skills/tree/19f67eb4da5a6f66466f2f57baf01909d137241f/text-to-speech",
-    "uso_en": "Convert text to speech using ElevenLabs voice AI. Use when generating audio from text, creating voiceovers, building voice apps, or synthesizing speech in 90+ languages."
+    "uso_en": "Convert text to speech using ElevenLabs voice AI. Use when generating audio from text, creating voiceovers, building voice apps, or synthesizing speech in 90+ languages.",
+    "nivel_maturidade": 3
   },
   {
     "nome": "nota-rapida",
@@ -2314,7 +2511,8 @@
     "caminho": "skills/nota-rapida/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "fonte": "skills/nota-rapida/SKILL.md",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "financas-pessoais",
@@ -2328,7 +2526,8 @@
     "caminho": "skills/financas-pessoais/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "fonte": "skills/financas-pessoais/SKILL.md",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "assistente-do-dia-a-dia",
@@ -2342,7 +2541,8 @@
     "caminho": "skills/assistente-do-dia-a-dia/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "fonte": "skills/assistente-do-dia-a-dia/SKILL.md",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "auditoria-de-anuncios-meta",
@@ -2356,7 +2556,8 @@
     "caminho": "skills/auditoria-de-anuncios-meta/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "fonte": "skills/auditoria-de-anuncios-meta/SKILL.md",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "aws-operacao-assistida",
@@ -2370,7 +2571,8 @@
     "caminho": "skills/aws-operacao-assistida/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "fonte": "skills/aws-operacao-assistida/SKILL.md",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "azure-sem-susto",
@@ -2384,7 +2586,8 @@
     "caminho": "skills/azure-sem-susto/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "fonte": "skills/azure-sem-susto/SKILL.md",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "criativos-por-ia",
@@ -2398,7 +2601,8 @@
     "caminho": "skills/criativos-por-ia/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "fonte": "skills/criativos-por-ia/SKILL.md",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "dados-no-google-cloud",
@@ -2412,7 +2616,8 @@
     "caminho": "skills/dados-no-google-cloud/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "fonte": "skills/dados-no-google-cloud/SKILL.md",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "direcao-de-arte-para-interface",
@@ -2426,7 +2631,8 @@
     "caminho": "skills/direcao-de-arte-para-interface/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "fonte": "skills/direcao-de-arte-para-interface/SKILL.md",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "documentos-com-marca",
@@ -2440,7 +2646,8 @@
     "caminho": "skills/documentos-com-marca/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "fonte": "skills/documentos-com-marca/SKILL.md",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "engenharia-reversa-responsavel",
@@ -2454,7 +2661,8 @@
     "caminho": "skills/engenharia-reversa-responsavel/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "fonte": "skills/engenharia-reversa-responsavel/SKILL.md",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "ferramentas-para-agentes",
@@ -2468,7 +2676,8 @@
     "caminho": "skills/ferramentas-para-agentes/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "fonte": "skills/ferramentas-para-agentes/SKILL.md",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "figma-com-ia",
@@ -2482,7 +2691,8 @@
     "caminho": "skills/figma-com-ia/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "fonte": "skills/figma-com-ia/SKILL.md",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "godot-do-zero-ao-jogavel",
@@ -2496,7 +2706,8 @@
     "caminho": "skills/godot-do-zero-ao-jogavel/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "fonte": "skills/godot-do-zero-ao-jogavel/SKILL.md",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "hospedagem-de-site",
@@ -2510,7 +2721,8 @@
     "caminho": "skills/hospedagem-de-site/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "fonte": "skills/hospedagem-de-site/SKILL.md",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "integrar-api-de-terceiros",
@@ -2524,7 +2736,8 @@
     "caminho": "skills/integrar-api-de-terceiros/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "fonte": "skills/integrar-api-de-terceiros/SKILL.md",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "interface-sem-desleixo",
@@ -2538,7 +2751,8 @@
     "caminho": "skills/interface-sem-desleixo/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "fonte": "skills/interface-sem-desleixo/SKILL.md",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "login-seguro",
@@ -2552,7 +2766,8 @@
     "caminho": "skills/login-seguro/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "fonte": "skills/login-seguro/SKILL.md",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "manutencao-de-skills",
@@ -2566,7 +2781,8 @@
     "caminho": "skills/manutencao-de-skills/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "fonte": "skills/manutencao-de-skills/SKILL.md",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "modelo-3d-por-ia",
@@ -2580,7 +2796,8 @@
     "caminho": "skills/modelo-3d-por-ia/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "fonte": "skills/modelo-3d-por-ia/SKILL.md",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "orquestrar-varios-agentes",
@@ -2594,7 +2811,8 @@
     "caminho": "skills/orquestrar-varios-agentes/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "fonte": "skills/orquestrar-varios-agentes/SKILL.md",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "postgres-sem-servidor",
@@ -2608,7 +2826,8 @@
     "caminho": "skills/postgres-sem-servidor/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "fonte": "skills/postgres-sem-servidor/SKILL.md",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "pr-do-comeco-ao-merge",
@@ -2622,7 +2841,8 @@
     "caminho": "skills/pr-do-comeco-ao-merge/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "fonte": "skills/pr-do-comeco-ao-merge/SKILL.md",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "publicar-na-vercel",
@@ -2636,7 +2856,8 @@
     "caminho": "skills/publicar-na-vercel/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "fonte": "skills/publicar-na-vercel/SKILL.md",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "react-que-voa",
@@ -2650,7 +2871,8 @@
     "caminho": "skills/react-que-voa/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "fonte": "skills/react-que-voa/SKILL.md",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   },
   {
     "nome": "revisao-defeito-primeiro",
@@ -2664,6 +2886,7 @@
     "caminho": "skills/revisao-defeito-primeiro/SKILL.md",
     "compatibilidade": "Assistentes que leem SKILL.md. Confira dependências e sistema aceito no manifesto.",
     "fonte": "skills/revisao-defeito-primeiro/SKILL.md",
-    "origem": "Agente / Kanex"
+    "origem": "Agente / Kanex",
+    "nivel_maturidade": 3
   }
 ]

@@ -47,6 +47,11 @@ jobs:
           PYTHONUTF8: "1"
         run: python ferramentas/aplicar_traducoes.py --checar
 
+      - name: Conferir os níveis de maturidade do catálogo
+        env:
+          PYTHONUTF8: "1"
+        run: python ferramentas/calcular_maturidade.py --checar
+
       - name: Scanner estático de segredos, caminhos pessoais e prompt injection
         env:
           PYTHONUTF8: "1"

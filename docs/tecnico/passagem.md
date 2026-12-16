@@ -28,9 +28,9 @@
 - **Testes:** 87 em Python (5 pulados) e `go test`, todos passando.
 - **Mudança no scanner, autorizada pelo fundador:** a linha universal de instalação (w.txt/l.txt do próprio Pages) entrou em `INSTALADORES_OFICIAIS`, e a regra de `pull_request_target` só vale em `.yml`/`.yaml`. Sem isso a CI acusava a própria documentação.
 - **Depois da junção:** o teste do painel de tokens quebrava só no Windows (saída com acento em cp1252); o `--json` agora sai em ASCII. A urllib3 da skill processing-s3-uploads subiu para 2.8.0 (três falhas conhecidas na 2.7.0), com os hashes do PyPI.
+- **Maturidade (0 a 4) preenchida.** `ferramentas/calcular_maturidade.py` grava `nivel_maturidade` no índice e no acervo com regras que qualquer um confere (0 referência, 1 analisado, 2 instalável, 3 com instruções de 900+ caracteres, 4 citado em teste). A CI confere com `--checar`; rode antes dos geradores do site. O portal mostra o nível em palavras ("Pronto para instalar", "Testado no projeto").
 - **Falta, por decisão do fundador:** nova release, se quiser.
 - **Falta de trabalho:**
-  - a maturidade aparece como N0 em todas as skills na busca da CLI, porque o índice não tem `nivel_maturidade`; decidir a regra e preencher;
   - as 44 skills próprias mais curtas ainda podem ser aprofundadas;
   - revisar o que sobrou do Xinka (`ferramentas/xinka/`, `exemplos/xinka/`), com o fundador, porque `compor_paineis.py` é usado pela skill `curadoria-de-quadrinhos`.
 

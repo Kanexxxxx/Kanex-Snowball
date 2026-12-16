@@ -1,6 +1,6 @@
 {
-  "gerado_em": "2026-12-13T04:00:40.485524+00:00",
-  "revisao_git": "15d1467e1a92187a4cb678c9da3229046b11f132",
+  "gerado_em": "2026-12-16T12:52:40.884913+00:00",
+  "revisao_git": "e6fec14c612f848dd62acbb1afad9e026ef9ff18",
   "totais": {
     "skills": 864,
     "agentes": 112,
@@ -28,7 +28,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/analista-de-canal.md",
       "comando_cli": "snowball install agent analista-de-canal"
     },
@@ -49,7 +49,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/analista-de-comentarios.md",
       "comando_cli": "snowball install agent analista-de-comentarios"
     },
@@ -70,7 +70,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/analista-de-metricas.md",
       "comando_cli": "snowball install agent analista-de-metricas"
     },
@@ -95,7 +95,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/analista-de-plataformas.md",
       "comando_cli": "snowball install agent analista-de-plataformas"
     },
@@ -120,7 +120,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/analista-de-publico.md",
       "comando_cli": "snowball install agent analista-de-publico"
     },
@@ -141,7 +141,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/arquiteto-de-api.md",
       "comando_cli": "snowball install agent arquiteto-de-api"
     },
@@ -164,7 +164,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 4,
       "fonte": "recursos/agentes/arquiteto-de-site.md",
       "comando_cli": "snowball install agent arquiteto-de-site"
     },
@@ -190,7 +190,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/curador-de-modelos.md",
       "comando_cli": "snowball install agent curador-de-modelos"
     },
@@ -213,7 +213,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/curador-visual.md",
       "comando_cli": "snowball install agent curador-visual"
     },
@@ -234,7 +234,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/designer-de-automacao.md",
       "comando_cli": "snowball install agent designer-de-automacao"
     },
@@ -257,7 +257,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/designer-de-jogos.md",
       "comando_cli": "snowball install agent designer-de-jogos"
     },
@@ -278,7 +278,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/diretor-de-humor.md",
       "comando_cli": "snowball install agent diretor-de-humor"
     },
@@ -304,7 +304,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/documentador-de-processos.md",
       "comando_cli": "snowball install agent documentador-de-processos"
     },
@@ -330,7 +330,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/editor-de-originalidade.md",
       "comando_cli": "snowball install agent editor-de-originalidade"
     },
@@ -355,7 +355,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/entrevistador-de-gosto.md",
       "comando_cli": "snowball install agent entrevistador-de-gosto"
     },
@@ -377,7 +377,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/especialista-de-checkout.md",
       "comando_cli": "snowball install agent especialista-de-checkout"
     },
@@ -400,7 +400,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/especialista-de-posts.md",
       "comando_cli": "snowball install agent especialista-de-posts"
     },
@@ -424,7 +424,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 4,
       "fonte": "recursos/agentes/especialista-em-edicao.md",
       "comando_cli": "snowball install agent especialista-em-edicao"
     },
@@ -447,7 +447,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/estrategista-de-marketing.md",
       "comando_cli": "snowball install agent estrategista-de-marketing"
     },
@@ -470,7 +470,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/estrategista-faceless.md",
       "comando_cli": "snowball install agent estrategista-faceless"
     },
@@ -494,7 +494,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/orientador-de-ideias.md",
       "comando_cli": "snowball install agent orientador-de-ideias"
     },
@@ -516,7 +516,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/otimizador-de-contexto.md",
       "comando_cli": "snowball install agent otimizador-de-contexto"
     },
@@ -543,7 +543,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/pesquisador-de-ferramentas.md",
       "comando_cli": "snowball install agent pesquisador-de-ferramentas"
     },
@@ -567,7 +567,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/pesquisador-de-nicho.md",
       "comando_cli": "snowball install agent pesquisador-de-nicho"
     },
@@ -591,7 +591,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/planejador-de-recursos.md",
       "comando_cli": "snowball install agent planejador-de-recursos"
     },
@@ -615,7 +615,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/produtor.md",
       "comando_cli": "snowball install agent produtor"
     },
@@ -640,7 +640,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/revisor-de-continuidade.md",
       "comando_cli": "snowball install agent revisor-de-continuidade"
     },
@@ -665,7 +665,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/revisor-de-documentos.md",
       "comando_cli": "snowball install agent revisor-de-documentos"
     },
@@ -687,7 +687,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/revisor-de-linguagem.md",
       "comando_cli": "snowball install agent revisor-de-linguagem"
     },
@@ -712,7 +712,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/revisor-de-sincronia.md",
       "comando_cli": "snowball install agent revisor-de-sincronia"
     },
@@ -738,7 +738,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/revisor-de-video.md",
       "comando_cli": "snowball install agent revisor-de-video"
     },
@@ -761,7 +761,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/roteirista.md",
       "comando_cli": "snowball install agent roteirista"
     },
@@ -783,7 +783,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/seo-titulos.md",
       "comando_cli": "snowball install agent seo-titulos"
     },
@@ -804,7 +804,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/avaliador-de-contribuicoes.md",
       "comando_cli": "snowball install agent avaliador-de-contribuicoes"
     },
@@ -825,7 +825,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/auditor-de-seguranca-comunitaria.md",
       "comando_cli": "snowball install agent auditor-de-seguranca-comunitaria"
     },
@@ -846,7 +846,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/curador-de-conhecimento-coletivo.md",
       "comando_cli": "snowball install agent curador-de-conhecimento-coletivo"
     },
@@ -873,7 +873,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/auditor-de-dependencias.md",
       "comando_cli": "snowball install agent auditor-de-dependencias"
     },
@@ -904,7 +904,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/gestor-de-orcamento.md",
       "comando_cli": "snowball install agent gestor-de-orcamento"
     },
@@ -932,7 +932,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/psicologia-do-publico.md",
       "comando_cli": "snowball install agent psicologia-do-publico"
     },
@@ -956,7 +956,7 @@
       ],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/recuperador-de-projetos.md",
       "comando_cli": "snowball install agent recuperador-de-projetos"
     },
@@ -976,7 +976,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/a11y-architect.md",
       "comando_cli": "snowball install agent a11y-architect"
     },
@@ -995,7 +995,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/agent-evaluator.md",
       "comando_cli": "snowball install agent agent-evaluator"
     },
@@ -1013,7 +1013,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/architect.md",
       "comando_cli": "snowball install agent architect"
     },
@@ -1031,7 +1031,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/bengali-reviewer.md",
       "comando_cli": "snowball install agent bengali-reviewer"
     },
@@ -1052,7 +1052,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/build-error-resolver.md",
       "comando_cli": "snowball install agent build-error-resolver"
     },
@@ -1073,7 +1073,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/chief-of-staff.md",
       "comando_cli": "snowball install agent chief-of-staff"
     },
@@ -1092,7 +1092,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/code-architect.md",
       "comando_cli": "snowball install agent code-architect"
     },
@@ -1110,7 +1110,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/code-explorer.md",
       "comando_cli": "snowball install agent code-explorer"
     },
@@ -1129,7 +1129,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/code-reviewer.md",
       "comando_cli": "snowball install agent code-reviewer"
     },
@@ -1150,7 +1150,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/code-simplifier.md",
       "comando_cli": "snowball install agent code-simplifier"
     },
@@ -1168,7 +1168,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/comment-analyzer.md",
       "comando_cli": "snowball install agent comment-analyzer"
     },
@@ -1187,7 +1187,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/commit-reviewer.md",
       "comando_cli": "snowball install agent commit-reviewer"
     },
@@ -1204,7 +1204,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/conversation-analyzer.md",
       "comando_cli": "snowball install agent conversation-analyzer"
     },
@@ -1225,7 +1225,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/cpp-build-resolver.md",
       "comando_cli": "snowball install agent cpp-build-resolver"
     },
@@ -1244,7 +1244,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/cpp-reviewer.md",
       "comando_cli": "snowball install agent cpp-reviewer"
     },
@@ -1263,7 +1263,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/csharp-reviewer.md",
       "comando_cli": "snowball install agent csharp-reviewer"
     },
@@ -1284,7 +1284,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/dart-build-resolver.md",
       "comando_cli": "snowball install agent dart-build-resolver"
     },
@@ -1303,7 +1303,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/database-reviewer.md",
       "comando_cli": "snowball install agent database-reviewer"
     },
@@ -1324,7 +1324,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/django-build-resolver.md",
       "comando_cli": "snowball install agent django-build-resolver"
     },
@@ -1343,7 +1343,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/django-reviewer.md",
       "comando_cli": "snowball install agent django-reviewer"
     },
@@ -1364,7 +1364,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/doc-updater.md",
       "comando_cli": "snowball install agent doc-updater"
     },
@@ -1383,7 +1383,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/docs-lookup.md",
       "comando_cli": "snowball install agent docs-lookup"
     },
@@ -1404,7 +1404,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/e2e-runner.md",
       "comando_cli": "snowball install agent e2e-runner"
     },
@@ -1423,7 +1423,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/fastapi-reviewer.md",
       "comando_cli": "snowball install agent fastapi-reviewer"
     },
@@ -1442,7 +1442,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/flutter-reviewer.md",
       "comando_cli": "snowball install agent flutter-reviewer"
     },
@@ -1461,7 +1461,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/fsharp-reviewer.md",
       "comando_cli": "snowball install agent fsharp-reviewer"
     },
@@ -1489,7 +1489,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/gan-evaluator.md",
       "comando_cli": "snowball install agent gan-evaluator"
     },
@@ -1510,7 +1510,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/gan-generator.md",
       "comando_cli": "snowball install agent gan-generator"
     },
@@ -1529,7 +1529,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/gan-planner.md",
       "comando_cli": "snowball install agent gan-planner"
     },
@@ -1548,7 +1548,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/gdscript-reviewer.md",
       "comando_cli": "snowball install agent gdscript-reviewer"
     },
@@ -1569,7 +1569,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/go-build-resolver.md",
       "comando_cli": "snowball install agent go-build-resolver"
     },
@@ -1588,7 +1588,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/go-reviewer.md",
       "comando_cli": "snowball install agent go-reviewer"
     },
@@ -1609,7 +1609,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/harmonyos-app-resolver.md",
       "comando_cli": "snowball install agent harmonyos-app-resolver"
     },
@@ -1629,7 +1629,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/harness-optimizer.md",
       "comando_cli": "snowball install agent harness-optimizer"
     },
@@ -1647,7 +1647,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/healthcare-reviewer.md",
       "comando_cli": "snowball install agent healthcare-reviewer"
     },
@@ -1664,7 +1664,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/homelab-architect.md",
       "comando_cli": "snowball install agent homelab-architect"
     },
@@ -1685,7 +1685,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/java-build-resolver.md",
       "comando_cli": "snowball install agent java-build-resolver"
     },
@@ -1704,7 +1704,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/java-reviewer.md",
       "comando_cli": "snowball install agent java-reviewer"
     },
@@ -1725,7 +1725,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/kotlin-build-resolver.md",
       "comando_cli": "snowball install agent kotlin-build-resolver"
     },
@@ -1744,7 +1744,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/kotlin-reviewer.md",
       "comando_cli": "snowball install agent kotlin-reviewer"
     },
@@ -1764,7 +1764,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/loop-operator.md",
       "comando_cli": "snowball install agent loop-operator"
     },
@@ -1784,7 +1784,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/marketing-agent.md",
       "comando_cli": "snowball install agent marketing-agent"
     },
@@ -1803,7 +1803,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/mle-reviewer.md",
       "comando_cli": "snowball install agent mle-reviewer"
     },
@@ -1820,7 +1820,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/network-architect.md",
       "comando_cli": "snowball install agent network-architect"
     },
@@ -1837,7 +1837,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/network-config-reviewer.md",
       "comando_cli": "snowball install agent network-config-reviewer"
     },
@@ -1855,7 +1855,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/network-troubleshooter.md",
       "comando_cli": "snowball install agent network-troubleshooter"
     },
@@ -1876,7 +1876,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/opensource-forker.md",
       "comando_cli": "snowball install agent opensource-forker"
     },
@@ -1897,7 +1897,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/opensource-packager.md",
       "comando_cli": "snowball install agent opensource-packager"
     },
@@ -1916,7 +1916,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/opensource-sanitizer.md",
       "comando_cli": "snowball install agent opensource-sanitizer"
     },
@@ -1937,7 +1937,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/performance-optimizer.md",
       "comando_cli": "snowball install agent performance-optimizer"
     },
@@ -1956,7 +1956,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/php-reviewer.md",
       "comando_cli": "snowball install agent php-reviewer"
     },
@@ -1974,7 +1974,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/planner.md",
       "comando_cli": "snowball install agent planner"
     },
@@ -1993,7 +1993,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/pr-test-analyzer.md",
       "comando_cli": "snowball install agent pr-test-analyzer"
     },
@@ -2012,7 +2012,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/python-reviewer.md",
       "comando_cli": "snowball install agent python-reviewer"
     },
@@ -2033,7 +2033,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/pytorch-build-resolver.md",
       "comando_cli": "snowball install agent pytorch-build-resolver"
     },
@@ -2052,7 +2052,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/rag-pipeline-reviewer.md",
       "comando_cli": "snowball install agent rag-pipeline-reviewer"
     },
@@ -2073,7 +2073,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/react-build-resolver.md",
       "comando_cli": "snowball install agent react-build-resolver"
     },
@@ -2092,7 +2092,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/react-reviewer.md",
       "comando_cli": "snowball install agent react-reviewer"
     },
@@ -2113,7 +2113,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/refactor-cleaner.md",
       "comando_cli": "snowball install agent refactor-cleaner"
     },
@@ -2132,7 +2132,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/ruby-reviewer.md",
       "comando_cli": "snowball install agent ruby-reviewer"
     },
@@ -2153,7 +2153,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/rust-build-resolver.md",
       "comando_cli": "snowball install agent rust-build-resolver"
     },
@@ -2172,7 +2172,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/rust-reviewer.md",
       "comando_cli": "snowball install agent rust-reviewer"
     },
@@ -2191,7 +2191,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/security-reviewer.md",
       "comando_cli": "snowball install agent security-reviewer"
     },
@@ -2211,7 +2211,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/seo-specialist.md",
       "comando_cli": "snowball install agent seo-specialist"
     },
@@ -2230,7 +2230,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/silent-failure-hunter.md",
       "comando_cli": "snowball install agent silent-failure-hunter"
     },
@@ -2250,7 +2250,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/spec-miner.md",
       "comando_cli": "snowball install agent spec-miner"
     },
@@ -2271,7 +2271,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/swift-build-resolver.md",
       "comando_cli": "snowball install agent swift-build-resolver"
     },
@@ -2290,7 +2290,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/swift-reviewer.md",
       "comando_cli": "snowball install agent swift-reviewer"
     },
@@ -2310,7 +2310,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/tdd-guide.md",
       "comando_cli": "snowball install agent tdd-guide"
     },
@@ -2328,7 +2328,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/type-design-analyzer.md",
       "comando_cli": "snowball install agent type-design-analyzer"
     },
@@ -2347,7 +2347,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/typescript-reviewer.md",
       "comando_cli": "snowball install agent typescript-reviewer"
     },
@@ -2366,7 +2366,7 @@
       "pacotes": [],
       "compatibilidade": "Claude (.claude/agents), Antigravity/Codex (.agents/agents) e protocolo portátil",
       "limitacoes": "Especialista é um papel orientador de IA; nunca substitui validação técnica por código nem decisão humana.",
-      "maturidade": 2,
+      "maturidade": 3,
       "fonte": "recursos/agentes/vue-reviewer.md",
       "comando_cli": "snowball install agent vue-reviewer"
     }

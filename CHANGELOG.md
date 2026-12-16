@@ -2,6 +2,7 @@
 
 ## Próxima versão
 
+- Cada skill, especialista e ferramenta tem um nível de maturidade calculado por regra (de "só referência" a "testado no projeto"), na busca da CLI e no portal.
 - O painel de tokens funciona no terminal do Windows (a saída em JSON não quebra mais com acentos).
 - Dependência com falha conhecida atualizada numa skill do acervo (urllib3 2.8.0).
 - Portal mais escuro e com movimento: céu com estrelas que cintilam e estrelas cadentes, topo em que a bola rola sob o link, rodapé com o morro, páginas longas divididas em abas e listas que carregam aos poucos.

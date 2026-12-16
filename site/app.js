@@ -990,6 +990,8 @@
   const ACENTOS = { automacao: "automação", comentarios: "comentários", critica: "crítica", metricas: "métricas", titulos: "títulos", publico: "público", acao: "ação", reacao: "reação", animacao: "animação", episodio: "episódio", diagnostico: "diagnóstico", generico: "genérico", direcao: "direção", consequencia: "consequência", documentacao: "documentação", referencia: "referência", referencias: "referências", licenca: "licença", nivel: "nível", economica: "econômica", prototipo: "protótipo", narracao: "narração", revisao: "revisão", proposito: "propósito", simulacao: "simulação", estrategia: "estratégia", transcricao: "transcrição", creditos: "créditos", vocabulario: "vocabulário", edicao: "edição", video: "vídeo", contribuicoes: "contribuições", seguranca: "segurança", comunitaria: "comunitária", dependencias: "dependências", orcamento: "orçamento", mecanica: "mecânica", psicologia: "psicologia", conteudo: "conteúdo", estrategista: "estrategista", pagina: "página", grafico: "gráfico", audio: "áudio", musica: "música", ia: "IA", qa: "QA", api: "API", cli: "CLI", crm: "CRM", seo: "SEO", gpu: "GPU", uv: "UV", "3d": "3D" };
 
   // Cada área tem um tom e um sinal desenhado à mão, para os cards não parecerem todos iguais.
+  // Níveis de ferramentas/calcular_maturidade.py, em palavras de quem não programa
+  const NIVEIS = ["Só referência", "Analisado", "Pronto para instalar", "Com instruções completas", "Testado no projeto"];
   const AREAS = {
     "Animação & 3D": { tom: "#e6a57e", sinal: "M4 17l8 4 8-4V7l-8-4-8 4z M4 7l8 4 8-4 M12 11v10" },
     "Design & UI/UX": { tom: "#f4dfb0", sinal: "M4 20l4-1 11-11-3-3L5 16z M14 7l3 3" },
@@ -1081,7 +1083,7 @@
       h2.textContent = nomeHumano(sk.nome);
       const bRow = document.createElement("div");
       bRow.className = "badge-row";
-      [sk.categoria_dominio, "Maturidade N" + sk.maturidade, "Licença: " + sk.licenca].forEach((t) => {
+      [sk.categoria_dominio, NIVEIS[sk.maturidade] || "", "Licença: " + sk.licenca].filter(Boolean).forEach((t) => {
         const b = document.createElement("span");
         b.className = "badge";
         b.textContent = t;
