@@ -54,8 +54,8 @@
 - **Histórico.** `docs/historico/README.md` diz que a pasta é arquivo e aponta a versão atual de cada texto antigo.
   Os outros arquivos com poucas linhas são modelos para preencher (`templates/`), curtos de propósito.
 - **Banner e animação.** Já tinham sido refeitos com a bola nova (`d4a4802`, `0790102`); a nota antiga estava
-  desatualizada. Se quiser a prévia social do GitHub igual ao banner atual, envie de novo
-  `assets/brand/banner-rastro.jpg` em Settings → Social preview (a API não permite).
+  desatualizada. A prévia social do GitHub foi trocada pelo fundador em 16/12 para o
+  `assets/brand/banner-rastro.jpg` atual (Settings → Social preview).
 - **Decisões do fundador aplicadas:** a tabela "Em que computador" saiu de `site/sobre.html` (ficou "De onde") e
   a versão subiu para 2.2.0 nas três CLIs, com release publicada pela tag `v2.2.0`.
 
